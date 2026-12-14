@@ -1,0 +1,137 @@
+"""Recreate five RC3 compatibility archives from the audited public modules."""
+from pathlib import Path, PurePosixPath
+import io
+import json
+import os
+import shutil
+import struct
+import subprocess
+import sys
+import zipfile
+import zlib
+
+MODULES = ('cctweaked-startup-shutdown-guard', 'create-carriage-orientation-guard',
+           'create-chute-unload-guard', 'heightmap-384-to-544-compat', 'waypoint-fire-equivalence')
+MANIFEST = 'META-INF/MANIFEST.MF'
+
+
+def target(spec, provenance, client, server):
+    name = provenance['productionArtifact']
+    checksum = provenance['productionSha256']
+    if (PurePosixPath(name).name != name or any(c in name for c in '\\:\0')
+            or not name.endswith('.jar') or spec['artifact'] != name[:-4] + '-public.jar'
+            or client.get('overrides/mods/' + name, [None])[0] != checksum or server.get(name) != checksum):
+        raise ValueError('Guard target is not identical on both sides')
+    return name, checksum
+
+
+def layout(spec):
+    files = [MANIFEST] + sorted(spec['classes']) + sorted(spec['resources'], key=lambda s: ('/' in s, s))
+    result = {}
+    for name in files + spec['packageNotices']:
+        path = PurePosixPath(name)
+        if (not path.parts or path.is_absolute() or '..' in path.parts or path.as_posix() != name
+                or any(c in name for c in '\\:\0')):
+            raise ValueError('Unexpected guard entry')
+    if len(set(files + spec['packageNotices'])) != len(files) + len(spec['packageNotices']):
+        raise ValueError('Duplicate guard entry')
+    for name in files:
+        for folder in reversed(PurePosixPath(name).parents):
+            if folder.parts:
+                result[str(folder) + '/'] = None
+        result[name] = None
+    return list(result)
+
+
+def audit_entries(entries, spec):
+    expected = [name for name in layout(spec) if not name.endswith('/')] + spec['packageNotices']
+    if sorted(entries) != sorted(expected):
+        raise ValueError('Unexpected contents or missing notices in public guard')
+
+
+def normalized(name, data):
+    return data.replace(b'\r\n', b'\n') if name.endswith(('.json', '.toml')) else data
+
+
+def deflate(java, classes, contents):
+    # Python distributions using zlib-ng produce different compressed byte sequences.
+    request = struct.pack('>I', len(contents)) + b''.join(struct.pack('>I', len(data)) + data for data in contents)
+    output = io.BytesIO(subprocess.check_output([java, '-cp', classes, 'GuardDeflate'], input=request))
+    for data in contents:
+        length, = struct.unpack('>I', output.read(4))
+        block = output.read(length)
+        if len(block) != length or zlib.decompress(block, -15) != data:
+            raise ValueError('Invalid JDK compression output')
+        yield block
+    if output.read(1):
+        raise ValueError('Unexpected trailing compression output')
+
+
+def pack(names, contents, compressed):
+    """Small ZIP32 archives with Gradle's UTF-8 flags, permissions and 1980-02-01 timestamp."""
+    output = io.BytesIO()
+    central = []
+    for name, data, block in zip(names, contents, compressed, strict=True):
+        position = output.tell()
+        path = name.encode('utf8')
+        mode = (0o40755 << 16) | 16 if name.endswith('/') else 0o100644 << 16
+        header = struct.pack('<5H3I2H', 20, 0x800, 8, 0, 65, zlib.crc32(data),
+                             len(block), len(data), len(path), 0)
+        output.write(b'PK\x03\x04' + header + path + block)
+        central.append(b'PK\x01\x02' + struct.pack('<H', 0x314) + header
+                       + struct.pack('<HHHII', 0, 0, 0, mode, position) + path)
+    offset = output.tell()
+    for record in central:
+        output.write(record)
+    output.write(struct.pack('<I4H2IH', 0x06054b50, 0, 0, len(central), len(central),
+                             output.tell() - offset, offset, 0))
+    return output.getvalue()
+
+
+def build_guards(args, root, sources, client, server, available, digest):
+    if not args.java_home or not args.sdk or not args.guard_sdk.is_dir():
+        raise ValueError('--guard-sdk requires a directory, --sdk and --java-home')
+    work = root / 'guard-builds'
+    work.mkdir()
+    api = work / 'api'
+    api.mkdir()
+    # Reuse the verified CC:Tweaked download, irrespective of its name in the cache.
+    cc = json.loads((sources / MODULES[0] / 'dependencies.lock.json').read_bytes())
+    dep, = (v for v in cc['classpath'] if v['fileName'].startswith('cc-tweaked-'))
+    if dep['sha256'] in available:
+        name = dep['fileName']
+        if PurePosixPath(name).name != name or any(c in name for c in '\\:\0') or server.get(name) != dep['sha256']:
+            raise ValueError('Unexpected CC:Tweaked dependency')
+        shutil.copyfile(available[dep['sha256']], api / name)
+    suffix = '.exe' if os.name == 'nt' else ''
+    javac, java = [args.java_home.resolve() / 'bin' / (k + suffix) for k in ('javac', 'java')]
+    subprocess.run([javac, '--release', '21', '-proc:none', '-d', work,
+                    Path(__file__).with_name('GuardDeflate.java')], check=True)
+    for slug in MODULES:
+        module = sources / slug
+        spec = json.loads((module / 'module.json').read_bytes())
+        provenance = json.loads((module / 'PROVENANCE.json').read_bytes())
+        name, expected = target(spec, provenance, client, server)
+        names = layout(spec)
+        stage = work / slug
+        subprocess.run([sys.executable, '-B', module / 'build.py', '--sdk', args.sdk,
+                        '--dependency-dir', args.guard_sdk, '--dependency-dir', api,
+                        '--jdk', args.java_home, '--output', stage], check=True)
+        with zipfile.ZipFile(stage / spec['artifact']) as public:
+            audit_entries(public.namelist(), spec)
+            # Retain the full public JAR and carry all attribution alongside both file trees.
+            for notice in spec['packageNotices']:
+                text = public.read(notice)
+                if not text or text != (module / notice).read_bytes():
+                    raise ValueError('Unexpected license content')
+                for side in ('client', 'server'):
+                    path = root / side / 'notices' / slug / notice
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(text)
+            contents = [b'' if n.endswith('/') else normalized(n, public.read(n)) for n in names]
+        data = pack(names, contents, deflate(java, work, contents))
+        if digest(data) != expected:
+            raise ValueError('Historical guard digest mismatch for ' + slug)
+        result = stage / name
+        result.write_bytes(data)
+        yield result

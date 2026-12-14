@@ -347,13 +347,20 @@ def build(args):
             result = build_extra(slug, args, root)
             if result:
                 available[digest(result)] = result
+    if args.guard_sdk:
+        from guards import build_guards
+        modules = ROOT / 'modules/server-guards'
+        for result in build_guards(args, root, modules, FILES, SOURCES['server'], available, digest):
+            available[digest(result)] = result
     gaps, counts = {}, Counter()
     client = root / 'client'
     with ExitStack() as stack:
         archive = stack.enter_context(zipfile.ZipFile(args.upstream))
         terrain = dict(make_frontier(archive, terrain_names(FILES)))
         terrain[DATA + 'minecraft/dimension/overworld.json'] = overworld()
+        from pack_settings import pack_settings
         edits = dict(extras(archive, FILES, available))
+        edits.update(pack_settings(archive))
         edits.update(local_metadata(available))
         edits.update(license_inputs(args.cache))
         if args.vanilla:
@@ -456,6 +463,7 @@ if __name__ == '__main__':
     cli.add_argument('--migration-sdk', type=Path)
     cli.add_argument('--book-sdk', type=Path, help='SDK root for both Patchouli integrations')
     cli.add_argument('--dummy-sdk', type=Path, help='Locked server dummy and Sponge Mixin directory')
+    cli.add_argument('--guard-sdk', type=Path, help='Additional locked dependencies for five shared guards')
     cli.add_argument('--vanilla', type=Path)
     cli.add_argument('--java-home', type=Path)
     sys.exit(build(cli.parse_args()))

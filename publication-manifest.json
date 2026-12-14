@@ -1038,16 +1038,16 @@
     "tools/sdk-reproduction/test_compare.py": "8514c83a81f5821c9811fcb53aa4c9366311b571e857e7cb11a909a4219c4cfb",
     "tools/sdk-reproduction/test_hosted_sdk.py": "644b0272ec8fd2d59d40c69ad50f02cbae53735b1c97ed5633916062d722c3c5",
     "tools/sdk-reproduction/test_worker.py": "20bec2d458d6357bcc5e5f418951287d3a5854591d1f885af6f7f991ed70728b",
-    "rebuild/from-upstream/README.md": "f6b5ae4076bdd6a3a8d7ef45e07e18e778a4b2ece2ce338b3a49ef6394d38f7d",
+    "rebuild/from-upstream/README.md": "79ad88ea7a0b4ffeb53bc819ed78d6b05d9daf15970ea6707ac0416afcab51e7",
     "rebuild/from-upstream/adjust.py": "1e3545fbf91b0126891d3f85513b06f61fd3b1fa7f35ea387b4bd2825b74327b",
-    "rebuild/from-upstream/build.py": "7e0e7c2daa85fef0baae2010d2d9384e7eceecf163bbc54075b51570c0568200",
+    "rebuild/from-upstream/build.py": "54aaccb7ed8d5de4e58e21d3681e37624cbf4cbf5c8d4b061f1f1472a5ecaaa2",
     "rebuild/from-upstream/client.json": "24dad082caa334b382b1bf530f7ed87a20b89f0d17cb3421c79e05506ccc2ef9",
     "rebuild/from-upstream/dh_budget.py": "a576299f86280daa202f27912a06c4d548409b11d521c988ce325dcfc0ee5888",
     "rebuild/from-upstream/fetch.py": "e899cb5640fb260209165d824203bf50d63fe3444b93503c1939a6b4bf64ca61",
     "rebuild/from-upstream/inputs.json": "e54a186744085a4c4a8d8440e8d8304f24b26fbba308f4b4ecaf71c66aad7a1c",
     "rebuild/from-upstream/overlays.py": "993d7a33e85fe7c916b78932777aae63743c531058107bc9ca84e0c30a8aeb22",
     "rebuild/from-upstream/terrain.py": "27e107c9746ad1b97b5a96aa708f4a17c02aea66916118419af6849a889ad196",
-    "tests/test_from_upstream.py": "157ae4e5d0ef04bf09d22da231848a1e1ecf8ee8ca99d2db950da5a5869665cb",
+    "tests/test_from_upstream.py": "6cbdcec2b72351b2b768fe9723fc28dbaf3304b724b9ccb3ba1b9defcf19112d",
     "modules/rc3/gd656-online-roster/resources/assets/motiquies_tab_count/lang/en_us.json": "0ae42edd45e25b8d81ed50155802daa7e53962e459f416785d75b68942434d92",
     "modules/rc3/gd656-online-roster/resources/assets/motiquies_tab_count/lang/zh_cn.json": "3ee599b2b01e428bb6effd63ba4278a0bd7e550c08eccee1d1dba604d6013527",
     "modules/rc3/wilderness-dynamic-jei/resources/assets/motiquies_wilderness_jei/lang/en_us.json": "8981d703b687400313dfcf72881e0eb6275c394e3a8ab32eb6f04a77ab939b49",
@@ -1060,7 +1060,10 @@
     "rebuild/from-upstream/map-zip/changes.json": "5aad157070bc3f3f6f76e561f621f6b669e85712cc7f148801d300450a67bf0c",
     "rebuild/from-upstream/map-zip/README.md": "80c3df12d17076eab4a72b747fbe06d10a93da5af0c5738da256901134218f54",
     "rebuild/from-upstream/map-zip/RegionZipIoTest.java": "228ed0dc34f51982f35c0203c1d1fc860c7675d9326b3d9273db3a8da4042274",
-    "rebuild/from-upstream/map_chain.py": "b2388962af5e54678b56eb326615fb905e3654eaf48f30f80a0b7eda1c8d3141"
+    "rebuild/from-upstream/map_chain.py": "b2388962af5e54678b56eb326615fb905e3654eaf48f30f80a0b7eda1c8d3141",
+    "rebuild/from-upstream/GuardDeflate.java": "a6ee65388da966b91fdaef83726460715dcdbd0f2e118cb05eeeb81f3d8d369b",
+    "rebuild/from-upstream/guards.py": "9e6b5821021a008e0937ed203473448e01fb2d9335f4ff434887d5d09ed3e62f",
+    "rebuild/from-upstream/pack_settings.py": "54c8d02af21a87b54077fe73163072a93dd4e35bee10db4fdba9c0120c4c8a38"
   },
   "upstreamPackAttributionReviewComplete": false
 }

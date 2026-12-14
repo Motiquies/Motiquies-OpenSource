@@ -13,6 +13,71 @@ import fetch as downloader
 
 
 class TestDirect(unittest.TestCase):
+    def test_generated_settings_and_attribute_limits(self):
+        import pack_settings as settings
+        for name, data in settings.client_defaults().items():
+            self.assertEqual(hashlib.sha256(data).hexdigest(), direct.FILES[name][0])
+        template = {'modify_range': {'value': False, '//default': False},
+                    'min': {'value': 0.0, '//default': 0.0}, 'max': {'value': 10.0, '//default': 10.0}}
+        item = settings.attribute(json.dumps(template).encode(), 0.0, 60000000.0)
+        self.assertEqual(item.count(b'6.0E7'), 2)
+        self.assertEqual(json.loads(item)['min'], template['min'])
+        template['modify_range']['value'] = True
+        with self.assertRaises(ValueError):
+            settings.attribute(json.dumps(template).encode(), 0.0, 100.0)
+
+    def test_guard_inputs_and_layout(self):
+        import guards
+        self.assertEqual(len(guards.MODULES), 5)
+        for slug in guards.MODULES:
+            module = direct.ROOT / 'modules/server-guards' / slug
+            spec = json.loads((module / 'module.json').read_bytes())
+            provenance = json.loads((module / 'PROVENANCE.json').read_bytes())
+            path, checksum = guards.target(spec, provenance, direct.FILES, direct.SOURCES['server'])
+            self.assertEqual(checksum, direct.FILES['overrides/mods/' + path][0])
+            with self.assertRaises(ValueError):
+                guards.target(spec, provenance, direct.FILES, {path: 'changed'})
+            expected = guards.layout(spec)
+            self.assertEqual(expected[:2], ['META-INF/', 'META-INF/MANIFEST.MF'])
+            self.assertEqual(len(expected), len(set(expected)))
+            self.assertEqual(set(n for n in expected if not n.endswith('/')),
+                             set(spec['classes'] + spec['resources'] + ['META-INF/MANIFEST.MF']))
+            self.assertTrue(all(name not in expected for name in spec['packageNotices']))
+            with self.assertRaises(ValueError):
+                guards.layout(dict(spec, resources=spec['resources'] + ['../unexpected']))
+            with self.assertRaises(ValueError):
+                guards.layout(dict(spec, classes=spec['classes'] * 2))
+
+    def test_guard_archive_reader(self):
+        import guards
+        import io
+        import zipfile
+        import zlib
+        names = ['META-INF/', 'META-INF/MANIFEST.MF', 'A.class']
+        payloads = [b'', b'Manifest-Version: 1.0\r\n\r\n', b'fixture\r\n']
+        compressed = [zlib.compress(b, level=6, wbits=-15) for b in payloads]
+        result = guards.pack(names, payloads, compressed)
+        with zipfile.ZipFile(io.BytesIO(result)) as z:
+            self.assertEqual(z.namelist(), names)
+            self.assertEqual([z.read(n) for n in names], payloads)
+            self.assertTrue(z.getinfo(names[0]).is_dir())
+            self.assertTrue(all(i.date_time == (1980, 2, 1, 0, 0, 0) for i in z.infolist()))
+        with self.assertRaises(ValueError):
+            guards.pack(names, payloads, compressed[:-1])
+
+    def test_guard_normalization_and_license_retention(self):
+        import guards
+        self.assertEqual(guards.normalized('mod.json', b'a\r\nb'), b'a\nb')
+        self.assertEqual(guards.normalized('A.class', b'\r\n'), b'\r\n')
+        self.assertEqual(guards.normalized('META-INF/MANIFEST.MF', b'\r\n'), b'\r\n')
+        spec = json.loads((direct.ROOT / 'modules/server-guards/create-chute-unload-guard/module.json').read_bytes())
+        files = [p for p in guards.layout(spec) if not p.endswith('/')]
+        with self.assertRaises(ValueError):
+            guards.audit_entries(files, spec)
+        with self.assertRaises(ValueError):
+            guards.audit_entries(files + spec['packageNotices'] + ['unlisted'], spec)
+        guards.audit_entries(files + spec['packageNotices'], spec)
+
     def test_maps_require_original_source(self):
         from map_chain import patch_source, stage_sdk
         with self.assertRaisesRegex(ValueError, 'HashUtils'):
