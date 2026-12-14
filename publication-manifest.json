@@ -1011,7 +1011,7 @@
     "modules/wand-toms-null-guard/README.md": "d1da92f280a675a91ce0c45251f165a20e886056ce0c34a61834d0daa21a2cc9",
     "modules/wand-toms-null-guard/SOURCE-PROVENANCE.json": "61fe047b51e90a658e291151ff28c7a0e5c2f05d26e9bba3a629fbe6e2ff760a",
     "modules/wand-toms-null-guard/WandTomsPatch.java": "7b4a9d633f2cf6506ed9ac0d1b69d64bff6d2b6ac4529cecf329b60a87091ae0",
-    "README.md": "0a01486220ebe3555bd1706b7cb590033cd7138f978fa9c0e9c51c93b7c29464",
+    "README.md": "d6d4309a181734f0d93fcfccb20692842b2ce4e6d46fe8b05db41d12764df148",
     "rebuild/rc3/desktop.md": "0bd9aa4be2c9b7d3d71ae2b7dec03776c8b572cbc68e77a287efd56850ff6344",
     "rebuild/rc3/README.md": "893f5203246dfb62734286a8d8a78d2002f7a8758b397db1b82624512650c5ad",
     "rebuild/rc3/release.lock.json": "268bdb39ce055242b1e2d069bd38ac3abba24d0a1668cc3ee4a659a16bd68927",
@@ -1037,7 +1037,17 @@
     "tools/sdk-reproduction/test_budget_repairs.py": "3ba5875982ddb054fd6a58bd2ce08f41ba9833eaa39478c398b36716be04c52e",
     "tools/sdk-reproduction/test_compare.py": "8514c83a81f5821c9811fcb53aa4c9366311b571e857e7cb11a909a4219c4cfb",
     "tools/sdk-reproduction/test_hosted_sdk.py": "644b0272ec8fd2d59d40c69ad50f02cbae53735b1c97ed5633916062d722c3c5",
-    "tools/sdk-reproduction/test_worker.py": "20bec2d458d6357bcc5e5f418951287d3a5854591d1f885af6f7f991ed70728b"
+    "tools/sdk-reproduction/test_worker.py": "20bec2d458d6357bcc5e5f418951287d3a5854591d1f885af6f7f991ed70728b",
+    "rebuild/from-upstream/README.md": "ef7893e974fe67df5105794f2e46a6546b5891d34b7b3270e6ec50b6d11569d7",
+    "rebuild/from-upstream/adjust.py": "1e3545fbf91b0126891d3f85513b06f61fd3b1fa7f35ea387b4bd2825b74327b",
+    "rebuild/from-upstream/build.py": "8f8bf16f88d640170848979e87692a861901df16abead5341661304b9d61ab02",
+    "rebuild/from-upstream/client.json": "24dad082caa334b382b1bf530f7ed87a20b89f0d17cb3421c79e05506ccc2ef9",
+    "rebuild/from-upstream/dh_budget.py": "a576299f86280daa202f27912a06c4d548409b11d521c988ce325dcfc0ee5888",
+    "rebuild/from-upstream/fetch.py": "7dae2f92f8f1046cf8d7bfdef6d07106076f10c7a1527f9ec539b1fc2cc4d5e2",
+    "rebuild/from-upstream/inputs.json": "8216fc835d4802d0d103ed1a65e2b4c54683566ede83f7eefadf8a30da93432c",
+    "rebuild/from-upstream/overlays.py": "379e52b5514c00fc06b4f8804b49b15de442d2f570afb298a67ed303dadfda5c",
+    "rebuild/from-upstream/terrain.py": "27e107c9746ad1b97b5a96aa708f4a17c02aea66916118419af6849a889ad196",
+    "tests/test_from_upstream.py": "fdb4bbd06f5977fafe49dd2271ac2b1c5b494599fa5cb2a4ab176a5681824bd5"
   },
   "upstreamPackAttributionReviewComplete": false
 }

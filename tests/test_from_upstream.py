@@ -1,0 +1,54 @@
+import hashlib
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'rebuild/from-upstream'))
+import build as direct
+import dh_budget as budget
+
+
+class TestDirect(unittest.TestCase):
+    def test_locks(self):
+        self.assertEqual(len(direct.FILES), 4874)
+        self.assertEqual(len(direct.SOURCES['dependencies']), 199)
+        self.assertEqual(len(direct.SOURCES['modrinth']), 117)
+        self.assertEqual(len(direct.SOURCES['server']), 258)
+        inv = json.dumps(direct.SOURCES['server'], sort_keys=True, separators=(',', ':')).encode()
+        self.assertEqual(hashlib.sha256(inv).hexdigest(), direct.LOCK['sampleServer']['digest'])
+        self.assertEqual(direct.digest(direct.manifest()), direct.FILES['manifest.json'][0])
+        for key in list(direct.FILES) + list(direct.SOURCES['server']):
+            self.assertNotIn('..', Path(key).parts)
+            self.assertNotIn(':', key)
+            self.assertFalse(key.startswith('/'))
+
+    def test_rejects_paths_and_corruption(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ('/test', '../test', 'D:/test', 'dir\\test'):
+                with self.assertRaises(ValueError):
+                    direct.child(root, name)
+            with self.assertRaises(ValueError):
+                direct.emit(root / 'bad', b'abc', '0' * 64)
+            self.assertFalse((root / 'bad').exists())
+
+    def test_tuning(self):
+        raw = (b'[common.multiThreading]\r\nnumberOfThreads = 4 # personal comment\r\n'
+               b'threadRunTimeRatio = "1.0"\r\nthreadPriority = 5\r\n[other]\r\nnumberOfThreads = 4\r\n')
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = Path(tmp) / 'DistantHorizons.toml'
+            cfg.write_bytes(raw)
+            budget.apply(cfg)
+            tuned = cfg.read_bytes()
+            self.assertIn(b'numberOfThreads = 1 # personal comment', tuned)
+            self.assertTrue(tuned.endswith(b'numberOfThreads = 4\r\n'))
+            budget.apply(cfg, True)
+            self.assertEqual(raw, cfg.read_bytes())
+            cfg.write_bytes(tuned + b'# custom\n')
+            with self.assertRaises(ValueError):
+                budget.apply(cfg, True)
+            with self.assertRaises(ValueError):
+                budget.apply(cfg)

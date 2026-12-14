@@ -1,0 +1,55 @@
+"""Opt-in download of fixed public artifacts to a local cache. No redistribution."""
+from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urlsplit
+from urllib.request import build_opener, HTTPRedirectHandler, Request
+from pathlib import Path
+import argparse
+import hashlib
+import json
+import re
+
+LOCK = json.loads(Path(__file__).with_name('inputs.json').read_bytes())['modrinth']
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        return None
+
+
+def fetch(root, key):
+    entry = LOCK[key]
+    url = entry['url']
+    parsed = urlsplit(url)
+    if (parsed.scheme != 'https' or parsed.netloc != 'cdn.modrinth.com'
+            or not parsed.path.startswith('/data/') or not re.fullmatch('[0-9a-f]{64}', key)):
+        raise ValueError('unexpected source')
+    path = root / (key + ('.jar' if parsed.path.lower().endswith('.jar') else '.zip'))
+    if path.is_file():
+        data = path.read_bytes()
+    else:
+        request = Request(url, headers={'User-Agent': 'YU322142/Motiquies-OpenSource/rc3-rebuild'})
+        with build_opener(NoRedirect).open(request, timeout=55) as response:
+            data = response.read(150 * 1024 * 1024)
+    if hashlib.sha256(data).hexdigest() != key or hashlib.sha512(data).hexdigest() != entry['sha512']:
+        raise ValueError('artifact verification failed')
+    if not path.exists():
+        with path.open('xb') as dst:
+            dst.write(data)
+
+
+def main(root):
+    root.mkdir(parents=True, exist_ok=True)
+    failed = 0
+    with ThreadPoolExecutor(3) as workers:
+        for key, task in [(k, workers.submit(fetch, root, k)) for k in LOCK]:
+            if task.exception():
+                failed += 1
+                print('unavailable', key, type(task.exception()).__name__, flush=True)
+    print('verified', len(LOCK) - failed, 'unavailable', failed)
+    return int(bool(failed))
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('cache', type=Path)
+    raise SystemExit(main(parser.parse_args().cache))
