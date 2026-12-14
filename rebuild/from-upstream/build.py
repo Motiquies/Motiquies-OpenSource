@@ -14,6 +14,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'rc3'))
 from reproduce import LOCK, digest, check, rebuild_jar, record, ROOT, COMPONENTS
 from adjust import transform
+from draw_map_markers import marker_files
 from terrain import DATA, FALLBACKS, encode, make_frontier, overworld, terrain_names
 from overlays import extras
 
@@ -86,12 +87,16 @@ def component_resource(slug, name):
         return (module / name).read_bytes()
     if name == 'META-INF/MANIFEST.MF' and slug == 'wilderness-sable-portal-compat':
         return b'Manifest-Version: 1.0\r\n\r\n'
+    if slug == 'map-facing' and name.endswith('.png'):
+        glyphs = dict(marker_files())
+        check(name in glyphs, 'unknown map icon')
+        return glyphs[name]
     data = child(module / 'resources', name).read_bytes()
     # The historical binary metadata predates the MIT source release.
     if name == 'META-INF/neoforge.mods.toml':
         if slug == 'railways-atlas-compat':
             data = data.replace(b'license="MIT"', b'license="All Rights Reserved"')
-        elif slug in ('lookup-cache', 'pottery', 'wilderness-dynamic-jei', 'wilderness-sable-portal-compat'):
+        elif slug in ('lookup-cache', 'pottery', 'wilderness-dynamic-jei', 'wilderness-sable-portal-compat', 'map-facing'):
             data = data.replace(b'license = "MIT"', b'license="MIT"')
             data = data.replace(b'license="MIT"', b'license = "Internal development build"')
     return data

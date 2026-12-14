@@ -11,6 +11,20 @@ import build as builder
 
 
 class SourceRebuild(unittest.TestCase):
+    def test_directional_markers_and_separate_component_sets(self):
+        import json
+        self.assertFalse(set(builder.EXTRA).intersection({'updater', *builder.LOCK['serverComponents']}))
+        slug = 'map-facing'
+        spec = json.loads((ROOT / 'modules/rc3' / slug / 'dependencies.lock.json').read_bytes())
+        self.assertEqual(builder.SOURCES['server'][spec['file']], spec['sha256'])
+        self.assertEqual(builder.FILES['overrides/mods/' + spec['file']][0], spec['sha256'])
+        sprites = [key for key, *_ in builder.EXTRA[slug] if key.endswith('.png')]
+        self.assertEqual(len(sprites), 3)
+        for key in sprites:
+            raw = builder.component_resource(slug, key)
+            self.assertEqual(raw[:8], b'\x89PNG\r\n\x1a\n')
+            self.assertEqual(raw[16:24], (8).to_bytes(4, 'big') * 2)
+
     def test_patchouli_history_is_narrow(self):
         self.assertTrue(hasattr(builder, 'book_metadata'))
         source = b'versionRange="[21.1.241]"\n# 21.1.241'
