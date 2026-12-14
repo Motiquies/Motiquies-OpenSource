@@ -9,7 +9,15 @@ import json
 import re
 
 SOURCES = json.loads(Path(__file__).with_name('inputs.json').read_bytes())
-LOCK = SOURCES['modrinth'] | SOURCES['curseforge']
+LOCK = SOURCES['modrinth'] | SOURCES['curseforge'] | SOURCES['ftb']
+
+
+def ftb_url(entry):
+    mod, version = entry['artifact'], entry['version']
+    if (mod not in ('ftb-library-neoforge', 'ftb-ultimine-neoforge')
+            or not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', version)):
+        raise ValueError('unexpected FTB coordinates')
+    return f'https://maven.ftb.dev/releases/dev/ftb/mods/{mod}/{version}/{mod}-{version}.jar'
 
 
 def official_url(entry):
@@ -32,6 +40,8 @@ def fetch(root, key):
         raise ValueError('unexpected digest')
     if key in SOURCES['curseforge']:
         url = official_url(entry)
+    elif key in SOURCES['ftb']:
+        url = ftb_url(entry)
     else:
         url = entry['url']
         parsed = urlsplit(url)

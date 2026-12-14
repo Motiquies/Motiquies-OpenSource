@@ -2185,5 +2185,17 @@
       "page": "https://www.curseforge.com/minecraft/mc-mods/modulargolems/files/8237400",
       "sha512": "2f25e36d0d8ee93ed1e6a283d73c6fd2e724ea51f05ebc10fd7e897d41bec2abb6aeb208a261b0f4ddf2dbc95add8534faca5f7fc77742cbcce82263a053699d"
     }
+  },
+  "ftb": {
+    "603e7c9fc8e7020642f2ff6d3a904ef5cb12f7cf8b683c5ff8b08f120d083cff": {
+      "artifact": "ftb-library-neoforge",
+      "version": "2101.1.34",
+      "sha512": "175602cdb000c62aab2ff95b1857d089e1b7e4ae1264fb3595e5574da93b5b9b11483587b3b423d09bc6d6217208b0eaa6cfcdcbaad6062881621ef69b72e2f1"
+    },
+    "1393a85ceb6e4794450d5f06043e3a033278e31b86de8e03950d8b87604b2213": {
+      "artifact": "ftb-ultimine-neoforge",
+      "version": "2101.1.15",
+      "sha512": "5938cf3f58b210769539de86e97769f84fe72d60eec6a6d13ecf9d26da5d24c9863c98b70ae688eea9433aef52d0226fd2c9b6f5196012a3a2cba0792e6e3985"
+    }
   }
 }

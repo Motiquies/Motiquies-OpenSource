@@ -13,6 +13,19 @@ import fetch as downloader
 
 
 class TestDirect(unittest.TestCase):
+    def test_ftb_author_maven(self):
+        for sha, entry in direct.SOURCES['ftb'].items():
+            mod, version = entry['artifact'], entry['version']
+            name = f'{mod}-{version}.jar'
+            self.assertEqual(sha, direct.FILES['overrides/mods/' + name][0])
+            self.assertEqual(sha, direct.SOURCES['server'][name])
+            self.assertEqual(downloader.LOCK[sha], entry)
+            self.assertEqual(downloader.ftb_url(entry),
+                             f'https://maven.ftb.dev/releases/dev/ftb/mods/{mod}/{version}/{name}')
+            for invalid in (dict(entry, artifact='unrelated'), dict(entry, version='../')):
+                with self.assertRaises(ValueError):
+                    downloader.ftb_url(invalid)
+
     def test_official_curseforge_cache(self):
         for sha, entry in direct.SOURCES['curseforge'].items():
             name, fid = entry['file'], entry['fileID']
