@@ -13,6 +13,49 @@ import fetch as downloader
 
 
 class TestDirect(unittest.TestCase):
+    def test_availability_of_exact_loot_input(self):
+        from overlays import end_city
+        with self.assertRaisesRegex(ValueError, 'End City'):
+            end_city(b'wrong version')
+
+    def test_supplemental_sources(self):
+        self.assertEqual(direct.legacy_files(None), {})
+        self.assertEqual(len(direct.LEGACY_PATHS), 3)
+        self.assertEqual(direct.speed_hash(), direct.FILES['overrides/mods/' + direct.SPEED][0])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'old.zip'
+            path.write_bytes(b'incorrect')
+            with self.assertRaisesRegex(ValueError, 'legacy archive'):
+                direct.legacy_files(path)
+            self.assertEqual(direct.license_inputs([Path(tmp)]), {})
+            for filename in ('LICENSE', 'gpl-3.0.txt'):
+                (Path(tmp) / filename).write_bytes(b'unrelated')
+            self.assertEqual(direct.license_inputs([Path(tmp)]), {})
+
+    def test_legacy_whitelist(self):
+        import zipfile
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'fixture.zip'
+            members = {name: name.encode() for name in direct.LEGACY_PATHS}
+            with zipfile.ZipFile(path, 'w') as archive:
+                for name, data in members.items():
+                    archive.writestr(name, data)
+                archive.writestr('../unrelated', b'ignored')
+            with patch.object(direct, 'LEGACY_SHA', direct.digest(path)):
+                with self.assertRaisesRegex(ValueError, 'incorrect legacy member'):
+                    direct.legacy_files(path)
+                fixture = {k: [direct.digest(v), None] for k, v in members.items()}
+                with patch.dict(direct.FILES, fixture):
+                    self.assertEqual(direct.legacy_files(path), members)
+
+    def test_local_metadata(self):
+        files = direct.local_metadata({})
+        self.assertGreaterEqual(len(files), 11)
+        for name, raw in files.items():
+            self.assertEqual(direct.digest(raw), direct.FILES[name][0], name)
+        self.assertNotIn('overrides/licenses/Create-Factory-Controller/LICENSE.txt', files)
+
     def test_ftb_author_maven(self):
         for sha, entry in direct.SOURCES['ftb'].items():
             mod, version = entry['artifact'], entry['version']

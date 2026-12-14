@@ -1,8 +1,25 @@
 """Mechanomania-owned input stays local. Only publish the operations."""
+import hashlib
 import json
 import re
 from zipfile import ZipFile
 from terrain import encode, DATA
+
+
+def end_city(raw):
+    """Reuse the local upstream pools and item identifiers for the Aviation delta."""
+    if hashlib.sha256(raw).hexdigest() != 'ea8b622897523ef01102998181ea68573cff269fcb05827a1897893d19605627':
+        raise ValueError('incorrect End City script')
+    lines = raw.decode().splitlines()
+    added = ['  // Aviation branch: add Create Ages machines to vanilla End City loot.']
+    for idx in (70, 72, 71, 73):
+        added.extend(lines[n] for n in (14, 15, 16, 206, 18))
+        added.extend([lines[idx].replace('pool.', '.', 1).replace('[3, 10]', '[1, 4]'), ''])
+    lines[68] = lines[68].replace('0.1', '0.09')
+    for idx in range(70, 74):
+        lines[idx] = lines[idx].replace('[3, 10]', '[1, 6]')
+    lines[63:63] = added
+    return ''.join(line + ('\n' if 56 <= i < 94 else '\r\n') for i, line in enumerate(lines)).encode()
 
 
 def extras(archive, files, available):
@@ -17,6 +34,8 @@ def extras(archive, files, available):
                 obj['neoforge:conditions'] = [{'type': 'neoforge:mod_loaded', 'modid': 'dye_depot'}]
                 yield name, encode(obj)
 
+        elif name == 'overrides/kubejs/server_scripts/loots/end.js':
+            yield name, end_city(archive.read(name))
         elif name in archive.NameToInfo:
             if name.startswith((DATA + 'minecraft/worldgen/biome/', DATA + 'c6c/worldgen/biome/')):
                 data = archive.read(name).decode().replace('\r\n', '\n')

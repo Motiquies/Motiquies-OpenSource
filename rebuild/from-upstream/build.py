@@ -3,6 +3,7 @@ from pathlib import Path, PurePosixPath
 from contextlib import ExitStack
 from collections import Counter
 import argparse
+import hashlib
 import io
 import json
 import shutil
@@ -186,12 +187,87 @@ def server_edit(name, data):
     return (json.dumps(obj, indent=2) + '\n').encode()
 
 
+LEGACY_SHA = '2672612ba7f111d728c8bb546d7e45c3311cc3dad32e5759d80a85dc198549a3'
+LEGACY_PATHS = (
+    'overrides/config/clientsort.json',
+    'overrides/config/ftbquests/quests/chapters/lifestyle.snbt',
+    'overrides/kubejs/data/cmpackagecouriers/recipe/cardboard_plane_parts.json',
+)
+SPEED = 'createspeedplus-0.1.0.jar'
+
+
+def speed_hash():
+    key = SOURCES['server'][SPEED]
+    check(key == FILES['overrides/mods/' + SPEED][0], 'inconsistent SpeedPlus targets')
+    return key
+
+
+def legacy_files(path):
+    if path is None:
+        return {}
+    result = {}
+    with path.open('rb') as src:
+        check(hashlib.file_digest(src, 'sha256').hexdigest() == LEGACY_SHA, 'incorrect legacy archive')
+        src.seek(0)
+        with zipfile.ZipFile(src) as archive:
+            names = Counter(archive.namelist())
+            for name in LEGACY_PATHS:
+                check(names[name] == 1, 'missing or duplicate legacy member')
+                data = archive.read(name)
+                check(digest(data) == FILES[name][0], 'incorrect legacy member')
+                result[name] = data
+    return result
+
+
+def license_inputs(caches):
+    result = {}
+    base = 'overrides/licenses/'
+    for folder in caches:
+        for file, target in [('LICENSE', 'Create-SpeedPlus/COPYING.LESSER'),
+                             ('gpl-3.0.txt', 'Create-SpeedPlus/COPYING')]:
+            src = folder / file
+            if not src.is_file() or src.stat().st_size > 65536:
+                continue
+            raw = src.read_bytes()
+            if file == 'LICENSE':
+                raw = raw.replace(b'\r\n', b'\n').replace(b'\n', b'\r\n')
+            if digest(raw) == FILES[base + target][0]:
+                result[base + target] = raw
+                if file == 'gpl-3.0.txt':
+                    result[base + 'TaCZ/GPL-3.0.txt'] = raw
+    return result
+
+
+def local_metadata(available):
+    config = {
+        'drivebywire-common.toml': 'shouldConsumeWires = false\r\n',
+        'libjf_config_core_v2.json5': '{\n    watchForChanges: true\n}',
+        'punchy/config_profiles/active_profile.txt': 'config_profile',
+        'punchy/mix_profiles/.active_mix_profile': 'mix_profile',
+        'punchy/profiles/.active_profile': 'diamond_sword_main_specific',
+        'tm_archery_server.jsonc': json.dumps(dict(enableFletchingTable=True), indent=4),
+        'tt20/block_entity_mask.json': json.dumps(dict(type='whitelist', blocks=['*:*']), indent=2),
+    }
+    files = {'overrides/config/' + k: v.encode() for k, v in config.items()}
+    files.update({k: v.encode() for k, v in json.loads((HERE / 'notices.json').read_bytes()).items()})
+    for name, src in [('ConstructionWand-MIT.txt', 'wand-toms-null-guard/LICENSE-UPSTREAM-ConstructionWand.txt'),
+                      ('Motiquies-compat-e31-MIT.txt', 'common-compat/LICENSE.txt')]:
+        files['overrides/config/motiquies-notices/' + name] = (ROOT / 'modules' / src).read_bytes().replace(b'\r\n', b'\n')
+    jar = available.get(FILES['overrides/mods/createfactorycontroller-1.2.4-neoforge-1.21.1.jar'][0])
+    if jar:
+        with zipfile.ZipFile(jar) as archive:
+            files['overrides/licenses/Create-Factory-Controller/LICENSE.txt'] = archive.read('META-INF/LICENSE')
+    return files
+
+
 def build(args):
     check(digest(args.upstream) == SOURCES['upstream'], 'incorrect Mechanomania ZIP')
+    legacy = legacy_files(args.legacy_upstream)
     root = args.output.resolve()
     root.mkdir(parents=True, exist_ok=False)
     deps = {e['fileID']: e['sha256'] for e in SOURCES['dependencies']}
     allowed = set(deps.values()) | set(SOURCES['modrinth']) | set(SOURCES['curseforge']) | set(SOURCES['ftb'])
+    allowed.add(speed_hash())
     available = {}
     if args.dummy_sdk:
         for result in build_dummy(args, root):
@@ -221,6 +297,8 @@ def build(args):
         terrain = dict(make_frontier(archive, terrain_names(FILES)))
         terrain[DATA + 'minecraft/dimension/overworld.json'] = overworld()
         edits = dict(extras(archive, FILES, available))
+        edits.update(local_metadata(available))
+        edits.update(license_inputs(args.cache))
         if args.vanilla:
             check(digest(args.vanilla) == 'fd02f80f4eec9dfaa1714cb62595d013cbac03d52d19dd0623d1922b999c40b7',
                   'unexpected client extra JAR')
@@ -235,7 +313,10 @@ def build(args):
         for name, (expected, recipe) in FILES.items():
             method, *parts = recipe or ['dependency']
             data = None
-            if name in CONFIG:
+            if name in legacy:
+                method = 'legacy'
+                data = legacy[name]
+            elif name in CONFIG:
                 method = 'config'
                 data = restore_config(archive.read(name), CONFIG[name])
             elif name in edits:
@@ -308,6 +389,7 @@ def build(args):
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--upstream', type=Path, required=True)
+    cli.add_argument('--legacy-upstream', type=Path, help='Optional official Mechanomania 1.1.12.0 archive')
     cli.add_argument('--output', type=Path, required=True)
     cli.add_argument('--cache', type=Path, action='append', default=[])
     cli.add_argument('--sdk', type=Path)
