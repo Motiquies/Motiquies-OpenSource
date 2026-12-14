@@ -587,6 +587,18 @@
       "sourceStatus": "reviewed-source-export",
       "buildStatus": "two-clean-class-comparisons",
       "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/rc3/lookup-cache",
+      "role": "runtime-source",
+      "license": "MIT",
+      "runtimeComparison": "5/5 RC3 client classes match",
+      "knownGaps": [
+        "external dependencies and packaging required"
+      ],
+      "sourceStatus": "reviewed-source-export",
+      "buildStatus": "two-clean-class-comparisons",
+      "gameReleaseApproval": false
     }
   ],
   "upstreamPack": {

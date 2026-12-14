@@ -1,0 +1,26 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "motiquies_punchy_tacz_lookup"
+version = "0.1.0-isolated"
+displayName = "Motiquies Punchy TaCZ Lookup"
+description = "Caches the reflection lookups performed by Punchy for TaCZ items."
+
+[[mixins]]
+config = "motiquies_punchy_tacz_lookup.mixins.json"
+
+[[dependencies.motiquies_punchy_tacz_lookup]]
+modId = "punchy"
+type = "required"
+versionRange = "[3.2b]"
+ordering = "AFTER"
+side = "CLIENT"
+
+[[dependencies.motiquies_punchy_tacz_lookup]]
+modId = "tacz"
+type = "required"
+versionRange = "[1.2.0-hotfix]"
+ordering = "AFTER"
+side = "CLIENT"

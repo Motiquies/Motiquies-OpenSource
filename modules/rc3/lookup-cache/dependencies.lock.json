@@ -1,0 +1,35 @@
+{
+  "file": "motiquies-punchy-tacz-lookup-0.1.0-isolated.jar",
+  "sha256": "a8ae05f6d12fbd43fd2f29fd206ec870036b8bb939f669d245100feb6a63c54e",
+  "id": "motiquies_punchy_tacz_lookup",
+  "side": [
+    "client"
+  ],
+  "classes": {
+    "moe/yuchan/motiquies/punchytacz/mixin/PunchyTaczLookupMixin.class": "160add346bd67aa68381eecec280fa3d9c5c5374a5e63e471a12ea9de2b73066",
+    "moe/yuchan/motiquies/punchytacz/PunchyTaczLookup.class": "6ca685d9da786d1e2b85313575fd68ced7aebd1d5de0a2bebb38a40bc4f4474c",
+    "moe/yuchan/motiquies/punchytacz/TaczLookupCache$Lookup.class": "377ae5d0c5a7f5658aff452dc1352d4f87f1eb62b2f613ea6fd1da8faf023c52",
+    "moe/yuchan/motiquies/punchytacz/TaczLookupCache$TypeLookup.class": "fac3daa7db1e7176c5ec12d967d21fc52cea2f196047f7996e1d76aaf9390938",
+    "moe/yuchan/motiquies/punchytacz/TaczLookupCache.class": "71d58d240eef24882c73aa941d041f2bb18e653ad4735369cb5e5a370e1ee2c7"
+  },
+  "total": 5,
+  "license": "MIT",
+  "classpath": [
+    {
+      "file": "loader-4.0.43.jar",
+      "sha256": "ba406038d0ce8242391bb23b9974648748d217b67332c0db620fcabf50edbc37"
+    },
+    {
+      "file": "mergetool-2.0.0-api.jar",
+      "sha256": "0260881294d8b218afe3d673f084d3745a55c28b35205d07d5e62d7f22202a00"
+    },
+    {
+      "file": "sponge-mixin-0.15.2+mixin.0.8.7.jar",
+      "sha256": "1d45cfe3ae4a2eab38dc74276803748cf799088986260d6d912e50ddb35d15c5"
+    },
+    {
+      "file": "punchy-3.2b-neoforge-1.21.1.jar",
+      "sha256": "05c8258943d9cbd9aec4c929b78d00a4d42eb6126fbed761dc2f4bef3affdbbd"
+    }
+  ]
+}

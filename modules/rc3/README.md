@@ -34,10 +34,11 @@
 | [GD656 战绩页在线名单](gd656-online-roster/) | RC3 客户端 | `motiquies_tab_count` | 5/5 | MIT |
 | [Railways 贴图兼容](railways-atlas-compat/) | RC3 客户端 | `motiquies_railways_atlas` | 4/4 | MIT |
 | [安卓渲染适配](android-compat/) | RC3 客户端 | `motiquies_android_client_compat` | 9/10 | MIT |
+| [Punchy 反射查找缓存](lookup-cache/) | RC3 客户端 | motiquies_punchy_tacz_lookup | 5/5 | MIT |
 
 另见 [MapSyncer](../mapsync-hybrid-server/)、[汤姆存储](../server-mods/tom-storage-performance/)、[女仆餐厅](../restaurant-workpoint/)、[服务端保护](../server-guards/)、[资源与兼容补丁](../server-overlays/)、[安卓渲染器](../krypton-android/) 与 [MineAstr](https://github.com/YU322142/MineAstr/tree/minecraft-neoforge-1.21.1)。
 
-## 重编 18 个组件
+## 重编 19 个组件
 
 1. 用 Python 3.11 或更新版本和 JDK 21。比对环境使用 Temurin 21.0.10。每个子目录的 `dependencies.lock.json` 记录参考 JAR、输入及各个类的 SHA-256。
 2. 在仓库外建立一个平铺的 SDK 目录，只需准备目标模块的 `classpath` 所列文件。游戏与 NeoForge 21.1.248 库来自自己的合法安装，模组取自对应的原始实例。内嵌依赖包括 NeoForge 内的 MixinExtras、Create 内的 Registrate 和 Ponder、Sable 的 companion。画框改动以 RC2 的原色版本为编译输入。缺少对应构建时先核实来源，保留原有哈希检查。
@@ -47,4 +48,4 @@
 python -B tools/rebuild_rc3.py menus --sdk ../sdk --output ../menus-check
 ```
 
-脚本不联网。先验证依赖，编译后核对所选类的完整集合与内容，并运行模块提供的测试。成功后查看输出目录内的 `comparison.json`。本批次在两个空目录分别比对了 211 个类。复编只产生可核验的类文件。恢复完整安装还需外部依赖、素材、许可与打包流程，生产服世界和账号不在复现范围内。
+脚本不联网。先验证依赖，编译后核对所选类的完整集合与内容，并运行模块提供的测试。成功后查看输出目录内的 `comparison.json`。本批次在两个空目录分别比对了 216 个类。复编只产生可核验的类文件。恢复完整安装还需外部依赖、素材、许可与打包流程，生产服世界和账号不在复现范围内。

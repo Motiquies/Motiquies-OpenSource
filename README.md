@@ -4,7 +4,7 @@ Motiquies 的定制修复、兼容层、数据迁移和构建工具。目标是�
 
 服务器的大量内容来自 **[Mechanomania（MoePus）](https://www.curseforge.com/minecraft/modpacks/mechanomania)**。上游整合包、自带修改和 Motiquies 新增补丁分别追溯，不能因文件位于服务器或本仓库就认定为 Motiquies 原创。[上游归属与许可边界](docs/UPSTREAM-MECHANOMANIA.md)记录当前复核范围。
 
-**[3.4.0-RC3 与 RC2 的区别、18 个新增公开组件及复编记录](modules/rc3/)**　[官网](https://motiquies.yuchan.moe/) · [安装与更新](https://motiquies.yuchan.moe/server-download.html) · [网站源码](https://github.com/YU322142/Motiquies-web) · [组件登记](registry/components.json)
+**[3.4.0-RC3 与 RC2 的区别、19 个新增公开组件及复编记录](modules/rc3/)**　[官网](https://motiquies.yuchan.moe/) · [安装与更新](https://motiquies.yuchan.moe/server-download.html) · [网站源码](https://github.com/YU322142/Motiquies-web) · [组件登记](registry/components.json)
 
 本仓库提供逐组件复编记录，整服仍有外部依赖与授权缺口。
 
