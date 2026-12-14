@@ -6,11 +6,12 @@ import argparse
 import json
 import shutil
 import sys
+import subprocess
 import zipfile
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'rc3'))
-from reproduce import LOCK, digest, check, rebuild_jar
+from reproduce import LOCK, digest, check, rebuild_jar, record, ROOT, COMPONENTS
 from adjust import transform
 from terrain import DATA, FALLBACKS, encode, make_frontier, overworld, terrain_names
 from overlays import extras
@@ -19,6 +20,22 @@ SOURCES = json.loads((HERE / 'inputs.json').read_bytes())
 FILES = json.loads((HERE / 'client.json').read_bytes())
 BASE = 'overrides/'
 DND = 'DnDesires-1.21.1-2.3a-BETA.jar'
+EXTRA = json.loads((HERE / 'components.json').read_bytes())
+CONFIG = json.loads((HERE / 'configs.json').read_bytes())
+
+
+def restore_config(raw, recipe):
+    lines = raw.decode('utf-8').splitlines()
+    output = []
+    for ref in recipe['index']:
+        if isinstance(ref, str):
+            output.append(ref)
+        else:
+            check(type(ref) is int and 0 <= ref < len(lines), 'invalid configuration reference')
+            output.append(lines[ref])
+    if recipe['end']:
+        output.append('')
+    return recipe['newline'].join(output).encode('utf-8')
 
 
 def child(root, name):
@@ -28,6 +45,49 @@ def child(root, name):
     dst = root.joinpath(*path.parts)
     check(dst.resolve().is_relative_to(root.resolve()), 'outside stage')
     return dst
+
+
+def component_resource(slug, name):
+    check(slug in EXTRA, 'not an independently packaged module')
+    module = child(COMPONENTS, slug)
+    if name == 'LICENSE':
+        return (module / name).read_bytes()
+    if name == 'META-INF/MANIFEST.MF' and slug == 'wilderness-sable-portal-compat':
+        return b'Manifest-Version: 1.0\r\n\r\n'
+    data = child(module / 'resources', name).read_bytes()
+    # The historical binary metadata predates the MIT source release.
+    if name == 'META-INF/neoforge.mods.toml':
+        if slug == 'railways-atlas-compat':
+            data = data.replace(b'license="MIT"', b'license="All Rights Reserved"')
+        elif slug in ('lookup-cache', 'pottery', 'wilderness-dynamic-jei', 'wilderness-sable-portal-compat'):
+            data = data.replace(b'license = "MIT"', b'license="MIT"')
+            data = data.replace(b'license="MIT"', b'license = "Internal development build"')
+    return data
+
+
+def build_extra(slug, args, root):
+    spec = json.loads((child(COMPONENTS, slug) / 'dependencies.lock.json').read_bytes())
+    sdk = args.sdk.resolve()
+    # An SDK for the original five modules is still usable.
+    if not all(child(sdk, item['file']).is_file() for item in spec['classpath']):
+        print('missing optional SDK inputs for', slug)
+        return None
+    work = child(root, slug)
+    cmd = [sys.executable, '-B', ROOT / 'tools/rebuild_rc3.py', slug, '--sdk', sdk, '--output', work]
+    if args.java_home:
+        cmd.extend(['--java-home', args.java_home])
+    subprocess.run(cmd, check=True)
+    jar = child(root, spec['file'])
+    with zipfile.ZipFile(jar, 'x') as out:
+        for item in EXTRA[slug]:
+            name = item[0]
+            if name.endswith('.class'):
+                data = child(work / 'classes', name).read_bytes()
+            else:
+                data = component_resource(slug, name)
+            out.writestr(record(item), data, compresslevel=9 if slug == 'wilderness-sable-portal-compat' else None)
+    check(digest(jar) == spec['sha256'], 'archive mismatch: ' + slug)
+    return jar
 
 
 def emit(path, data, expected):
@@ -82,6 +142,10 @@ def build(args):
         for slug in ['updater', *LOCK['serverComponents']]:
             result = rebuild_jar(slug, args.sdk.resolve(), root, args.java_home, None, None)
             available[digest(result)] = result
+        for slug in EXTRA:
+            result = build_extra(slug, args, root)
+            if result:
+                available[digest(result)] = result
     gaps, counts = {}, Counter()
     client = root / 'client'
     with ExitStack() as stack:
@@ -103,7 +167,10 @@ def build(args):
         for name, (expected, recipe) in FILES.items():
             method, *parts = recipe or ['dependency']
             data = None
-            if name in edits:
+            if name in CONFIG:
+                method = 'config'
+                data = restore_config(archive.read(name), CONFIG[name])
+            elif name in edits:
                 method = 'edits'
                 data = edits[name]
             elif name in terrain and recipe is None:

@@ -8,7 +8,8 @@
 
 1. 从 [Mechanomania 官方页面](https://www.curseforge.com/minecraft/modpacks/mechanomania)获取 1.1.13.1。使用支持 CurseForge 的启动器按原包清单取得依赖。原包 SHA-256 以及 199 个项目 ID、文件 ID 和摘要在 [inputs.json](inputs.json)。
 2. 准备 Python 3.14 和 Java 21.0.10。将原包依赖放到仓库外的独立目录。文件可重命名，保留 .jar 或 .zip 后缀。另可运行下方 fetch.py 取得 Modrinth 原件，每项均检查 SHA-256 与 SHA-512。下载失败时保留已校验文件，可重复运行。[梦想与欲望](https://www.curseforge.com/minecraft/mc-mods/create-dreams-desires/files/8037481)单独经作者指定渠道取得，客户端清单仍引用项目 864781 的文件 8037481。
-3. 可选参数 --vanilla 指向本机 NeoForge 安装生成的 client-1.21.1-20240808.144430-extra.jar。可选参数 --sdk 指向平铺的开发依赖目录，要求文件名和摘要同时匹配。所需集合是 [modules/rc3](../../modules/rc3/) 中 updater、synaxis-survival-wiring、synaxis-panel-owner、jewelry-guide 与 teleport-guard 五份 dependencies.lock.json 的 classpath 并集。缺少 SDK 时省略此参数，工具会保留对应缺口。脚本不会从旧版抽取定制 JAR。
+3. 可选参数 --vanilla 指向本机 NeoForge 安装生成的 client-1.21.1-20240808.144430-extra.jar。可选参数 --sdk 指向平铺的开发依赖目录，要求文件名和摘要同时匹配。基础集合是 [modules/rc3](../../modules/rc3/) 中 updater、synaxis-survival-wiring、synaxis-panel-owner、jewelry-guide 与 teleport-guard 五份 dependencies.lock.json 的 classpath 并集。缺少 SDK 时省略此参数，工具会保留对应缺口。
+4. 补齐 [components.json](components.json) 所列七个模块的 classpath 后，工具可额外编译 GD656 在线名单、反射缓存、幻翼流体、陶罐、Railways 贴图、动态 JEI 和 Sable 传送门兼容组件。十二个组件合计使用 36 个去重后的开发依赖。Railways 编译输入使用本工具从上游 JAR 修订得到的版本，可先不传 --sdk 构建一次，再从新输出的 client/overrides/mods 取用。编译器会验证每个类的摘要，打包器按历史顺序、压缩参数及元数据还原后再验证整个 JAR。历史二进制中的许可字段不改变公开源码的许可。
 
 在仓库根目录运行，将示例路径换成自己的输入，输出目录须尚不存在。
 
@@ -19,8 +20,10 @@ python -B rebuild/from-upstream/build.py --upstream ../Mechanomania-1.1.13.1.zip
 
 ## 看懂结果
 
+在一次使用完整开发依赖的本地复核中，客户端 4,874 个目标文件有 4,620 个摘要一致，服务端 258 个模组有 193 个一致，3,746 个玩法文件有 3,742 个一致。三组按文件计数，不能据此判断能否启动。未把 Motiquies 旧发行包用作输入。不同机器的实际覆盖取决于可用原件和开发依赖。
+
 - 工具逐项校验写出的文件。输出目录含 client、server 和 coverage.json。退出码 2 表示仍缺输入或规则，unresolved 给出目标路径与预期 SHA-256。输入错误、内容不符和已有输出目录都会中断构建。只把全部校验完成后的报告作为证据。
-- 首轮仅用上游原包和 199 项依赖就能复现 4,240 个客户端文件。加入原版数据、命名空间转换、局部修订、五个源码组件以及当次成功取得的第三方依赖后，已实测客户端 4,524 项、服务端模组 148 项、服务端玩法 3,742 项。该次缓存只覆盖部分网络依赖，实际数量会随缓存变化。计数按文件，不能换算成可玩性或工作完成百分比。
+- [configs.json](configs.json) 记录 27 份上游配置文件的原行索引、换行方式和局部变更。数字索引从 0 开始，字符串是目标值。仅对锁定版本应用，并对每份输出再次核验。
 - 探索维度沿用 Mechanomania 的数据，在本机迁移引用。主世界使用本机原版数据。工具还会从东方女仆原件提取指定资源，重新生成七份修订 JAR 和客户端清单，并按服务端目标应用高度与标签差异。
 - 服务端玩法还缺纸飞机零件、活力之剑、钴粉兼容和末地战利品四个文件。客户端另缺部分翻译、脚本、模组和配置。第三方依赖无法取得、旧版独有资源和未确认公开权限的内容均保留为缺口。此路径尚未生成完整标准包、便携包或生产服镜像。
 

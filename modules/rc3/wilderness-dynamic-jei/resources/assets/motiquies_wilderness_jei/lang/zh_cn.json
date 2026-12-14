@@ -1,0 +1,6 @@
+{
+  "motiquies_wilderness_jei.maps.source": "需要一张已完成定位的探索地图作为原图。",
+  "motiquies_wilderness_jei.maps.retained": "副本保留原图的目标地点、地图数据和标记。",
+  "motiquies_wilderness_jei.maps.quantity": "每加一张空白地图就多一份副本，工作台最多可加八张。",
+  "motiquies_wilderness_jei.stew.flower": "使用的花决定炖菜效果。"
+}

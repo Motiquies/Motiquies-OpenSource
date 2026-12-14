@@ -1,0 +1,6 @@
+{
+  "motiquies_wilderness_jei.maps.source": "Use a completed explorer map as the original.",
+  "motiquies_wilderness_jei.maps.retained": "Copies keep the original target, map data and markers.",
+  "motiquies_wilderness_jei.maps.quantity": "Each empty map adds one copy. A crafting table fits up to eight empty maps.",
+  "motiquies_wilderness_jei.stew.flower": "The flower determines the stew's effect."
+}
