@@ -1,0 +1,51 @@
+{
+  "file": "motiquies-phantom-fluid-compat-0.2.1-PROTOTYPE.jar",
+  "sha256": "6b7bfa681f2ab60cd3e6360ded015dfd2a325beda804fd3ad626efa971ca86aa",
+  "id": "motiquies_phantom_fluid_compat",
+  "side": [
+    "client",
+    "server-fixture"
+  ],
+  "classes": {
+    "org/motiquies/phantomfluid131/mixin/LegacyTickerMixin.class": "bb90868bfd3b3f529070bbec545b091dfb183026321d27d485b1dbdea376ed8b",
+    "org/motiquies/phantomfluid131/mixin/PhantomJeiTransferMixin.class": "84b8fa0cd762c4a8cf7a2df411f8b71667a371cfcbee48ef8b07cc550044797a",
+    "org/motiquies/phantomfluid131/mixin/PhantomTickerMixin.class": "1c1999d57d7bc0577b1667aa45bcd11d4b76ccdac0bc68920955f81a3c1b444f",
+    "org/motiquies/phantomfluid131/PhantomFluid131.class": "e039a1c4732b60e750d7af6aecf59beae0922df4a3d46ce06883b71aec9d1347"
+  },
+  "total": 4,
+  "license": "MIT",
+  "classpath": [
+    {
+      "file": "loader-4.0.43.jar",
+      "sha256": "ba406038d0ce8242391bb23b9974648748d217b67332c0db620fcabf50edbc37"
+    },
+    {
+      "file": "neoforge-21.1.248-client.jar",
+      "sha256": "01ba27020f208050884661ff393be3c392e02853d91825f9d5f1bb694282e83b"
+    },
+    {
+      "file": "neoforge-21.1.248-universal.jar",
+      "sha256": "90a56f70425711b4e1a4b94ff0c2904ae9f6d74ca6478b3b2152ac794a07b8e5"
+    },
+    {
+      "file": "client-1.21.1-20240808.144430-srg.jar",
+      "sha256": "a649bd3ce77f122d0f83ae1b37b4b303e662470f928b9bee5fbc76580805ffd4"
+    },
+    {
+      "file": "mergetool-2.0.0-api.jar",
+      "sha256": "0260881294d8b218afe3d673f084d3745a55c28b35205d07d5e62d7f22202a00"
+    },
+    {
+      "file": "sponge-mixin-0.15.2+mixin.0.8.7.jar",
+      "sha256": "1d45cfe3ae4a2eab38dc74276803748cf799088986260d6d912e50ddb35d15c5"
+    },
+    {
+      "file": "create-1.21.1-6.0.10.jar",
+      "sha256": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a"
+    },
+    {
+      "file": "fluidlogistics-1.3.1-mc1.21.1.jar",
+      "sha256": "61fd28b3a22a9d4a9330fedbec00ccb1a24a680a04e8a5a3b94bda032d6f43ca"
+    }
+  ]
+}

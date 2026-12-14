@@ -1,0 +1,38 @@
+{
+  "file": "motiquies-railways-atlas-0.1.0-isolated.jar",
+  "sha256": "f294af3ae3b2bfe00fd37371d6cd9f88627c75983e3dd1174a5cdcb0ec0b35a6",
+  "id": "motiquies_railways_atlas",
+  "side": [
+    "client"
+  ],
+  "classes": {
+    "org/motiquies/railwaysatlas/mixin/PhantomSpriteManagerAccess.class": "d57d310d61d2362a2b208a59871015420e8a4d1e33f9c228ce72aedd07759c9b",
+    "org/motiquies/railwaysatlas/mixin/PhantomSpriteManagerMixin.class": "328a62dbd8101b38a44696615e3d88c9825831c3b83665bb8f3f69102ac51d23",
+    "org/motiquies/railwaysatlas/mixin/TextureAtlasMixin.class": "6536fdf96289d39765473488310b181eb945e7ff703498b5b61f94f78232517c",
+    "org/motiquies/railwaysatlas/PhantomTrackSprites.class": "872f71d0bac0fb107e12719d269ec011d2dc773e0f82404e91997e41b80df071"
+  },
+  "total": 4,
+  "license": "MIT",
+  "classpath": [
+    {
+      "file": "neoforge-21.1.248-client.jar",
+      "sha256": "01ba27020f208050884661ff393be3c392e02853d91825f9d5f1bb694282e83b"
+    },
+    {
+      "file": "client-1.21.1-20240808.144430-srg.jar",
+      "sha256": "a649bd3ce77f122d0f83ae1b37b4b303e662470f928b9bee5fbc76580805ffd4"
+    },
+    {
+      "file": "mergetool-2.0.0-api.jar",
+      "sha256": "0260881294d8b218afe3d673f084d3745a55c28b35205d07d5e62d7f22202a00"
+    },
+    {
+      "file": "sponge-mixin-0.15.2+mixin.0.8.7.jar",
+      "sha256": "1d45cfe3ae4a2eab38dc74276803748cf799088986260d6d912e50ddb35d15c5"
+    },
+    {
+      "file": "railways-0.2.1+neoforge-mc1.21.1.jar",
+      "sha256": "beb9032a5377cfcee27d79e2dd6dfa2de7abcf049abe4817c3adf618b44ed671"
+    }
+  ]
+}

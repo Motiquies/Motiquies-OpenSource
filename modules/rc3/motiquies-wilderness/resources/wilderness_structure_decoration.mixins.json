@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "moe.yuchan.motiquies.wilderness.compat.decoration",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["StructureDecorationOrderMixin"],
+  "injectors": {"defaultRequire": 1}
+}

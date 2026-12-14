@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "moe.yuchan.motiquies.wilderness.compat.poplar",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["TrunkPlacerTypeAccess", "FoliagePlacerTypeAccess"]
+}

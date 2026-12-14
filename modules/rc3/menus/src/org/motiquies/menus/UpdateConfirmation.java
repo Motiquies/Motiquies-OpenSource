@@ -1,0 +1,51 @@
+package org.motiquies.menus;
+
+import java.io.IOException;
+import java.nio.file.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
+import java.util.Map;
+import java.util.function.Function;
+
+/** Confirms only the currently running pack. A later line may carry rollback information. */
+final class UpdateConfirmation {
+    private UpdateConfirmation() {}
+    private static final Map<String,String> CORE=Map.of(
+        "motiquies_menus","0.2.7", "motiquies_signs","0.3.0",
+        "createfactorycontroller","1.2.4-neoforge-1.21.1",
+        "dndesires","2.3a-BETA", "immersive_paintings","0.7.15");
+
+    private static boolean pending(Path file) throws IOException {
+        if (!Files.isRegularFile(file, LinkOption.NOFOLLOW_LINKS)) return false;
+        try (var in=Files.newInputStream(file, LinkOption.NOFOLLOW_LINKS)) {
+            byte[] bytes=PackUpdate.LOCAL.getBytes(StandardCharsets.UTF_8);
+            for (byte b : bytes) if (in.read()!=(b&255)) return false;
+            int ch=in.read();
+            return ch<0 || ch=='\n' || (ch=='\r' && in.read()=='\n');
+        }
+    }
+    static boolean confirm(Path dir, Function<String,String> installed) throws IOException {
+        var state=dir.resolve("pending");
+        var healthy=dir.resolve("healthy");
+        if (!Files.isDirectory(dir, LinkOption.NOFOLLOW_LINKS) || !pending(state)) return false;
+        for (var entry:CORE.entrySet()) {
+            if (!entry.getValue().equals(installed.apply(entry.getKey()))) return false;
+        }
+        if (Files.exists(healthy,LinkOption.NOFOLLOW_LINKS)
+            && !Files.isRegularFile(healthy,LinkOption.NOFOLLOW_LINKS)) return false;
+        var tmp=Files.createTempFile(dir,".healthy-", ".tmp");
+        try {
+            var data=StandardCharsets.UTF_8.encode(PackUpdate.LOCAL+"\n");
+            try (var channel=FileChannel.open(tmp, StandardOpenOption.WRITE, LinkOption.NOFOLLOW_LINKS)) {
+                while (data.hasRemaining()) channel.write(data);
+                channel.force(true);
+            }
+            if (!pending(state) || Files.isSymbolicLink(dir)) return false;
+            Files.move(tmp, healthy, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            return true;
+        } finally {
+            Files.deleteIfExists(tmp);
+        }
+    }
+}

@@ -1,0 +1,59 @@
+{
+  "file": "motiquies-sable-portal-compat-0.1.0-isolated.jar",
+  "sha256": "c5fc95b8bb220f01394d421aed4b3d899626f3cbffc3c5ebc0dfe30827fbcf02",
+  "id": "motiquies_sable_portal_compat",
+  "side": [
+    "client",
+    "server-fixture"
+  ],
+  "classes": {
+    "moe/yuchan/motiquies/portal/MotiquiesSablePortalCompat.class": "b905efc0c0829d20e921c08852320f2a1ca39dd1fd38dfaec05c99831488e7a3",
+    "moe/yuchan/motiquies/portal/MovingPortalLookup$Candidate.class": "d8993d672c8d20ad5b1fe1e70671c395f0f05b3452124f1a93541190d73f5c34",
+    "moe/yuchan/motiquies/portal/MovingPortalLookup.class": "0896371588877c4a08a77b458291a68239967b6f857a5a17e28d02727bf0cb49",
+    "moe/yuchan/motiquies/portal/mixin/SpectatorSableExitMixin.class": "93d064e088d9ef895e2945b1b831b03809a37cbefe83931f17abd0eead2ad0b1"
+  },
+  "total": 4,
+  "license": "MIT",
+  "classpath": [
+    {
+      "file": "loader-4.0.43.jar",
+      "sha256": "ba406038d0ce8242391bb23b9974648748d217b67332c0db620fcabf50edbc37"
+    },
+    {
+      "file": "neoforge-21.1.248-client.jar",
+      "sha256": "01ba27020f208050884661ff393be3c392e02853d91825f9d5f1bb694282e83b"
+    },
+    {
+      "file": "neoforge-21.1.248-universal.jar",
+      "sha256": "90a56f70425711b4e1a4b94ff0c2904ae9f6d74ca6478b3b2152ac794a07b8e5"
+    },
+    {
+      "file": "client-1.21.1-20240808.144430-srg.jar",
+      "sha256": "a649bd3ce77f122d0f83ae1b37b4b303e662470f928b9bee5fbc76580805ffd4"
+    },
+    {
+      "file": "joml-1.10.5.jar",
+      "sha256": "cac9f22f83a7aa33eebda73c16ff5261e3cb4911b6bafcf4c79ea486099d0c9a"
+    },
+    {
+      "file": "mergetool-2.0.0-api.jar",
+      "sha256": "0260881294d8b218afe3d673f084d3745a55c28b35205d07d5e62d7f22202a00"
+    },
+    {
+      "file": "sponge-mixin-0.15.2+mixin.0.8.7.jar",
+      "sha256": "1d45cfe3ae4a2eab38dc74276803748cf799088986260d6d912e50ddb35d15c5"
+    },
+    {
+      "file": "sable-neoforge-1.21.1-1.2.2.1.jar",
+      "sha256": "591fc29f21095c1a7d69c88674b21e49f781a8cb1abd0a430905c0874e1ea7dd"
+    },
+    {
+      "file": "mixinextras-neoforge-0.5.3.jar",
+      "sha256": "9822e773bd9f42d36ed53ea3d67486207291747a7bfacc29beeb92040721bc9b"
+    },
+    {
+      "file": "sable-companion-common-1.21.1-1.6.0.jar",
+      "sha256": "873633e35046e3761b277ff8a1ecad0d55d9a3014fa81a0b084c9aecba1f3bed"
+    }
+  ]
+}

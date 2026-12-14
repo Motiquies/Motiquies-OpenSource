@@ -1,0 +1,68 @@
+{
+  "file": "motiquies-mobile-lite-0.2.2.jar",
+  "sha256": "ec6842a46e4f528b38815dd7b9cb6e333599803ebda7a71cbc6eadf9cd0a37f7",
+  "id": "motiquies_mobile_lite",
+  "side": [
+    "client"
+  ],
+  "classes": {
+    "org/motiquies/mobilelite/LiteProfile$Bounds.class": "f601a2cfa0f032434a63e53562133625b21413a50f6752931e14fe61072e26f1",
+    "org/motiquies/mobilelite/LiteProfile$Extras.class": "39720855cbdc59ccbc944bf8617ee15d465f99398464afa377a9226cae2c305a",
+    "org/motiquies/mobilelite/LiteProfile$State.class": "b4c18358798ea241049e127c4c2128b73bc4a719c80b0e07dfd25fc74a2a4cca",
+    "org/motiquies/mobilelite/LiteProfile$Values.class": "151d55226a4b6a6f9a42162f2afb941e798bdf1b7cded93cc30eb8c24706b48b",
+    "org/motiquies/mobilelite/LiteProfile.class": "75601e59d93048b516b9eb4f2938081eae15d4900c57b8ddcff462f21b9854b6",
+    "org/motiquies/mobilelite/LiteScreen.class": "2d65304a359db9eb68d425a080a3dc0710b02e1fb8ad9ccd7b8e2fd10b8271ea",
+    "org/motiquies/mobilelite/MobileLite.class": "08cadba9c9adacb8c79b3f193d5f4b10411ff1777d387f4bfa9650e207e532cb",
+    "org/motiquies/mobilelite/Smooth.class": "0160d7f6cd91271213011c37fa5b67d2f0cd3b415924e83443faee91f7019eef",
+    "org/motiquies/mobilelite/mixin/AutoDhMixin.class": "009bafc8f5fd56846d84663ff0ae063d9b6e2be522853d2fa8edfe73a8001165",
+    "org/motiquies/mobilelite/mixin/MapRefreshMixin.class": "fac4e0ea3d1dd2dde629f3c1e7374084428f7f5ef7cd9f11ea1e2cd1405292f7"
+  },
+  "total": 10,
+  "license": "MIT",
+  "classpath": [
+    {
+      "file": "loader-4.0.43.jar",
+      "sha256": "ba406038d0ce8242391bb23b9974648748d217b67332c0db620fcabf50edbc37"
+    },
+    {
+      "file": "neoforge-21.1.248-client.jar",
+      "sha256": "01ba27020f208050884661ff393be3c392e02853d91825f9d5f1bb694282e83b"
+    },
+    {
+      "file": "neoforge-21.1.248-universal.jar",
+      "sha256": "90a56f70425711b4e1a4b94ff0c2904ae9f6d74ca6478b3b2152ac794a07b8e5"
+    },
+    {
+      "file": "client-1.21.1-20240808.144430-srg.jar",
+      "sha256": "a649bd3ce77f122d0f83ae1b37b4b303e662470f928b9bee5fbc76580805ffd4"
+    },
+    {
+      "file": "mergetool-2.0.0-api.jar",
+      "sha256": "0260881294d8b218afe3d673f084d3745a55c28b35205d07d5e62d7f22202a00"
+    },
+    {
+      "file": "bus-8.0.5.jar",
+      "sha256": "705e24f37752809499a5cd0c7dd31eaabf3d933c5d3b2060168e94e9ef62593a"
+    },
+    {
+      "file": "sponge-mixin-0.15.2+mixin.0.8.7.jar",
+      "sha256": "1d45cfe3ae4a2eab38dc74276803748cf799088986260d6d912e50ddb35d15c5"
+    },
+    {
+      "file": "brigadier-1.3.10.jar",
+      "sha256": "c8ee4136e474ac7723ca2b432ec8d1a2bc88ef7d1ec57c314ba9e33cdc83dd75"
+    },
+    {
+      "file": "DistantHorizons-3.2.0-b-1.21.1-fabric-neoforge.jar",
+      "sha256": "d6a7a963f794501678113e2545d8b25c90e123ef6b9256bb5716907d059e1ef5"
+    },
+    {
+      "file": "iris-neoforge-1.8.13-snapshot+mc1.21.1-local.jar",
+      "sha256": "b90dbbe951f074df7a299d61f0aebe6a897924e56250e94c80231c6ae117b254"
+    },
+    {
+      "file": "motiquies-menus-0.2.7.jar",
+      "sha256": "29d3433a8e4ad7b8912a02cd337b584a18e4e79185897dc7d788a4f777ba6fa1"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="motiquies_synaxis_survival_wiring"
+version="0.2.0"
+displayName="Motiquies Synaxis Survival Wiring"
+description="Adds the Motiquies survival controller wire recipe and protects its endpoints."
+displayTest="IGNORE_ALL_VERSION"
+
+[[mixins]]
+config="motiquies-synaxis-survival-wiring.mixins.json"
+
+[[dependencies.motiquies_synaxis_survival_wiring]]
+modId="synaxis"
+type="required"
+versionRange="[1.2.1]"
+ordering="AFTER"
+side="SERVER"
+
+[[dependencies.motiquies_synaxis_survival_wiring]]
+modId="motiquies_synaxis_panel_owner"
+type="required"
+versionRange="[0.2.0]"
+ordering="AFTER"
+side="SERVER"
+
+[[dependencies.motiquies_synaxis_survival_wiring]]
+modId="drivebywire"
+type="required"
+versionRange="[0.2.9]"
+ordering="AFTER"
+side="SERVER"

@@ -1,0 +1,40 @@
+{
+  "file": "motiquies-teleport-guard-1.0.0.jar",
+  "sha256": "59ec6015bafb0458cd6ce304ab05e7c500be998d99a1004cd9a705d04c7d599e",
+  "id": "motiquies_teleport_guard",
+  "side": [
+    "server-fixture"
+  ],
+  "classes": {
+    "moe/motiquies/teleport/mixin/TeleportMixin.class": "c1287ab27a447ad241aa6d3a9b9048e57df5f3035eb41fc2963afd4d7d006211",
+    "moe/motiquies/teleport/TeleportGuard.class": "f511ae12b528ae0719342447f5049502d5bd50c2b0ba650f33c21aaf9f3f2627"
+  },
+  "total": 2,
+  "license": "MIT",
+  "classpath": [
+    {
+      "file": "loader-4.0.43.jar",
+      "sha256": "ba406038d0ce8242391bb23b9974648748d217b67332c0db620fcabf50edbc37"
+    },
+    {
+      "file": "neoforge-21.1.248-client.jar",
+      "sha256": "01ba27020f208050884661ff393be3c392e02853d91825f9d5f1bb694282e83b"
+    },
+    {
+      "file": "neoforge-21.1.248-universal.jar",
+      "sha256": "90a56f70425711b4e1a4b94ff0c2904ae9f6d74ca6478b3b2152ac794a07b8e5"
+    },
+    {
+      "file": "mergetool-2.0.0-api.jar",
+      "sha256": "0260881294d8b218afe3d673f084d3745a55c28b35205d07d5e62d7f22202a00"
+    },
+    {
+      "file": "sponge-mixin-0.15.2+mixin.0.8.7.jar",
+      "sha256": "1d45cfe3ae4a2eab38dc74276803748cf799088986260d6d912e50ddb35d15c5"
+    },
+    {
+      "file": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "sha256": "13d644474ddba4f8478b4ce68294687fd509c994b3f344a224142b102dbe6f73"
+    }
+  ]
+}

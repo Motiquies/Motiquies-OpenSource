@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "moe.yuchan.motiquies.wilderness.mixin",
+  "plugin": "moe.yuchan.motiquies.wilderness.mixin.CowCompatSelector",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["CowVariantPersistence"]
+}

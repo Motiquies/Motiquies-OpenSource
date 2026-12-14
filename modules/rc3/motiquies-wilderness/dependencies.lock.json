@@ -1,0 +1,155 @@
+{
+  "file": "motiquies-wilderness-26.3-parity-0.1.1-ui-qa.jar",
+  "sha256": "ce0daedc0f55d2cd63e9c3c319caebdde3ca1d0bc03497a0801f069383251029",
+  "id": "motiquies_wilderness",
+  "side": [
+    "client",
+    "server-fixture"
+  ],
+  "classes": {
+    "moe/yuchan/motiquies/wilderness/CampStructure.class": "d0c740d91642261a32ae3e94c8ee136f9deb35c2369d912be18feeaac4187e39",
+    "moe/yuchan/motiquies/wilderness/ExplorerMapPreview.class": "41728f56204d182da043f15713aee14dee2168b2b227eb99d38dab58c09f5c48",
+    "moe/yuchan/motiquies/wilderness/ExplorerMapQueue$Request.class": "683c4d2439e2dbb5c6a1eca3eddd3c0d89920c5deb94a95640cceac6d1f95f4f",
+    "moe/yuchan/motiquies/wilderness/ExplorerMapQueue$Running.class": "71c7d0f5b4b0d5c15c12f4d586e0e078e031e8fa2951399736f94a5a12b1da51",
+    "moe/yuchan/motiquies/wilderness/ExplorerMapQueue.class": "8697339afe4fc547139384f4695ac4b9feec4a0c840153499a1354a3eaa07c4c",
+    "moe/yuchan/motiquies/wilderness/ExplorerMapSearch$Candidate.class": "8d62e30fe35480672c95b2f2e35fbcbe649321654bc1204f105451dfe6e350e6",
+    "moe/yuchan/motiquies/wilderness/ExplorerMapSearch$Placement.class": "721b8e00ad1fe2832b40c36435021e30e15e556650ab23bc14ff7528766af61b",
+    "moe/yuchan/motiquies/wilderness/ExplorerMapSearch$Result.class": "57abf6aa116da38f000cddf2124f11474912b33d8c00d02e7b0cfdd2265cf10a",
+    "moe/yuchan/motiquies/wilderness/ExplorerMapSearch.class": "84ee3e3e626d4bbae726d215ad6c2fb969abb0289a2914320b38e2a3d8126f0c",
+    "moe/yuchan/motiquies/wilderness/LegacyExplorerMaps$Upgrade.class": "c40d8f5b4cded225f45bef9b0ef7021b39c1dcc87ed8e655caad4e74c720a5c5",
+    "moe/yuchan/motiquies/wilderness/LegacyExplorerMaps.class": "ea46c9f16a7f6b2f60c6cdf375ea0d4db87ea8a48c5b04589e77bf1ef4c18072",
+    "moe/yuchan/motiquies/wilderness/MotiquiesWilderness.class": "3dac7c418ede1319c25e901f4cf489e7b595bfc0aa79df7c43b070d4959efb81",
+    "moe/yuchan/motiquies/wilderness/PoplarCrown.class": "b7f54e15382829a9cbfd7511dd06487f9b8de50207676a4be2a86d7abafaa7de",
+    "moe/yuchan/motiquies/wilderness/PoplarLeaves.class": "8cfced9f241cd22bd6e181ccc3013540eda9ec54ba75754095ffccd623317c9a",
+    "moe/yuchan/motiquies/wilderness/PoplarTrunk.class": "f9937f32967320af719a18a7bc2f8d5e6a048d318ed88da003019e9545f5622c",
+    "moe/yuchan/motiquies/wilderness/WildernessBeds$SleepAttempt.class": "91b0514119d17e1a6ac8403679285bcff75fefd21230309934ce8e0ae439e507",
+    "moe/yuchan/motiquies/wilderness/WildernessBeds$StrawBed.class": "fc4c6f0cd799bd6fdd4ce60685317c41b4784df2c65202b1264dd7234070dd2a",
+    "moe/yuchan/motiquies/wilderness/WildernessBeds.class": "bdb0134ecedc76166af02faeb949cc2ce2dfa6310e1279baae9b820c7b5c5bc6",
+    "moe/yuchan/motiquies/wilderness/WildernessBoats.class": "f8b08df37ca76291506f3c00e562bf8e1b400bf64e991faa0a34ee7df3f903f5",
+    "moe/yuchan/motiquies/wilderness/WildernessBuilding$BuiltStairs.class": "9132312a74a5b6bd17732650cf85a2eab5a9e6181bd9dfc1826ebab2ba993e9e",
+    "moe/yuchan/motiquies/wilderness/WildernessBuilding$PoplarButton.class": "10622b78931333d0345f8f609a44608bf6d35edb9d6e27a9cbd477f40aeefd33",
+    "moe/yuchan/motiquies/wilderness/WildernessBuilding$PoplarPillar.class": "80bafa3c691f928817a1ed7a896150693813c3ea8c51144616236b4b3058824c",
+    "moe/yuchan/motiquies/wilderness/WildernessBuilding$PoplarPressurePlate.class": "94e3f3ce1031db9f19a54679db201932c654319f98d2c6014d6167f910d57209",
+    "moe/yuchan/motiquies/wilderness/WildernessBuilding.class": "a200873cefbc7275884e866fbeb46ae8beb5b00cf55a3f9cdd6143b6731aad72",
+    "moe/yuchan/motiquies/wilderness/WildernessCushionRenderer.class": "574787e3f29297e152201033305655c7f2bf73eeafdc57474c84e335cae0a8d6",
+    "moe/yuchan/motiquies/wilderness/WildernessCushions$Cushion.class": "b62c661346b57236eef416bd5a19d54b2b99f369b7e55e61f2246787fde7410e",
+    "moe/yuchan/motiquies/wilderness/WildernessCushions$CushionItem.class": "30900d9e4d2efbbe3d57b716199b36b4a0dabec9296f315a6739085c4ee8552f",
+    "moe/yuchan/motiquies/wilderness/WildernessCushions.class": "a213fc4151be121130328950c4a09f61f2f456edb445a8d123d041aaf2331303",
+    "moe/yuchan/motiquies/wilderness/WildernessExploration$CloneExplorerMap.class": "5295f3efb7948247dc393cfe4affeee8bdaf107cc9bd22c6cbea1ace46d0c117",
+    "moe/yuchan/motiquies/wilderness/WildernessExploration$ExplorerMap.class": "1c3b0d2e3083fe60d6814a0c977537a19e2fa4bc135b4956844f207df790abf2",
+    "moe/yuchan/motiquies/wilderness/WildernessExploration$QueueExplorerMap.class": "063caa510bac897c24ae3d663578a7e30df06826a965bc5c31717bca5b275c89",
+    "moe/yuchan/motiquies/wilderness/WildernessExploration$SetExplorerKind.class": "0e7ec1934737293927cbbfc365905ec1b783034389db64dadd57c474eb8fbd6f",
+    "moe/yuchan/motiquies/wilderness/WildernessExploration.class": "d4b70fb46e57f6e60d1f0aa69334b102ecab8cff4bad7ffc98cc50b78344fc93",
+    "moe/yuchan/motiquies/wilderness/WildernessLeafParticles.class": "93f6fa43ea7173ce3bd4a9b3ad85564f2705ecaf5537aa0fdc0368b863a43d49",
+    "moe/yuchan/motiquies/wilderness/WildernessNature$1.class": "7fa0f78b2ca636a8fa18bd817449fdba055a2ffe367a58f04f2a637d208578ed",
+    "moe/yuchan/motiquies/wilderness/WildernessNature$2.class": "54d6945297b00367bd24b18dd7206fcd478c2a85a3ad4324ae815930fd1f0fa9",
+    "moe/yuchan/motiquies/wilderness/WildernessNature$DecoratedPoplar.class": "ea2263d655fbc7921b300729f0410f107280693eae4efa42312395221b8f9a2c",
+    "moe/yuchan/motiquies/wilderness/WildernessNature$FallenPoplar.class": "bcab896bf138c38b94fa1e4a716188dc797a0431797f863f4358e26e6d4e7496",
+    "moe/yuchan/motiquies/wilderness/WildernessNature$ForestFloorDetails.class": "b5b978f422653213e49f008d7b053cda82121ad1c1f30355e6f95a8225f67309",
+    "moe/yuchan/motiquies/wilderness/WildernessNature$ForestRegion.class": "44f8623524ea0f4d4531711f4a56e1e49a1092f94809f2d1c59f4b6fbfec30d4",
+    "moe/yuchan/motiquies/wilderness/WildernessNature$RedShrub.class": "ca3a5f24eaaaa4af20a56724e4158864072f51be7438df4a6b59c33be549cf3d",
+    "moe/yuchan/motiquies/wilderness/WildernessNature$ShelfMushroom.class": "c722a4b210ee0af82ddb742711190c60523541f1fb78d2a7cb512a5360c926cf",
+    "moe/yuchan/motiquies/wilderness/WildernessNature$TwoMushroomStew.class": "805c0f9d16171cff71c33835addc82dedb955afe99ab4a78dc70b7215ab56d71",
+    "moe/yuchan/motiquies/wilderness/WildernessNature.class": "e3ec946fb26d0476fcfa7497ca5368dcaf8d93a0351a7640c0e38fe2e1446fee",
+    "moe/yuchan/motiquies/wilderness/compat/decoration/StructureDecorationOrderMixin.class": "7633c53663d1db8374b7a2ff46f636179c7f541c547e0ad30bc507bdcb0731d4",
+    "moe/yuchan/motiquies/wilderness/compat/maps/PersistentMapStackMixin.class": "b196c010a0a30d293e37910494c5a9919d9b291ba1d36b696c800475126e8e8f",
+    "moe/yuchan/motiquies/wilderness/compat/minor/ActiveMerchantMenuAccess.class": "99fdc05ffedb2960b8dcc7469413a91bb9722d858228a20511b47cb398c45eb7",
+    "moe/yuchan/motiquies/wilderness/compat/minor/ArmadilloSubmersionMixin.class": "ee8de3913f9853b993ca655bf54b399a0412c3bde52d1505bec302fc5c6bc4ed",
+    "moe/yuchan/motiquies/wilderness/compat/minor/BaseSpawnerDataAccess.class": "547c0ec38c1b1a052462ba27198235efff29e3485cc4dfdf5208ee2d59cba835",
+    "moe/yuchan/motiquies/wilderness/compat/minor/ChorusFruitDirectionMixin.class": "d271ddff251596f94b95148a93f2b2c8748a9c20026567d1befb82b2983801ed",
+    "moe/yuchan/motiquies/wilderness/compat/minor/EnderPearlMomentumMixin.class": "14e239622a0c22cfc0104a6e8fb5b099a1acdd7ea6470dd729184f2bfb7b3ac6",
+    "moe/yuchan/motiquies/wilderness/compat/minor/EndermanTeleportMixin.class": "1c014cf698fa785bd47c457c7f8e48ae1851aa94bcd9ab845b53d9080788880b",
+    "moe/yuchan/motiquies/wilderness/compat/minor/PersistentMobIdleTimeMixin.class": "2a4e07bb431a30e0ef69fbfc765e64b6fc450f32090c10a4c4ce3cd8e6790233",
+    "moe/yuchan/motiquies/wilderness/compat/minor/ShieldToolPriorityMixin.class": "57f95d3ef2372c4ff891ea312d010339e6feac3d3c97bba9cae752ebf611c65d",
+    "moe/yuchan/motiquies/wilderness/compat/minor/ShulkerTeleportMixin.class": "83ded3e6c386f95b6d5f7e3fc5f782cc3274eb7faedc77fcdb37239167defb5b",
+    "moe/yuchan/motiquies/wilderness/compat/minor/SpawnEggDataMixin.class": "a807681d44df5c2b6d8dc341cf2d4ddca68af66c294cb0d48843cad3a59bd694",
+    "moe/yuchan/motiquies/wilderness/compat/minor/SunProtectionEnchantmentsMixin.class": "205b77b48674b72a5e021aa8dcc7167a6bd7a6cd64fdbbc4010c8aca43172637",
+    "moe/yuchan/motiquies/wilderness/compat/minor/TrialSpawnerConfigAccess.class": "0e374709730242fa8a03ebbf36d5ba5db7cfc0835164a85921819f593941a9d0",
+    "moe/yuchan/motiquies/wilderness/compat/minor/VillagerCareerAccess.class": "c1826a419944dae8c3200601bee340ff1c711d93f6dfd20f6be884796e8d95b3",
+    "moe/yuchan/motiquies/wilderness/compat/minor/VillagerTradeRefreshMixin.class": "ee970f4f9ac73123e7401d06bdaec26daabac4cba5efa8ecbc8a349fb85b4b53",
+    "moe/yuchan/motiquies/wilderness/compat/poplar/FoliagePlacerTypeAccess.class": "401b938c208436c2d268ec23ed4dbd0cf203d463edc083117d971f6e2b4b5eab",
+    "moe/yuchan/motiquies/wilderness/compat/poplar/TrunkPlacerTypeAccess.class": "6a8e5d105b7065becc25d6e18a514024de3d5f793622984fed1b8ddc3c80fbec",
+    "moe/yuchan/motiquies/wilderness/compat/portals/SpectatorNetherExitMixin.class": "3835ae6fd1ba701f4c09be51cabcc30fa098a3f0b4eab9d5413524b606d86204",
+    "moe/yuchan/motiquies/wilderness/compat/portals/SpectatorPortalUseMixin.class": "9705f33ed84a9def9e31b0e2585944ca168e6992931bfdc2c3ec06b772f74ff0",
+    "moe/yuchan/motiquies/wilderness/compat/terra/ForestClimateFallback.class": "7279ae31b20b4777a4886f696edac1c7afc30cfd2951a1cc1920af83886b7e13",
+    "moe/yuchan/motiquies/wilderness/compat/terra/TerraMixinSelector.class": "6bfdf5002b126b34e3c899f31986932795d04325edc7c9b696a00b358db58e4c",
+    "moe/yuchan/motiquies/wilderness/mixin/CowCompatSelector.class": "1725c9edf1f2f029b83534ce90a64c73554fe481807cc157c58997d37a76dde3",
+    "moe/yuchan/motiquies/wilderness/mixin/CowVariantPersistence.class": "a6a919da4a78873887930c5497f109f9526323d67a6b2cf69d9e9e2bed69d91b"
+  },
+  "total": 68,
+  "license": "MIT",
+  "classpath": [
+    {
+      "file": "loader-4.0.43.jar",
+      "sha256": "ba406038d0ce8242391bb23b9974648748d217b67332c0db620fcabf50edbc37"
+    },
+    {
+      "file": "neoforge-21.1.248-client.jar",
+      "sha256": "01ba27020f208050884661ff393be3c392e02853d91825f9d5f1bb694282e83b"
+    },
+    {
+      "file": "neoforge-21.1.248-universal.jar",
+      "sha256": "90a56f70425711b4e1a4b94ff0c2904ae9f6d74ca6478b3b2152ac794a07b8e5"
+    },
+    {
+      "file": "client-1.21.1-20240808.144430-srg.jar",
+      "sha256": "a649bd3ce77f122d0f83ae1b37b4b303e662470f928b9bee5fbc76580805ffd4"
+    },
+    {
+      "file": "slf4j-api-2.0.9.jar",
+      "sha256": "0818930dc8d7debb403204611691da58e49d42c50b6ffcfdce02dadb7c3c2b6c"
+    },
+    {
+      "file": "asm-tree-9.10.1.jar",
+      "sha256": "3dfb0d5b6a106cd40b5b250e39935fbf2f927f4477546a5369a3ac609cf0506b"
+    },
+    {
+      "file": "asm-9.10.1.jar",
+      "sha256": "ed825d10ab1399c8c0cb669e688cf0c8c82629b4c8399b58352b68e92ca10fcb"
+    },
+    {
+      "file": "maven-artifact-3.8.5.jar",
+      "sha256": "91172bc294d6eab02fc9f45f4ea01fd0e418962d128cf489abea7b6957d988ee"
+    },
+    {
+      "file": "mergetool-2.0.0-api.jar",
+      "sha256": "0260881294d8b218afe3d673f084d3745a55c28b35205d07d5e62d7f22202a00"
+    },
+    {
+      "file": "bus-8.0.5.jar",
+      "sha256": "705e24f37752809499a5cd0c7dd31eaabf3d933c5d3b2060168e94e9ef62593a"
+    },
+    {
+      "file": "sponge-mixin-0.15.2+mixin.0.8.7.jar",
+      "sha256": "1d45cfe3ae4a2eab38dc74276803748cf799088986260d6d912e50ddb35d15c5"
+    },
+    {
+      "file": "logging-1.2.7.jar",
+      "sha256": "3dc3190204bac5f4184d8405bfe1f724f73a6a15a0d3f36ec7f69e6872c1a76c"
+    },
+    {
+      "file": "datafixerupper-8.0.16.jar",
+      "sha256": "ffc138bc2596c291781b0d5e211ccac51f0f2345f27fc2742f335cedf7e2870d"
+    },
+    {
+      "file": "brigadier-1.3.10.jar",
+      "sha256": "c8ee4136e474ac7723ca2b432ec8d1a2bc88ef7d1ec57c314ba9e33cdc83dd75"
+    },
+    {
+      "file": "authlib-6.0.54.jar",
+      "sha256": "319ea7b53b5e52f62ad3e2b81e9db7f0751240edac548bd74f5f19e35dc21a3b"
+    },
+    {
+      "file": "backport-1.5-cat-serializer-fix.1.jar",
+      "sha256": "34291af9d81b6aee0780f5f511b2a9594664f36906aed40687df1c7009e68b1d"
+    },
+    {
+      "file": "TerraBlender-neoforge-1.21.1-4.1.0.8.jar",
+      "sha256": "edb34c388fe17ea88d0a7fd11174bbf8ae8f28a4c8ce886f1bf9a5cf0ebc36b8"
+    },
+    {
+      "file": "mixinextras-neoforge-0.5.3.jar",
+      "sha256": "9822e773bd9f42d36ed53ea3d67486207291747a7bfacc29beeb92040721bc9b"
+    }
+  ]
+}

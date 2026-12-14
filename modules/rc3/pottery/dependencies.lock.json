@@ -1,0 +1,72 @@
+{
+  "file": "motiquies_pottery_compat-0.3.0-isolated.jar",
+  "sha256": "2510a34f049e030a6dd6a62f949e175cdf3ac9fa50ea260ad56bf23cbcd8f147",
+  "id": "motiquies_pottery_compat",
+  "side": [
+    "client",
+    "server-fixture"
+  ],
+  "classes": {
+    "moe/yuchan/motiquies/pottery/FacetedPotRecipe$1.class": "91c9ed852d113f43c3841275c8a678084fb4bba7ef5de65f06d82c89e70e3749",
+    "moe/yuchan/motiquies/pottery/FacetedPotRecipe.class": "8bbd3e2c7cce2abb795d48276d144832f5ac9af68f78d03dc43900cb21930966",
+    "moe/yuchan/motiquies/pottery/mixin/DecoratedPotBlockMixin$1.class": "0070066cd06be8b34bcd71930e226f756c9db946d8302c9b4eb4850edee619b2",
+    "moe/yuchan/motiquies/pottery/mixin/DecoratedPotBlockMixin.class": "1fecfa6d95a40f7610beb095a092fd6e32ab2a560246c0510722968c09045449",
+    "moe/yuchan/motiquies/pottery/mixin/DecoratedPotRecipeMixin.class": "5e90b7f9c1763b50a38cdc5e09b01102c604b36cb744d269b1dea168c3c975e6",
+    "moe/yuchan/motiquies/pottery/mixin/PotRecipeCodecMixin.class": "70523193375f4e656128cd794f3e910514421e53bdf324621ace9fba67149dfa",
+    "moe/yuchan/motiquies/pottery/mixin/PotteryPatternBlockEntityMixin.class": "aac832686ad8033162c996e3a354951470a5cab25227d50dfb6d82dc438ca9ba",
+    "moe/yuchan/motiquies/pottery/mixin/PotteryPatternRendererMixin.class": "f59fe25351852f1ceddfec74f965c17a04a95c81ceb470415d3f8b0cffaf0073",
+    "moe/yuchan/motiquies/pottery/PotteryCompat$DirectionalSerializer.class": "1a1f4b3c80417d67b9ac5571bff2ebd76b00929201a020baa5005a151237e1a2",
+    "moe/yuchan/motiquies/pottery/PotteryCompat.class": "6d33f05e0da1b891eb11f9b9524ddd22d3d79e64969134d2488e8c4040bc569f",
+    "moe/yuchan/motiquies/pottery/PotteryPattern$Display.class": "0b1a746cb9e1a40e491a5d2d19a259608a24312a3f6786931336ce2020a5d197",
+    "moe/yuchan/motiquies/pottery/PotteryPattern.class": "ae08a99991dfc1ba293864c45a9c837592676b30a3a72aefafa0748e5e253543",
+    "moe/yuchan/motiquies/pottery/SherdComponents.class": "0971995df3af3f11de69f0158fe4abda6f3a519e8c9e8231623ca13d6e5d9ede"
+  },
+  "total": 13,
+  "license": "MIT",
+  "classpath": [
+    {
+      "file": "loader-4.0.43.jar",
+      "sha256": "ba406038d0ce8242391bb23b9974648748d217b67332c0db620fcabf50edbc37"
+    },
+    {
+      "file": "neoforge-21.1.248-client.jar",
+      "sha256": "01ba27020f208050884661ff393be3c392e02853d91825f9d5f1bb694282e83b"
+    },
+    {
+      "file": "neoforge-21.1.248-universal.jar",
+      "sha256": "90a56f70425711b4e1a4b94ff0c2904ae9f6d74ca6478b3b2152ac794a07b8e5"
+    },
+    {
+      "file": "client-1.21.1-20240808.144430-srg.jar",
+      "sha256": "a649bd3ce77f122d0f83ae1b37b4b303e662470f928b9bee5fbc76580805ffd4"
+    },
+    {
+      "file": "mergetool-2.0.0-api.jar",
+      "sha256": "0260881294d8b218afe3d673f084d3745a55c28b35205d07d5e62d7f22202a00"
+    },
+    {
+      "file": "bus-8.0.5.jar",
+      "sha256": "705e24f37752809499a5cd0c7dd31eaabf3d933c5d3b2060168e94e9ef62593a"
+    },
+    {
+      "file": "sponge-mixin-0.15.2+mixin.0.8.7.jar",
+      "sha256": "1d45cfe3ae4a2eab38dc74276803748cf799088986260d6d912e50ddb35d15c5"
+    },
+    {
+      "file": "netty-common-4.1.97.Final.jar",
+      "sha256": "a8aca0c8e9347acc75c885ecc749195d9775369aa520b9276f2d1128210a6c17"
+    },
+    {
+      "file": "netty-buffer-4.1.97.Final.jar",
+      "sha256": "a4393f5b395486cc74d0325c9b41311abb9513ba0fd7ef8cf46e9345c3bffbea"
+    },
+    {
+      "file": "datafixerupper-8.0.16.jar",
+      "sha256": "ffc138bc2596c291781b0d5e211ccac51f0f2345f27fc2742f335cedf7e2870d"
+    },
+    {
+      "file": "mixinextras-neoforge-0.5.3.jar",
+      "sha256": "9822e773bd9f42d36ed53ea3d67486207291747a7bfacc29beeb92040721bc9b"
+    }
+  ]
+}

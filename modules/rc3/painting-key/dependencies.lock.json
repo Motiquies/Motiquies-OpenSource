@@ -1,0 +1,60 @@
+{
+  "file": "immersive_paintings-neoforge-1.21.1-0.7.15-original-colors-manual.jar",
+  "sha256": "564ed332692fe525f9d67bf6afbeafbd4eac1b867099489f37004e739876b992",
+  "id": "immersive_paintings",
+  "side": [
+    "client"
+  ],
+  "classes": {
+    "net/conczin/immersive_paintings/neoforge/ClientNeoForge.class": "003119fd110aaebb1d0c0a8f82a2458b8ee6018fbc3e9083dbb0b7c04cbdd262",
+    "net/conczin/immersive_paintings/neoforge/compat/MineAstrTranslationCompat$Translation.class": "c5b805238168c915fc94120b538701869d2911a6bc5733d6888fe9f5b604155f",
+    "net/conczin/immersive_paintings/neoforge/compat/MineAstrTranslationCompat$TranslationCache.class": "b770de6aa3e2a520cd9c8f9a9d68332314188be38882e932fc5c7bcee45d217f",
+    "net/conczin/immersive_paintings/neoforge/compat/MineAstrTranslationCompat$TranslationKey.class": "97de2bec628fa751eecc47fde3c0268e90358289843313a74315a9339c5dbe98",
+    "net/conczin/immersive_paintings/neoforge/compat/MineAstrTranslationCompat.class": "659f4798da1cb94489264693c89947db2152a30a108c5c1fbcc0fc94224bbe1b",
+    "net/conczin/immersive_paintings/neoforge/compat/PaintingRequest.class": "cd99bbeeedb360896d608d5e831415ccb2910599a8302a3764eeb1f7e6012495"
+  },
+  "total": 91,
+  "license": "GPL-3.0-only",
+  "classpath": [
+    {
+      "file": "immersive_paintings-neoforge-1.21.1-0.7.15-original-colors-isolated.jar",
+      "sha256": "f0bd9e6eb3ee53cc64aed43a0fbf0a4c863ba9312e904d1c6b6664a1b957636d"
+    },
+    {
+      "file": "loader-4.0.43.jar",
+      "sha256": "ba406038d0ce8242391bb23b9974648748d217b67332c0db620fcabf50edbc37"
+    },
+    {
+      "file": "neoforge-21.1.248-client.jar",
+      "sha256": "01ba27020f208050884661ff393be3c392e02853d91825f9d5f1bb694282e83b"
+    },
+    {
+      "file": "neoforge-21.1.248-universal.jar",
+      "sha256": "90a56f70425711b4e1a4b94ff0c2904ae9f6d74ca6478b3b2152ac794a07b8e5"
+    },
+    {
+      "file": "client-1.21.1-20240808.144430-srg.jar",
+      "sha256": "a649bd3ce77f122d0f83ae1b37b4b303e662470f928b9bee5fbc76580805ffd4"
+    },
+    {
+      "file": "log4j-api-2.22.1.jar",
+      "sha256": "5d7beae7ff15d8516d6517121d7f12a79a6ac180df64b5fcec55d5be21056e53"
+    },
+    {
+      "file": "mergetool-2.0.0-api.jar",
+      "sha256": "0260881294d8b218afe3d673f084d3745a55c28b35205d07d5e62d7f22202a00"
+    },
+    {
+      "file": "bus-8.0.5.jar",
+      "sha256": "705e24f37752809499a5cd0c7dd31eaabf3d933c5d3b2060168e94e9ef62593a"
+    },
+    {
+      "file": "brigadier-1.3.10.jar",
+      "sha256": "c8ee4136e474ac7723ca2b432ec8d1a2bc88ef7d1ec57c314ba9e33cdc83dd75"
+    },
+    {
+      "file": "fzzy_config-0.7.6+1.21+neoforge.jar",
+      "sha256": "4e5cc1438087b0bc0276969e88b9ad0bdf2bcc60d6caf5fe79e18947d7a29050"
+    }
+  ]
+}

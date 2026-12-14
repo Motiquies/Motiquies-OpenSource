@@ -1,0 +1,55 @@
+{
+  "file": "motiquies-wilderness-jei-0.1.0-isolated.jar",
+  "sha256": "450aaf6dbc73c167b3f7253c217cf929d37416690b30dfe37eb0e49431aa0f46",
+  "id": "motiquies_wilderness_jei",
+  "side": [
+    "client"
+  ],
+  "classes": {
+    "moe/yuchan/motiquies/wildernessjei/WildernessJeiCompat$Loader.class": "58f0ec973821263c7f87d4b8291554ec06ee0ccf453adb8f75a9121e04879158",
+    "moe/yuchan/motiquies/wildernessjei/WildernessJeiCompat$MapCopyDisplay.class": "e9d65f4a93200f0d34b05b9c4e446f5b9fc02959fe4f10418cbd5861dc46f450",
+    "moe/yuchan/motiquies/wildernessjei/WildernessJeiCompat$StewDisplay.class": "48815cd409997eca8498a55cff6f41b9329905da3916dad5b6aa2d3534195cc8",
+    "moe/yuchan/motiquies/wildernessjei/WildernessJeiCompat$StewExample.class": "1e28c3b8195764b5bfa1eddbc837bdf85b135ba5c7d9c44503d5e23b219cca56",
+    "moe/yuchan/motiquies/wildernessjei/WildernessJeiCompat.class": "9743579cdab5ab7924d8a6b3d6f43975928447fb9c4f7fbfa8ee1b9646546617"
+  },
+  "total": 5,
+  "license": "MIT",
+  "classpath": [
+    {
+      "file": "loader-4.0.43.jar",
+      "sha256": "ba406038d0ce8242391bb23b9974648748d217b67332c0db620fcabf50edbc37"
+    },
+    {
+      "file": "neoforge-21.1.248-client.jar",
+      "sha256": "01ba27020f208050884661ff393be3c392e02853d91825f9d5f1bb694282e83b"
+    },
+    {
+      "file": "neoforge-21.1.248-universal.jar",
+      "sha256": "90a56f70425711b4e1a4b94ff0c2904ae9f6d74ca6478b3b2152ac794a07b8e5"
+    },
+    {
+      "file": "client-1.21.1-20240808.144430-srg.jar",
+      "sha256": "a649bd3ce77f122d0f83ae1b37b4b303e662470f928b9bee5fbc76580805ffd4"
+    },
+    {
+      "file": "mergetool-2.0.0-api.jar",
+      "sha256": "0260881294d8b218afe3d673f084d3745a55c28b35205d07d5e62d7f22202a00"
+    },
+    {
+      "file": "AutoRenamingTool-2.0.3-all.jar",
+      "sha256": "43fcb978664ba04fc0b3b1b1a14eccabb4bc87b7a415e0eb8bdd1c2f12324321"
+    },
+    {
+      "file": "datafixerupper-8.0.16.jar",
+      "sha256": "ffc138bc2596c291781b0d5e211ccac51f0f2345f27fc2742f335cedf7e2870d"
+    },
+    {
+      "file": "brigadier-1.3.10.jar",
+      "sha256": "c8ee4136e474ac7723ca2b432ec8d1a2bc88ef7d1ec57c314ba9e33cdc83dd75"
+    },
+    {
+      "file": "jei-1.21.1-neoforge-19.44.0.403.jar",
+      "sha256": "31890ccbaf93cf90e2816b8f7cfb5a1340fe20bd8a1680a84e0050f7e07769bd"
+    }
+  ]
+}

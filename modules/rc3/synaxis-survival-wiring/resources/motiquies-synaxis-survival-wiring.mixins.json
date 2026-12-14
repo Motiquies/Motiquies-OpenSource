@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "org.motiquies.synaxiswiring.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["ControllerWirePermissionsMixin", "ControlChairOutputMixin", "ReceiverReplacementMixin", "SableMoveBlocksMixin", "ChairOwnerChangeMixin"],
+  "injectors": {"defaultRequire": 1}
+}

@@ -1,0 +1,59 @@
+{
+  "file": "motiquies-android-client-compat-0.1.4.jar",
+  "sha256": "de40311988c432c6d7f19728fd8bbed3646ae23fb6681bcafa30cec395814895",
+  "id": "motiquies_android_client_compat",
+  "side": [
+    "client"
+  ],
+  "classes": {
+    "org/motiquies/androidcompat/AndroidClientCompat.class": "abd78b6a68ec114d660eb02695a7df317d9571d47e9d3bf26e47312d2ad2039b",
+    "org/motiquies/androidcompat/AndroidMixinGate.class": "2a91fb0dad09b20910d2bbb58b8db2cb180412c7463b610c7481f53e250b1e89",
+    "org/motiquies/androidcompat/mixin/LinuxIMFrameworkMixin.class": "1fde6d6a0aceaea5ddd6fbc8ca2cafba37f9c7298b765e0dee5ff4b018574bc7",
+    "org/motiquies/androidcompat/mixin/VeilBlitShaderMixin.class": "2017394f136b7ce602007137f0c00be55e21c0d43ba75243ca024978254ac3a3",
+    "org/motiquies/androidcompat/mixin/VeilFirstPersonMixin.class": "707c6de927a9151fa95394f26c4473cd6e9616ce35a384efdc5a693d72a4ba2a",
+    "org/motiquies/androidcompat/mixin/ZstdPrepareMixin.class": "9b17f6b47243cc677416126af4af4f7befc88e3f593fa8e8819a4c36fc5ac143",
+    "org/motiquies/androidcompat/mixin/DhClientUnloadMixin.class": "36b1b6df174d2e81937b0ebde0da5240e7b59662825d20d1d013fdb6617a53cd",
+    "org/motiquies/androidcompat/mixin/FlywheelShaderSourceMixin.class": "b4ebdafdf1c512e89a111118a16f5fdb06756b20b1f0588fa9d9e739d5efff90",
+    "org/motiquies/androidcompat/mixin/VeilShaderCompilerMixin.class": "b881932888bbdd74bbc146c114ea41dbf4adb102d80df54a419c4292f45d474d"
+  },
+  "total": 10,
+  "license": "MIT",
+  "classpath": [
+    {
+      "file": "loader-4.0.43.jar",
+      "sha256": "ba406038d0ce8242391bb23b9974648748d217b67332c0db620fcabf50edbc37"
+    },
+    {
+      "file": "neoforge-21.1.248-client.jar",
+      "sha256": "01ba27020f208050884661ff393be3c392e02853d91825f9d5f1bb694282e83b"
+    },
+    {
+      "file": "asm-tree-9.10.1.jar",
+      "sha256": "3dfb0d5b6a106cd40b5b250e39935fbf2f927f4477546a5369a3ac609cf0506b"
+    },
+    {
+      "file": "mergetool-2.0.0-api.jar",
+      "sha256": "0260881294d8b218afe3d673f084d3745a55c28b35205d07d5e62d7f22202a00"
+    },
+    {
+      "file": "sponge-mixin-0.15.2+mixin.0.8.7.jar",
+      "sha256": "1d45cfe3ae4a2eab38dc74276803748cf799088986260d6d912e50ddb35d15c5"
+    },
+    {
+      "file": "DistantHorizons-3.2.0-b-1.21.1-fabric-neoforge.jar",
+      "sha256": "d6a7a963f794501678113e2545d8b25c90e123ef6b9256bb5716907d059e1ef5"
+    },
+    {
+      "file": "veil-neoforge-1.21.1-4.1.3.jar",
+      "sha256": "d4e93828164e0c6d2dff913d0217faa3d8427f712c93b24da5f5230f52979b5a"
+    },
+    {
+      "file": "lwjgl-3.3.3.jar",
+      "sha256": "dc9c7b2d48e8396d68895f8902ffa01e46253de44dfe927533ff09457ebfeec4"
+    },
+    {
+      "file": "lwjgl-opengl-3.3.3.jar",
+      "sha256": "5062da750e5f7ec89e27e8b67b7d40fa8c4b16890159e35f828116ce6c8eca1e"
+    }
+  ]
+}

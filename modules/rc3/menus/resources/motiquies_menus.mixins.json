@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "org.motiquies.menus.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["TitleScreenMixin", "ScreenMixin", "AbstractButtonMixin", "ExtendedButtonMixin",
+    "ServerListMixin", "ServerRowMixin", "RouteEntriesMixin", "MultiplayerHeadingMixin", "TitleFooterTextMixin",
+    "MigrationParentMixin", "DisconnectedScreenAccess", "WidgetAlphaAccess", "NativeWidgetInkMixin", "SliderMixin",
+    "ReceivingLevelScreenMixin", "FocusableTextWidgetMixin", "AbstractStringWidgetMixin", "ConfirmScreenMixin",
+    "ClientTextTooltipMixin", "EditBoxMixin", "WarningScreenMixin", "SafetyScreenMixin", "CheckboxMixin"],
+  "injectors": {"defaultRequire": 1}
+}

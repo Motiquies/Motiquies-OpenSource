@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "compatibilityLevel": "JAVA_21",
+  "package": "org.motiquies.androidcompat.mixin",
+  "plugin": "org.motiquies.androidcompat.AndroidMixinGate",
+  "client": [
+    "ZstdPrepareMixin",
+    "LinuxIMFrameworkMixin",
+    "VeilFirstPersonMixin",
+    "VeilBlitShaderMixin",
+    "ModernUiDsaMixin",
+    "DhClientUnloadMixin",
+    "FlywheelShaderSourceMixin",
+    "VeilShaderCompilerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

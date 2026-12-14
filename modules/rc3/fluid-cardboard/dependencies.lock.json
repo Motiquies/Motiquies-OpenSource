@@ -1,0 +1,45 @@
+{
+  "file": "moti-fluid-cardboard-compat-0.1.0-localtest.jar",
+  "sha256": "bc3bc410ce1fd553d6a7f48241131f32903a26b6cb867c57465fc9ebbdcfb8c1",
+  "id": "moti_fluid_cardboard_compat",
+  "side": [
+    "client",
+    "server-fixture"
+  ],
+  "classes": {
+    "org/motiquies/fluidmigration/WaterproofCardboardCompat$WaterproofCardboardBlock.class": "fbe2f8413c15753164ce2c6e30d60692e3d7339bdc59d2a4492bd4c697e77a3a",
+    "org/motiquies/fluidmigration/WaterproofCardboardCompat.class": "1053c1a7d7545d88a5e0ee0c4dd3f02a21bcddf5b8311f0241c98f43dd0d0f26"
+  },
+  "total": 2,
+  "license": "MIT",
+  "classpath": [
+    {
+      "file": "loader-4.0.43.jar",
+      "sha256": "ba406038d0ce8242391bb23b9974648748d217b67332c0db620fcabf50edbc37"
+    },
+    {
+      "file": "neoforge-21.1.248-client.jar",
+      "sha256": "01ba27020f208050884661ff393be3c392e02853d91825f9d5f1bb694282e83b"
+    },
+    {
+      "file": "neoforge-21.1.248-universal.jar",
+      "sha256": "90a56f70425711b4e1a4b94ff0c2904ae9f6d74ca6478b3b2152ac794a07b8e5"
+    },
+    {
+      "file": "client-1.21.1-20240808.144430-srg.jar",
+      "sha256": "a649bd3ce77f122d0f83ae1b37b4b303e662470f928b9bee5fbc76580805ffd4"
+    },
+    {
+      "file": "mergetool-2.0.0-api.jar",
+      "sha256": "0260881294d8b218afe3d673f084d3745a55c28b35205d07d5e62d7f22202a00"
+    },
+    {
+      "file": "bus-8.0.5.jar",
+      "sha256": "705e24f37752809499a5cd0c7dd31eaabf3d933c5d3b2060168e94e9ef62593a"
+    },
+    {
+      "file": "datafixerupper-8.0.16.jar",
+      "sha256": "ffc138bc2596c291781b0d5e211ccac51f0f2345f27fc2742f335cedf7e2870d"
+    }
+  ]
+}

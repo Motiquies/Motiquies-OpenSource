@@ -1,0 +1,123 @@
+{
+  "file": "motiquies-menus-0.2.7.jar",
+  "sha256": "29d3433a8e4ad7b8912a02cd337b584a18e4e79185897dc7d788a4f777ba6fa1",
+  "id": "motiquies_menus",
+  "side": [
+    "client"
+  ],
+  "classes": {
+    "org/motiquies/menus/BindingRequest.class": "c6bc00d88b4ff2a41603208307ca49c42e010afffebde2857bbe0c58cd18d9e1",
+    "org/motiquies/menus/BindingScreen.class": "600b97bf6c208a7df16b8907cc25c6438488b7ec0f4e3ab696c02b5c1d16187b",
+    "org/motiquies/menus/ButtonLighting$Edge.class": "0ff7a56c8f81e42b33b537a913d3368666657165acbbbe5d1442366ed702deb0",
+    "org/motiquies/menus/ButtonLighting.class": "df31ff9ee0edee0f71c3e8b56d85ab423f70cc76cfbd0658ac1b1fbd33abd84d",
+    "org/motiquies/menus/ClientPlatform.class": "764ae0ed27de2cb62d9b34ce44f1afb36ff01b6701dae89f33755816fa0b40a5",
+    "org/motiquies/menus/MenuMotion$BrandTurn.class": "0d316d9cdf459128c72d1c6ce9a8c1ef7f6fd778d2fe7ecdb2ca755eeec2850a",
+    "org/motiquies/menus/MenuMotion$ButtonMotion.class": "0e1d4a054053b32afd5d67fa248da5aa1ca2cce46c1200363eaa4c4382c274a1",
+    "org/motiquies/menus/MenuMotion$Ripple.class": "75b5daf976296f55730a361096282b4e68ce0f5902597d24209163e33b675ba6",
+    "org/motiquies/menus/MenuMotion$Transition.class": "257e98be38dc3b130e7ae662cbed932931010447db95b2e2238beaaa2bbd9dcd",
+    "org/motiquies/menus/MenuMotion.class": "dc37d182726e9c68272365104bd280040ee61170c1f5aeeed92cc75d9bee4720",
+    "org/motiquies/menus/MenuPlacement.class": "cad4be09e039d44647769a38cde76bfa9caccbaed7a767c694f2eaf7696fd7a2",
+    "org/motiquies/menus/MenuTheme$ThemeButton.class": "0c7c540278d5118e9a0ec9a4ce80c2e17f11b8c78f67b604a4649d357885b180",
+    "org/motiquies/menus/MenuTheme$WebsiteAction.class": "fb6b2f14cfb68f496965c409bd79f912fa22a7c143a69a3de48faf32dad80d49",
+    "org/motiquies/menus/MenuTheme$WidgetOrigin.class": "369c8cc34976b1531eeee87bab5fb11f0e789510c8cc4a6309096f348b2470b0",
+    "org/motiquies/menus/MenuTheme.class": "b9e37a7d28a63c84ae56bdf6379936d115749b264820eb30894e0287f7b7e053",
+    "org/motiquies/menus/MenuTooltipColors.class": "66b3f9a5be10db971006a63b16d9cc6b9b79e84388ce2f7462adf35366d474a7",
+    "org/motiquies/menus/mixin/AbstractButtonMixin.class": "a14df38f3d3b2473d56f33f11294c2052849b8344b70d08e719f3d6cc5cac4e4",
+    "org/motiquies/menus/mixin/AbstractStringWidgetMixin.class": "085bac0f8e164eaac7cd31d7eafd05590791082131fa9ad02040710aa87a56bf",
+    "org/motiquies/menus/mixin/CheckboxMixin.class": "67891857fb836b5adbbf9add2b2857c797f6ec8892534d402580eed804cf17f2",
+    "org/motiquies/menus/mixin/ClientTextTooltipMixin.class": "03c17c10210519356052b9be7b4d73ffc00a69168d183dbb3ac50e0aa3e5377b",
+    "org/motiquies/menus/mixin/ConfirmScreenMixin.class": "2d612fc1b816b79f22f0395f501672677f0672406e7aa4fc1b3591c776a9afe1",
+    "org/motiquies/menus/mixin/DisconnectedScreenAccess.class": "a867657fab9152f94110ae6bdd757d13a024a359a5d88b423fffa8089a70392d",
+    "org/motiquies/menus/mixin/EditBoxMixin.class": "836062fde91b8ec757a2639ef1527d5f1c32e9befb53457a1483e8543cb68e43",
+    "org/motiquies/menus/mixin/ExtendedButtonMixin.class": "dc79a7001d0d770ec39db0c17efded5f0e19d098e12cb1ac823207cb0076a424",
+    "org/motiquies/menus/mixin/FocusableTextWidgetMixin.class": "d4eef2500210a5c24fb2663519d7829ddc24291696105a40f3d22c93d9ec12b5",
+    "org/motiquies/menus/mixin/LanHeaderMixin.class": "51289b37f5d5a465e50ac29283c32b7488adac754660fd8680fa03b1c3759e2f",
+    "org/motiquies/menus/mixin/MigrationParentMixin.class": "6b357f69d5706bdb94e0c744d87a794a15c29656adac6a5417d8a4895d3b6783",
+    "org/motiquies/menus/mixin/MultiplayerHeadingMixin.class": "c520af8b51f2bef82414c2a4829fa1dc26385d59d31874ab11f489cf8a9a04ce",
+    "org/motiquies/menus/mixin/NativeWidgetInkMixin.class": "f06e2714755d8a097c2a380f089291ec5da1bb8fa83c201e80130fca2f6f4dfe",
+    "org/motiquies/menus/mixin/ReceivingLevelScreenMixin.class": "95f39142028c033a8c82ff13c790e56c506397d3cfdad03733f52ea7c79bdec3",
+    "org/motiquies/menus/mixin/RouteEntriesMixin.class": "c2bb07b4004728fd5123fef787fc5c623727a700561fd2e239d27893ea9b493d",
+    "org/motiquies/menus/mixin/SafetyScreenMixin.class": "e7e9e90c8a7cd41bf439b07fdebb816e825fbd0fbe6fd74bed162a5138bd4c13",
+    "org/motiquies/menus/mixin/ScreenMixin.class": "87dad58462891eb3ad96075bdb7ce0f5de4050037886b89529cf56ed8cef99fb",
+    "org/motiquies/menus/mixin/ServerListMixin.class": "be8c263ecac3dd01012973cf56ed204cbbcb63bd231d9eb878ced56b5d2403df",
+    "org/motiquies/menus/mixin/ServerRowMixin.class": "798e6c4cea0f6afe8f82566b3324b226c1f13cbaee5232d9604028f7434aae93",
+    "org/motiquies/menus/mixin/SliderMixin.class": "c797863e498dcdd00cc29fe960aa7de198f89d4d1906bc014f76aed8f1524051",
+    "org/motiquies/menus/mixin/TitleFooterTextMixin.class": "c862fbfc1719a3cbad1867afb49482a29d475966af9f33d651ff4e1dfca828ce",
+    "org/motiquies/menus/mixin/TitleScreenMixin.class": "75742b52cca3090d74cc2134d68428707ebfdd9403ae2666c9e542fd8a487c04",
+    "org/motiquies/menus/mixin/WarningScreenMixin.class": "09825ee84b05a63ee3f922ba5657809ee739514ce767b0a492cff2c307daecf5",
+    "org/motiquies/menus/mixin/WidgetAlphaAccess.class": "394ee0c819294fe58afe2efa96065132219762a036937db3c7901a47189cafa0",
+    "org/motiquies/menus/PackUpdate.class": "9bba1c97410079ce620b8c8bdce0aa49a2fa8a88d470a7d0dc96bb8ca009ed79",
+    "org/motiquies/menus/RouteNames$Region.class": "9fb041c0616834983f8650a538bac5b1019fc01fc681adca155436ad34c64f4f",
+    "org/motiquies/menus/RouteNames.class": "47858d2212a697df97885ac5e6473e5d4e71e087fdfab707fd781ad731087cb6",
+    "org/motiquies/menus/ThemeIcon$Point.class": "08cab59619562197b6524d69c2ceb24d3f9f5de462af6fb85dc45253e2f21402",
+    "org/motiquies/menus/ThemeIcon$Stroke.class": "83e4bc90e2f935f32de6c2dc0d62cd99baabacdd004ee1b14581669c86323068",
+    "org/motiquies/menus/ThemeIcon.class": "2acbe22bcf350fc7945f4cbc3e8210d1281c7108f1184ebd6f6c1e6a623cb082",
+    "org/motiquies/menus/UpdateConfirmation.class": "1a0468ca9d234ed5ef808ce338bbe73be0640a0165e0d641bdb46ba68e304a77",
+    "org/motiquies/menus/UpdatePreference.class": "ae58348bd3f098279b2345dfca8d703c6b3fd465d91303ea193751812d7bfbe6",
+    "org/motiquies/menus/UpdateScreen.class": "ea5f207beb49b804461a07883c6b9e9eebda400c51d4e4a7ea69deae773095b5",
+    "org/motiquies/menus/WebsiteScene$Artwork.class": "020cc6273ca3a9bca87f8c76df982b34c662d101c7ecf7ef37cf806d6ff031f2",
+    "org/motiquies/menus/WebsiteScene$BrandFrame.class": "46ab1882e4efbd789073281f9a3005c507a44ab0d8b399e68abbac33f4ff89fe",
+    "org/motiquies/menus/WebsiteScene$Skin.class": "6954925c40b0a0ffa892b64d00da67968912c25258f7199f418aa60fd72d2000",
+    "org/motiquies/menus/WebsiteScene.class": "1dbb7a36602859cf5f536c407cba782d38092d92078626e273c01a4460e90fa3"
+  },
+  "total": 53,
+  "license": "MIT AND ISC",
+  "classpath": [
+    {
+      "file": "loader-4.0.43.jar",
+      "sha256": "ba406038d0ce8242391bb23b9974648748d217b67332c0db620fcabf50edbc37"
+    },
+    {
+      "file": "neoforge-21.1.248-client.jar",
+      "sha256": "01ba27020f208050884661ff393be3c392e02853d91825f9d5f1bb694282e83b"
+    },
+    {
+      "file": "neoforge-21.1.248-universal.jar",
+      "sha256": "90a56f70425711b4e1a4b94ff0c2904ae9f6d74ca6478b3b2152ac794a07b8e5"
+    },
+    {
+      "file": "client-1.21.1-20240808.144430-srg.jar",
+      "sha256": "a649bd3ce77f122d0f83ae1b37b4b303e662470f928b9bee5fbc76580805ffd4"
+    },
+    {
+      "file": "slf4j-api-2.0.9.jar",
+      "sha256": "0818930dc8d7debb403204611691da58e49d42c50b6ffcfdce02dadb7c3c2b6c"
+    },
+    {
+      "file": "joml-1.10.5.jar",
+      "sha256": "cac9f22f83a7aa33eebda73c16ff5261e3cb4911b6bafcf4c79ea486099d0c9a"
+    },
+    {
+      "file": "maven-artifact-3.8.5.jar",
+      "sha256": "91172bc294d6eab02fc9f45f4ea01fd0e418962d128cf489abea7b6957d988ee"
+    },
+    {
+      "file": "mergetool-2.0.0-api.jar",
+      "sha256": "0260881294d8b218afe3d673f084d3745a55c28b35205d07d5e62d7f22202a00"
+    },
+    {
+      "file": "bus-8.0.5.jar",
+      "sha256": "705e24f37752809499a5cd0c7dd31eaabf3d933c5d3b2060168e94e9ef62593a"
+    },
+    {
+      "file": "sponge-mixin-0.15.2+mixin.0.8.7.jar",
+      "sha256": "1d45cfe3ae4a2eab38dc74276803748cf799088986260d6d912e50ddb35d15c5"
+    },
+    {
+      "file": "logging-1.2.7.jar",
+      "sha256": "3dc3190204bac5f4184d8405bfe1f724f73a6a15a0d3f36ec7f69e6872c1a76c"
+    },
+    {
+      "file": "brigadier-1.3.10.jar",
+      "sha256": "c8ee4136e474ac7723ca2b432ec8d1a2bc88ef7d1ec57c314ba9e33cdc83dd75"
+    },
+    {
+      "file": "lwjgl-3.3.3.jar",
+      "sha256": "dc9c7b2d48e8396d68895f8902ffa01e46253de44dfe927533ff09457ebfeec4"
+    },
+    {
+      "file": "lwjgl-glfw-3.3.3.jar",
+      "sha256": "bedc757fd2b1b255146db26b74b9cbd1fcf5644b89b47b104fa721c741604259"
+    }
+  ]
+}

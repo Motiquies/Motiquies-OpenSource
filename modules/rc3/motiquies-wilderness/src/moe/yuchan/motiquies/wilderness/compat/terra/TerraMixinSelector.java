@@ -1,0 +1,23 @@
+package moe.yuchan.motiquies.wilderness.compat.terra;
+
+import java.util.List;
+import java.util.Set;
+import net.neoforged.fml.loading.FMLLoader;
+import org.objectweb.asm.tree.ClassNode;
+import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
+import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
+
+public final class TerraMixinSelector implements IMixinConfigPlugin {
+    @Override
+    public boolean shouldApplyMixin(String targetName, String mixinName) {
+        return FMLLoader.getLoadingModList() != null
+                && FMLLoader.getLoadingModList().getModFileById("terrablender") != null;
+    }
+
+    @Override public void onLoad(String mixinPackage) {}
+    @Override public String getRefMapperConfig() { return null; }
+    @Override public void acceptTargets(Set<String> current, Set<String> other) {}
+    @Override public List<String> getMixins() { return null; }
+    @Override public void preApply(String targetName, ClassNode target, String mixinName, IMixinInfo mixin) {}
+    @Override public void postApply(String targetName, ClassNode target, String mixinName, IMixinInfo mixin) {}
+}

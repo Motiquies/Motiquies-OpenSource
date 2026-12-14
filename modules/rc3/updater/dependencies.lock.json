@@ -1,0 +1,25 @@
+{
+  "file": "motiquies-updater.jar",
+  "sha256": "880482f035d03a039f1b02179b8ae660590ac9b123f1b4d7c9487f4d48523476",
+  "id": "motiquies_updater",
+  "side": [
+    "client"
+  ],
+  "classes": {
+    "org/motiquies/transaction/Engine.class": "f13281c5853b42a5c8666f879b18672959384051d6ce1e813704629c5350b6e8",
+    "org/motiquies/update/Boot$Module.class": "b213cee91e7351cc4ee960d4e44a8f595e8b96067469206edaf56d5f0f4f7bda",
+    "org/motiquies/update/Boot.class": "4e683550cdcd68e43f8e320291c2fc855f6f5aa5f19c7a4bbd552e30b531b44e",
+    "org/motiquies/update/Early.class": "7b14446f12109c21f5ad7c2ed96c386884435f9e0f70b231b841ff6b0c2f845d",
+    "org/motiquies/update/Fetch.class": "8e2b6d72ca26213e084b027d5cceb8d3f67ec2a185c69fd5e940c17304ffbc31",
+    "org/motiquies/update/Guards.class": "c3a0fcf9c00da5ca81ce5744422211dc4fd80e83422da176f8e393d04fd88900",
+    "org/motiquies/update/UpdatePreference.class": "6365717cf3cba45fa15222067423664545d80610cc43a4c373581c821e855597"
+  },
+  "total": 7,
+  "license": "MIT",
+  "classpath": [
+    {
+      "file": "loader-4.0.43.jar",
+      "sha256": "ba406038d0ce8242391bb23b9974648748d217b67332c0db620fcabf50edbc37"
+    }
+  ]
+}

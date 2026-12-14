@@ -1,16 +1,18 @@
 # Client data migration and shared map downloads
 
-First-party Motiquies client component, version 0.3.25, for Minecraft 1.21.1. The tested Beta1 runtime uses NeoForge 21.1.248. The preserved compilation SDK uses NeoForge 21.1.241. This component is MIT (`LICENSE`). Minecraft, Xaero, MapSyncer and Distant Horizons keep their own terms.
+First-party Motiquies client component, version 0.3.26, for Minecraft 1.21.1. The tested Beta1 runtime uses NeoForge 21.1.248. The preserved compilation SDK uses NeoForge 21.1.241. This component is MIT (`LICENSE`). Minecraft, Xaero, MapSyncer and Distant Horizons keep their own terms.
 
-Version 0.3.25 recognizes the delivered 3.3.0 instance names and the explicit launcher handoff. It retains the historical Beta3, Beta4 and Beta5 upgrade paths. The rebuilt JAR matches the published 3.4.0-Beta1 and the December 10 candidate byte for byte. The component also handles shared routes, waypoint and JEI merges, negotiated map downloads and native map commits. Player data, accounts and caches belong in the operator's runtime directories.
+Version 0.3.26 hides two system chat notices at display time. It matches the Yuushya join declaration and the ZstdNet KryptonFNP fallback by their translation components. The original mod JARs, notices, and compression behavior are preserved.
+
+Version 0.3.25 introduced recognition for the delivered 3.3.0 instance names and the explicit launcher handoff. It retains the historical Beta3, Beta4 and Beta5 upgrade paths. The archived 0.3.25 build matches the published 3.4.0-Beta1 and the December 10 candidate byte for byte. The component also handles shared routes, waypoint and JEI merges, negotiated map downloads and native map commits. Player data, accounts and caches belong in the operator's runtime directories.
 
 ```powershell
 python build.py --sdk-root <external-sdk> --java-home <jdk21> --output <external-empty-output>
 ```
 
-`build.ps1` provides equivalent `-SdkRoot`, `-JavaHome`, `-Output` options. `package_jar.py` delegates to the complete build. Output is `motiquies-client-migration-0.3.25.jar`, which contains the module classes, resources and MIT notice. The dependency lock includes Xaero's nested xaerolib, which the build extracts into the external output directory for compilation.
+`build.ps1` provides equivalent `-SdkRoot`, `-JavaHome`, `-Output` options. `package_jar.py` delegates to the complete build. Output is `motiquies-client-migration-0.3.26.jar`, which contains the module classes, resources and MIT notice. The dependency lock includes Xaero's nested xaerolib, which the build extracts into the external output directory for compilation.
 
-The build compiles the module and runs 25 test classes. The DH junction test creates a synthetic external link and verifies that migration preserves the linked target. A restricted Windows sandbox may require permission to create the test junction. All fixtures are synthetic.
+The build compiles the module and runs 26 test classes. The DH junction test creates a synthetic external link and verifies that migration preserves the linked target. A restricted Windows sandbox may require permission to create the test junction. All fixtures are synthetic.
 
 Runtime context: `config/motiquies-client/previous-version.txt`, user-supplied `previous-instance.txt`, migration/DH completion markers and preferred-route choices drive migration. Shared paths remain `xaero/minimap/Multiplayer_Any Address`, native world-map directories and JEI `world/server/Motiquies`. An absolute previous-instance path is a runtime handoff, not a public sample copied from an operator. MapSyncer negotiated payloads require the matching server customizations; their availability is independent of compiling this client. No datapack is required to compile this module. The rest of the pack/launcher configuration is outside this source module's coverage.
 

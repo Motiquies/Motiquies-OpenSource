@@ -1,0 +1,1 @@
+{"required":true,"minVersion":"0.8","package":"moe.motiquies.teleport.mixin","compatibilityLevel":"JAVA_21","mixins":["TeleportMixin"]}

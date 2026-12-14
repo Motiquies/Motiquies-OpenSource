@@ -1,0 +1,8 @@
+Immersive Paintings, Motiquies client build, 13 December 2026.
+Modified under GPL-3.0-only. See LICENSE, THIRD_PARTY_NOTICES.md and licenses/.
+This version includes manual on-demand painting translation, F7 by default,
+with cooldowns, target and world change handling, and original RGBA support.
+The modified NeoForge and common source, translations and build files are here.
+Use JDK 21 and Gradle 8.12. From the project root run gradle :neoforge:build.
+This variant retains the upstream 0.7.15 network version.
+The optional MineAstr integration is resolved at runtime.

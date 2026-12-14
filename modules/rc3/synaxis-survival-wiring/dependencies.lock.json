@@ -1,0 +1,93 @@
+{
+  "file": "motiquies-synaxis-survival-wiring-0.2.0.jar",
+  "sha256": "f9d641499ad1aca5689dc5a62ab3ea69a3cac1851fda210e03314f64e9a0efa7",
+  "id": "motiquies_synaxis_survival_wiring",
+  "side": [
+    "server-fixture"
+  ],
+  "classes": {
+    "org/motiquies/synaxiswiring/ChairAccess.class": "e3633e0a590fc45b1923325bfd22412731b2299ff84fc5db8e17a6806ff301f3",
+    "org/motiquies/synaxiswiring/mixin/ChairOwnerChangeMixin.class": "1598547fb1bbf93128d193c4115f55fec353d2073cc5a6527eb8b63e6e1bea9a",
+    "org/motiquies/synaxiswiring/mixin/ControlChairOutputMixin.class": "8993b0b92461b39d193157883ee7a2130d41d80680bdc08abcfbb985e04d6fc2",
+    "org/motiquies/synaxiswiring/mixin/ControllerWirePermissionsMixin.class": "cbdea9c07d4929b2910e457f2fd1e700a3009f24d9c4052274530dd36c49405d",
+    "org/motiquies/synaxiswiring/mixin/ReceiverReplacementMixin.class": "7ab86bdba2b7eac9cc9014d3b006964e0738315f202699f5ee36a12a88288dfa",
+    "org/motiquies/synaxiswiring/mixin/SableMoveBlocksMixin.class": "15307c97ef71b6bbff6d393bda70361a520bd42c23d82773c16435ba844dd7a4",
+    "org/motiquies/synaxiswiring/ReceiverOwners$Receiver.class": "3fef7c46c4bfb6ae9e9d267d3599dd17121a735df8b756f67466fc00279d5421",
+    "org/motiquies/synaxiswiring/ReceiverOwners.class": "9a74584367d0e89c4f2ac6d7ae0c15fd013b7fd0949fe74909ec728d471f8ff2",
+    "org/motiquies/synaxiswiring/SurvivalWiring.class": "896311556b6f00aa5c278b1788d5d2678b6c9539b51ebcc427ac93d9c53ea4a5",
+    "org/motiquies/synaxiswiring/WireAssembly$ReceiverMove.class": "dcaf1887febe1b3ee16a21dafb73aa05db0bd6dfdfa1d5092a863c3a49539346",
+    "org/motiquies/synaxiswiring/WireAssembly.class": "0d826944d2e3cd23c5de816a1fc08673335a7c4130326191285f8dff0981a72b"
+  },
+  "total": 11,
+  "license": "MIT",
+  "classpath": [
+    {
+      "file": "loader-4.0.43.jar",
+      "sha256": "ba406038d0ce8242391bb23b9974648748d217b67332c0db620fcabf50edbc37"
+    },
+    {
+      "file": "neoforge-21.1.248-client.jar",
+      "sha256": "01ba27020f208050884661ff393be3c392e02853d91825f9d5f1bb694282e83b"
+    },
+    {
+      "file": "neoforge-21.1.248-universal.jar",
+      "sha256": "90a56f70425711b4e1a4b94ff0c2904ae9f6d74ca6478b3b2152ac794a07b8e5"
+    },
+    {
+      "file": "client-1.21.1-20240808.144430-srg.jar",
+      "sha256": "a649bd3ce77f122d0f83ae1b37b4b303e662470f928b9bee5fbc76580805ffd4"
+    },
+    {
+      "file": "joml-1.10.5.jar",
+      "sha256": "cac9f22f83a7aa33eebda73c16ff5261e3cb4911b6bafcf4c79ea486099d0c9a"
+    },
+    {
+      "file": "mergetool-2.0.0-api.jar",
+      "sha256": "0260881294d8b218afe3d673f084d3745a55c28b35205d07d5e62d7f22202a00"
+    },
+    {
+      "file": "bus-8.0.5.jar",
+      "sha256": "705e24f37752809499a5cd0c7dd31eaabf3d933c5d3b2060168e94e9ef62593a"
+    },
+    {
+      "file": "sponge-mixin-0.15.2+mixin.0.8.7.jar",
+      "sha256": "1d45cfe3ae4a2eab38dc74276803748cf799088986260d6d912e50ddb35d15c5"
+    },
+    {
+      "file": "brigadier-1.3.10.jar",
+      "sha256": "c8ee4136e474ac7723ca2b432ec8d1a2bc88ef7d1ec57c314ba9e33cdc83dd75"
+    },
+    {
+      "file": "authlib-6.0.54.jar",
+      "sha256": "319ea7b53b5e52f62ad3e2b81e9db7f0751240edac548bd74f5f19e35dc21a3b"
+    },
+    {
+      "file": "create-1.21.1-6.0.10.jar",
+      "sha256": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a"
+    },
+    {
+      "file": "sable-neoforge-1.21.1-1.2.2.1.jar",
+      "sha256": "591fc29f21095c1a7d69c88674b21e49f781a8cb1abd0a430905c0874e1ea7dd"
+    },
+    {
+      "file": "synaxis-1.2.1.jar",
+      "sha256": "3cc00f2aa6d59a230467198b33b68db9b0b6ada4855998231485299bfceafa9c"
+    },
+    {
+      "file": "mixinextras-neoforge-0.5.3.jar",
+      "sha256": "9822e773bd9f42d36ed53ea3d67486207291747a7bfacc29beeb92040721bc9b"
+    },
+    {
+      "file": "sable-companion-common-1.21.1-1.6.0.jar",
+      "sha256": "873633e35046e3761b277ff8a1ecad0d55d9a3014fa81a0b084c9aecba1f3bed"
+    },
+    {
+      "file": "ponder-neoforge-1.0.82+mc1.21.1.jar",
+      "sha256": "0cf4611ad853042b689ac386184c5bbe02950efcffddb49e5f604e82baddb0dc"
+    },
+    {
+      "file": "Registrate-MC1.21-1.3.0+67.jar",
+      "sha256": "510f4041c41739f1d8ea8850ab8364d3e3a5fada8529beed5d9f479e2523db52"
+    }
+  ]
+}

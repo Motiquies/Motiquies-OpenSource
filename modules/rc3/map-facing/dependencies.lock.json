@@ -1,0 +1,41 @@
+{
+  "file": "motiquies-map-facing-0.1.0-isolated.jar",
+  "sha256": "0be23b3d261db8386892442314f72bfbc68fd4baf8431bb09c3e51e18f7fd214",
+  "id": "motiquies_map_facing",
+  "side": [
+    "client",
+    "server-fixture"
+  ],
+  "classes": {
+    "moe/yuchan/motiquies/mapfacing/MapFacing.class": "b1a7779fa1de9feb3eb2c9ef90675a9082eecf6deca1188d3208e72a8e2712cc",
+    "moe/yuchan/motiquies/mapfacing/mixin/PlayerMapFacingMixin.class": "25434975c9e45aafe5a7fd6340930460c7e65b3e5b8a4b289eeb9693fcfe75ea"
+  },
+  "total": 2,
+  "license": "MIT",
+  "classpath": [
+    {
+      "file": "loader-4.0.43.jar",
+      "sha256": "ba406038d0ce8242391bb23b9974648748d217b67332c0db620fcabf50edbc37"
+    },
+    {
+      "file": "neoforge-21.1.248-client.jar",
+      "sha256": "01ba27020f208050884661ff393be3c392e02853d91825f9d5f1bb694282e83b"
+    },
+    {
+      "file": "neoforge-21.1.248-universal.jar",
+      "sha256": "90a56f70425711b4e1a4b94ff0c2904ae9f6d74ca6478b3b2152ac794a07b8e5"
+    },
+    {
+      "file": "client-1.21.1-20240808.144430-srg.jar",
+      "sha256": "a649bd3ce77f122d0f83ae1b37b4b303e662470f928b9bee5fbc76580805ffd4"
+    },
+    {
+      "file": "mergetool-2.0.0-api.jar",
+      "sha256": "0260881294d8b218afe3d673f084d3745a55c28b35205d07d5e62d7f22202a00"
+    },
+    {
+      "file": "sponge-mixin-0.15.2+mixin.0.8.7.jar",
+      "sha256": "1d45cfe3ae4a2eab38dc74276803748cf799088986260d6d912e50ddb35d15c5"
+    }
+  ]
+}

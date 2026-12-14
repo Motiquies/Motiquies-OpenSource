@@ -77,7 +77,7 @@
       "path": "modules/client-data-migration",
       "role": "candidate-source",
       "license": "MIT; original upstream dependencies separate",
-      "runtimeComparison": "whole 0.3.25 archive matches the published 3.4.0-Beta1 and December 10 isolated candidate",
+      "runtimeComparison": "entire 0.3.26 JAR byte-identical to RC3 client, 26 tests passed",
       "knownGaps": [],
       "sourceStatus": "reviewed-source-export",
       "buildStatus": "whole-archive-matches-released-component-with-pinned-toolchain",
@@ -365,6 +365,227 @@
       ],
       "sourceStatus": "reviewed-source-patches-and-build-lock",
       "buildStatus": "fresh-source-build-succeeded-for-both-abis; signed-apk-uses-tested-native-payload",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/rc3/updater",
+      "role": "runtime-source",
+      "license": "MIT",
+      "runtimeComparison": "7/7 classes match client reference, see dependencies.lock.json",
+      "knownGaps": [
+        "external dependencies and packaging required"
+      ],
+      "sourceStatus": "reviewed-source-export",
+      "buildStatus": "two-clean-class-comparisons",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/rc3/mobile-lite",
+      "role": "runtime-source",
+      "license": "MIT",
+      "runtimeComparison": "10/10 classes match client reference, see dependencies.lock.json",
+      "knownGaps": [
+        "external dependencies and packaging required"
+      ],
+      "sourceStatus": "reviewed-source-export",
+      "buildStatus": "two-clean-class-comparisons",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/rc3/menus",
+      "role": "runtime-source",
+      "license": "MIT AND ISC",
+      "runtimeComparison": "53/53 classes match client reference, see dependencies.lock.json",
+      "knownGaps": [
+        "external dependencies and packaging required",
+        "art and game content excluded"
+      ],
+      "sourceStatus": "reviewed-source-export",
+      "buildStatus": "two-clean-class-comparisons",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/rc3/painting-key",
+      "role": "runtime-source",
+      "license": "GPL-3.0-only",
+      "runtimeComparison": "6/91 classes match client reference, see dependencies.lock.json",
+      "knownGaps": [
+        "external dependencies and packaging required",
+        "translation subset only, corresponding source in released mod archive"
+      ],
+      "sourceStatus": "reviewed-source-export",
+      "buildStatus": "two-clean-class-comparisons",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/rc3/synaxis-panel-owner",
+      "role": "runtime-source",
+      "license": "MIT",
+      "runtimeComparison": "5/5 classes match server-fixture reference, see dependencies.lock.json",
+      "knownGaps": [
+        "external dependencies and packaging required"
+      ],
+      "sourceStatus": "reviewed-source-export",
+      "buildStatus": "two-clean-class-comparisons",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/rc3/synaxis-survival-wiring",
+      "role": "runtime-source",
+      "license": "MIT",
+      "runtimeComparison": "11/11 classes match server-fixture reference, see dependencies.lock.json",
+      "knownGaps": [
+        "external dependencies and packaging required"
+      ],
+      "sourceStatus": "reviewed-source-export",
+      "buildStatus": "two-clean-class-comparisons",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/rc3/teleport-guard",
+      "role": "runtime-source",
+      "license": "MIT",
+      "runtimeComparison": "2/2 classes match server-fixture reference, see dependencies.lock.json",
+      "knownGaps": [
+        "external dependencies and packaging required"
+      ],
+      "sourceStatus": "reviewed-source-export",
+      "buildStatus": "two-clean-class-comparisons",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/rc3/jewelry-guide",
+      "role": "runtime-source",
+      "license": "MIT",
+      "runtimeComparison": "1/1 classes match server-fixture reference, see dependencies.lock.json",
+      "knownGaps": [
+        "external dependencies and packaging required"
+      ],
+      "sourceStatus": "reviewed-source-export",
+      "buildStatus": "two-clean-class-comparisons",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/rc3/motiquies-wilderness",
+      "role": "runtime-source",
+      "license": "MIT",
+      "runtimeComparison": "68/68 classes match client, server-fixture reference, see dependencies.lock.json",
+      "knownGaps": [
+        "external dependencies and packaging required",
+        "art and game content excluded"
+      ],
+      "sourceStatus": "reviewed-source-export",
+      "buildStatus": "two-clean-class-comparisons",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/rc3/wilderness-dynamic-jei",
+      "role": "runtime-source",
+      "license": "MIT",
+      "runtimeComparison": "5/5 classes match client reference, see dependencies.lock.json",
+      "knownGaps": [
+        "external dependencies and packaging required"
+      ],
+      "sourceStatus": "reviewed-source-export",
+      "buildStatus": "two-clean-class-comparisons",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/rc3/wilderness-sable-portal-compat",
+      "role": "runtime-source",
+      "license": "MIT",
+      "runtimeComparison": "4/4 classes match client, server-fixture reference, see dependencies.lock.json",
+      "knownGaps": [
+        "external dependencies and packaging required"
+      ],
+      "sourceStatus": "reviewed-source-export",
+      "buildStatus": "two-clean-class-comparisons",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/rc3/pottery",
+      "role": "runtime-source",
+      "license": "MIT",
+      "runtimeComparison": "13/13 classes match client, server-fixture reference, see dependencies.lock.json",
+      "knownGaps": [
+        "external dependencies and packaging required"
+      ],
+      "sourceStatus": "reviewed-source-export",
+      "buildStatus": "two-clean-class-comparisons",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/rc3/map-facing",
+      "role": "runtime-source",
+      "license": "MIT",
+      "runtimeComparison": "2/2 classes match client, server-fixture reference, see dependencies.lock.json",
+      "knownGaps": [
+        "external dependencies and packaging required"
+      ],
+      "sourceStatus": "reviewed-source-export",
+      "buildStatus": "two-clean-class-comparisons",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/rc3/fluid-cardboard",
+      "role": "runtime-source",
+      "license": "MIT",
+      "runtimeComparison": "2/2 classes match client, server-fixture reference, see dependencies.lock.json",
+      "knownGaps": [
+        "external dependencies and packaging required",
+        "art and game content excluded"
+      ],
+      "sourceStatus": "reviewed-source-export",
+      "buildStatus": "two-clean-class-comparisons",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/rc3/phantom-fluid",
+      "role": "runtime-source",
+      "license": "MIT",
+      "runtimeComparison": "4/4 classes match client, server-fixture reference, see dependencies.lock.json",
+      "knownGaps": [
+        "external dependencies and packaging required"
+      ],
+      "sourceStatus": "reviewed-source-export",
+      "buildStatus": "two-clean-class-comparisons",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/rc3/gd656-online-roster",
+      "role": "runtime-source",
+      "license": "MIT",
+      "runtimeComparison": "5/5 classes match client reference, see dependencies.lock.json",
+      "knownGaps": [
+        "external dependencies and packaging required"
+      ],
+      "sourceStatus": "reviewed-source-export",
+      "buildStatus": "two-clean-class-comparisons",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/rc3/railways-atlas-compat",
+      "role": "runtime-source",
+      "license": "MIT",
+      "runtimeComparison": "4/4 classes match client reference, see dependencies.lock.json",
+      "knownGaps": [
+        "external dependencies and packaging required"
+      ],
+      "sourceStatus": "reviewed-source-export",
+      "buildStatus": "two-clean-class-comparisons",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/rc3/android-compat",
+      "role": "runtime-source",
+      "license": "MIT",
+      "runtimeComparison": "9/10 classes match client reference, see dependencies.lock.json",
+      "knownGaps": [
+        "external dependencies and packaging required",
+        "ModernUiDsaMixin source missing"
+      ],
+      "sourceStatus": "reviewed-source-export",
+      "buildStatus": "two-clean-class-comparisons",
       "gameReleaseApproval": false
     }
   ],

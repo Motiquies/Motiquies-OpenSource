@@ -1,0 +1,52 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license="MIT"
+
+[[mods]]
+modId = "motiquies_wilderness"
+version = "0.1.1-ui-qa"
+displayName = "Motiquies Wilderness"
+description = "Wilderness gameplay compatibility for the Motiquies test instance."
+enumExtensions = "META-INF/wilderness_enum_extensions.json"
+
+[[mixins]]
+config = "wilderness_cow_compat.mixins.json"
+
+[[mixins]]
+config = "wilderness_legacy_maps.mixins.json"
+
+[[mixins]]
+config = "wilderness_minor_rules.mixins.json"
+
+[[mixins]]
+config = "wilderness_spectator_portals.mixins.json"
+
+[[mixins]]
+config = "wilderness_terra_climate.mixins.json"
+
+[[mixins]]
+config = "wilderness_structure_decoration.mixins.json"
+
+[[mixins]]
+config = "wilderness_poplar.mixins.json"
+
+[[dependencies.motiquies_wilderness]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.248,21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.motiquies_wilderness]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.motiquies_wilderness]]
+modId = "terrablender"
+type = "optional"
+versionRange = "[4.1.0.8,4.2)"
+ordering = "AFTER"
+side = "BOTH"

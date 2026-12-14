@@ -1,0 +1,26 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license="MIT"
+
+[[mods]]
+modId = "motiquies_pottery_compat"
+version = "0.3.0-isolated"
+displayName = "Motiquies Pottery Compatibility"
+description = "Retains decorated-pot ingredients and reads four-face recipes and data-driven patterns."
+
+[[mixins]]
+config = "motiquies_pottery_compat.mixins.json"
+
+[[dependencies.motiquies_pottery_compat]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.248,21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.motiquies_pottery_compat]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"

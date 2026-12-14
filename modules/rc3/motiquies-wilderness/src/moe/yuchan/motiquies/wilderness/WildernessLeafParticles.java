@@ -1,0 +1,24 @@
+package moe.yuchan.motiquies.wilderness;
+
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.particle.CherryParticle;
+import net.minecraft.client.particle.SpriteSet;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+
+@EventBusSubscriber(modid = MotiquiesWilderness.MOD_ID, value = Dist.CLIENT)
+public final class WildernessLeafParticles extends CherryParticle {
+    private WildernessLeafParticles(ClientLevel level, double x, double y, double z, SpriteSet sprites) {
+        super(level, x, y, z, sprites);
+    }
+
+    @SubscribeEvent
+    public static void register(RegisterParticleProvidersEvent event) {
+        for (String color : new String[]{"red", "orange", "yellow"}) {
+            event.registerSpriteSet(WildernessNature.poplarLeafParticle(color), sprites ->
+                    (effect, level, x, y, z, vx, vy, vz) -> new WildernessLeafParticles(level, x, y, z, sprites));
+        }
+    }
+}

@@ -1,0 +1,10 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "moe.yuchan.motiquies.mapfacing.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["PlayerMapFacingMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

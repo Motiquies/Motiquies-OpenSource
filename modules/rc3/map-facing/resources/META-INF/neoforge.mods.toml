@@ -1,0 +1,26 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license="MIT"
+
+[[mods]]
+modId = "motiquies_map_facing"
+version = "0.1.0-isolated"
+displayName = "Motiquies Map Facing"
+description = "Directional player markers in vanilla filled maps."
+
+[[mixins]]
+config = "motiquies_map_facing.mixins.json"
+
+[[dependencies.motiquies_map_facing]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.248,21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.motiquies_map_facing]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"

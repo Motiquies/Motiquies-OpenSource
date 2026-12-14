@@ -1,0 +1,43 @@
+{
+  "file": "motiquies-jewelry-guide-server-1.0.0.jar",
+  "sha256": "cabf034d3ed66a2dbdda396c30c0d51645f5f2488271cd361355d153d16e3006",
+  "id": "motiquies_jewelry_guide_server",
+  "side": [
+    "server-fixture"
+  ],
+  "classes": {
+    "org/motiquies/jewelryguide/JewelryGuideServer.class": "0dea0b39ebc9599f0b3fc9fb4fa37c6b3b9fa28c9b46620b43d0d3bf3c64dea7"
+  },
+  "total": 1,
+  "license": "MIT",
+  "classpath": [
+    {
+      "file": "loader-4.0.43.jar",
+      "sha256": "ba406038d0ce8242391bb23b9974648748d217b67332c0db620fcabf50edbc37"
+    },
+    {
+      "file": "neoforge-21.1.248-client.jar",
+      "sha256": "01ba27020f208050884661ff393be3c392e02853d91825f9d5f1bb694282e83b"
+    },
+    {
+      "file": "neoforge-21.1.248-universal.jar",
+      "sha256": "90a56f70425711b4e1a4b94ff0c2904ae9f6d74ca6478b3b2152ac794a07b8e5"
+    },
+    {
+      "file": "client-1.21.1-20240808.144430-srg.jar",
+      "sha256": "a649bd3ce77f122d0f83ae1b37b4b303e662470f928b9bee5fbc76580805ffd4"
+    },
+    {
+      "file": "mergetool-2.0.0-api.jar",
+      "sha256": "0260881294d8b218afe3d673f084d3745a55c28b35205d07d5e62d7f22202a00"
+    },
+    {
+      "file": "bus-8.0.5.jar",
+      "sha256": "705e24f37752809499a5cd0c7dd31eaabf3d933c5d3b2060168e94e9ef62593a"
+    },
+    {
+      "file": "datafixerupper-8.0.16.jar",
+      "sha256": "ffc138bc2596c291781b0d5e211ccac51f0f2345f27fc2742f335cedf7e2870d"
+    }
+  ]
+}

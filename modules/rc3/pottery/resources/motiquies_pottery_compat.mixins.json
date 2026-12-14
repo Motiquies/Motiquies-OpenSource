@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "moe.yuchan.motiquies.pottery.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "DecoratedPotRecipeMixin",
+    "DecoratedPotBlockMixin",
+    "PotRecipeCodecMixin",
+    "PotteryPatternBlockEntityMixin"
+  ],
+  "client": [
+    "PotteryPatternRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
