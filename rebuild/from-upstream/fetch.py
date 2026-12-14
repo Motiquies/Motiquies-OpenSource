@@ -8,7 +8,17 @@ import hashlib
 import json
 import re
 
-LOCK = json.loads(Path(__file__).with_name('inputs.json').read_bytes())['modrinth']
+SOURCES = json.loads(Path(__file__).with_name('inputs.json').read_bytes())
+LOCK = SOURCES['modrinth'] | SOURCES['curseforge']
+
+
+def official_url(entry):
+    fid, name = entry['fileID'], entry['file']
+    if (type(fid) is not int or fid <= 0 or not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9._-]*\.jar', name)
+            or not re.fullmatch(r'https://www\.curseforge\.com/minecraft/mc-mods/[a-z0-9-]+/files/' + str(fid),
+                                entry['page'])):
+        raise ValueError('unexpected CurseForge source')
+    return f'https://mediafilez.forgecdn.net/files/{fid // 1000}/{fid % 1000}/{name}'
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -18,12 +28,17 @@ class NoRedirect(HTTPRedirectHandler):
 
 def fetch(root, key):
     entry = LOCK[key]
-    url = entry['url']
-    parsed = urlsplit(url)
-    if (parsed.scheme != 'https' or parsed.netloc != 'cdn.modrinth.com'
-            or not parsed.path.startswith('/data/') or not re.fullmatch('[0-9a-f]{64}', key)):
-        raise ValueError('unexpected source')
-    path = root / (key + ('.jar' if parsed.path.lower().endswith('.jar') else '.zip'))
+    if not re.fullmatch('[0-9a-f]{64}', key):
+        raise ValueError('unexpected digest')
+    if key in SOURCES['curseforge']:
+        url = official_url(entry)
+    else:
+        url = entry['url']
+        parsed = urlsplit(url)
+        if (parsed.scheme != 'https' or parsed.netloc != 'cdn.modrinth.com'
+                or not parsed.path.startswith('/data/')):
+            raise ValueError('unexpected source')
+    path = root / (key + ('.jar' if urlsplit(url).path.lower().endswith('.jar') else '.zip'))
     if path.is_file():
         data = path.read_bytes()
     else:

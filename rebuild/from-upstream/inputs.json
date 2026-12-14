@@ -2165,5 +2165,25 @@
     "motiquies-jewelry-guide-server-1.0.0.jar": "cabf034d3ed66a2dbdda396c30c0d51645f5f2488271cd361355d153d16e3006",
     "motiquies-teleport-guard-1.0.0.jar": "59ec6015bafb0458cd6ce304ab05e7c500be998d99a1004cd9a705d04c7d599e",
     "DnDesires-1.21.1-2.3a-BETA.jar": "d3f7f2384e8327c81671f2d48df15a0bba98ef04b727a430079cfc9145a7a379"
+  },
+  "curseforge": {
+    "198fdccc4f745455fa45f29c3cf594f0cdadbf64223eb01d792a3e894c806e78": {
+      "file": "aeroworks-1.2.11.jar",
+      "fileID": 8185390,
+      "page": "https://www.curseforge.com/minecraft/mc-mods/create-aeroworks/files/8185390",
+      "sha512": "f9eb4ebd8b42e56e4832ce8c172a4ffee2a3f8f8cddba729a1f7406a9c9665e3243148d4203b1069401b2b105acfdd220e8ccf181ea38d1377efa7bc8d572838"
+    },
+    "6328049755735159c55f5918ac301cff53a8d8790c3fe63e32e7d8a0e37f123f": {
+      "file": "cosmeticarmorreworked-1.21.1-v1-neoforge.jar",
+      "fileID": 5610814,
+      "page": "https://www.curseforge.com/minecraft/mc-mods/cosmetic-armor-reworked/files/5610814",
+      "sha512": "0bfae4647f98b172edc8029b782b4d812eb9a439decfb9f30460890e565f5c684b64e2377e1b8a1b820e9dc69f65e6cd48fee5d1d9fcebb8cd3278e9a4b8b318"
+    },
+    "252db0d3ccfc99e9dc2c4d26078f1e3c1437117e5601a8b54f6881bd480e4771": {
+      "file": "modulargolems-3.1.40.jar",
+      "fileID": 8237400,
+      "page": "https://www.curseforge.com/minecraft/mc-mods/modulargolems/files/8237400",
+      "sha512": "2f25e36d0d8ee93ed1e6a283d73c6fd2e724ea51f05ebc10fd7e897d41bec2abb6aeb208a261b0f4ddf2dbc95add8534faca5f7fc77742cbcce82263a053699d"
+    }
   }
 }

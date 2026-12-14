@@ -191,7 +191,7 @@ def build(args):
     root = args.output.resolve()
     root.mkdir(parents=True, exist_ok=False)
     deps = {e['fileID']: e['sha256'] for e in SOURCES['dependencies']}
-    allowed = set(deps.values()) | set(SOURCES['modrinth']) | {SOURCES['server'][DND]}
+    allowed = set(deps.values()) | set(SOURCES['modrinth']) | set(SOURCES['curseforge'])
     available = {}
     if args.dummy_sdk:
         for result in build_dummy(args, root):

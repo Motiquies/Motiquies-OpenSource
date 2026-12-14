@@ -9,9 +9,27 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'rebuild/from-upstream'))
 import build as direct
 import dh_budget as budget
+import fetch as downloader
 
 
 class TestDirect(unittest.TestCase):
+    def test_official_curseforge_cache(self):
+        for sha, entry in direct.SOURCES['curseforge'].items():
+            name, fid = entry['file'], entry['fileID']
+            self.assertEqual(sha, direct.FILES['overrides/mods/' + name][0])
+            self.assertEqual(sha, direct.SOURCES['server'][name])
+            self.assertIn(sha, downloader.LOCK)
+            self.assertEqual(downloader.official_url(entry),
+                             f'https://mediafilez.forgecdn.net/files/{fid // 1000}/{fid % 1000}/{name}')
+            with self.assertRaises(ValueError):
+                downloader.official_url(dict(entry, file='../file.jar'))
+            with self.assertRaises(ValueError):
+                downloader.official_url(dict(entry, fileID=123))
+            with tempfile.TemporaryDirectory() as tmp:
+                (Path(tmp) / (sha + '.jar')).write_bytes(b'broken')
+                with self.assertRaisesRegex(ValueError, 'artifact verification failed'):
+                    downloader.fetch(Path(tmp), sha)
+
     def test_dummy_source_matches_server_lock(self):
         lock = json.loads((direct.DUMMY_MODULE / 'dependencies.lock.json').read_bytes())
         dummy, guard = direct.dummy_targets(lock)
