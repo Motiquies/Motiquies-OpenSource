@@ -11,6 +11,14 @@ import build as builder
 
 
 class SourceRebuild(unittest.TestCase):
+    def test_patchouli_history_is_narrow(self):
+        self.assertTrue(hasattr(builder, 'book_metadata'))
+        source = b'versionRange="[21.1.241]"\n# 21.1.241'
+        self.assertEqual(builder.book_metadata(source), b'versionRange="[21.1.248]"\n# 21.1.241')
+        for invalid in (b'', source + source, b'versionRange="[21.1.240]"'):
+            with self.assertRaises(ValueError):
+                builder.book_metadata(invalid)
+
     def test_client_config_order_and_endings(self):
         self.assertTrue(hasattr(builder, 'restore_config'))
         recipe = dict(index=[1, 0, 'speed = 10'], newline='\r\n', end=True)

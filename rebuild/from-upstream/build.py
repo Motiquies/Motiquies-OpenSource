@@ -3,6 +3,7 @@ from pathlib import Path, PurePosixPath
 from contextlib import ExitStack
 from collections import Counter
 import argparse
+import io
 import json
 import shutil
 import sys
@@ -22,6 +23,37 @@ BASE = 'overrides/'
 DND = 'DnDesires-1.21.1-2.3a-BETA.jar'
 EXTRA = json.loads((HERE / 'components.json').read_bytes())
 CONFIG = json.loads((HERE / 'configs.json').read_bytes())
+
+
+def book_metadata(raw):
+    old = b'versionRange="[21.1.241]"'
+    check(raw.count(old) == 1, 'unknown Patchouli integration metadata')
+    return raw.replace(old, b'versionRange="[21.1.248]"')
+
+
+def build_books(args, root):
+    check(args.java_home is not None, '--book-sdk requires --java-home')
+    for slug in ('patchouli-flagged-icons', 'patchouli-jei-keys'):
+        work = root / slug
+        subprocess.run([sys.executable, '-B', ROOT / 'modules' / slug / 'build.py',
+                        '--sdk-root', args.book_sdk, '--java-home', args.java_home,
+                        '--output', work], check=True)
+        name = 'motiquies-' + slug + '-1.0.0.jar'
+        buf = io.BytesIO()
+        with zipfile.ZipFile(work / name) as src, zipfile.ZipFile(buf, 'w') as dst:
+            # Historical archive order is license, classes, resources (case insensitive).
+            def order(key):
+                return (key != 'LICENSE' and not key.endswith('.class'), key.lower())
+            for key in sorted(src.namelist(), key=order):
+                raw = src.read(key)
+                if key == 'META-INF/neoforge.mods.toml':
+                    raw = book_metadata(raw)
+                info = zipfile.ZipInfo(key, (2026, 11, 16, 0, 0, 0))
+                info.create_system = 0
+                dst.writestr(info, raw, compress_type=zipfile.ZIP_DEFLATED, compresslevel=6)
+        result = work / 'rc3' / name
+        emit(result, buf.getvalue(), FILES['overrides/mods/' + name][0])
+        yield result
 
 
 def restore_config(raw, recipe):
@@ -131,6 +163,9 @@ def build(args):
     deps = {e['fileID']: e['sha256'] for e in SOURCES['dependencies']}
     allowed = set(deps.values()) | set(SOURCES['modrinth']) | {SOURCES['server'][DND]}
     available = {}
+    if args.book_sdk:
+        for result in build_books(args, root):
+            available[digest(result)] = result
     for folder in args.cache:
         check(folder.is_dir() and not root.is_relative_to(folder.resolve()), 'use a dedicated cache')
         for src in folder.rglob('*'):
@@ -243,6 +278,7 @@ if __name__ == '__main__':
     cli.add_argument('--output', type=Path, required=True)
     cli.add_argument('--cache', type=Path, action='append', default=[])
     cli.add_argument('--sdk', type=Path)
+    cli.add_argument('--book-sdk', type=Path, help='SDK root for both Patchouli integrations')
     cli.add_argument('--vanilla', type=Path)
     cli.add_argument('--java-home', type=Path)
     sys.exit(build(cli.parse_args()))
