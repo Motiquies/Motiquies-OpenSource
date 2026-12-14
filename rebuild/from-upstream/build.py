@@ -260,6 +260,56 @@ def local_metadata(available):
     return files
 
 
+def mobile_inputs(lock):
+    sdk, dh, iris, menu = lock['classpath'][:-3], *lock['classpath'][-3:]
+    menu_lock = json.loads((COMPONENTS / 'menus/dependencies.lock.json').read_bytes())
+    check(menu['file'] == menu_lock['file'] and menu['sha256'] == menu_lock['sha256'],
+          'unexpected menu dependency')
+    check(iris['file'] == 'iris-neoforge-1.8.13-snapshot+mc1.21.1-local.jar'
+          and iris['sha256'] == FILES['overrides/mods/' + iris['file']][0], 'unexpected local Iris target')
+    check(dh['sha256'] in SOURCES['modrinth'] and dh['sha256'] == FILES['overrides/mods/' + dh['file']][0],
+          'unexpected DH target')
+    official = next(i for i in SOURCES['dependencies'] if i['fileID'] == 8242804)
+    check(official['projectID'] == 455508, 'unexpected Iris project')
+    return sdk, dh['sha256'], official['sha256']
+
+
+def build_mobile(args, root, available):
+    """Compile against public menu classes and the API in upstream Iris. Do not install that Iris."""
+    sys.path.insert(0, str(ROOT / 'tools'))
+    from rebuild_rc3 import compile_module, verify_inputs
+    sdk = args.sdk.resolve()
+    src = COMPONENTS / 'mobile-lite'
+    lock = json.loads((src / 'dependencies.lock.json').read_bytes())
+    menus = COMPONENTS / 'menus'
+    menu_lock = json.loads((menus / 'dependencies.lock.json').read_bytes())
+    base, dh, iris = mobile_inputs(lock)
+    if dh not in available or iris not in available or not all(
+            child(sdk, r['file']).is_file() for r in base + menu_lock['classpath']):
+        print('missing optional mobile-lite inputs')
+        return None
+    api = [available[dh], available[iris]]
+    check([digest(p) for p in api] == [dh, iris], 'unverified compile dependency')
+    target = root / 'menu-api'
+    compile_module('menus', menus, menu_lock, verify_inputs(sdk, menu_lock['classpath']),
+                   args.java_home, target)
+    work = root / 'mobile-lite'
+    compile_module('mobile-lite', src, lock, verify_inputs(sdk, base) + api + [target / 'classes'],
+                   args.java_home, work)
+    jar = child(root, lock['file'])
+    with zipfile.ZipFile(jar, 'x') as archive:
+        for name in lock['classes']:
+            entry = record([name, [2026, 12, 14, 15, 43, 14], 2176188416, 8])
+            archive.writestr(entry, child(work / 'classes', name).read_bytes())
+        for name in ['META-INF/neoforge.mods.toml', 'motiquies-mobile-lite.mixins.json']:
+            raw = child(src / 'resources', name).read_bytes()
+            if name.endswith('.toml'):
+                raw = raw.replace(b'license="MIT"', b'license="All Rights Reserved"')
+            archive.writestr(record([name, [2026, 12, 14, 15, 43, 16], 25165824, 8]), raw)
+    check(digest(jar) == lock['sha256'], 'mobile-lite archive mismatch')
+    return jar
+
+
 def build(args):
     check(digest(args.upstream) == SOURCES['upstream'], 'incorrect Mechanomania ZIP')
     legacy = legacy_files(args.legacy_upstream)
@@ -269,6 +319,10 @@ def build(args):
     allowed = set(deps.values()) | set(SOURCES['modrinth']) | set(SOURCES['curseforge']) | set(SOURCES['ftb'])
     allowed.add(speed_hash())
     available = {}
+    if any((args.map_sdk, args.map_source, args.map_base, args.migration_sdk)):
+        from map_chain import map_chain
+        for result in map_chain(args, root, FILES, SOURCES['server']):
+            available[digest(result)] = result
     if args.dummy_sdk:
         for result in build_dummy(args, root):
             available[digest(result)] = result
@@ -283,6 +337,9 @@ def build(args):
                 if key in allowed:
                     available[key] = src
     if args.sdk:
+        mobile = build_mobile(args, root, available)
+        if mobile:
+            available[digest(mobile)] = mobile
         for slug in ['updater', *LOCK['serverComponents']]:
             result = rebuild_jar(slug, args.sdk.resolve(), root, args.java_home, None, None)
             available[digest(result)] = result
@@ -393,6 +450,10 @@ if __name__ == '__main__':
     cli.add_argument('--output', type=Path, required=True)
     cli.add_argument('--cache', type=Path, action='append', default=[])
     cli.add_argument('--sdk', type=Path)
+    cli.add_argument('--map-sdk', type=Path)
+    cli.add_argument('--map-source', type=Path)
+    cli.add_argument('--map-base', type=Path)
+    cli.add_argument('--migration-sdk', type=Path)
     cli.add_argument('--book-sdk', type=Path, help='SDK root for both Patchouli integrations')
     cli.add_argument('--dummy-sdk', type=Path, help='Locked server dummy and Sponge Mixin directory')
     cli.add_argument('--vanilla', type=Path)

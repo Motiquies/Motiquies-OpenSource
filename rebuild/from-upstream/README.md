@@ -15,12 +15,26 @@
 
 6. 使用可选参数 `--dummy-sdk ../dummy-sdk` 和 `--java-home` 复建 RC3 双端的训练假人依赖及服务端日志修复组件。按[依赖清单](../../modules/server-guards/dummy-damage-log-fix/dependencies.lock.json)将 [Powerful Dummy 0.0.9-hotfix](https://www.curseforge.com/minecraft/mc-mods/powerful-dummy/files/8232901) 和 Sponge Mixin 放进同一目录。工具校验官方原件和编译输出的摘要。省略这个目录时，客户端少一个文件，服务端少两个。上游包的 0.0.10 不能替代 RC3 使用的 0.0.9-hotfix。
 
+7. 安卓轻量组件使用[公开菜单源码](../../modules/rc3/menus/)编译得到的 53 个已校验类。在基础 SDK 补入菜单依赖清单锁定的 maven-artifact 3.8.5、LWJGL 与 LWJGL GLFW 3.3.3。使用上游原包的 Iris 1.8.14-beta.1 接口和 [DH 3.2.0-b](https://modrinth.com/mod/distanthorizons/version/ZpKb4kZp) 编译。该 Iris 仅用于编译，不能用它替换 RC3 的本地光影运行库。工具核验全部十个类和完整轻量组件 JAR。菜单品牌资源仍有缺口，因此没有把菜单 JAR 计入产出。
+
 在仓库根目录运行，将示例路径换成自己的输入，输出目录须尚不存在。
 
 ```sh
 python -B rebuild/from-upstream/fetch.py ../modrinth
 python -B rebuild/from-upstream/build.py --upstream ../Mechanomania-1.1.13.1.zip --cache ../upstream-files --cache ../modrinth --cache ../author --vanilla ../client-1.21.1-20240808.144430-extra.jar --sdk ../sdk --java-home ../jdk21 --output ../stage
 ```
+
+## 地图同步与迁移
+
+向上述 build.py 命令追加以下参数。前三项配合 --sdk 和 --java-home 重建地图两端，最后一项可选，用于重建客户端迁移组件。
+
+```text
+--map-sdk ../map-sdk --map-source ../MapSyncer-for-XaeroWorldmap-1.0.4beta2 --map-base ../mapsyncer-1.0.4beta2-neoforge-1.21.jar --migration-sdk ../migration-sdk
+```
+
+- 原件来自 [MapSyncer 1.0.4beta2](https://github.com/RuoChennn/MapSyncer-for-XaeroWorldmap/releases/tag/1.0.4beta2)。使用该标签的源码归档并保持原始换行，源码根目录应包含 libs/core。按[地图模块说明](../../modules/mapsync-hybrid-server/README.md)准备锁定版本的编译库。基础 SDK 需要 slf4j-api-2.0.9.jar。
+- 服务端先生成 stage6i，再应用快照、续传和带宽修复。客户端先从原件构建旧的兼容快照，再应用 [RC3 的区域文件读取修改](map-zip/README.md)。两端产物分别核对完整 SHA-256。测试使用本地合成 ZIP，需支持 JFR 及稀疏文件。
+- 按[迁移依赖清单](../../modules/client-data-migration/dependencies.lock.json)提供开发库和两个 Xaero 模组。无需自行准备 Motiquies 的 MapSyncer。工具在新目录中为编译器放入刚生成的兼容快照，忽略外部 SDK 中同名的文件，运行迁移组件测试。RC3 客户端最终安装目标使用完成 ZIP 读取修改的版本。两个文件同名，摘要不同。
 
 ## 补齐官方依赖
 
@@ -40,7 +54,7 @@ FTB 官方仓库提供 [FTB Library 2101.1.34](https://maven.ftb.dev/releases/de
 
 ## 看懂结果
 
-在一次使用完整开发依赖的本地复核中，客户端 4,874 个目标文件有 4,659 个摘要一致，服务端 258 个模组有 204 个一致，3,746 个玩法文件有 3,744 个一致。三组按文件计数，不能据此判断能否启动。未把 Motiquies 旧发行包用作输入。不同机器的实际覆盖取决于可用原件和开发依赖。
+在一次包含地图、迁移、轻量组件和补充原件的本地复核中，客户端 4,874 个目标文件有 4,662 个摘要一致，服务端 258 个模组有 205 个一致，3,746 个玩法文件有 3,744 个一致。三组按文件计数，不能据此判断能否启动。未把 Motiquies 旧发行包用作输入。不同机器的实际覆盖取决于可用原件和开发依赖。
 
 - 工具逐项校验写出的文件。输出目录含 client、server 和 coverage.json。退出码 2 表示仍缺输入或规则，unresolved 给出目标路径与预期 SHA-256。输入错误、内容不符和已有输出目录都会中断构建。只把全部校验完成后的报告作为证据。
 - [configs.json](configs.json) 记录 36 份上游配置文件的原行索引、换行方式和局部变更。数字索引从 0 开始，字符串是目标值。仅对锁定版本应用，并对每份输出再次核验。

@@ -1,0 +1,94 @@
+[
+  [
+    0,
+    0,
+    [
+      "// SPDX-License-Identifier: GPL-3.0-only",
+      "// MapSyncer by Ruo_Chen / RuoChennn. Motiquies modified the Path ZIP check on 2026-12-02."
+    ]
+  ],
+  [
+    7,
+    7,
+    [
+      "import java.nio.ByteBuffer;",
+      "import java.nio.channels.SeekableByteChannel;"
+    ]
+  ],
+  [
+    19,
+    19,
+    [
+      "    private static final int ZIP_LOCAL_SIGNATURE = 0x504B0304;",
+      "    private static final int ZIP_END_SIGNATURE = 0x504B0506;",
+      "    private static final int ZIP_END_HEADER_SIZE = 22;",
+      "    private static final int ZIP_SCAN_WINDOW = 16 * 1024;"
+    ]
+  ],
+  [
+    100,
+    101,
+    [
+      "    /** 校验磁盘上的 region zip 签名，普通 ZIP 只读取头尾各四个字节。 */"
+    ]
+  ],
+  [
+    105,
+    107,
+    [
+      "        try (SeekableByteChannel channel = Files.newByteChannel(filePath)) {",
+      "            long size = channel.size();",
+      "            if (size < ZIP_END_HEADER_SIZE) {",
+      "                return false;",
+      "            }",
+      "            long lastEndOffset = size - ZIP_END_HEADER_SIZE;",
+      "            ByteBuffer signature = ByteBuffer.allocate(Integer.BYTES);",
+      "            if (!readAt(channel, 0, signature) || signature.getInt(0) != ZIP_LOCAL_SIGNATURE) {",
+      "                return false;",
+      "            }",
+      "            signature.clear();",
+      "            if (!readAt(channel, lastEndOffset, signature)) {",
+      "                return false;",
+      "            }",
+      "            boolean found = signature.getInt(0) == ZIP_END_SIGNATURE || scanEarlierEndSignatures(channel, lastEndOffset);",
+      "            return found && channel.size() == size;"
+    ]
+  ],
+  [
+    112,
+    112,
+    [
+      "",
+      "    private static boolean scanEarlierEndSignatures(SeekableByteChannel channel, long lastEndOffset) throws IOException {",
+      "        // Preserve the byte[] validator's full search, including ZIP comments and legacy markers.",
+      "        int overlap = Integer.BYTES - 1;",
+      "        long end = lastEndOffset + overlap;",
+      "        ByteBuffer window = ByteBuffer.allocate((int) Math.min(ZIP_SCAN_WINDOW, end));",
+      "        while (end >= Integer.BYTES) {",
+      "            long start = Math.max(0, end - window.capacity());",
+      "            window.clear().limit((int) (end - start));",
+      "            if (!readAt(channel, start, window)) {",
+      "                return false;",
+      "            }",
+      "            for (int offset = window.limit() - Integer.BYTES; offset >= 0; offset--) {",
+      "                if (window.getInt(offset) == ZIP_END_SIGNATURE) {",
+      "                    return true;",
+      "                }",
+      "            }",
+      "            end = start + overlap;",
+      "        }",
+      "        return false;",
+      "    }",
+      "",
+      "    private static boolean readAt(SeekableByteChannel channel, long offset, ByteBuffer buffer) throws IOException {",
+      "        channel.position(offset);",
+      "        while (buffer.hasRemaining()) {",
+      "            if (channel.read(buffer) <= 0) {",
+      "                return false;",
+      "            }",
+      "        }",
+      "        return true;",
+      "    }"
+    ]
+  ]
+]

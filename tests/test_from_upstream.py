@@ -13,6 +13,37 @@ import fetch as downloader
 
 
 class TestDirect(unittest.TestCase):
+    def test_maps_require_original_source(self):
+        from map_chain import patch_source, stage_sdk
+        with self.assertRaisesRegex(ValueError, 'HashUtils'):
+            patch_source(b'wrong version')
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            record = {'path': 'game/mods/mapsyncer-motiquies-snapshot-neoforge-1.21.1.jar',
+                      'sha256': hashlib.sha256(b'fresh').hexdigest()}
+            local = root / record['path']
+            local.parent.mkdir(parents=True)
+            local.write_bytes(b'old')
+            fresh = root / local.name
+            fresh.write_bytes(b'fresh')
+            stage_sdk([record], root, root / 'build', fresh)
+            self.assertEqual((root / 'build' / record['path']).read_bytes(), b'fresh')
+            self.assertEqual(local.read_bytes(), b'old')
+            with self.assertRaises(ValueError):
+                stage_sdk([dict(record, path='../bad')], root, root / 'other', fresh)
+
+    def test_mobile_source_inputs(self):
+        lock = json.loads((direct.COMPONENTS / 'mobile-lite/dependencies.lock.json').read_bytes())
+        sdk, dh, iris = direct.mobile_inputs(lock)
+        self.assertEqual(len(sdk), 8)
+        self.assertIn(dh, direct.SOURCES['modrinth'])
+        self.assertEqual(iris, next(r['sha256'] for r in direct.SOURCES['dependencies'] if r['fileID'] == 8242804))
+        self.assertFalse(any('menus' in r['file'] or 'local' in r['file'] for r in sdk))
+        self.assertEqual(lock['sha256'], direct.FILES['overrides/mods/' + lock['file']][0])
+        lock['classpath'].pop()
+        with self.assertRaises(ValueError):
+            direct.mobile_inputs(lock)
+
     def test_availability_of_exact_loot_input(self):
         from overlays import end_city
         with self.assertRaisesRegex(ValueError, 'End City'):

@@ -48,13 +48,16 @@ def main():
     src = MODULES / args.module
     lock = json.loads((src / "dependencies.lock.json").read_bytes())
     deps = verify_inputs(args.sdk.resolve(), lock["classpath"])
-    home = args.java_home
+    compile_module(args.module, src, lock, deps, args.java_home, args.output)
+
+
+def compile_module(module, src, lock, deps, home, destination):
     javac, java = [str(home / "bin" / (n + (".exe" if os.name == "nt" else "")))
                    if home else n for n in ("javac", "java")]
     version = subprocess.check_output([javac, "-version"], text=True).strip()
     if not version.startswith("javac 21."):
         raise ValueError("JDK 21 required")
-    target = output(args.output)
+    target = output(destination)
     classes = target / "classes"
 
     def compile_tree(folder, dest, jars):
@@ -80,7 +83,7 @@ def main():
             subprocess.run([java, "-ea", "-Xmx128m", "-cp", os.pathsep.join(map(str, [classes, tests, *deps])), check],
                            cwd=target, check=True)
             checks.append(check)
-    if args.module == "menus":
+    if module == "menus":
         fixed = target / "next"
         compile_tree("next", fixed, [classes, *deps])
         check = "org.motiquies.menus.WebSignsTest"
@@ -88,7 +91,7 @@ def main():
             subprocess.run([java, "-ea", "-Xmx128m", "-cp", os.pathsep.join(map(str, [*paths, *deps])), check, mode],
                            cwd=target, check=True)
             checks.append(check + ":" + mode)
-    report = dict(component=args.module, compiler=version, matched=len(built), tests=checks,
+    report = dict(component=module, compiler=version, matched=len(built), tests=checks,
                   referenceClasses=lock["total"], referenceJarSha256=lock["sha256"])
     (target / "comparison.json").write_text(json.dumps(report, indent=2), encoding="utf8")
     print(json.dumps(report))
