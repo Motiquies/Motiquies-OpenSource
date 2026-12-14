@@ -1,0 +1,26 @@
+{
+  "assets/immersive_paintings/lang/en_us.json": {
+    "key.motiquies.translate_painting": "Translate targeted painting",
+    "msg.motiquies.request": "Translating painting…",
+    "msg.motiquies.busy": "Translation busy or on cooldown. Try again later.",
+    "msg.motiquies.failed": "Image translation failed. Retry in 30 seconds."
+  },
+  "assets/immersive_paintings/lang/zh_cn.json": {
+    "key.motiquies.translate_painting": "翻译指向的画框图片",
+    "msg.motiquies.request": "正在翻译画框…",
+    "msg.motiquies.busy": "翻译进行中或冷却中，请稍后再试",
+    "msg.motiquies.failed": "图片翻译失败，30 秒后可重试"
+  },
+  "assets/immersive_paintings/lang/zh_tw.json": {
+    "key.motiquies.translate_painting": "翻译指向的画框图片",
+    "msg.motiquies.request": "正在翻译画框…",
+    "msg.motiquies.busy": "翻译进行中或冷却中，请稍后再试",
+    "msg.motiquies.failed": "图片翻译失败，30 秒后可重试"
+  },
+  "assets/immersive_paintings/lang/zh_hk.json": {
+    "key.motiquies.translate_painting": "翻译指向的画框图片",
+    "msg.motiquies.request": "正在翻译画框…",
+    "msg.motiquies.busy": "翻译进行中或冷却中，请稍后再试",
+    "msg.motiquies.failed": "图片翻译失败，30 秒后可重试"
+  }
+}

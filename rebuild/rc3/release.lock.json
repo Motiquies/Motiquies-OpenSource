@@ -1,0 +1,3026 @@
+{
+  "standard": {
+    "base": "6989a9e377c8960d8be5487dd99f26ee767b64acc7b57d6fc903d76cac7976fb",
+    "target": "4cb4ed9b1c8de30781f3d053cf11523454dc745a402c448798d85ce35eac7c93",
+    "filename": "Motiquies-3.4.0-RC3-CurseForge.zip",
+    "removed": [
+      "overrides/mods/immersive_paintings-neoforge-1.21.1-0.7.15-original-colors-isolated.jar",
+      "overrides/mods/motiquies-menus-0.2.5.jar"
+    ],
+    "write": [
+      [
+        "overrides/kubejs/config/client.json",
+        [
+          2026,
+          12,
+          13,
+          17,
+          5,
+          30
+        ],
+        25165824,
+        8
+      ],
+      [
+        "manifest.json",
+        [
+          2026,
+          12,
+          13,
+          17,
+          5,
+          30
+        ],
+        25165824,
+        8
+      ],
+      [
+        "overrides/mods/motiquies-menus-0.2.7.jar",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          30
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "overrides/mods/immersive_paintings-neoforge-1.21.1-0.7.15-original-colors-manual.jar",
+        [
+          2026,
+          12,
+          13,
+          16,
+          39,
+          52
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "overrides/mods/motiquies-updater.jar",
+        [
+          2026,
+          12,
+          13,
+          17,
+          4,
+          30
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "overrides/.motiquies-update/current",
+        [
+          2026,
+          12,
+          13,
+          17,
+          5,
+          30
+        ],
+        25165824,
+        8
+      ],
+      [
+        "安装及动作资源包说明.txt",
+        [
+          2026,
+          12,
+          14,
+          15,
+          49,
+          44
+        ],
+        25165824,
+        8
+      ],
+      [
+        "overrides/mods/motiquies-mobile-lite-0.2.2.jar",
+        [
+          2026,
+          12,
+          14,
+          15,
+          43,
+          16
+        ],
+        2176188416,
+        8
+      ]
+    ],
+    "note": "安装及动作资源包说明.txt",
+    "edits": [
+      [
+        16,
+        17,
+        [
+          "RC2 和更早版本需要手动安装本版。请先备份并保留旧实例。\n"
+        ]
+      ],
+      [
+        18,
+        18,
+        [
+          "\n",
+          "\n",
+          "RC3 首次安装后，兼容的更新可在启动时自动应用。在游戏选项里可以关闭自动更新。遇到文件冲突时请保留原实例，核对自己的模组与配置。\n",
+          "Install RC3 manually first. Compatible updates can be applied at startup. Automatic updates can be disabled in Options. Keep your old instance and back up custom files before switching.\n",
+          "\n",
+          "\n",
+          "安卓用户可从主菜单的「选项 → 轻量模式」预览并自愿调整视距、帧率上限、群系混合和粒子，随时从同一入口恢复。低内存推荐可关闭。请单独安装并选择 Motiquies Krypton 1.0，禁用 SFPEW。Windows 的 PCL2 便携版只供电脑使用。\n",
+          "Android users can preview Lite mode under Options on the title screen. This optional preset limits view distance, FPS, biome blending and particles. Use the same screen to restore your settings or hide the suggestion. Install Motiquies Krypton 1.0 separately and disable SFPEW in Zalith. PCL2 Portable is for Windows only.\n",
+          "\n",
+          "门牌与导向牌请在 https://sign.motiquies.yuchan.moe/ 制作。导出 PNG 后，用沉浸画框上传并放到墙面。对准画框按 F7 可按需翻译图片，手机可以映射按键。\n",
+          "Create door plates and wayfinding signs at https://sign.motiquies.yuchan.moe/ and export a PNG. Upload it using Immersive Paintings. Press F7 to request a translation while looking at a painting.\n",
+          "\n",
+          "低配安卓可在「选项 → 轻量模式 → 流畅优先」预览并启用。保留地图下载，合并频繁的地图更新提醒，自动刷新间隔至少 30 秒。视距最多 4 区块，帧率上限最多 40，关闭云、实体阴影、光影及 DH 远景绘制、生成与同步。可以恢复原设置。电脑不套用这些调整。\n",
+          "Android only. In Options → Lite mode → Smooth mode, preview and apply the optional preset. It keeps map downloads, batches repeated map change notifications at 30-second intervals, limits view distance to 4 chunks and caps FPS at 40 or lower. It turns off clouds, entity shadows, shaders, DH rendering, generation and sync. Restore your settings in the same menu.\n"
+        ]
+      ]
+    ]
+  },
+  "portable": {
+    "base": "85374ea477c74a7f5c18fd3dcef40600ba42c049fa24cd8d2b7e0b6175aa9f7d",
+    "target": "c66e8170728cbdeed3a799d945c04701acbb6c983e5dbe0781e117347d71000e",
+    "filename": "Motiquies-3.4.0-RC3-PCL2-portable.zip",
+    "removed": [],
+    "write": [
+      [
+        "使用说明.txt",
+        [
+          2026,
+          12,
+          14,
+          15,
+          49,
+          46
+        ],
+        25165824,
+        8
+      ],
+      [
+        "modpack.zip",
+        [
+          2026,
+          12,
+          14,
+          15,
+          49,
+          44
+        ],
+        2176188416,
+        0
+      ]
+    ],
+    "note": "使用说明.txt",
+    "edits": [
+      [
+        23,
+        24,
+        [
+          "RC2 和更早版本需要手动安装本版。请先备份并保留旧实例。\n"
+        ]
+      ],
+      [
+        26,
+        26,
+        [
+          "\n",
+          "\n",
+          "RC3 首次安装后，兼容的更新可在启动时自动应用。在游戏选项里可以关闭自动更新。遇到文件冲突时请保留原实例，核对自己的模组与配置。\n",
+          "Install RC3 manually first. Compatible updates can be applied at startup. Automatic updates can be disabled in Options. Keep your old instance and back up custom files before switching.\n",
+          "\n",
+          "\n",
+          "安卓用户可从主菜单的「选项 → 轻量模式」预览并自愿调整视距、帧率上限、群系混合和粒子，随时从同一入口恢复。低内存推荐可关闭。请单独安装并选择 Motiquies Krypton 1.0，禁用 SFPEW。Windows 的 PCL2 便携版只供电脑使用。\n",
+          "Android users can preview Lite mode under Options on the title screen. This optional preset limits view distance, FPS, biome blending and particles. Use the same screen to restore your settings or hide the suggestion. Install Motiquies Krypton 1.0 separately and disable SFPEW in Zalith. PCL2 Portable is for Windows only.\n",
+          "\n",
+          "门牌与导向牌请在 https://sign.motiquies.yuchan.moe/ 制作。导出 PNG 后，用沉浸画框上传并放到墙面。对准画框按 F7 可按需翻译图片，手机可以映射按键。\n",
+          "Create door plates and wayfinding signs at https://sign.motiquies.yuchan.moe/ and export a PNG. Upload it using Immersive Paintings. Press F7 to request a translation while looking at a painting.\n",
+          "\n",
+          "低配安卓可在「选项 → 轻量模式 → 流畅优先」预览并启用。保留地图下载，合并频繁的地图更新提醒，自动刷新间隔至少 30 秒。视距最多 4 区块，帧率上限最多 40，关闭云、实体阴影、光影及 DH 远景绘制、生成与同步。可以恢复原设置。电脑不套用这些调整。\n",
+          "Android only. In Options → Lite mode → Smooth mode, preview and apply the optional preset. It keeps map downloads, batches repeated map change notifications at 30-second intervals, limits view distance to 4 chunks and caps FPS at 40 or lower. It turns off clouds, entity shadows, shaders, DH rendering, generation and sync. Restore your settings in the same menu.\n"
+        ]
+      ]
+    ]
+  },
+  "modules": {
+    "menus": [
+      [
+        "org/motiquies/menus/BindingRequest.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          26
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/BindingScreen.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          26
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/ButtonLighting$Edge.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          26
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/ButtonLighting.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          26
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/ClientPlatform.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          26
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/MenuMotion$BrandTurn.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          26
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/MenuMotion$ButtonMotion.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          26
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/MenuMotion$Ripple.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          26
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/MenuMotion$Transition.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          26
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/MenuMotion.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          26
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/MenuPlacement.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          26
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/MenuTheme$ThemeButton.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          26
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/MenuTheme$WebsiteAction.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          26
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/MenuTheme$WidgetOrigin.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          26
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/MenuTheme.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/MenuTooltipColors.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/mixin/AbstractButtonMixin.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/mixin/AbstractStringWidgetMixin.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/mixin/CheckboxMixin.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/mixin/ClientTextTooltipMixin.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/mixin/ConfirmScreenMixin.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/mixin/DisconnectedScreenAccess.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/mixin/EditBoxMixin.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/mixin/ExtendedButtonMixin.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/mixin/FocusableTextWidgetMixin.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/mixin/LanHeaderMixin.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/mixin/MigrationParentMixin.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/mixin/MultiplayerHeadingMixin.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/mixin/NativeWidgetInkMixin.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/mixin/ReceivingLevelScreenMixin.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/mixin/RouteEntriesMixin.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/mixin/SafetyScreenMixin.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/mixin/ScreenMixin.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/mixin/ServerListMixin.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/mixin/ServerRowMixin.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/mixin/SliderMixin.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/mixin/TitleFooterTextMixin.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/mixin/TitleScreenMixin.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/mixin/WarningScreenMixin.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/mixin/WidgetAlphaAccess.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/PackUpdate.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/RouteNames$Region.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/RouteNames.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/ThemeIcon$Point.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/ThemeIcon$Stroke.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/ThemeIcon.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/UpdateConfirmation.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/UpdatePreference.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/UpdateScreen.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/WebsiteScene$Artwork.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/WebsiteScene$BrandFrame.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/WebsiteScene$Skin.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/menus/WebsiteScene.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "assets/motiquies_menus/lang/en_us.json",
+        [
+          2026,
+          12,
+          13,
+          3,
+          38,
+          38
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "assets/motiquies_menus/lang/zh_cn.json",
+        [
+          2026,
+          12,
+          13,
+          3,
+          38,
+          38
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "assets/motiquies_menus/textures/gui/button_cursor.png",
+        [
+          2026,
+          12,
+          10,
+          6,
+          50,
+          20
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "assets/motiquies_menus/textures/gui/cursor.png",
+        [
+          2026,
+          12,
+          10,
+          6,
+          50,
+          20
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "assets/motiquies_menus/textures/gui/lower.png",
+        [
+          2026,
+          12,
+          10,
+          6,
+          50,
+          20
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "assets/motiquies_menus/textures/gui/lower_color.png",
+        [
+          2026,
+          12,
+          10,
+          6,
+          50,
+          20
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "assets/motiquies_menus/textures/gui/nav_en.png",
+        [
+          2026,
+          12,
+          10,
+          6,
+          50,
+          20
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "assets/motiquies_menus/textures/gui/nav_zh.png",
+        [
+          2026,
+          12,
+          10,
+          6,
+          50,
+          20
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "assets/motiquies_menus/textures/gui/ripple.png",
+        [
+          2026,
+          12,
+          10,
+          6,
+          50,
+          20
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "assets/motiquies_menus/textures/gui/title_home_en.png",
+        [
+          2026,
+          12,
+          10,
+          6,
+          50,
+          20
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "assets/motiquies_menus/textures/gui/title_home_zh.png",
+        [
+          2026,
+          12,
+          10,
+          6,
+          50,
+          20
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "assets/motiquies_menus/textures/gui/title_routes_en.png",
+        [
+          2026,
+          12,
+          10,
+          6,
+          50,
+          20
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "assets/motiquies_menus/textures/gui/title_routes_zh.png",
+        [
+          2026,
+          12,
+          10,
+          6,
+          50,
+          20
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "assets/motiquies_menus/textures/gui/warm.png",
+        [
+          2026,
+          12,
+          10,
+          6,
+          50,
+          20
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "META-INF/licenses/lucide-theme-icons.txt",
+        [
+          2026,
+          12,
+          10,
+          7,
+          23,
+          40
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "META-INF/neoforge.mods.toml",
+        [
+          2026,
+          12,
+          13,
+          16,
+          49,
+          22
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "motiquies_menus.mixins.json",
+        [
+          2026,
+          12,
+          11,
+          7,
+          20,
+          20
+        ],
+        2176188416,
+        8
+      ]
+    ],
+    "updater": [
+      [
+        "META-INF/MANIFEST.MF",
+        [
+          2026,
+          12,
+          13,
+          17,
+          4,
+          30
+        ],
+        25165824,
+        8
+      ],
+      [
+        "META-INF/services/net.neoforged.neoforgespi.locating.IModFileCandidateLocator",
+        [
+          2026,
+          12,
+          13,
+          17,
+          4,
+          30
+        ],
+        25165824,
+        8
+      ],
+      [
+        "org/motiquies/transaction/Engine.class",
+        [
+          2026,
+          12,
+          13,
+          17,
+          4,
+          30
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/update/Boot$Module.class",
+        [
+          2026,
+          12,
+          13,
+          17,
+          4,
+          30
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/update/Boot.class",
+        [
+          2026,
+          12,
+          13,
+          17,
+          4,
+          30
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/update/Early.class",
+        [
+          2026,
+          12,
+          13,
+          17,
+          4,
+          30
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/update/Fetch.class",
+        [
+          2026,
+          12,
+          13,
+          17,
+          4,
+          30
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/update/Guards.class",
+        [
+          2026,
+          12,
+          13,
+          17,
+          4,
+          30
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/update/UpdatePreference.class",
+        [
+          2026,
+          12,
+          13,
+          17,
+          4,
+          30
+        ],
+        2176188416,
+        8
+      ]
+    ],
+    "mobile-lite": [
+      [
+        "org/motiquies/mobilelite/LiteProfile$Bounds.class",
+        [
+          2026,
+          12,
+          14,
+          15,
+          43,
+          14
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/mobilelite/LiteProfile$Extras.class",
+        [
+          2026,
+          12,
+          14,
+          15,
+          43,
+          14
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/mobilelite/LiteProfile$State.class",
+        [
+          2026,
+          12,
+          14,
+          15,
+          43,
+          14
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/mobilelite/LiteProfile$Values.class",
+        [
+          2026,
+          12,
+          14,
+          15,
+          43,
+          14
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/mobilelite/LiteProfile.class",
+        [
+          2026,
+          12,
+          14,
+          15,
+          43,
+          14
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/mobilelite/LiteScreen.class",
+        [
+          2026,
+          12,
+          14,
+          15,
+          43,
+          14
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/mobilelite/MobileLite.class",
+        [
+          2026,
+          12,
+          14,
+          15,
+          43,
+          14
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/mobilelite/Smooth.class",
+        [
+          2026,
+          12,
+          14,
+          15,
+          43,
+          14
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/mobilelite/mixin/AutoDhMixin.class",
+        [
+          2026,
+          12,
+          14,
+          15,
+          43,
+          14
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/mobilelite/mixin/MapRefreshMixin.class",
+        [
+          2026,
+          12,
+          14,
+          15,
+          43,
+          14
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "META-INF/neoforge.mods.toml",
+        [
+          2026,
+          12,
+          14,
+          15,
+          43,
+          16
+        ],
+        25165824,
+        8
+      ],
+      [
+        "motiquies-mobile-lite.mixins.json",
+        [
+          2026,
+          12,
+          14,
+          15,
+          43,
+          16
+        ],
+        25165824,
+        8
+      ]
+    ],
+    "painting-key": [
+      [
+        "net/conczin/immersive_paintings/neoforge/ClientNeoForge.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          39,
+          52
+        ],
+        25165824,
+        8
+      ],
+      [
+        "net/conczin/immersive_paintings/neoforge/compat/MineAstrTranslationCompat$Translation.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          39,
+          52
+        ],
+        25165824,
+        8
+      ],
+      [
+        "net/conczin/immersive_paintings/neoforge/compat/MineAstrTranslationCompat$TranslationCache.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          39,
+          52
+        ],
+        25165824,
+        8
+      ],
+      [
+        "net/conczin/immersive_paintings/neoforge/compat/MineAstrTranslationCompat$TranslationKey.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          39,
+          52
+        ],
+        25165824,
+        8
+      ],
+      [
+        "net/conczin/immersive_paintings/neoforge/compat/MineAstrTranslationCompat.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          39,
+          52
+        ],
+        25165824,
+        8
+      ],
+      [
+        "net/conczin/immersive_paintings/neoforge/compat/PaintingRequest.class",
+        [
+          2026,
+          12,
+          13,
+          16,
+          39,
+          52
+        ],
+        25165824,
+        8
+      ],
+      [
+        "assets/immersive_paintings/lang/en_us.json",
+        [
+          2026,
+          12,
+          13,
+          16,
+          39,
+          52
+        ],
+        25165824,
+        8
+      ],
+      [
+        "assets/immersive_paintings/lang/zh_cn.json",
+        [
+          2026,
+          12,
+          13,
+          16,
+          39,
+          52
+        ],
+        25165824,
+        8
+      ],
+      [
+        "assets/immersive_paintings/lang/zh_tw.json",
+        [
+          2026,
+          12,
+          13,
+          16,
+          39,
+          52
+        ],
+        25165824,
+        8
+      ],
+      [
+        "assets/immersive_paintings/lang/zh_hk.json",
+        [
+          2026,
+          12,
+          13,
+          16,
+          39,
+          52
+        ],
+        25165824,
+        8
+      ],
+      [
+        "META-INF/ImmersivePaintings-0.7.15-Motiquies-Source.zip",
+        [
+          2026,
+          12,
+          13,
+          16,
+          39,
+          52
+        ],
+        25165824,
+        8
+      ],
+      [
+        "META-INF/ImmersivePaintings-Modifications.txt",
+        [
+          2026,
+          12,
+          13,
+          16,
+          39,
+          52
+        ],
+        25165824,
+        8
+      ]
+    ]
+  },
+  "paintBaseCommit": "0d407af721a4ebbe1beb115c594ac0709741fa51",
+  "paintSourceDigest": "ee508ed1d62441ee4067f472921d1443f79c387cefa0135aa086b93cf706e086",
+  "paintSourceFiles": 593,
+  "sourceStamp": [
+    2026,
+    12,
+    13,
+    16,
+    39,
+    52
+  ],
+  "serverOverlay": {
+    "sha256": "46f27febcb5890bad31e611ff7ea39ec52b86fb75ee92db961d472eb63115feb",
+    "files": {
+      "kubejs/data/motiquies/recipe/blade_of_vitality.json": "e3d1c304ec31a55e5e179cfd3af23b318ca55996a0772b85998d7d3102d02d7f",
+      "mods/DnDesires-1.21.1-2.3a-BETA.jar": "d3f7f2384e8327c81671f2d48df15a0bba98ef04b727a430079cfc9145a7a379",
+      "mods/createfactorycontroller-1.2.4-neoforge-1.21.1.jar": "747fee32b9a886c3bf41b5f17887fd191af5e4906b728a810e664087f593dae7"
+    }
+  },
+  "sampleServer": {
+    "count": 258,
+    "digest": "4da39f2b2ad30fa066f2073ca3f4eacfe26f167fc563190738aca17cb5c63bb3",
+    "clientFiles": {
+      "[机械动力：创意传动] create_connected-1.3.3-mc1.21.1.jar": "[机械动力：创意传动] create_connected-1.3.3-mc1.21.1.jar",
+      "[机械动力：柴油动力] createdieselgenerators-1.21.1-1.3.12.jar": "[机械动力：柴油动力] createdieselgenerators-1.21.1-1.3.12.jar",
+      "[机械动力：附魔工业] create-enchantment-industry-2.4.2.jar": "[机械动力：附魔工业] create-enchantment-industry-2.4.2.jar",
+      "advancednetherite-neoforge-2.3.1-1.21.1.jar": "advancednetherite-neoforge-2.3.1-1.21.1.jar",
+      "aeroworks-1.2.11.jar": "aeroworks-1.2.11.jar",
+      "alloy_smelter-neoforge-1.21.1-1.1.2.jar": "alloy_smelter-neoforge-1.21.1-1.1.2.jar",
+      "AlwaysEat-neoforge-1.0.0.jar": "AlwaysEat-neoforge-1.0.0.jar",
+      "ApothicAttributes-1.21.1-2.9.1.jar": "ApothicAttributes-1.21.1-2.9.1.jar",
+      "appleskin-neoforge-mc1.21-3.0.9.jar": "appleskin-neoforge-mc1.21-3.0.9.jar",
+      "architectury-13.0.11-neoforge.jar": "architectury-13.0.11-neoforge.jar",
+      "armoreddoggo-neoforge-1.21-0.3.0.jar": "armoreddoggo-neoforge-1.21-0.3.0.jar",
+      "armoroftheages-neoforge-1.21.1-1.5.10.jar": "armoroftheages-neoforge-1.21.1-1.5.10.jar",
+      "atlas_api-1.21.1-1.2.0.jar": "atlas_api-1.21.1-1.2.0.jar",
+      "azimuth-1.4.6.jar": "azimuth-1.4.6.jar",
+      "backport-1.5-cat-serializer-fix.1.jar": "backport-1.5-cat-serializer-fix.1.jar",
+      "balm-neoforge-1.21.1-21.0.54.jar": "balm-neoforge-1.21.1-21.0.54.jar",
+      "barbequesdelight-1.3.0.jar": "barbequesdelight-1.3.0.jar",
+      "barched-neoforge-0.0.12-migration.1-asm.jar": "barched-neoforge-0.0.12-migration.1-asm.jar",
+      "baubley-heart-canisters-1.21.1-1.2.3.jar": "baubley-heart-canisters-1.21.1-1.2.3.jar",
+      "biggerbetterendcities-1.21.1-1.0.0.jar": "biggerbetterendcities-1.21.1-1.0.0.jar",
+      "biomespy-neoforge-1.21.1-1.3.3.jar": "biomespy-neoforge-1.21.1-1.3.3.jar",
+      "bits_n_bobs-2.2.7.jar": "bits_n_bobs-2.2.7.jar",
+      "bookshelf-neoforge-1.21.1-21.1.67.jar": "bookshelf-neoforge-1.21.1-21.1.67.jar",
+      "BrewinAndChewin-neoforge-4.5.0+1.21.1.jar": "BrewinAndChewin-neoforge-4.5.0+1.21.1.jar",
+      "carryon-neoforge-1.21.1-2.2.2.11.jar": "carryon-neoforge-1.21.1-2.2.2.11.jar",
+      "cc-tweaked-1.21.1-forge-1.120.0.jar": "cc-tweaked-1.21.1-forge-1.120.0.jar",
+      "cc_sable-neoforge-1.3.4.jar": "cc_sable-neoforge-1.3.4.jar",
+      "cctweaked-startup-shutdown-guard-1.0.0+neoforge.1.21.1-equivalence.1.jar": "cctweaked-startup-shutdown-guard-1.0.0+neoforge.1.21.1-equivalence.1.jar",
+      "chefsdelight-1.0.5-neoforge-1.21.1.jar": "chefsdelight-1.0.5-neoforge-1.21.1.jar",
+      "clientsort-neoforge-2.2.2+1.21.1.jar": "clientsort-neoforge-2.2.2+1.21.1.jar",
+      "cloth-config-15.0.140-neoforge.jar": "cloth-config-15.0.140-neoforge.jar",
+      "cmpackagecouriers-neoforge-2.3.0.jar": "cmpackagecouriers-neoforge-2.3.0.jar",
+      "CombatNouveau-v21.1.1-1.21.1-NeoForge.jar": "CombatNouveau-v21.1.1-1.21.1-NeoForge.jar",
+      "configured-neoforge-1.21.1-2.6.3.jar": "configured-neoforge-1.21.1-2.6.3.jar",
+      "ConfiguredDefaults-v21.1.3-1.21.1-NeoForge.jar": "ConfiguredDefaults-v21.1.3-1.21.1-NeoForge.jar",
+      "constructionwand-kots-1.21.1-2.16.9-toms-null-guard.1.jar": "constructionwand-kots-1.21.1-2.16.9-toms-null-guard.1.jar",
+      "copycats-3.0.4+mc.1.21.1-neoforge.jar": "copycats-3.0.4+mc.1.21.1-neoforge.jar",
+      "cosmeticarmorreworked-1.21.1-v1-neoforge (2).jar": "cosmeticarmorreworked-1.21.1-v1-neoforge.jar",
+      "cosmeticarmorreworked-1.21.1-v1-neoforge.jar": "cosmeticarmorreworked-1.21.1-v1-neoforge.jar",
+      "cratedelight-25.09.22-1.21-neoforge.jar": "cratedelight-25.09.22-1.21-neoforge.jar",
+      "create-1.21.1-6.0.10.jar": "create-1.21.1-6.0.10.jar",
+      "create-aeronautics-bundled-1.21.1-1.2.1.1.jar": "create-aeronautics-bundled-1.21.1-1.2.1.1.jar",
+      "create-carriage-orientation-guard-1.0.0+neoforge.1.21.1-p0.2.jar": "create-carriage-orientation-guard-1.0.0+neoforge.1.21.1-p0.2.jar",
+      "create-central-kitchen-2.5.0.jar": "create-central-kitchen-2.5.0.jar",
+      "create-chute-unload-guard-1.0.0+neoforge.1.21.1-equivalence.1.jar": "create-chute-unload-guard-1.0.0+neoforge.1.21.1-equivalence.1.jar",
+      "create-integrated-farming-1.2.6.jar": "create-integrated-farming-1.2.6.jar",
+      "create-nerfad-1.2.3-neoforge+mc1.21.1.jar": "create-nerfad-1.2.3-neoforge+mc1.21.1.jar",
+      "create_aeronautics_automated_logistics-0.4.2a.jar": "create_aeronautics_automated_logistics-0.4.2a.jar",
+      "create_aeronautics_toolgun-0.2.0.jar": "create_aeronautics_toolgun-0.2.0.jar",
+      "create_avionics-neoforge-1.21.1-0.5.1.jar": "create_avionics-neoforge-1.21.1-0.5.1.jar",
+      "create_compressed-2.2.0-neoforge-1.21.1.jar": "create_compressed-2.2.0-neoforge-1.21.1.jar",
+      "create_easy_structures-0.2a-neoforge-1.21.1.jar": "create_easy_structures-0.2a-neoforge-1.21.1.jar",
+      "create_ez_stock_ticker-1.0.4.jar": "create_ez_stock_ticker-1.0.4.jar",
+      "create_hypertube-0.5.0-ALPHA-NEOFORGE.jar": "create_hypertube-0.5.0-ALPHA-NEOFORGE.jar",
+      "create_mechanical_spawner-1.21.1-1.3.1-6.0.10.jar": "create_mechanical_spawner-1.21.1-1.3.1-6.0.10.jar",
+      "create_pattern_schematics-2.0.10.jar": "create_pattern_schematics-2.0.10.jar",
+      "create_power_loader-2.0.5-mc1.21.1.jar": "create_power_loader-2.0.5-mc1.21.1.jar",
+      "create_tweaked_controllers-1.21.1-1.2.7.jar": "create_tweaked_controllers-1.21.1-1.2.7.jar",
+      "createadditionallogistics-1.21.1-1.4.5.jar": "createadditionallogistics-1.21.1-1.4.5.jar",
+      "createbetterfps-1.21.1-1.1.4.jar": "createbetterfps-1.21.1-1.1.4.jar",
+      "createbigcannons-5.11.5+mc.1.21.1.jar": "createbigcannons-5.11.5+mc.1.21.1.jar",
+      "createdeco-2.1.3.jar": "createdeco-2.1.3.jar",
+      "createfactorycontroller-1.2.4-neoforge-1.21.1.jar": "createfactorycontroller-1.2.4-neoforge-1.21.1.jar",
+      "CreateFastSchematicCannon-1.4.1-neoforge-1.21.1.jar": "CreateFastSchematicCannon-1.4.1-neoforge-1.21.1.jar",
+      "creategearsandtavern-1.1.6.jar": "creategearsandtavern-1.1.6.jar",
+      "createliquidfuel-2.1.1-1.21.1.jar": "createliquidfuel-2.1.1-1.21.1.jar",
+      "createoreexcavation-1.21-1.6.8.jar": "createoreexcavation-1.21-1.6.8.jar",
+      "createphantom-1.0.0.jar": "createphantom-1.0.0.jar",
+      "createprism-1.2.2.jar": "createprism-1.2.2.jar",
+      "createpropulsion-1.1.4.jar": "createpropulsion-1.1.4.jar",
+      "createrailgrinding-1.2.1.jar": "createrailgrinding-1.2.1.jar",
+      "createredstonelinkgui-1.21.1-1.3.0.jar": "createredstonelinkgui-1.21.1-1.3.0.jar",
+      "createspeedplus-0.1.0.jar": "createspeedplus-0.1.0.jar",
+      "createultimine-1.21.1-neoforge-1.3.2.jar": "createultimine-1.21.1-neoforge-1.3.2.jar",
+      "curios-neoforge-9.5.1+1.21.1.jar": "curios-neoforge-9.5.1+1.21.1.jar",
+      "cyclopscore-1.21.1-neoforge-1.29.2.jar": "cyclopscore-1.21.1-neoforge-1.29.2.jar",
+      "dawnoftimebuilder-neoforge-1.21.1-1.6.6.jar": "dawnoftimebuilder-neoforge-1.21.1-1.6.6.jar",
+      "deferred-content-protection-1.0.0+neoforge.1.21.1-first-release.1.jar": "deferred-content-protection-1.0.0+neoforge.1.21.1-first-release.1.jar",
+      "deployer-0.1.2.jar": "deployer-0.1.2.jar",
+      "disconnect-packet-fix-neoforge-2.0.1.jar": "disconnect-packet-fix-neoforge-2.0.1.jar",
+      "display_case-neoforge-1.21.1-1.2.jar": "display_case-neoforge-1.21.1-1.2.jar",
+      "displaydelight-1.7.0.jar": "displaydelight-1.7.0.jar",
+      "DistantHorizons-3.2.0-b-1.21.1-fabric-neoforge.jar": "DistantHorizons-3.2.0-b-1.21.1-fabric-neoforge.jar",
+      "DnT-ancient-city-overhaul-v2 [NeoForge].jar": "DnT-ancient-city-overhaul-v2 [NeoForge].jar",
+      "do_a_barrel_roll-neoforge-3.7.3+1.21.jar": "do_a_barrel_roll-neoforge-3.7.3+1.21.jar",
+      "drivebywire-0.2.9.jar": "drivebywire-0.2.9.jar",
+      "efficient_hashing-neoforge-1.0.0+1.21.1-mod.jar": "efficient_hashing-neoforge-1.0.0+1.21.1-mod.jar",
+      "electroenergetics-1.21.1-1.1.1.jar": "electroenergetics-1.21.1-1.1.1.jar",
+      "enchdesc-neoforge-1.21.1-21.1.11.jar": "enchdesc-neoforge-1.21.1-21.1.11.jar",
+      "ends_delight-2.6.1+neoforge.1.21.1.jar": "ends_delight-2.6.1+neoforge.1.21.1.jar",
+      "Epic Villages 1.3.0 (1.21+).jar": "Epic Villages 1.3.0 (1.21+).jar",
+      "escalated-1.3.1-mc.1.21.1.jar": "escalated-1.3.1-mc.1.21.1.jar",
+      "exposure-neoforge-1.21.1-1.9.18.jar": "exposure-neoforge-1.21.1-1.9.18.jar",
+      "extra_gauges-2.1.2.jar": "extra_gauges-2.1.2.jar",
+      "fabric-language-kotlin-1.13.13+kotlin.2.4.10.jar": "fabric-language-kotlin-1.13.13+kotlin.2.4.10.jar",
+      "FarmersDelight-1.21.1-1.3.2.jar": "FarmersDelight-1.21.1-1.3.2.jar",
+      "fastleafdecay-35.jar": "fastleafdecay-35.jar",
+      "fastrecipesearch-1.21.1-26.8.4-neoforge.jar": "fastrecipesearch-1.21.1-26.8.4-neoforge.jar",
+      "fasttag-1.21.1-26.1-neoforge.jar": "fasttag-1.21.1-26.1-neoforge.jar",
+      "ferritecore-7.0.3-neoforge.jar": "ferritecore-7.0.3-neoforge.jar",
+      "flatbedrock-neoforge-87.0.0.jar": "flatbedrock-neoforge-87.0.0.jar",
+      "fluidlogistics-1.3.1-mc1.21.1.jar": "fluidlogistics-1.3.1-mc1.21.1.jar",
+      "ForgeConfigAPIPort-v21.1.6-1.21.1-Fabric.jar": "ForgeConfigAPIPort-v21.1.6-1.21.1-Fabric.jar",
+      "forgified-fabric-api-0.116.15+2.3.1+1.21.1.jar": "forgified-fabric-api-0.116.15+2.3.1+1.21.1.jar",
+      "fragmentum-neoforge-1.21.1-2.1.1.jar": "fragmentum-neoforge-1.21.1-2.1.1.jar",
+      "framework-neoforge-1.21.1-0.13.10.jar": "framework-neoforge-1.21.1-0.13.10.jar",
+      "frequency-1.21.1-neoforge-0.1.5.jar": "frequency-1.21.1-neoforge-0.1.5.jar",
+      "ftb-library-neoforge-2101.1.34.jar": "ftb-library-neoforge-2101.1.34.jar",
+      "ftb-teams-neoforge-2101.1.9.jar": "ftb-teams-neoforge-2101.1.9.jar",
+      "ftb-ultimine-neoforge-2101.1.15.jar": "ftb-ultimine-neoforge-2101.1.15.jar",
+      "ftb-xmod-compat-neoforge-21.1.7.jar": "ftb-xmod-compat-neoforge-21.1.7.jar",
+      "fusion-1.2.11b-neoforge-mc1.21.jar": "fusion-1.2.11b-neoforge-mc1.21.jar",
+      "fxntstorage-1.3.0+mc-1.21.1-neoforge.jar": "fxntstorage-1.3.0+mc-1.21.1-neoforge.jar",
+      "fzzy_config-0.7.6+1.21+neoforge.jar": "fzzy_config-0.7.6+1.21+neoforge.jar",
+      "gd656killicon-1.1.0.020-1.21.1-neoforge.jar": "gd656killicon-1.1.0.020-1.21.1-neoforge.jar",
+      "geckolib-neoforge-1.21.1-4.9.1.jar": "geckolib-neoforge-1.21.1-4.9.1.jar",
+      "goblintraders-neoforge-1.21.1-1.11.2.jar": "goblintraders-neoforge-1.21.1-1.11.2.jar",
+      "happyghast-equivalence-1.0.0-equivalence.2+mc1.21.1.jar": "happyghast-equivalence-1.0.0-equivalence.2+mc1.21.1.jar",
+      "heightmap-384-to-544-compat-1.0.0+neoforge.1.21.1.jar": "heightmap-384-to-544-compat-1.0.0+neoforge.1.21.1.jar",
+      "HopoBetterRuinedPortals-[1.21.1-1.21.3]-1.4.4b.jar": "HopoBetterRuinedPortals-[1.21.1-1.21.3]-1.4.4b.jar",
+      "horseman-neoforge-1.21.1-1.5.9.jar": "horseman-neoforge-1.21.1-1.5.9.jar",
+      "hotbath-1.21.1-3.0.0-registry-fix.1.jar": "hotbath-1.21.1-3.0.0-registry-fix.1.jar",
+      "irons_jewelry-1.21.1-1.6.0.jar": "irons_jewelry-1.21.1-1.6.0.jar",
+      "irons_lib-1.21.1-2.1.1.jar": "irons_lib-1.21.1-2.1.1.jar",
+      "irons_spellbooks-1.21.1-3.16.3.jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+      "ironssablecompat-1.0.4.jar": "ironssablecompat-1.0.4.jar",
+      "Jade-1.21.1-NeoForge-15.10.6.jar": "Jade-1.21.1-NeoForge-15.10.6.jar",
+      "JadeAddons-1.21.1-NeoForge-6.1.0.jar": "JadeAddons-1.21.1-NeoForge-6.1.0.jar",
+      "jei-1.21.1-neoforge-19.44.0.403.jar": "jei-1.21.1-neoforge-19.44.0.403.jar",
+      "JustEnoughProfessions-neoforge-1.21.1-4.0.5.jar": "JustEnoughProfessions-neoforge-1.21.1-4.0.5.jar",
+      "kaleidoscope-cookery-scarecrow-compat-1.0.0+neoforge.1.21.1-candidate13.1.jar": "kaleidoscope-cookery-scarecrow-compat-1.0.0+neoforge.1.21.1-candidate13.1.jar",
+      "kaleidoscope-nether-equivalence-backport-1.1.9-equivalence.3+mc1.21.1.jar": "kaleidoscope-nether-equivalence-backport-1.1.9-equivalence.3+mc1.21.1.jar",
+      "kaleidoscope_end-1.0.14-migration.7-neoforge+mc1.21.1.jar": "kaleidoscope_end-1.0.14-migration.7-neoforge+mc1.21.1.jar",
+      "kaleidoscopecookery-1.4.1.7-migration.3-neoforge+mc1.21.1.jar": "kaleidoscopecookery-1.4.1.7-migration.3-neoforge+mc1.21.1.jar",
+      "kaleidoscopedoll-1.4.1-neoforge+mc1.21.1.jar": "kaleidoscopedoll-1.4.1-neoforge+mc1.21.1.jar",
+      "kaleidoscopetavern-1.2.0-neoforge+mc1.21.1.jar": "kaleidoscopetavern-1.2.0-neoforge+mc1.21.1.jar",
+      "kotlinforforge-5.12.0-all.jar": "kotlinforforge-5.12.0-all.jar",
+      "krypton_fnp-neoforge-1.21.1-0.2.28.1-1.21.1-framefix.1.jar": "krypton_fnp-neoforge-1.21.1-0.2.28.1-1.21.1-framefix.1.jar",
+      "kubejs-neoforge-2101.7.2-build.368.jar": "kubejs-neoforge-2101.7.2-build.368.jar",
+      "kubejs_curios_neoforge_1.21.1-1.0.4.jar": "kubejs_curios_neoforge_1.21.1-1.0.4.jar",
+      "kubejstweaks-1.0.6.jar": "kubejstweaks-1.0.6.jar",
+      "l2complements-3.1.3.jar": "l2complements-3.1.3.jar",
+      "l2hostility-3.0.18.jar": "l2hostility-3.0.18.jar",
+      "l2library-3.0.8.jar": "l2library-3.0.8.jar",
+      "L_Ender's Cataclysm 1.21.1-3.31-optimaztion2.jar": "L_Ender's Cataclysm 1.21.1-3.31-optimaztion2.jar",
+      "ldlib2-neoforge-1.21.1-2.2.17-all.jar": "ldlib2-neoforge-1.21.1-2.2.17-all.jar",
+      "lionfishapi-3.1.jar": "lionfishapi-3.1.jar",
+      "lithium-neoforge-0.15.4+mc1.21.1.jar": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+      "lootjs-neoforge-1.21.1-3.7.0.jar": "lootjs-neoforge-1.21.1-3.7.0.jar",
+      "lootr-neoforge-1.21.1-1.11.37.121.jar": "lootr-neoforge-1.21.1-1.11.37.121.jar",
+      "lukis-crazy-chambers-1.0.2.jar": "lukis-crazy-chambers-1.0.2.jar",
+      "mafglib-0.4.3+mc1.21.1.jar": "mafglib-0.4.3+mc1.21.1.jar",
+      "maid_restaurant-0.2.9+motiquies-metadata.1.jar": "maid_restaurant-0.2.9+motiquies-metadata.1.jar",
+      "maidsoulkitchen-1.21.1-beta-v0.2.0.jar": "maidsoulkitchen-1.21.1-beta-v0.2.0.jar",
+      "MaidUseHandCrank_1.6.2-neoforge_21.1.219-1.21.1.jar": "MaidUseHandCrank_1.6.2-neoforge_21.1.219-1.21.1.jar",
+      "maxhealthfix-neoforge-1.21.1-21.1.4.jar": "maxhealthfix-neoforge-1.21.1-21.1.4.jar",
+      "mechanicals-1.21.1-1.1.4.jar": "mechanicals-1.21.1-1.1.4.jar",
+      "medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar": "medieval_buildings_end_edition-1.21.1-1.0.4-neoforge.jar",
+      "mes-1.3.5-1.21.jar": "mes-1.3.5-1.21.jar",
+      "mighty_mail-neoforge-1.21.1-1.1.4.jar": "mighty_mail-neoforge-1.21.1-1.1.4.jar",
+      "migration-resource-overlay-1.2.0+mc1.21.1-candidate13.jar": "migration-resource-overlay-1.2.0+mc1.21.1-candidate13.jar",
+      "mishanguc-1.6.1-1.21.1-migration.1.jar": "mishanguc-1.6.1-1.21.1-migration.1.jar",
+      "mishanguc-pale-oak-equivalence-backport-1.6.3-beta.5-equivalence.1+mc1.21.1.jar": "mishanguc-pale-oak-equivalence-backport-1.6.3-beta.5-equivalence.1+mc1.21.1.jar",
+      "modulargolems-3.1.40.jar": "modulargolems-3.1.40.jar",
+      "moti-fluid-cardboard-compat-0.1.0-localtest.jar": "moti-fluid-cardboard-compat-0.1.0-localtest.jar",
+      "motiquies-compat-e31-0.0.1.jar": "motiquies-compat-e31-0.0.1.jar",
+      "motiquies-map-facing-0.1.0-isolated.jar": "motiquies-map-facing-0.1.0-isolated.jar",
+      "motiquies-phantom-fluid-compat-0.2.1-PROTOTYPE.jar": "motiquies-phantom-fluid-compat-0.2.1-PROTOTYPE.jar",
+      "motiquies-restaurant-workpoint-1.1.0-test.jar": "motiquies-restaurant-workpoint-1.1.0-test.jar",
+      "motiquies-sable-portal-compat-0.1.0-isolated.jar": "motiquies-sable-portal-compat-0.1.0-isolated.jar",
+      "motiquies-wilderness-26.3-parity-0.1.1-ui-qa.jar": "motiquies-wilderness-26.3-parity-0.1.1-ui-qa.jar",
+      "motiquies_pottery_compat-0.3.0-isolated.jar": "motiquies_pottery_compat-0.3.0-isolated.jar",
+      "MyNethersDelight-1.21.1-1.10.2.jar": "MyNethersDelight-1.21.1-1.10.2.jar",
+      "mysterious_mountain_lib-1.2.15-1.21.1.jar": "mysterious_mountain_lib-1.2.15-1.21.1.jar",
+      "NaturesCompass-1.21.1-3.0.3-neoforge.jar": "NaturesCompass-1.21.1-3.0.3-neoforge.jar",
+      "nautilus-equivalence-0.1.0-equivalence.2+mc1.21.1.jar": "nautilus-equivalence-0.1.0-equivalence.2+mc1.21.1.jar",
+      "netmusic-1.5.1-neoforge+mc1.21.1.jar": "netmusic-1.5.1-neoforge+mc1.21.1.jar",
+      "noisium-neoforge-2.3.0+mc1.21-1.21.1.jar": "noisium-neoforge-2.3.0+mc1.21-1.21.1.jar",
+      "obscure_tooltips-neoforge-1.21.1-4.2.2.jar": "obscure_tooltips-neoforge-1.21.1-4.2.2.jar",
+      "packetfixer-3.3.1-1.20.5-1.21.X-merged.jar": "packetfixer-3.3.1-1.20.5-1.21.X-merged.jar",
+      "particular-1.21.1-NeoForge-1.5.5.jar": "particular-1.21.1-NeoForge-1.5.5.jar",
+      "Patchouli-1.21.1-92-NEOFORGE.jar": "Patchouli-1.21.1-92-NEOFORGE.jar",
+      "Placebo-1.21.1-9.9.1.jar": "Placebo-1.21.1-9.9.1.jar",
+      "player-animation-lib-forge-2.0.4+1.21.1.jar": "player-animation-lib-forge-2.0.4+1.21.1.jar",
+      "polymorph-neoforge-1.1.0+1.21.1.jar": "polymorph-neoforge-1.1.0+1.21.1.jar",
+      "potted-farms-1.1.1-equivalence3.jar": "potted-farms-1.1.1-equivalence3.jar",
+      "powerful_dummy-21-0.0.9-hotfix.jar": "powerful_dummy-21-0.0.9-hotfix.jar",
+      "prickle-neoforge-1.21.1-21.1.11.jar": "prickle-neoforge-1.21.1-21.1.11.jar",
+      "railways-0.2.1+neoforge-mc1.21.1.jar": "railways-0.2.1+neoforge-mc1.21.1.jar",
+      "reddensstonelantern-1.0.4-neoforge-1.21.1.jar": "reddensstonelantern-1.0.4-neoforge-1.21.1.jar",
+      "repurposed_structures-7.5.17+1.21.1-neoforge.jar": "repurposed_structures-7.5.17+1.21.1-neoforge.jar",
+      "resourcefulconfig-neoforge-1.21-3.0.11.jar": "resourcefulconfig-neoforge-1.21-3.0.11.jar",
+      "resourcefullib-neoforge-1.21-3.0.12.jar": "resourcefullib-neoforge-1.21-3.0.12.jar",
+      "respawn-pitch-compat-1.0.0+mc1.21.1.jar": "respawn-pitch-compat-1.0.0+mc1.21.1.jar",
+      "Retraining-neoforge-1.21-2.0.0.jar": "Retraining-neoforge-1.21-2.0.0.jar",
+      "rhino-2101.2.7-build.85.jar": "rhino-2101.2.7-build.85.jar",
+      "ritchiesprojectilelib-2.1.2-mc.1.21.1-neoforge.jar": "ritchiesprojectilelib-2.1.2-mc.1.21.1-neoforge.jar",
+      "sable-neoforge-1.21.1-1.2.2.1.jar": "sable-neoforge-1.21.1-1.2.2.1.jar",
+      "sable-schematic-api-0.2.6.jar": "sable-schematic-api-0.2.6.jar",
+      "Searchables-neoforge-1.21.1-1.0.2.jar": "Searchables-neoforge-1.21.1-1.0.2.jar",
+      "serverwarashi-1.0.2.jar": "serverwarashi-1.0.2.jar",
+      "showcaseitem-1.21.1-1.1.0.jar": "showcaseitem-1.21.1-1.1.0.jar",
+      "simpletomb-1.21.1-1.4.4.jar": "simpletomb-1.21.1-1.4.4.jar",
+      "simulated_gauges-1.1.0.jar": "simulated_gauges-1.1.0.jar",
+      "smrb-1.0.0.jar": "smrb-1.0.0.jar",
+      "sootychimneys-neoforge-1.3.5.jar": "sootychimneys-neoforge-1.3.5.jar",
+      "spark-1.10.124-neoforge.jar": "spark-1.10.124-neoforge.jar",
+      "structure_layout_optimizer-neoforge-1.0.12.jar": "structure_layout_optimizer-neoforge-1.0.12.jar",
+      "StructureCompass-1.21-4.0.0.jar": "StructureCompass-1.21-4.0.0.jar",
+      "struts-1.3.0.jar": "struts-1.3.0.jar",
+      "supermartijn642configlib-1.1.8-neoforge-mc1.21.jar": "supermartijn642configlib-1.1.8-neoforge-mc1.21.jar",
+      "synaxis-1.2.1.jar": "synaxis-1.2.1.jar",
+      "tacz-neoforge-1.21.1-1.2.0-hotfix.jar": "tacz-neoforge-1.21.1-1.2.0-hotfix.jar",
+      "takesapillage-neoforge-1.0.12+mc1.21.1.jar": "takesapillage-neoforge-1.0.12+mc1.21.1.jar",
+      "TerraBlender-neoforge-1.21.1-4.1.0.8.jar": "TerraBlender-neoforge-1.21.1-4.1.0.8.jar",
+      "TinySkeletons-v21.1.0-1.21.1-NeoForge.jar": "TinySkeletons-v21.1.0-1.21.1-NeoForge.jar",
+      "torchmaster-neoforge-1.21.1-21.1.5-beta.jar": "torchmaster-neoforge-1.21.1-21.1.5-beta.jar",
+      "touhoulittlemaid-1.5.3-neoforge+mc1.21.1.jar": "touhoulittlemaid-1.5.3-neoforge+mc1.21.1.jar",
+      "tracks-neoforge-1.21.1-1.0.1.jar": "tracks-neoforge-1.21.1-1.0.1.jar",
+      "tradeworks-1.0.7.jar": "tradeworks-1.0.7.jar",
+      "trading_floor-3.0.12.jar": "trading_floor-3.0.12.jar",
+      "tt20-0.8.4+mc1.21.1-neoforge.jar": "tt20-0.8.4+mc1.21.1-neoforge.jar",
+      "ultramarine-1.21.1-0.7.jar": "ultramarine-1.21.1-0.7.jar",
+      "umapyoi-1.4.12-1.21.1.jar": "umapyoi-1.4.12-1.21.1.jar",
+      "untitledduckmod-1.1.5-neoforge-1.21.1.jar": "untitledduckmod-1.1.5-neoforge-1.21.1.jar",
+      "UsefulSlime-neoforge-1.21-1.12.1.jar": "UsefulSlime-neoforge-1.21-1.12.1.jar",
+      "veil-neoforge-1.21.1-4.1.3.jar": "veil-neoforge-1.21.1-4.1.3.jar",
+      "waypoint-fire-equivalence-0.1.1+mc1.21.1.jar": "waypoint-fire-equivalence-0.1.1+mc1.21.1.jar",
+      "WoolToString-NeoForge-1.21.1.jar": "WoolToString-NeoForge-1.21.1.jar",
+      "worldedit-mod-7.3.8-direction-property-fix.1.jar": "worldedit-mod-7.3.8-direction-property-fix.1.jar",
+      "wwoo-2.3.4.jar": "wwoo-2.3.4.jar",
+      "xaerominimap-neoforge-1.21.1-26.4.2.jar": "xaerominimap-neoforge-1.21.1-26.4.2.jar",
+      "xaeroworldmap-neoforge-1.21.1-1.45.0.jar": "xaeroworldmap-neoforge-1.21.1-1.45.0.jar",
+      "yet_another_config_lib_v3-3.7.1+1.21.1-neoforge.jar": "yet_another_config_lib_v3-3.7.1+1.21.1-neoforge.jar",
+      "zstdnet-1.21.1-neoforge-1.4.9-framefix.2.jar": "zstdnet-1.21.1-neoforge-1.4.9-framefix.2.jar"
+    },
+    "external": {
+      "attributefix-neoforge-1.21.1-21.1.2.jar": "63208be1b019bd5bbe95a0c98605e271f9e30113e75e64ee28cf79f75964a06f",
+      "c2me-neoforge-mc1.21.1-0.4.0-alpha.0.113.jar": "d0798b7ef4e4ddff44ea61332d5464fcd27659af3e8c773c4d7ef2c4730e624f",
+      "c6c-1.2.7.0-motiquies-server-candidate.jar": "72b21acdf8bce87a44f03b30fcd88c1c3323fd9e3486c1a20725264019aa71a0",
+      "connector-2.0.0-beta.16+1.21.1-full.jar": "ed805a4df711ada58ed66ac2f1a30233eeb4e83c364bc4f16cd77f89a5bc5628",
+      "CreateCyberGoggles-1.21.1-8.3.6-NeoForge.jar": "f8295c0707b515a5840b5534086c5ffc7716ff332eca5949b721452487d84614",
+      "CreateDragonsPlus-1.11.4.jar": "123a7636377c64b9a92c3712d6572c6d69be69fd892feff44034ab5b738f972b",
+      "flerovium-neoforge-1.21.1-1.1.1-all.jar": "2ceac9a74e4f715e242ea710a7e5e226601efc0b00aae6ad0d55ccbd9fb6bc00",
+      "immersive_paintings-neoforge-1.21.1-0.7.15.jar": "85f150180f5d8b8a08e5e076d328db3e8a0d275571172d8531d9db16e061506b",
+      "kaleidoscope_nether-1.1.2-neoforge+mc1.21.1.jar": "490d90ccaca95f97c469d55136ac0f231681bc9dc6c335a5b20baef704c191fe",
+      "mapsyncer-motiquies-hybrid-stage6i-neoforge-1.21.1.jar": "494940d5a2eebb3df760d91ef7342acb708ff32dc55520b90828001839feae8d",
+      "modernfix-neoforge-5.27.14+mc1.21.1.jar": "efc89cb7d22b932ecad19777373688035a1c444443abe8e56d236c44b59c0301",
+      "motiquies-dummy-quiet-0.1.0.jar": "b925ba6094ebd1b1781604a4324aad120bb44c95495d2388987e34343049fffc",
+      "motiquies-legacy-moon-transfer-0.1.0-localtest.jar": "fb62ea4954b1fb1113ab15dfff7a63a1af050378562645243120622c8acef3f5",
+      "PuzzlesLib-v21.1.36-1.21.1-NeoForge.jar": "7be6db8633d27a928ab986fab52d4bb882e6b50d3087392fb6e1403d2d62edca",
+      "smsn-neoforge-1.4.1-1.21.1.jar": "4b517f062b008fc600881be7bcaac3da03c13ee6e46b02b8e5670f7c7881857b",
+      "toms_storage-neoforge-1.21.1-2.4.1-perf5.2.jar": "111cb56252c72b18d948c24be0f710f2a86c5152a39d09e902593a4792ce7383",
+      "yuushya-1.21.0-neoforge-2.3.0-patchouli-safe.1.jar": "31dffd39d1fed94f2088405af3b8dc862e363ba389015780355571ecca4a813d",
+      "zfastnoise-1.0.12+1.21.1+neoforge.jar": "e38db8cd22a75d2a1714fff8c4d4f1e80da53f2fab3261af847c855ad26c2cca"
+    }
+  },
+  "paintInputs": {
+    "LICENSE": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809",
+    "THIRD_PARTY_NOTICES.md": "66438135b390c87d4ccafdb8eb15369749a35ecb2031a09f41d5e7b1e6549eeb",
+    "build.gradle": "e40d3e1260b09ee2ada2f9f5ab776f956adfd58a06a65a69f510067507b5d73d",
+    "buildSrc/build.gradle": "2ed8f6116a2a345178ab4723e0de8b6e75547b9072a5da156f0e6e139e7c8011",
+    "buildSrc/src/main/groovy/multiloader-common.gradle": "7023cfc0a984d79be4517987e382dc59d5045b978273aba6b050db731630bffc",
+    "buildSrc/src/main/groovy/multiloader-loader.gradle": "72a96f8d9545574751b5f1776ec27fbc82b9dd839d7219fe2a621b9e28a36b8d",
+    "common/build.gradle": "98ded5492f958a551de1c91d45390ea1ff174bbdc0048d046bd19fd615c17aac",
+    "common/src/main/java/net/conczin/immersive_paintings/ClientPaintingManager.java": "f86eab01c4c6275517b6795a0e37e299939dee5f279f8c80762a1df7337ef8f9",
+    "common/src/main/java/net/conczin/immersive_paintings/Main.java": "2f92f99eaa2b92be9db7bd0f480d092f192cfbe0e4c26ef22a31a00058a4bc27",
+    "common/src/main/java/net/conczin/immersive_paintings/Painting.java": "0f45579ed036d68c6a58e0ea20f72a9cc649900bca1aed5b8dc743e927166038",
+    "common/src/main/java/net/conczin/immersive_paintings/ServerPaintingManager.java": "8e62f1201eb86e173da440a13ea8f56cb2f802c8aa6f74f1d22b77dac24b619b",
+    "common/src/main/java/net/conczin/immersive_paintings/client/gui/ImmersivePaintingScreen.java": "1338a184ef5e0c87c3195ef0d337d059c178115a5fd9b8711e475cf558437067",
+    "common/src/main/java/net/conczin/immersive_paintings/client/gui/widget/ExtendedSliderWidget.java": "8bc289c472c3d26c6b6baaed38a8732460950b349c93ba26c1d47c892343afa5",
+    "common/src/main/java/net/conczin/immersive_paintings/client/gui/widget/IntegerSliderWidget.java": "eb59885007091dca509ee0ef5cbfaac4f6c06c9a5b41cdd505d3548753939dc0",
+    "common/src/main/java/net/conczin/immersive_paintings/client/gui/widget/PaintingWidget.java": "14852cc89959adb27a7eb17c990356783ce4b24627c6f94140f947d8088c487d",
+    "common/src/main/java/net/conczin/immersive_paintings/client/gui/widget/PercentageSliderWidget.java": "90cf9a905d7afe980e5e71cba13f37a8486799932cbe2c007d388cc778021683",
+    "common/src/main/java/net/conczin/immersive_paintings/client/gui/widget/TexturedButtonWidget.java": "a8b8ef7c52a0e83bfcd4eb0e737e616540a134dd2e9060ea2bf48e6a5f33cbd1",
+    "common/src/main/java/net/conczin/immersive_paintings/client/render/ImmersivePaintingEntityRenderer.java": "16765c23868ddfb2f2b0b37559c6686073294a08f397cf3ae6a17eea7bd5169d",
+    "common/src/main/java/net/conczin/immersive_paintings/compat/XercaPaintCompat.java": "4e4ada10f806dcc32c55a56b7c29fe83a87d339a1f477718858ab3c15df43603",
+    "common/src/main/java/net/conczin/immersive_paintings/config/ClientConfig.java": "ed3c61160df1239034eaab06f617517ff579ff1de7257d6e133a5b39bc77f438",
+    "common/src/main/java/net/conczin/immersive_paintings/config/CommonConfig.java": "b9db9ef293ee458b1466db189d8e74718b81e6c7ae5f2bc2370a827335c8a270",
+    "common/src/main/java/net/conczin/immersive_paintings/dev/DatapackPaintingsGenerator.java": "2b92184f0e7082951e96133227e47bc3f4ae93bda7b4e00f803453d4b16836a4",
+    "common/src/main/java/net/conczin/immersive_paintings/entity/ImmersiveGlowGraffitiEntity.java": "4bb9612d6d904a0e66f38fc197e5db5ff2a3ee1550838d3481e4a0cbcb25ffed",
+    "common/src/main/java/net/conczin/immersive_paintings/entity/ImmersiveGlowPaintingEntity.java": "e990531c689d841a9b6eba205c8308b568bdc1fce17ab850af8357a887da6231",
+    "common/src/main/java/net/conczin/immersive_paintings/entity/ImmersiveGraffitiEntity.java": "92ecbcbc08268c993a59385ac29c6d82c23c919c883657fe33b2bbcdd1f4c800",
+    "common/src/main/java/net/conczin/immersive_paintings/entity/ImmersivePaintingEntity.java": "3f6292fcaf636d22002d85d9f0a1be44dec284ce2961df53a6472a4563dc224e",
+    "common/src/main/java/net/conczin/immersive_paintings/item/ImmersiveGlowGraffitiItem.java": "a14b6b2403f7ce4d0081328ebce86d48e8342aba9a09900ba1dc133cfe14661c",
+    "common/src/main/java/net/conczin/immersive_paintings/item/ImmersiveGlowPaintingItem.java": "a3b5a263bfe949af95a61eb9f06ebbcdd73de13c3a4dec00ee8deeaa5e69dce8",
+    "common/src/main/java/net/conczin/immersive_paintings/item/ImmersiveGraffitiItem.java": "14e24aff8e3449cc82cef575f40436505df63a488cf32e445ebcc7f8cd00f0d5",
+    "common/src/main/java/net/conczin/immersive_paintings/item/ImmersivePaintingItem.java": "06676104c9f36e2496196428933b93c9a13623b02f38e0c0b8afdebed1af4ddf",
+    "common/src/main/java/net/conczin/immersive_paintings/mixin/EntityTypeMixin.java": "40a7faaf1638afb269888d622479c256e84c9c897df42eb76073f43c709c4a86",
+    "common/src/main/java/net/conczin/immersive_paintings/network/LazyNetworkManager.java": "d0bb4e526e55d1f28559c587a2223e730d8a66409e47418de3939c81375dbd0b",
+    "common/src/main/java/net/conczin/immersive_paintings/network/NetworkHandler.java": "a9dfc426a6a2c23c370aff3669480ecff86e99600526beeb8be2e4aacb2ddb69",
+    "common/src/main/java/net/conczin/immersive_paintings/network/SegmentManager.java": "9f30f5c615a7c5d955d61696119e03afa114493d23f22c65772542bfa8abb321",
+    "common/src/main/java/net/conczin/immersive_paintings/network/payload/ImmersivePayload.java": "f605d8245fc816db70eb8abfa21d0b9d389ab0019b6f3f3268c152d8a3e5b0b3",
+    "common/src/main/java/net/conczin/immersive_paintings/network/payload/c2s/ImageRequestPayload.java": "6d04e18723257adcdb3e81d3ee7173eb520b1775f675343d7ecdb6c5fefd02a9",
+    "common/src/main/java/net/conczin/immersive_paintings/network/payload/c2s/ImageUploadPayload.java": "1a68db1ca245f181ec0a502d296deea487306f6cec44157434da82a7c062bd21",
+    "common/src/main/java/net/conczin/immersive_paintings/network/payload/c2s/PaintingDeletePayload.java": "72841af7715029f09ec0befa2433b7c2449f53b814efde0beb5f6b96ad5bd969",
+    "common/src/main/java/net/conczin/immersive_paintings/network/payload/c2s/PaintingEditPayload.java": "54a100221d417af3624a34dd9467590acad82fc070cc13d19f44145bac94b250",
+    "common/src/main/java/net/conczin/immersive_paintings/network/payload/c2s/PaintingRegisterPayload.java": "fb08baa407f64a51b9f2e42879c27645eb0cfaea488d78ec9139644e15e358de",
+    "common/src/main/java/net/conczin/immersive_paintings/network/payload/s2c/ImageResponsePayload.java": "0c7749d659d0b4edd141fe37f9152dfd9c0458f5fd81420a25f31cbc6a1064b4",
+    "common/src/main/java/net/conczin/immersive_paintings/network/payload/s2c/OpenGuiPayload.java": "c93413d125068c35a18e77d4e79e918af7f3ed249c2a01df603157ad5cc56c13",
+    "common/src/main/java/net/conczin/immersive_paintings/network/payload/s2c/PaintingRegisterErrorPayload.java": "e3a08a60bbc3ad22b4b12f8c6a620e5e5c6d9b831c31eac808924134d0a70c16",
+    "common/src/main/java/net/conczin/immersive_paintings/network/payload/s2c/PaintingSyncPayload.java": "1ea4c6fc7de393533dba4267232c0d0e0571dc8f1a51ce699e65d8f9e0d01393",
+    "common/src/main/java/net/conczin/immersive_paintings/platform/IPlatformHelper.java": "5333c1960f3ce16f16de176a0d94f932b7eb4cd7975638177d3f4dc9e193c5c5",
+    "common/src/main/java/net/conczin/immersive_paintings/platform/Services.java": "e309af4eab7df5d8872c2ded78e0dd6ab80fbfe0fa13e3f27700e9d59e50cf43",
+    "common/src/main/java/net/conczin/immersive_paintings/registration/Command.java": "19c1193451e7c41c60024f8d94c1284afd8712d9e73c3d221902cbda21a01b57",
+    "common/src/main/java/net/conczin/immersive_paintings/registration/Configs.java": "9a679ffb055f412ea77f2224927db126097a8f54144e8be5ac9ac68b2aec45ad",
+    "common/src/main/java/net/conczin/immersive_paintings/registration/Entities.java": "61e8903502d13368ca98a687885b4060e21d0bd86ddd99c646cbe212d719306e",
+    "common/src/main/java/net/conczin/immersive_paintings/registration/Items.java": "1ac973154b5155f91576f34ef96a89de18bc42b76b0b80cb023a1740da5f287e",
+    "common/src/main/java/net/conczin/immersive_paintings/registration/Network.java": "166dc63eef0bc0149737f3a26d0226f026830a38a73213319f2115ccb2826366",
+    "common/src/main/java/net/conczin/immersive_paintings/registration/RegisterHelper.java": "deab982d1015890f47c4112fc46724249785c229684ab93dba5133019ce55293",
+    "common/src/main/java/net/conczin/immersive_paintings/registration/Renderers.java": "edaa58e447a8ece2c338ca59be105d4135732e240268a9cfca062c9dbd3c5598",
+    "common/src/main/java/net/conczin/immersive_paintings/resources/FrameLoader.java": "ee5d07d6a1e68260bbddba0ab2810c52cac05c84a3d9e749f2ca75be6fa7006c",
+    "common/src/main/java/net/conczin/immersive_paintings/resources/ObjectLoader.java": "0529878bd08e4e5bc50230466a857fb61f993858a7be4400a5966c4b77eb465e",
+    "common/src/main/java/net/conczin/immersive_paintings/resources/PaintingsLoader.java": "a9b2d9fa30928a09c6771e85cc41d513e2ab0fa4b04fbdc82930ec944d256ef4",
+    "common/src/main/java/net/conczin/immersive_paintings/util/Cache.java": "82dfe869e8ef5121e46f31a0bc41774cf56a9599eedf092c6884ea69948188f3",
+    "common/src/main/java/net/conczin/immersive_paintings/util/ImageManipulations.java": "bfe901bc0b85a1cf1ca9e2bd4b9a83d8171d0030dc5a3dc872b578918aab71fa",
+    "common/src/main/java/net/conczin/immersive_paintings/util/PaintingArgumentType.java": "548a75b38cfbf90210aa83b9d52726ed70c803219b7fededcd08c300439eb990",
+    "common/src/main/java/owens/oobjloader/Builder.java": "636f8dded78c678e6de2b8e2a26c20a3961b7118ec1c53f8a4508f78674638ce",
+    "common/src/main/java/owens/oobjloader/Face.java": "4e43dcecce6df941289e927e1fdc872ef2a7192a802e4ef63c3b15245bbf83d4",
+    "common/src/main/java/owens/oobjloader/FaceVertex.java": "6c7ec2b77a5fb6c846c0cd2fca722f9993c1f8b3013099c4c076586fb6e02335",
+    "common/src/main/java/owens/oobjloader/README.txt": "c0b7dc38e513c656bee2fc59b96f214447cefc0d6f47d48634ee2d9166ff3b74",
+    "common/src/main/java/owens/oobjloader/StringUtils.java": "155392754feb6ea759efc1c93f4801ee4bfc759f64ba097540a4224d1857a43f",
+    "common/src/main/java/owens/oobjloader/VertexNormal.java": "e9535b93e19fe7a2045c4fcbb5979b61858b2f5fa6916b41b9a3e18c20661b2b",
+    "common/src/main/java/owens/oobjloader/VertexPosition.java": "036c66265c89547a1a81c0ac8d61bbcd4e44cb58a30c6b74f7e35e8dfcc680ba",
+    "common/src/main/java/owens/oobjloader/VertexTexture.java": "93b24cf5a3ea70295415911e957530fcc3f9dfd0e1a5dfc417cccbf2db0206f1",
+    "common/src/main/resources/assets/immersive_paintings/frames/none.json": "8d2d757314b02c825b42808bedc3c07b787d1176afd785091c33a72aa57be49b",
+    "common/src/main/resources/assets/immersive_paintings/frames/simple/acacia.json": "4559ee042655a67ae29e652ad1e6a30545d0255b8a646327ebd581cb2e7fd6f8",
+    "common/src/main/resources/assets/immersive_paintings/frames/simple/amethyst.json": "c8c2574d918993787e6752a28be4cf3f67a0ccdc5fa8fa2102b150ce23335fc1",
+    "common/src/main/resources/assets/immersive_paintings/frames/simple/bamboo.json": "daae9f378b6f4d8555d2be7be8bd9beb1832541083fc1dd216ad0b2701535187",
+    "common/src/main/resources/assets/immersive_paintings/frames/simple/birch.json": "034bd1c0d4240e5379401dac61e1dcc3811bfbad649e86738ea605910a390f8f",
+    "common/src/main/resources/assets/immersive_paintings/frames/simple/calcite.json": "5b0e7c9f84e3117ab8e9db1d6daa5dd2dba3baf51d2fe1269ccbdde9efc59973",
+    "common/src/main/resources/assets/immersive_paintings/frames/simple/coal.json": "607bc416531dd4396b1dcf6c0bfd3d4ee1caf039eef53def9b04abc811892c11",
+    "common/src/main/resources/assets/immersive_paintings/frames/simple/copper.json": "a22a66702b47a3d76387912fcb21c92c5ff8403ff8e56d64b1332566c3336827",
+    "common/src/main/resources/assets/immersive_paintings/frames/simple/crimson.json": "ac6339a47eed77951d97d2a3be4630f331192de78c7c099c09b3870c0684ba6a",
+    "common/src/main/resources/assets/immersive_paintings/frames/simple/dark_oak.json": "c0f16213f1a58f90079e2f4f387df0437a0ddfd06ce36494dce8e8dd531cc46c",
+    "common/src/main/resources/assets/immersive_paintings/frames/simple/diamond.json": "46d26e7d298734158b8c4469739c292c876488b2afe859b299aad470d28854d5",
+    "common/src/main/resources/assets/immersive_paintings/frames/simple/emerald.json": "1d2dcea1abbeda61e3ade2475d0b2f512241d111bb45e482a5c4c32f6f6bfa1e",
+    "common/src/main/resources/assets/immersive_paintings/frames/simple/end_stone.json": "cdf801435c3c08297b9c3342c44df74fbba267c34b9efccf8b3571f3f6a3eb64",
+    "common/src/main/resources/assets/immersive_paintings/frames/simple/glowstone.json": "fe60d7d6ca70a5bab04e0f521cdfa5b327a26402a52caafa4146dfc14f4721ba",
+    "common/src/main/resources/assets/immersive_paintings/frames/simple/gold.json": "832097da4e58699daac5438fdc310d317754f8e318d4c42836981ffacee75ed3",
+    "common/src/main/resources/assets/immersive_paintings/frames/simple/hyphae.json": "cad0e3ba97cd083fe8875b032e93694e36e44bf5ed378ae0d177340708b346ea",
+    "common/src/main/resources/assets/immersive_paintings/frames/simple/iron.json": "bd68b2202a1dd5175bedde4fa8d4382a7c0bc40dc2b0f9ffb1d1dc69b2bc5e1a",
+    "common/src/main/resources/assets/immersive_paintings/frames/simple/jungle.json": "f51900062c5a20ac47ae072884472ae450bfb9da54b2838f367484ac0209be87",
+    "common/src/main/resources/assets/immersive_paintings/frames/simple/lapis.json": "ca5315d4e98e8720e6a3f4217eea7b77a0551c9213d5105f68a14fc42d1be408",
+    "common/src/main/resources/assets/immersive_paintings/frames/simple/netherite.json": "9c1d7229bbce2e1e6c1b1534979c469917eecd242d7b7297a82344887dbd3829",
+    "common/src/main/resources/assets/immersive_paintings/frames/simple/netherrack.json": "ae4fa41eb9e4f8a7ee8e62e96bad528ef5a0ac1c12ed45999ee1d57e5bd84f6f",
+    "common/src/main/resources/assets/immersive_paintings/frames/simple/oak.json": "4c1cd3052037364c033a5c1090b4cc6b5f7316a1ffbce1ffd1644f9c50963093",
+    "common/src/main/resources/assets/immersive_paintings/frames/simple/prismarine.json": "e8bbbb2151006c92a4005de214cb27e415aa3e9c75d1fd537fb8a077d8016c50",
+    "common/src/main/resources/assets/immersive_paintings/frames/simple/red_sandstone.json": "2a3ae6f9249729a6d2d5e66d90528da89b79be1e63f75bc362a0a01aa1c19d66",
+    "common/src/main/resources/assets/immersive_paintings/frames/simple/sandstone.json": "54b8132f55b8cd8209a79ec73c8adf63a94d5d05ed7517a424df5c8393de53c7",
+    "common/src/main/resources/assets/immersive_paintings/frames/simple/spruce.json": "538150d7be16eaa164dfb86014f2f96d7c617e914ae76849547333d9e722a632",
+    "common/src/main/resources/assets/immersive_paintings/frames/simple/stone.json": "66bc048046ab780f8a5cd40f7242ffa84e4f4508cf56bb35f2fe3d50461d0aaf",
+    "common/src/main/resources/assets/immersive_paintings/frames/simple/sugar_cane.json": "b203985201778ff199815be68891510441149b9aecb68ca4e5ae9320f0e5d914",
+    "common/src/main/resources/assets/immersive_paintings/frames/simple/weathered_copper.json": "966ede6c68169a5a937c5aeae0b27ecf3cafc9d69220a5fd8d2904c96c9b426a",
+    "common/src/main/resources/assets/immersive_paintings/frames/thin/acacia.json": "577e34ddba69b3d81830a46cf244aa1137b3bd9e2ea88af070c7b404f95e280f",
+    "common/src/main/resources/assets/immersive_paintings/frames/thin/amethyst.json": "bd77843ebc83e916dcd59d0a1eddd9f2b742994136b9b08d909b764f3a9591b3",
+    "common/src/main/resources/assets/immersive_paintings/frames/thin/bamboo.json": "7147dd5ee7438a6973054fd503adb2e9cfbe0d883338224b7837dc3fddcfa1d7",
+    "common/src/main/resources/assets/immersive_paintings/frames/thin/birch.json": "ce055bbbaf6c6758eaf940366cd2f8a584d634c7eb3ebf112df27b143c79122f",
+    "common/src/main/resources/assets/immersive_paintings/frames/thin/calcite.json": "107ba8f27006e6ae98cb16744b2c8f534e71020ecc6adf2b44b4b2185cbda457",
+    "common/src/main/resources/assets/immersive_paintings/frames/thin/coal.json": "194ec8811b5c10f126f832362cae7883ca0f1623a242ca0e789fb5c18f35ffe8",
+    "common/src/main/resources/assets/immersive_paintings/frames/thin/copper.json": "b61de4a2502840fc9979af8ed67776a860efcc4b486bd00a9fad7476bdcb55de",
+    "common/src/main/resources/assets/immersive_paintings/frames/thin/crimson.json": "8fbabd87d292cf901858b047155a14fc15533ffda6c2a450265261a2d32b5f7f",
+    "common/src/main/resources/assets/immersive_paintings/frames/thin/dark_oak.json": "c84d85dbafd571aea8bac3253a7432dd605f57ee4ff1e3d2d747cc0bbe036b3f",
+    "common/src/main/resources/assets/immersive_paintings/frames/thin/diamond.json": "a8d12f0367dede92c4b889ad64392ccfdd22b2a3a4aa1c4269f03c7450c08820",
+    "common/src/main/resources/assets/immersive_paintings/frames/thin/emerald.json": "0d19c99f76129111c7ef166e188713e29231a8ef5baa3d388b095083d20d79fa",
+    "common/src/main/resources/assets/immersive_paintings/frames/thin/end_stone.json": "06ebeec013ec268ee97998da09f168df85afca7562a49b26397ac059670bd584",
+    "common/src/main/resources/assets/immersive_paintings/frames/thin/glowstone.json": "85a50b07eeabb6d8f8527e40a5ebfab551d22284d821248672edd98aa883a794",
+    "common/src/main/resources/assets/immersive_paintings/frames/thin/gold.json": "c99d892d18fa3b30c46263913bbb2770042bd5988663e19b06bef9979882fd0d",
+    "common/src/main/resources/assets/immersive_paintings/frames/thin/hyphae.json": "3984be2972f4802de44294d68eb3de2f92d3755d12cde56bed36207602cdfdc1",
+    "common/src/main/resources/assets/immersive_paintings/frames/thin/iron.json": "2b0517b2338b4799f28291d576e4ebe44d85c2ba3cec08d84c63975c0755579b",
+    "common/src/main/resources/assets/immersive_paintings/frames/thin/jungle.json": "52689fe64f588ca00790b041ad800731fa6f940d74d5fcfeaa5e186af8049cb8",
+    "common/src/main/resources/assets/immersive_paintings/frames/thin/lapis.json": "a4da1cbbd2ffa40cbf1d58176957f4b54b227c0d365d2f7f4592b775a685916f",
+    "common/src/main/resources/assets/immersive_paintings/frames/thin/netherite.json": "31e92e024fe3bed90f8e005a801b38e5cc790ed79b7324c88d66a4188d1bd782",
+    "common/src/main/resources/assets/immersive_paintings/frames/thin/netherrack.json": "cc42927af5a397009f7c918f5abce8b2808114a0c29f6ed7fb3b8bfc41e9d502",
+    "common/src/main/resources/assets/immersive_paintings/frames/thin/oak.json": "4ce52552656d36207b913e462b8cebcf412efd6550dba7bbdfb497f9b788dbb4",
+    "common/src/main/resources/assets/immersive_paintings/frames/thin/prismarine.json": "c4dc435231b867084fd4f3d6576b89d597355025c5dd99cb85440bba7bd36d97",
+    "common/src/main/resources/assets/immersive_paintings/frames/thin/red_sandstone.json": "3f63416a50da8f30a3868a2692826ef63bfc69be3257ca01d630d62380a23d2b",
+    "common/src/main/resources/assets/immersive_paintings/frames/thin/sandstone.json": "42447d73f67a776910b1f14078e5a638a88fc7154f05a8c51205d9dec860eb63",
+    "common/src/main/resources/assets/immersive_paintings/frames/thin/spruce.json": "ba27248052d4c605391657d2c322b7f472738654213444f11d2d8025d8a105c5",
+    "common/src/main/resources/assets/immersive_paintings/frames/thin/stone.json": "4cbb35923352f4b0b9d0526b2bdf97edf6189d5c6a491ac854f0d7ce11f02713",
+    "common/src/main/resources/assets/immersive_paintings/frames/thin/sugar_cane.json": "e01bd4cf0897f9640f8e2e34d58ffe66dfd26e533b4920f9facf6a041e7aa29d",
+    "common/src/main/resources/assets/immersive_paintings/frames/thin/weathered_copper.json": "43d50ad9d803bc5f9084413d2fb812267f51548bebe62bdf794e62da7afee4c2",
+    "common/src/main/resources/assets/immersive_paintings/frames/vintage/acacia.json": "f921137cfc73e6cd9c728e08c898a5dbf7ecf5b5476b8d326fcd6760475c63ea",
+    "common/src/main/resources/assets/immersive_paintings/frames/vintage/amethyst.json": "83c2c32cb23b01722ad2bf030f868dcc92988bfccc7868015c5b5692144d25b3",
+    "common/src/main/resources/assets/immersive_paintings/frames/vintage/bamboo.json": "a1616f443fc6b1d6a9d0023fae2d9b89eac627d35a454d3a46f8642414bca0b5",
+    "common/src/main/resources/assets/immersive_paintings/frames/vintage/birch.json": "7f772efa6f01e3669619dbe249ad9750bb9184cc60fab70227e6d74dfd45b88a",
+    "common/src/main/resources/assets/immersive_paintings/frames/vintage/calcite.json": "fe5f04cffde94d1960307070d180085e82ac11ff8df64d99529a1dfd0125130c",
+    "common/src/main/resources/assets/immersive_paintings/frames/vintage/coal.json": "a5f4318f149976b8559f8cafa753a05a3c0fe4252d8e9d39e446aa51f0c4ac73",
+    "common/src/main/resources/assets/immersive_paintings/frames/vintage/copper.json": "a71051dd99a2dddb089fa39eda3f0ce510c45a670daff54b909ad1615d5571ed",
+    "common/src/main/resources/assets/immersive_paintings/frames/vintage/crimson.json": "18e0d7f7d18d5180dcc32c06795e2d8cb2501611286309d3474727c6d318fc36",
+    "common/src/main/resources/assets/immersive_paintings/frames/vintage/dark_oak.json": "6ca6fb3cb597f70b4f23f55a004c17f6cac722151f3f5a0efedd6eac82bbbea6",
+    "common/src/main/resources/assets/immersive_paintings/frames/vintage/diamond.json": "d524457f8f6ef733e451b3d9f54cabfb6940116d3cf931cb6f1254a4965c67ae",
+    "common/src/main/resources/assets/immersive_paintings/frames/vintage/emerald.json": "0b2f1f4e92f4eaede77f92c138abc877ab6a0cb5e0050545fdbba82c209ebd16",
+    "common/src/main/resources/assets/immersive_paintings/frames/vintage/end_stone.json": "f529ccbd57d52220718a77a95f3ae38ee939ebc9bd58a369bf0605119b772455",
+    "common/src/main/resources/assets/immersive_paintings/frames/vintage/glowstone.json": "b6045a3125e63e929fd6afa63f1d62fb984ef43a49f12b82697871a2adb0607e",
+    "common/src/main/resources/assets/immersive_paintings/frames/vintage/gold.json": "8b13207ba90c27febc01f2d613a5335e15a743a3a95350676e9f9c54f87866ac",
+    "common/src/main/resources/assets/immersive_paintings/frames/vintage/hyphae.json": "79dfa6b830a1163b02bc22dc0cfbc664811d1949683247f505799e73b0b638c4",
+    "common/src/main/resources/assets/immersive_paintings/frames/vintage/iron.json": "91e3d2182e0563d6ae0d32fadd6a1753bbe057d080b0a9a6880577bfb95b7424",
+    "common/src/main/resources/assets/immersive_paintings/frames/vintage/jungle.json": "53c3b8c6d057df95b836ecba251961053f8baba74bdd1ecc0ea897f526e524a3",
+    "common/src/main/resources/assets/immersive_paintings/frames/vintage/lapis.json": "a87aeca75dbeb1c1b57256942baf795fab3f1eb394286200c2236d56f5c8bbc3",
+    "common/src/main/resources/assets/immersive_paintings/frames/vintage/netherite.json": "d014b9a70a6607858a24e64e789d62897abd01991e1f2a0ecb070a59180d1b16",
+    "common/src/main/resources/assets/immersive_paintings/frames/vintage/netherrack.json": "ec60abc7cc370c8e17f616b6ae6062498322858b3ac12062e4a8f9f9b4132a7e",
+    "common/src/main/resources/assets/immersive_paintings/frames/vintage/oak.json": "01ae2c8d7a70b43353cc9147890b8e350a799a09caba16b1e76fef49e38c3fe7",
+    "common/src/main/resources/assets/immersive_paintings/frames/vintage/prismarine.json": "ef22940efe2bf5827a9000e9eb188d3a30a17a86770762f40af0cbc62540f773",
+    "common/src/main/resources/assets/immersive_paintings/frames/vintage/red_sandstone.json": "e99a1d8ac13ce683a42c9dde4feb74ada85cb05f1aede937e1a17a35778ee870",
+    "common/src/main/resources/assets/immersive_paintings/frames/vintage/sandstone.json": "99db2c1e3500ec167f0a8fc6999102030a0f8bcbf4067f64720072532050a004",
+    "common/src/main/resources/assets/immersive_paintings/frames/vintage/spruce.json": "400e5157c951ed78cbaf4aad5ec59ced39584ee3d19314ca7dc5dcb071fce934",
+    "common/src/main/resources/assets/immersive_paintings/frames/vintage/stone.json": "ddf1a3b980142f349d68002bcd3c615407f050733e7816ace6b0090b526ab084",
+    "common/src/main/resources/assets/immersive_paintings/frames/vintage/sugar_cane.json": "6a80c7d1101cb21c6067a9e3c9a276a82c7afffdf8cd82acd482885cb632306e",
+    "common/src/main/resources/assets/immersive_paintings/frames/vintage/weathered_copper.json": "3f52d60317a82e391852df4015670097919c4f35413e7bd94a132f715f904be6",
+    "common/src/main/resources/assets/immersive_paintings/lang/af_za.json": "c388081c79bc2da4167437a24e300db3d5f6f8c5217561d1aee3d5e73150a35e",
+    "common/src/main/resources/assets/immersive_paintings/lang/ar_sa.json": "2cf90d892ce276af3d6de416035424b06ab654b980dff1b1ec47fdcef0b6b04a",
+    "common/src/main/resources/assets/immersive_paintings/lang/ast_es.json": "ed281365e1c452e5930d44d5f9456ddb99ebc38d7ee7470017adddc58a99c85b",
+    "common/src/main/resources/assets/immersive_paintings/lang/az_az.json": "449f47546a7352a3c52667e7fc65f17f7873a627e8dc434d741ee051d38d7750",
+    "common/src/main/resources/assets/immersive_paintings/lang/ba_ru.json": "6447f4dfdedc8a2958ef5eaa3c454a6cff6cde57171092c4121173152ea2943f",
+    "common/src/main/resources/assets/immersive_paintings/lang/bar.json": "5bf25a356ecc30c24a429f212fbe1839561f11f052ea212f9046a48a13cbed04",
+    "common/src/main/resources/assets/immersive_paintings/lang/be_by.json": "b8c69f59e449248bd15795fb119b1d7b94791c7fc2d42be5196efdd09c8e9feb",
+    "common/src/main/resources/assets/immersive_paintings/lang/bg_bg.json": "21018163ccb6f3f03c4a16dfffb70c51cf87f88930517ff111777af427b32174",
+    "common/src/main/resources/assets/immersive_paintings/lang/br_fr.json": "31a464655ea8d599bf8bda5b72b878587af898b0053cf44339a6c7a2a2a24284",
+    "common/src/main/resources/assets/immersive_paintings/lang/brb.json": "ca579572c5ebdaec7f1e3b506849bc50eb242d663345ba862f80d3d6b9e88a7a",
+    "common/src/main/resources/assets/immersive_paintings/lang/bs_ba.json": "9a6a87bc82c223a50cf4c18ceae218ad4e0384719b79cc766dcc7e62cb7f705b",
+    "common/src/main/resources/assets/immersive_paintings/lang/ca_es.json": "f6942806f50d58b8d6ae5bdc089d6902eeee65dda3cef97b668e864e5190f029",
+    "common/src/main/resources/assets/immersive_paintings/lang/cs_cz.json": "5068901a8e588aee4ab3d8d2fc4fa66a58ea55f6e34b9debc6031a13e1469afb",
+    "common/src/main/resources/assets/immersive_paintings/lang/cy_gb.json": "53baf7bf9e883e1b06c4c6a2555e18c8587c9d1e97629051503cb38b64c445fe",
+    "common/src/main/resources/assets/immersive_paintings/lang/da_dk.json": "0a78fb59811f6646b0f7c05c7d8fd0988ab9d633e41aca15bce8bbf849ea2af9",
+    "common/src/main/resources/assets/immersive_paintings/lang/de_at.json": "a13466c43a9e9e31a32185995f1822a2aa1379066b7b0d527ae6999c4493f8c2",
+    "common/src/main/resources/assets/immersive_paintings/lang/de_ch.json": "8ed77a51481ef72a7602aec29aa7945ece133919b37f799211b27475e62d6bfa",
+    "common/src/main/resources/assets/immersive_paintings/lang/de_de.json": "743b0847d95ac93ca0a672306e0885dd5acd0d857fb09414dd7cafa8c9f8142f",
+    "common/src/main/resources/assets/immersive_paintings/lang/el_gr.json": "c30c79f14b8cfde6133cebf934c2c71601b28f6ed3177b07ead46a89fba34457",
+    "common/src/main/resources/assets/immersive_paintings/lang/en_au.json": "c21bcc035adb4c23276dc0436d2b57de254c629a6798d1a4bc2cad24f1bba72a",
+    "common/src/main/resources/assets/immersive_paintings/lang/en_ca.json": "b891148e434950c40c160c01ebd3df7b8c9f55fa80103a05fdb37c2fbb636f64",
+    "common/src/main/resources/assets/immersive_paintings/lang/en_gb.json": "ecdc064c39bf474b9034708e7c560f5573bd33e68ac181865f4dec497811d62b",
+    "common/src/main/resources/assets/immersive_paintings/lang/en_nz.json": "17a8fda063dc54b0ac9dcf0028156214d70a7312d2ec7d1032c485ec02b2e13a",
+    "common/src/main/resources/assets/immersive_paintings/lang/en_pt.json": "6ad57c4e82c9decf7f003888e37460fa91f26dadf126e099b786861adab73571",
+    "common/src/main/resources/assets/immersive_paintings/lang/en_ud.json": "93396f15533f3294281ef9a0ed1072bab19b5e649a5e288d10d9267a10fc2cdc",
+    "common/src/main/resources/assets/immersive_paintings/lang/enp.json": "e47625f1294c45495a38d45acc30f78235ec36d4e0e36cf9a606375252f4a3ec",
+    "common/src/main/resources/assets/immersive_paintings/lang/enws.json": "fe0ef05a0250bd2df9faef10b753d9955aaddaaaa742fa1d42306420158d711c",
+    "common/src/main/resources/assets/immersive_paintings/lang/eo_uy.json": "b96c76d1968384ddff9d6bdfbedfc51e250fa8c72fbeb03ffbeec5e831398679",
+    "common/src/main/resources/assets/immersive_paintings/lang/es_ar.json": "993598fff7efc58e607c36a78bfd06c95b684b0d4c0f366a7ee5701620c0c895",
+    "common/src/main/resources/assets/immersive_paintings/lang/es_cl.json": "99c7725b0f3804f88784070b8736557ee41c6ad0cdd9cd939f005796cdc9812f",
+    "common/src/main/resources/assets/immersive_paintings/lang/es_ec.json": "13d0ed76d81a60a97254429ce061383c3c94c1c80feb9d8f0ab1431f7f7a20b1",
+    "common/src/main/resources/assets/immersive_paintings/lang/es_es.json": "bc015abb1ec34eaad472f59980a632082589ea6aa28031b3abd8d4a5af584f70",
+    "common/src/main/resources/assets/immersive_paintings/lang/es_mx.json": "8cbaa52f6ed3852c4696d6bf53baeb53400f8a8f064e219af680bf25694c2387",
+    "common/src/main/resources/assets/immersive_paintings/lang/es_uy.json": "361118dda121e1a63316b02b13bd1b2de8118123a034ca79b8fa01ac42a0456b",
+    "common/src/main/resources/assets/immersive_paintings/lang/es_ve.json": "215c6e34e484541df8d64c75d608ace88ab3decbe7747694ec1149b3e8b86e48",
+    "common/src/main/resources/assets/immersive_paintings/lang/esan.json": "5d29ba2da41cd64946df15b0de4102df92c97f10f729c53b6194ea1ca1dc768c",
+    "common/src/main/resources/assets/immersive_paintings/lang/et_ee.json": "bd55ca7adaed6818d196a402f7c57742ad06cb4790e6a9352ebed0b1b21c92f8",
+    "common/src/main/resources/assets/immersive_paintings/lang/eu_es.json": "c7f6916f4b04fd0ceb75c7723bc48f31a725f2d503f45ad3e659c442120cb92d",
+    "common/src/main/resources/assets/immersive_paintings/lang/fa_ir.json": "7619312407b6a6d354b9abc1ea9e54381c1118292ae1976467efec116724dad4",
+    "common/src/main/resources/assets/immersive_paintings/lang/fi_fi.json": "9e0e203cd8512ba30cbd1716bbff5d9c66fa2e0b8f99bf34f872f9dfa39cc35f",
+    "common/src/main/resources/assets/immersive_paintings/lang/fil_ph.json": "e907fffcba359d995dc5ce8201c22529136b782589254a5c0c40d7e9aff6c35f",
+    "common/src/main/resources/assets/immersive_paintings/lang/fo_fo.json": "752f09be3bf41d7db9afd1bb87edbc58dfffd6f24e3117c1d60c1f300f34fa5f",
+    "common/src/main/resources/assets/immersive_paintings/lang/fr_ca.json": "7f807f43f79adb25649aaa17ea4e788035bb85ff26920e3e4654d3eb8f924383",
+    "common/src/main/resources/assets/immersive_paintings/lang/fr_fr.json": "5e9ed732d2d3a1276c49e1a33bbd5a7e1521ce8b331211a95ddbefe6d94d53d0",
+    "common/src/main/resources/assets/immersive_paintings/lang/fra_de.json": "2e04370bd8e906ae23ede79f3c370c39acee84f93de4364f8374851c35975177",
+    "common/src/main/resources/assets/immersive_paintings/lang/fur_it.json": "c077ad4578c731b7731a76a9e3d152e4da72b5cb17d6914d21cb22aa0d77d383",
+    "common/src/main/resources/assets/immersive_paintings/lang/fy_nl.json": "4e1f3bdee5ec06db71f8a4ab253b50ee29f52c2d8b60c7f4f3b85be89c7a7749",
+    "common/src/main/resources/assets/immersive_paintings/lang/ga_ie.json": "a131e50c8c67fc513effc1277e6f7b1eef4baf485f960fd547c72b4fa653f9a2",
+    "common/src/main/resources/assets/immersive_paintings/lang/gd_gb.json": "04ca2f1147cb6663f163cf5a76bd509af6132b05d799052f619cd7ed8e895c8a",
+    "common/src/main/resources/assets/immersive_paintings/lang/gl_es.json": "94716d0e936408d30aba4d0ff59ed3e75383bd793ed23f008f069504bf938bdb",
+    "common/src/main/resources/assets/immersive_paintings/lang/haw_us.json": "ff2f487dd26ed41264a4e581bd7368c40e1e1173cd90c1577600e93949ae49e5",
+    "common/src/main/resources/assets/immersive_paintings/lang/he_il.json": "ffda520920c6576104ce5fb41bf07ade33b086ec61e8585ae1e1698ba746d31a",
+    "common/src/main/resources/assets/immersive_paintings/lang/hi_in.json": "fc068ef24bd5f03543fea152bbd4fa8c9702b52c230ab66bd17acde5c481ddd3",
+    "common/src/main/resources/assets/immersive_paintings/lang/hr_hr.json": "b5967c8d7a7b584dec08707aba7e17d7f393bf030a63626ab196515be2c077b3",
+    "common/src/main/resources/assets/immersive_paintings/lang/hu_hu.json": "d906f010832612188f0325553147eafee40b559b812bdfb0d823b77e5113058c",
+    "common/src/main/resources/assets/immersive_paintings/lang/hy_am.json": "bbe99bbab216910d3f1442703bff05c23ff793cc0d812cadfd03522bf64a933a",
+    "common/src/main/resources/assets/immersive_paintings/lang/id_id.json": "441453cf275d870c9c35725543c343a8594cfc03c5a4dc6b8723c024b23d87db",
+    "common/src/main/resources/assets/immersive_paintings/lang/ig_ng.json": "a0d7436e57163b5c0ee7c035f4cfb2d7fe5146de53c279d05e62565a0d8c6dd5",
+    "common/src/main/resources/assets/immersive_paintings/lang/io_en.json": "250711c04419606a672361b9bf325b82bcb341aaedbd855ed060728aa74f65ce",
+    "common/src/main/resources/assets/immersive_paintings/lang/is_is.json": "2fa8e39a419f954e9f368f94793421c52584b2db3ce3d446417b7a842d451598",
+    "common/src/main/resources/assets/immersive_paintings/lang/it_it.json": "a9fc9b57ba169bd1d58c6dbd403be0c05a6b402b14810ac8e5f17de82109f5f3",
+    "common/src/main/resources/assets/immersive_paintings/lang/ja_jp.json": "ada477662a344c4cd50fe9fd2b8f4431b2facbc0e937d5dc65dfb8fc800934c1",
+    "common/src/main/resources/assets/immersive_paintings/lang/jbo_en.json": "45fa9c1a3819c24d8e69aac3620e3e70fdaeb426b8a3be5d6f23fe9dbd15bca4",
+    "common/src/main/resources/assets/immersive_paintings/lang/ka_ge.json": "24113d07669cd4c2feaff03454c831617935286e637d724909b1dd67c7e0a2e2",
+    "common/src/main/resources/assets/immersive_paintings/lang/kk_kz.json": "a2fd9cf9571885314933f0e5dc91db82b07048d79f0d1e419579f6a715cfc771",
+    "common/src/main/resources/assets/immersive_paintings/lang/kn_in.json": "c9e6ecbb86b61db0929089ccaf61bf052d1d93ba7e12bef447ebce75ff408df4",
+    "common/src/main/resources/assets/immersive_paintings/lang/ko_kr.json": "c2c793c1fc72c2168aeb58b17e52d00a935f667643ad9fe5942cc9b7f1c3e134",
+    "common/src/main/resources/assets/immersive_paintings/lang/ksh.json": "f9c8a25067b466afd513219eae109e8d817a37c2c00c4e5eceb22ea103142d4c",
+    "common/src/main/resources/assets/immersive_paintings/lang/kw_gb.json": "89d263bf305c030367e0f77e543a635355f529d12cec9e3de81d580857a6a1f6",
+    "common/src/main/resources/assets/immersive_paintings/lang/la_la.json": "fe6fe39ced9870f7b53b29f924e9977d823dab9161beae6733b016cf391b8efd",
+    "common/src/main/resources/assets/immersive_paintings/lang/lb_lu.json": "10b90aeaef8e823976714788771e901d84d2be902778aae904cad2d0eef7b19a",
+    "common/src/main/resources/assets/immersive_paintings/lang/li_li.json": "62d6036cb1bcdfa3f428aa6a5f5acd633673f545008ef400595365afc60f76bf",
+    "common/src/main/resources/assets/immersive_paintings/lang/lmo.json": "7eea0181036bff1c6cde3d38fbe2b5f1c7d9ed2cc9c99af1f1d119631f005735",
+    "common/src/main/resources/assets/immersive_paintings/lang/lol_us.json": "087be84c71d6163f33f4baabeb65e5fed9cf4f1a3a584b09d574966c7d22f74f",
+    "common/src/main/resources/assets/immersive_paintings/lang/lt_lt.json": "e3a0588287a7e85638ebcbcc834b4c52ef78a0c7d4e25cc140ac43ca40f47a07",
+    "common/src/main/resources/assets/immersive_paintings/lang/lv_lv.json": "1df5cc734de1447268cc3297a614c66237a2c1abfeb73f85cc1a6c6180024615",
+    "common/src/main/resources/assets/immersive_paintings/lang/lzh.json": "baacad6e5220cf56c3d8e09dfd4fcc593445973c5c5d10d32c5929bb40ee8909",
+    "common/src/main/resources/assets/immersive_paintings/lang/mk_mk.json": "1b3d98b097b09c7874f08eb1aa362f39c965d6d65de399117986d12e7ae38eb6",
+    "common/src/main/resources/assets/immersive_paintings/lang/mn_mn.json": "136f3e0f774b4011d516f78c87ab0478530b908ca47c3dc082d62a0a8d392213",
+    "common/src/main/resources/assets/immersive_paintings/lang/ms_my.json": "74069e75625e509fb7a55d51c9e42074c76f84bdc67eaad7ecebe7f28e8be559",
+    "common/src/main/resources/assets/immersive_paintings/lang/mt_mt.json": "0b7acaa5773ee1092a34c65e47538fe625235a1565e941c01aaaed4799a8aee7",
+    "common/src/main/resources/assets/immersive_paintings/lang/nds_de.json": "751cdf8a7f1e0bb5367bd9a0d8ca9bf6e71c279a483c4cf163eb75eec90c4bbf",
+    "common/src/main/resources/assets/immersive_paintings/lang/nl_be.json": "b4992b603d1e81015a06e4ddc793fe8009a47c5a18e21c52a9cd22a3e957f7d9",
+    "common/src/main/resources/assets/immersive_paintings/lang/nl_nl.json": "60ac806a90d7ffe546184f21190a0734729ec6dc601d1ca3a72b87f49c5f70b0",
+    "common/src/main/resources/assets/immersive_paintings/lang/nn_no.json": "7c3590788cb3128a07c3f33d9e7f5bfc467dd220a0fe4ae77f8b88de25701877",
+    "common/src/main/resources/assets/immersive_paintings/lang/no_no.json": "739dcd44cf9aa2dda7efaff26065e8b6d997377106f5d3af61daa72df0e55511",
+    "common/src/main/resources/assets/immersive_paintings/lang/oc_fr.json": "8fc384e5c3469525ee8726b7bf288b9df34eeacaf872357a64e2330a0d74a872",
+    "common/src/main/resources/assets/immersive_paintings/lang/pl_pl.json": "b7bb18a9531a79494a42f5996318815a4b0f912f7c7b3f626090fc62f673b128",
+    "common/src/main/resources/assets/immersive_paintings/lang/pt_br.json": "c8823e7865090568e60e9a729b80e62cd1238531a666098d1b23363cfe04cc69",
+    "common/src/main/resources/assets/immersive_paintings/lang/pt_pt.json": "1638f085ad95372f0faab9e40d2eef28899cb86eb372940982016b0b18b186dc",
+    "common/src/main/resources/assets/immersive_paintings/lang/qya_aa.json": "046191563113ed1851f5db7b83db6787990e69f76df3d991f250dc0e933093d5",
+    "common/src/main/resources/assets/immersive_paintings/lang/ro_ro.json": "91eedc25ef2388e2d75ab5b23ea106b3fa7d7e3ed8037bc6e03c5012cd9f1184",
+    "common/src/main/resources/assets/immersive_paintings/lang/rpr.json": "eea5a703958b64ed5eb0c7c40866c70f49490f1c1279fdf094c472d961abc757",
+    "common/src/main/resources/assets/immersive_paintings/lang/ru_ru.json": "2f72a073862ad3db179f6841d7f6c0635bc3148982549b55e9fa63207dfe3b08",
+    "common/src/main/resources/assets/immersive_paintings/lang/ry_ua.json": "d772d70cc205a5477c3b1f75ad91d3c192a420c7472abd0c648afa6010d184a5",
+    "common/src/main/resources/assets/immersive_paintings/lang/se_no.json": "a58b003fb67e9fb3e41b59ee181591974ca379fd9d8a96d3f0bc4352679e14f2",
+    "common/src/main/resources/assets/immersive_paintings/lang/sk_sk.json": "ae95273742077ce1b87c506c94cf803b77d180e5ea5071e6b20f33e8772cce39",
+    "common/src/main/resources/assets/immersive_paintings/lang/sl_si.json": "2db6f5252b4545140cbd91079e9777a52748336e47166f6abaf94d0dfb42aaa4",
+    "common/src/main/resources/assets/immersive_paintings/lang/so_so.json": "b12e265f24ef5273f9c55ef6ed7f16cc7bf48d76285fd8ef5c9d5201e0659fb9",
+    "common/src/main/resources/assets/immersive_paintings/lang/sq_al.json": "fd839d1c3d6e6fda7f2956ac870a642314fc140316b3466c5f10de1c743720b2",
+    "common/src/main/resources/assets/immersive_paintings/lang/sr_sp.json": "28b49401ccbc80498c27da56b2a7010db8565a4b8ab989ab1d2fb3f0118f8d7a",
+    "common/src/main/resources/assets/immersive_paintings/lang/sv_se.json": "a1c099dba06eab0f40a4c94f3866c4d1837c81dba8b49b4accd9773bb5fa7240",
+    "common/src/main/resources/assets/immersive_paintings/lang/sxu.json": "1329b9e0eb8dc99e473f65de82770bf6944efc36dd3e37b0651fd0742e3c5cac",
+    "common/src/main/resources/assets/immersive_paintings/lang/szl.json": "fccd0ec7e2131ab6f776365a0c468899c4f9775accb8ee506d30d7f5cc5bf6e3",
+    "common/src/main/resources/assets/immersive_paintings/lang/ta_in.json": "3abe65f059b0775cc48ca38daa8554a59e78c82edde640cb3140b1e199d521a3",
+    "common/src/main/resources/assets/immersive_paintings/lang/th_th.json": "335749d93a5c5a8a6c7343618523106d806c299a6676cd22b5424e37a0e7f2d7",
+    "common/src/main/resources/assets/immersive_paintings/lang/tl_ph.json": "ee02bdbb634ae507a76ed35c88401e173d78dc065d4b2e8ec2eb76b4acb9fbba",
+    "common/src/main/resources/assets/immersive_paintings/lang/tlh_aa.json": "35e7afe63370b0c09a0e89336474de3214490569a748b850627d6296fc59cb68",
+    "common/src/main/resources/assets/immersive_paintings/lang/tok.json": "afbf2c08c054ee611ebbaa12e0ee4932c4bce6b68e948c85335bdced60e90d04",
+    "common/src/main/resources/assets/immersive_paintings/lang/tr_tr.json": "40d04cfcb0a4ca0a95a50ccd91e50c33d9ee7c3a4aeae975e8243c844d6414c5",
+    "common/src/main/resources/assets/immersive_paintings/lang/tt_ru.json": "aeff83c7748cb9f5559d4e9f8257a62b64b03d111104b326329a54199e78bd88",
+    "common/src/main/resources/assets/immersive_paintings/lang/uk_ua.json": "12498fd4d4c44da06c03b93129bd878d9c6385ed26832790d8e1717d87b3b43c",
+    "common/src/main/resources/assets/immersive_paintings/lang/val_es.json": "a5d537a4a80dd1600dc27e72f696630f319381e4c8f18f50a1c65c452cf0dd7f",
+    "common/src/main/resources/assets/immersive_paintings/lang/vec_it.json": "3b07349a7ada6474f7ee59bc9c0b4bb7b951e63fee8e9e0aacc468b5cd797db7",
+    "common/src/main/resources/assets/immersive_paintings/lang/vi_vn.json": "32496359e225d08b130105d7c9e867fe8783743a1ca3cd66252367f34851c10d",
+    "common/src/main/resources/assets/immersive_paintings/lang/yi_de.json": "51b194cd532b8fa089d47a6c38f108fcbc99c390d3fdc520db6ee0b51e6197c2",
+    "common/src/main/resources/assets/immersive_paintings/lang/yo_ng.json": "a3df52bf74b7f60e98ff67d0ccc21d37f2ef926f289beb56c072c36c6b15703d",
+    "common/src/main/resources/assets/immersive_paintings/models/item/glow_graffiti.json": "f1034654e3a456d84032f1f5dc9f97889b2aa2b943b71b8ae50136ce75b84caf",
+    "common/src/main/resources/assets/immersive_paintings/models/item/glow_painting.json": "f9c6568d374c080c7f7935dba51f6a696c65658d6c55e00bc516cb6d12b611d0",
+    "common/src/main/resources/assets/immersive_paintings/models/item/graffiti.json": "be509faf1cd513d3e944ace4c76761bde5ef6efc760897b1ae897628fa26e88b",
+    "common/src/main/resources/assets/immersive_paintings/models/item/painting.json": "87416463881b4b7284606215f85781dae74e915b5a30038ecbfbdb2c42188055",
+    "common/src/main/resources/assets/immersive_paintings/objects/canvas.obj": "2c40027c5a5973d2ef95c94737f1dda50ee03df1546afde9316374a6b29ffd97",
+    "common/src/main/resources/assets/immersive_paintings/objects/frame/simple/bottom.obj": "86138b255ce15340947dbd36d6ee0c4cb8a44d6ad13dd2a16d68bc38f1464c16",
+    "common/src/main/resources/assets/immersive_paintings/objects/frame/simple/left.obj": "891943df0c35b431d631f7167c8feaf37669042394b0c7bb45e0b9e2b520c634",
+    "common/src/main/resources/assets/immersive_paintings/objects/frame/simple/right.obj": "ee5fda71500e1e70788ba543ab12bf8c324ee12f7e939a6d10346e7f5bea31ab",
+    "common/src/main/resources/assets/immersive_paintings/objects/frame/simple/top.obj": "545e1420f3a8b1e5529e35e0c2d4411076b0f0112ca8c160e044f1af6c667f06",
+    "common/src/main/resources/assets/immersive_paintings/objects/frame/thin/bottom.obj": "5fdca4a193b4885f5011576e2bbf2f5b47d149b5ff45a034a5905d359aa17a18",
+    "common/src/main/resources/assets/immersive_paintings/objects/frame/thin/left.obj": "59114d00bec44bf2f912d5028e0cb463e8b427f71eccea2f79a721c18cbbb1f5",
+    "common/src/main/resources/assets/immersive_paintings/objects/frame/thin/right.obj": "694380afb7aba5c79fa682dfbaf00d8cc43b4b09f48ac3a905df3625f9c31b31",
+    "common/src/main/resources/assets/immersive_paintings/objects/frame/thin/top.obj": "a934ce886fd8e2a00b80d3b804f7436faa0d351c5a78713a552c2a54e12db7fc",
+    "common/src/main/resources/assets/immersive_paintings/objects/frame/vintage/bottom.obj": "572b18e263119c4ed702eb81843f8e33e3c7561106fadcd07f870a302b4ea5cf",
+    "common/src/main/resources/assets/immersive_paintings/objects/frame/vintage/left.obj": "5c940b155f29ad3f2842db23512a0b5b690db492ad744448bf668b4502df5537",
+    "common/src/main/resources/assets/immersive_paintings/objects/frame/vintage/right.obj": "749d6d176ca3dc7744d4ea784123f64e5e9da167b9c53ab84b72a6612524fad8",
+    "common/src/main/resources/assets/immersive_paintings/objects/frame/vintage/top.obj": "d276ccf6343941fdf75cbba56cea82474ba167d5edae19e62e8aba353170df3e",
+    "common/src/main/resources/assets/immersive_paintings/objects/graffiti.obj": "4213d3421d055b2fe705b0472baf65f4f621e1b8287b4af0f1e4d8173609ce83",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/canvas.png": "93d1154bd3def2dc3272c582dbc18c4a04bf05f9fc8ee9ae05391f0f31838f6f",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/simple/acacia.png": "685f081a5420e88e0412621dbcdd0be641fef1e5b3aa982ee37b68c6c9827b88",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/simple/amethyst.png": "967e6063aa603484dbfb9fd13820b4728e3f3ad59402d2fed1fe91b942e3b587",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/simple/bamboo.png": "424090401d2bd19c385fc76b92d4baa1f1db9c870db9cddecf34fcd2a99cc57f",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/simple/birch.png": "3656749d0bac28cd0966704f60ef9b45f74734e6f817e6e3509abde3bdb8233a",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/simple/calcite.png": "c410609c7041ed90724fc82cdbecde5adb98f01382ba57cb82445aefcb3e235a",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/simple/coal.png": "b358d8978e7e4c5a4ef9d1f1db73744fa67ff1b5f925a1814e8ee437b6fae67e",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/simple/copper.png": "d328e6f529f29602f10a64ced6854a6051bfb0125e176aea94603c61dcac7cb5",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/simple/crimson.png": "50e026d1c355d6178eb54f852cd9087abed82e4994120d43a15bbdd6f0f9b4b2",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/simple/dark_oak.png": "7065d6ff07a24885ffe047c8b693500f27d1f64117551d25a90a4ecb209d6c8d",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/simple/diamond.png": "2849d757f811adcb310bc218f1a71921e825fa6eaa974afdd65e2ff22a4d7355",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/simple/emerald.png": "d1d5cc8d74745affe732743751ede509a3a761d06a61e8701fb12b97cfa1ffbc",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/simple/end_stone.png": "f6297af628be1c0ecb538cb22a8c98f25b78a29fab0c3e16d1444aef9e804b7b",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/simple/glowstone.png": "82bdbf411d92024e4a3578d619a93274f6f5af46b3152e51fd452b1a9a0d17d4",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/simple/gold.png": "c21146164d83c5275a291c0c7808a51a5b410f40e2f395b421b6ce0085bd4870",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/simple/hyphae.png": "885f5ddcaa9cffd5964d5fb37b73989239e08dbb33bbd14cd0a96dbe3c959d34",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/simple/iron.png": "5300610789b4e196f53d1b9e327e23a1140ee59d961b5507dade6964696c8203",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/simple/jungle.png": "3cdb95bf3e80158e6fe6086083427d82baff93e5814029a37e576b11f0e0139d",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/simple/lapis.png": "1a18fc2e44a78b2b28d2dd10da666aa024697c3dbd2765c41ceca27dee8107c6",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/simple/netherite.png": "1f66fb6810a9ac1f3e419c70b1fb19be98e64544f33315693c0466a027d53999",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/simple/netherrack.png": "8f8ea7d95e612f7eb4f0c29ee90819f7f5509d4d10e185d94f7696b92f69fe18",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/simple/oak.png": "a47a29888ac63e9f594bc64714a44935393144740d7ec2f9b5877d4c70e3b62c",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/simple/prismarine.png": "0b2c19d3fff979a16d3cc2c42e8ad6e1f5e0b1581dfa8b62fd080208d24edd9b",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/simple/red_sandstone.png": "aadb3896cc4dbd3c02c35f8367f4c8f9ab487ec3ded88dd15a2a3de9394e20cb",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/simple/sandstone.png": "d32f842675925a28e27d68fd0e85674a23b8ab04d22ca2e61ee6de184acde303",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/simple/spruce.png": "ebc6947c784e2bec06cc3ae07cc9a725dcf46774c366a2a224cfc54d1809c638",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/simple/stone.png": "2cd54c791900039154e5853047f043a0df27dbcf86d9da7fc087d57340ce030e",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/simple/sugar_cane.png": "87380c5955fe13fcd0998fdcef9a0b9bdfed34ccb168a34673e48abea112cd51",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/simple/weathered_copper.png": "721165b0b10fc0b81e8561ba0fd4d6b994ea311ed915fa119acd0c299c417252",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/thin/acacia.png": "8d657717a94428385470984aa07e77284fa991e6f9ed2aa11ead2e48adc9555a",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/thin/amethyst.png": "4dd60efb15a230d3b5986ccd8fbe2b613099ec12b8160a0ec2d1a1e5fb6fb4de",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/thin/bamboo.png": "88d01d627f4ed3266bd2714b6f11599d95276ae9ba66639881ef4af4212bd5f6",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/thin/birch.png": "19aa4fa5739b1cbe09a14848b03033e1dcff814685b5bf2d22c8ec6eab8d461d",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/thin/calcite.png": "d545f20282afbb55a3ac5b5b5fa08a86622120285a7593fd8e18e540add0f9c4",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/thin/coal.png": "382d353d6253346beb965acedab9ec0936a3da36609b806854d12a59eafb5553",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/thin/copper.png": "b0b295d56ca7a5bfb79138deaf82930871380e7c848e7f43c5f959d06c353c32",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/thin/crimson.png": "88a87acf12e7345b6fa80f4a5469c9138f4579094f106c4e5716621b3b28d072",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/thin/dark_oak.png": "cadb190fb5b43db780dd3206fae27ee93d71f093c142915b3576d19a6ebfc931",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/thin/diamond.png": "9eabc9ae39df3c54dc4b5381881a57d1235d7ab9ea1542982d04c6b776e9de9b",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/thin/emerald.png": "ccf9266ef509fd5569f12c64b617cfa95dd5c96afc0e60590fbb5511aa399cc4",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/thin/end_stone.png": "b868336aa6e94b66076c282fa4cf49914592b63816759c72a1581d20b0fefec2",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/thin/glowstone.png": "f561f7eb076427d820a3c22539c2bbcac13d65131d56f735a94bc93c20d484f1",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/thin/gold.png": "35e6909ab2825a8ebfcc537cbfea0f0c6fa44b8f5a3c6fc12db63bb7dedf6f10",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/thin/hyphae.png": "a023586d987b5d19a83f8105bda05679760e76b5700dfde7eabfef9b41975b63",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/thin/iron.png": "234220bb411813389bff5ccf671b4cd2eff03b1b03c00a0ac41cee3b1800afdd",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/thin/jungle.png": "d4a166c22a10614251e62e66923e6cb9bef04813435f2e2e3dce2b190c8add6a",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/thin/lapis.png": "3575e2a6493303e50ec61d32832c6596c5f2358a3097f7c9256d9e932059ee01",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/thin/netherite.png": "0b1adccd1ca601b5c6dfecb0bcb79a1e7f7e3b3687bd3ff60373bf61f1110875",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/thin/netherrack.png": "22d07bb854606c53c1ec1f23f9fb5126470f83b540f4a2836c752720d7d265c3",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/thin/oak.png": "bad0b6289b01c205d52cfb793851a66f91118ea7de47cad68a66d3a74c761fde",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/thin/prismarine.png": "e8d9158aa7aa3a9d1313036547249090df29b5826ed91bce5f0e858327efb366",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/thin/red_sandstone.png": "d74672aea712af8a8c2c3a25b2b93015d08a9ea9cedd5495f72d81cd208afac5",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/thin/sandstone.png": "d64f1b7aeef1172889cf32dcf2bf7e2e310e4d4c8e19b186fbf02a95a54db0d9",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/thin/spruce.png": "f7f66174376ee90bc1951ef0e75e5cee1d5a4c96f8bd79594cd69cdbf1a37e1e",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/thin/stone.png": "d7576dbccbe34960af12429403a15c07fb9a5ce8043cfe5fc999d1ff597b32e4",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/thin/sugar_cane.png": "560a377a11453233ec5e1969c0c69441d13fbe41fd776e7090001aea216d9570",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/thin/weathered_copper.png": "6d125d009ec90728c89d7095536bf5db8e5e7867a3b789684a394e31cc29bfb6",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/vintage/acacia.png": "e6f0cecca93b055dff1519f11f6f3b45480725e68132641bb4306a16867f4517",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/vintage/amethyst.png": "f6b1e019986b1f3a91e22ba05480f04edcde3dc9c271b820a0feac64ffc6d4d9",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/vintage/bamboo.png": "54c0a0e5bdf7c4ac0893a74bd834760ae143abcb4a806abb4bdd858d2aa32065",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/vintage/birch.png": "6e72c2c701c3f53c3a817e3c54731170b0301d48ea6e917c8f9b8d65ed5994e6",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/vintage/calcite.png": "3e6bc4e61af2a90a76623586bcde809cca3bc438c236dd5987dc55b315803645",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/vintage/coal.png": "a1d5d8822b1eca1bd04391e14802eaf2e467be6ba210d3c683e63bbd096d6ec7",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/vintage/copper.png": "286b1b5e6a8dd7157d4043841d82663d1fecac33c8d5d7b5078f49872590bdc8",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/vintage/crimson.png": "9f6c563f968842a4e1bf36be181ca288423ecaffc208352c3d6727dd8c07e828",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/vintage/dark_oak.png": "81623b5644cf988395a7a8f84335dcea7d7e9dd9ee94afe734b80cb9bfb28207",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/vintage/diamond.png": "2599d6ff522aeaf70e695a2a59804764d05639d27ca118088e7344a5eb6f8795",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/vintage/emerald.png": "d57795d42d81f4bec598aa677bdded5ab0bcf35cc383c501f96e6e77b2113d73",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/vintage/end_stone.png": "9a91ffcb5c0c6da85e0cd458c6753041171b5ed2c24b649271ea12f7c0363e3a",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/vintage/glowstone.png": "3e6fc7fd1a3711584bbbb2f06aaa37e13834fb0f5e899f7305725ca0f2e18451",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/vintage/gold.png": "fe389bb72e078a314b56133a4a7454c3be04d7753e2190c2094ef21b449729b0",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/vintage/hyphae.png": "a398c02b23c78cb0204bf8c28871c38bc4e6cec34ed976c862fc5920cbcb4e43",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/vintage/iron.png": "92f789d6c2d34960343513864e1b7eb5483e9d2198465ccba565f0f4e68bb7f0",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/vintage/jungle.png": "619b096f5cbd5328ebf67711843aaf57a96c82ddbfcd8a7324cd9bcb2c5751e1",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/vintage/lapis.png": "c2d926008a32739ff3a3fbdee05b4b3e77594e1f31000474f755f6d5ab49e9bc",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/vintage/netherite.png": "1e1d3d62f44efae716a30c333feea88a9218087d1601a824aa714bc90d843596",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/vintage/netherrack.png": "bbdaa76d53524802d36df4359a97f96a913a2395f00c9236fe91f699cbdeed3d",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/vintage/oak.png": "eaac21311f15ccfa15dd2420695d0370a14f4a9e5fa9dc9cb538b5b8d08e8f80",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/vintage/prismarine.png": "ee3a4785b656261d20ccd26f2ae56b09703a43acaf742d9ea961ac4addd68ffe",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/vintage/red_sandstone.png": "57ff064214025c4d827e7c721357d131b471856a9c7b82a1281f595a3a48c71c",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/vintage/sandstone.png": "ced610f653a848ca4586a4b0d3db90e1709a733fddbf5097fc8effc21ba2a665",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/vintage/spruce.png": "cf34f20be5e59dfa75f6a3a63746f6dea027ec9828c440fbc554d1f65b2593ef",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/vintage/stone.png": "723270c1b2418e35e5cf6510ff40449b255f4bfb93e688c73299fe0bb22e28d8",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/vintage/sugar_cane.png": "c66662ac643461518a66a91fa184b0471ae36e2eeebdb374dab50901742c4a5c",
+    "common/src/main/resources/assets/immersive_paintings/textures/block/frame/vintage/weathered_copper.png": "a897b36e379c264503a8317d83da9bf1ffc207f588fd35e1278f85ceb3ee6073",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/none/none.png": "5725d83f49967745da527a9e5ca72ec37d1c871257156c102560d8cec93107ce",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/simple/acacia.png": "a062660e3ddecda7ae6589e1d5200740abe8f0bbd3842678085280b9d0a1c766",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/simple/amethyst.png": "11980440ce6ec156a3f79f805ce8234aad72d9b8fd29a08a0004eb6deda756d6",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/simple/bamboo.png": "46f9f4dd42536f75b0765691acac8b09e7b07e52afca70031edd6b7d8afb65d5",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/simple/birch.png": "ff53c6aa4ab7b0f7f105530db597b1c72e806f9e11d38c6d77d6696ae2979b80",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/simple/calcite.png": "2ebb41c2c24a309cd08b247992548838ee1a225d9c9f073633577073fbf93aa2",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/simple/coal.png": "6213634681d4535144a26713fa79a35795850b8ded966609b7c3f695ede156b8",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/simple/copper.png": "e8129ec25fc34b8929e9fd5058e3819702fd7ecf6878a5d139077fc945895ef2",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/simple/crimson.png": "5aa3f29b184462c5f377c7bf401885a0c854d1c06eedde2354859e07ea928823",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/simple/dark_oak.png": "708c0ad17ec002a10814394811ec8f4ee470903735564c4a5933b411bf37723f",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/simple/diamond.png": "9d3f787bb0b624e220db89e450682299f24c4842ddf89ea4c1f2cd451d404689",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/simple/emerald.png": "49fd178b6082c47743555cd721ba69d1bf6e81d7cd5defcb87121be770690aef",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/simple/end_stone.png": "fd9cb45f19f7ceabee9bd628cb50a42f6545557be52df3b7fd4f63fee0ad24f2",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/simple/glowstone.png": "760f2eaa62d0b6b28c213b7fc98b55babf6ef0e629429e622753a497d4febaab",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/simple/gold.png": "131db3aade11a310744e414faf19b5851314c92ce28c6ec36e9c58d5ab359c46",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/simple/hyphae.png": "0ab0255362e584b26dbfff261f4468e4e38bc45ee7c2cfd9a0f55761904f9da8",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/simple/iron.png": "317f979299d87ad157e9be2d77d37ad715d72a478466a6fc8d4e33a0e1130811",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/simple/jungle.png": "ad9e858f53f3657b306d58984a9ac2951fe98616189725f1eedc900d05946624",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/simple/lapis.png": "82200f8bddb2320658c72476f4d356d0b34a78049cbaf126ef44fe85177a4937",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/simple/netherite.png": "309d41eb973c6a968fa7f95ac3c6b14a7e3dc554a8f2956d079c9331a4b48315",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/simple/netherrack.png": "42fabb23febe5c5865de9a5bb14983aebda8e735487f43a1e459a4655fb70151",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/simple/oak.png": "568d387e9b719d5c977e80fae8ef8e5f6f4ca31e9f6adea9a96c367ff3724d8b",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/simple/prismarine.png": "d2bb2e3a3d1938852a021d82554dcbf56ec2d4c832c0adcbc06a1ac41c083d6b",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/simple/red_sandstone.png": "447e52304765c141a71f29be8689dac45f0dfd71d78fcc43c1f7b4806c7a3b2e",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/simple/sandstone.png": "0b1a2b54d462616f942f9cdddf5e34d07f780b12b68b408f09e129c65e346589",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/simple/spruce.png": "1b6e9934521cc4f36ef93b81400465bd11bd22ad66d376a84899c7ce7132221d",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/simple/stone.png": "ffac98c75da481017a0d4f1f7f0ba0748130d608dbc57582f1013715918c866c",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/simple/sugar_cane.png": "117a4c81ac05bfa341951cbb9e5fb3d2965a411714b753f76c980fd9579fac6f",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/simple/weathered_copper.png": "6dddd9b8b0460bb5fa18d10abf8a2ecf315c7a155b71ac20239a5f515d327225",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/thin/acacia.png": "394009adbdc18f1021c7c05e10de6c34d972c64f7c2c4e9c9868b4e891797a81",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/thin/amethyst.png": "d8688a09645c7931e4ee503143ec815ea88bfaae6ce2c249b0ca72484245a8dd",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/thin/bamboo.png": "47e134e696c1ef72df3a4bb17ec589983666032643d964a71c8cf2b45a2a8dd6",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/thin/birch.png": "945fbdf76602d9348417ab5342bfa1e52e1040e1e54e9368fa45240bfcffa0e5",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/thin/calcite.png": "b02e94aa0c8bff87cffa9d032cb465a60d2a2c8d9b45b357e9fc84bc6fdd684c",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/thin/coal.png": "fe26e4c2b03e49085caee50b5ebc6a70d135e244cd18c1f927285b9b816d1d75",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/thin/copper.png": "6d48a72e92d20edec7e5ddafe9c5245b929474b3627922d93823b80d6921ffd2",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/thin/crimson.png": "000fd04ccee7b4a7b0ac067e565ebd1ddb5f8296d2179493c4c63b69e022fae0",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/thin/dark_oak.png": "dde9ccc1bd2df259a4bf349a2350dbbd38067821515ec2f25a9abbce7524e808",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/thin/diamond.png": "64535ce2d76874e3c400662ea39e7f8aec2ada44eb49fd765f74181b1dbca56e",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/thin/emerald.png": "2d9d8a0f6a4a77380e258d39b979930d0fda7d2e0a316f5771916dc4caebf2f0",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/thin/end_stone.png": "3b31c8e2b8b94dd473058e70a7a0de1d27b7d6d01a2510b57b0354e9187edb03",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/thin/glowstone.png": "c352900f87ca4a58872b6b6dccec569f1fce0b0602d01facdc5b878dc04a9735",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/thin/gold.png": "4571b526ef6482b40e1d779239074abcd15870eab116d41f35e4257a41579840",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/thin/hyphae.png": "fc609f102486fcbaa9ccf3e9e43b4f340057b928b0630f6e88bcb8d32db58e13",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/thin/iron.png": "d93a2f710bfc050641a131732dc829384957c5cc6c4b4684432727119b5c3939",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/thin/jungle.png": "465b1b10552b61bf2ed9b067d168e854dd67504727c776942ba75cdb32f938af",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/thin/lapis.png": "d0c872f01a9cb88d540e22fedca283354f5a1aaa20fe98ec8d202f81bcdf2b22",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/thin/netherite.png": "6efa17f31e771904c929d011e7b5c83d4a6d20cfc594ee3ffcfb8e21598fb07d",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/thin/netherrack.png": "09c5d722bf8a8cfa66fced9f0b94b3523fac287d1631bbb8e3afe6452717b0b1",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/thin/oak.png": "af621534247cc5731085138b710c146cc3a888a263f0379c30e62e9fe4ad7698",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/thin/prismarine.png": "43d8b822c74c4fb6d7177976573f9cbaa504ade4bcfd7b28029807c8467b4eba",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/thin/red_sandstone.png": "d1243588171a42faff7496cad75345537809f39697fe9b243059eb19e588db86",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/thin/sandstone.png": "fbd7229485a2d7621de96066b781c65eec4fe532fd64fe8d42b90a95b2614808",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/thin/spruce.png": "e7558aa33f22fb16d8da4a72d1e20039e573373bd9611c4a6295da84581836d5",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/thin/stone.png": "8e9f49e32f4a8411f47e7a6bd385573d5b5d41805eeb69373b0d8afff8fefab1",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/thin/sugar_cane.png": "f6a3294a7f6fc361119021a936571cdcbe664450c3224999930b5ad3e9f2e8f6",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/thin/weathered_copper.png": "0fd85f6596e0e02259301513b835177731517db7c084821fb9b8aca27ad9370b",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/vintage/acacia.png": "743562452ab2e8a235141f7ad282f91fb59a72540571ef7e8a21e0e75c5a63ab",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/vintage/amethyst.png": "035868517845fcaf12bc1c7f0ae958e65a4cc079369ef2cdc7468a7cce84999e",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/vintage/bamboo.png": "47713df151ded6656fdc215b08dfc750b8a3312d30cc69ac0dbf6f04acf761c4",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/vintage/birch.png": "f261df27f86ed1b40167ed01363593f40bfac3fda6e05c3199858f083f5fd4b3",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/vintage/calcite.png": "d746b28c708bc0d6ba04460fe770670e8c346d6597c7b0ab7b824298bf529442",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/vintage/coal.png": "37cb746c8d40945faf405ba0d91e18a1dc5e0ad1730909acb9f2765ee1cb9a75",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/vintage/copper.png": "11a7fe5c54763807dffeeb777c2ae32e9af9c1dcd5eb6efcfb787c5fe46d816d",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/vintage/crimson.png": "a47819a4e1a7e724c22f12dcafdbe31f80b0b0c7d994f182090874726e629250",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/vintage/dark_oak.png": "691688edcb0dc03d1326b00397a13b2aa7f152e307cf13ecfb9e932ebaa78af2",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/vintage/diamond.png": "cbe480d2159d7049c38754020a5123c759850e6fad2c2855a5bd3aa3501ff694",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/vintage/emerald.png": "751962cec0b705e7f935c1b398fef5af8a0e66da262f5287d2ee17c55ae69402",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/vintage/end_stone.png": "bd69ff2b5dc76ee89a0ba9d933986bc9a10c174302195a7b82c11ee0f6cece7f",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/vintage/glowstone.png": "7fdebf3f551e6c71d96bb0b63993b6d7f91cd48344c9d3fe7b907b1601b8589f",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/vintage/gold.png": "1e82e73742a317356b7db33f137d6db38faffa15ca9be86c76b0c598ee44c44f",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/vintage/hyphae.png": "6e9d0f785f4e07400f22911d9a589f09ba262e5e319185bc58c3690237a0784c",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/vintage/iron.png": "6b3d2017400faa4028440eb009a6113598cf3cd45cf81073939290b74d479c09",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/vintage/jungle.png": "04d8ff318a90ea847db4bda5a92b7568dfad634367e586cf39ca29e3da30cfc3",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/vintage/lapis.png": "c57e46718c3934ebba8d63280df80bbc9b43e9091c459930fba49f8e1836dc86",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/vintage/netherite.png": "a3833b0dc2603c8fd534bf1f0995217718a102fac53aaf13632643dadae8abe0",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/vintage/netherrack.png": "70f3b4bbba5ce5afaf3dc98fba75e5e931f9864ff7ef9dce1685619656baeff9",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/vintage/oak.png": "e002aa33b2cd11ea15871336b654421e90d6f0dcc7937ffeab9be67d79a2e20a",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/vintage/prismarine.png": "ee6f1623ca0a69b89ed5850f9c14e85361c24da7444c4d496438cef9c777f6ec",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/vintage/red_sandstone.png": "4af9910f123fc64e0ad71dc42393bfb15655336a43a0d0eba49a1e8fc77c4dc2",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/vintage/sandstone.png": "5d8c8615681f3cce9186b82f599de40f0a520a234389a833aa2a607c380c01a7",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/vintage/spruce.png": "22071ee7c54bad21ae0287a491b5956ccbe2be7d15b5d1a22ef2e80cb57df220",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/vintage/stone.png": "b8953d22f1c4514ff4db4980ffcb01b848bd69d038369fa86ebab2a777b0547d",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/vintage/sugar_cane.png": "780a45939dc8cadf0ad251b986b45f15d926fa34340a4f4aeccd91d2dd55475e",
+    "common/src/main/resources/assets/immersive_paintings/textures/gui/frame/vintage/weathered_copper.png": "a52530ed05a2ed8d4193e3e637a48c0236ecc18769e1611c4752963a762a1923",
+    "common/src/main/resources/assets/immersive_paintings/textures/item/glow_graffiti.png": "a341e8cfdb2736e21d0a6526e53034ba238cd89ad8ae1c60387473d46383e44f",
+    "common/src/main/resources/assets/immersive_paintings/textures/item/glow_painting.png": "421b3b766674d26ec16bc5628e7f53f50d7838a376bf65d4ab33fde621f8f7c4",
+    "common/src/main/resources/assets/immersive_paintings/textures/item/graffiti.png": "2bda0e8fb0200805b7a9552029b028290d4e97d23c18c28d4ba1292b9e059d8d",
+    "common/src/main/resources/assets/immersive_paintings/textures/item/painting.png": "06c067f4a4c178f049dc61ff643e76dac072e55dbda1e33b232836871d059530",
+    "common/src/main/resources/data/immersive_paintings/advancement/misc/glow_graffiti.json": "f308ef950324552aa604e0c20523c02bc63d2e904325e1276e1929f260002c48",
+    "common/src/main/resources/data/immersive_paintings/advancement/misc/glow_painting.json": "e0234eb8576344669bd4f8a83fce37bd2b7175c591f9c02fe7fd2849bc605da2",
+    "common/src/main/resources/data/immersive_paintings/advancement/misc/graffiti.json": "8da48da0792e59e3a3eb5fbf2dd10c29c399af60fa6de6482911d0c4a19efc9e",
+    "common/src/main/resources/data/immersive_paintings/advancement/misc/painting.json": "7baf93a647972be8a334b8421bb5919e403eb0c7ba2cf149f4376baf65327460",
+    "common/src/main/resources/data/immersive_paintings/paintings/airships-alexruizart-128px.json": "3db9b4d16678b43cb8fcb5c18653f7a80059ef17ecc6b98deea339830493b010",
+    "common/src/main/resources/data/immersive_paintings/paintings/airships-alexruizart-16px.json": "d3f74f5df8c40276a80db52aa7b7670b608b2aa9d81f556a16455ed04622954e",
+    "common/src/main/resources/data/immersive_paintings/paintings/airships-alexruizart-32px.json": "f567c3d2326c3534cf0af4108a2c091cc8370e053df60424a0076c3743a933a0",
+    "common/src/main/resources/data/immersive_paintings/paintings/airships-alexruizart-64px.json": "f016c7200a5e4c944a01e65db61395a0dda5b25713d2ae6a2d8bb10b1c5d0c9c",
+    "common/src/main/resources/data/immersive_paintings/paintings/beyondhillanddale-alenaaenami-128px.json": "a312bbe22387dab4b0f74485a87406eed921756857d2d7aa6922081615e01a5e",
+    "common/src/main/resources/data/immersive_paintings/paintings/beyondhillanddale-alenaaenami-16px.json": "3e967e196898cff4e48aea842b6e074dcc3757723b222be92e488445173658d0",
+    "common/src/main/resources/data/immersive_paintings/paintings/beyondhillanddale-alenaaenami-32px.json": "ece2a38409b9200f930749041e103bf9bb12252e527bd844bcdc7a2fb2698ee8",
+    "common/src/main/resources/data/immersive_paintings/paintings/beyondhillanddale-alenaaenami-64px.json": "7826db4a1a476c1f3d1749c1b4344d633918d6d725a3727435984a7202dc4069",
+    "common/src/main/resources/data/immersive_paintings/paintings/calmdaysbythelake-scilex-16px.json": "9ce0fe85c3d1a584369c8f92d98a6188102bba13fc9bff7e269b83b0e5586f9d",
+    "common/src/main/resources/data/immersive_paintings/paintings/calmdaysbythelake-scilex-32px.json": "3e019ae4ec32514d57645d744098e798c55839627886bb85189981fddef81ba8",
+    "common/src/main/resources/data/immersive_paintings/paintings/calmdaysbythelake-scilex-64px.json": "6fcaf1b06d1aa4316a01125103cec7ae7288b0b296760632a51e461b2e073a04",
+    "common/src/main/resources/data/immersive_paintings/paintings/cavern-sennin13-128px.json": "a5c0c709c61777d1019ff652763bbebbb9a6a73504d318b444b8f1ed5ff0abf3",
+    "common/src/main/resources/data/immersive_paintings/paintings/cavern-sennin13-16px.json": "6777f742b0030c7468114ee9f658ee06f60de8ca71af045acd476aca2f13d19f",
+    "common/src/main/resources/data/immersive_paintings/paintings/cavern-sennin13-32px.json": "8dbeebb1ff602dba847318eca3f8dfd4a1dad078d6739dd6ac9910368d46f779",
+    "common/src/main/resources/data/immersive_paintings/paintings/cavern-sennin13-64px.json": "b4682b9e1dca352926904beb3c8b4f214000488d7560de3f4f7a08a84c3a29b6",
+    "common/src/main/resources/data/immersive_paintings/paintings/concept-binubalan-128px.json": "feba82bf0432559aeead3dfc5554188734ae04367ddf6bcafcd067fe00021de9",
+    "common/src/main/resources/data/immersive_paintings/paintings/concept-binubalan-16px.json": "4ea9f0ec60c5a41d7efa64a5170d1680e7cc1a371ba3e3e3b7eb06326db0c735",
+    "common/src/main/resources/data/immersive_paintings/paintings/concept-binubalan-32px.json": "809bdf501fb273bb71d2380ca637a8d2abea7a9998ed6bbe15575cf4c8a947b8",
+    "common/src/main/resources/data/immersive_paintings/paintings/concept-binubalan-64px.json": "1c39ccc7c92984593832150c0a2731af59761afed55412e19b519ca9997537fb",
+    "common/src/main/resources/data/immersive_paintings/paintings/cthulhu-andreewallin-128px.json": "6e0f333f252d4a206d351686f930ee9bb97b2723ac660e8575522c93b232113b",
+    "common/src/main/resources/data/immersive_paintings/paintings/cthulhu-andreewallin-16px.json": "ba946083633a7e6b777932bb214da5d06b2a19ee08eda23224250664d160bfb5",
+    "common/src/main/resources/data/immersive_paintings/paintings/cthulhu-andreewallin-32px.json": "d4303198b5703a1d2ecf49f04f2bb0562e739b54515ea3306e6575e441e4fda4",
+    "common/src/main/resources/data/immersive_paintings/paintings/cthulhu-andreewallin-64px.json": "7e523092dc3b753792a890fa45f9d031c58717da0e1880e7bf5c90ddd9b69510",
+    "common/src/main/resources/data/immersive_paintings/paintings/darkphoenix-starkiteckt-128px.json": "f22e4c340f3d4008ab33ad1db089cce9a6060dd7260edc8c3a0f7206a0c172a7",
+    "common/src/main/resources/data/immersive_paintings/paintings/darkphoenix-starkiteckt-16px.json": "5c5102bd3cb8679dcd5ed10581f7090522f85cf513cd8a514a55bc601d4f1b64",
+    "common/src/main/resources/data/immersive_paintings/paintings/darkphoenix-starkiteckt-32px.json": "2eea856ab7a44f79292b86c9301a5e07ac7415f5dcadc8b1aafcc18b4c7d1629",
+    "common/src/main/resources/data/immersive_paintings/paintings/darkphoenix-starkiteckt-64px.json": "e80e8707516b748728a2cf2f5f6d87d5fecdb1337e47c366a9e4f2513c4a59f7",
+    "common/src/main/resources/data/immersive_paintings/paintings/deerlandscape-byzwadher-128px.json": "208c045af2d16a1c2b0092409e60f6b88d3d321b851b897a992b7b4f4943ecd8",
+    "common/src/main/resources/data/immersive_paintings/paintings/deerlandscape-byzwadher-16px.json": "b68f4433f35d1de1ef9a50ee0495e0b97ea6f42091b57d07af47c10472784620",
+    "common/src/main/resources/data/immersive_paintings/paintings/deerlandscape-byzwadher-32px.json": "4caae7e5e7f1ac777016d291828c86f7e90e914e05fcf508db36cf9dd7f1fe55",
+    "common/src/main/resources/data/immersive_paintings/paintings/deerlandscape-byzwadher-64px.json": "5af3a63b271cf2d151261864aa09b586a3a52f4c8cd363934c1d1c650c636985",
+    "common/src/main/resources/data/immersive_paintings/paintings/frostvalley-jorgejacinto-128px.json": "b9d4ef47d79db2f771ecb859deb9e830ce4b6d75b1d28512aea9b7c27819f538",
+    "common/src/main/resources/data/immersive_paintings/paintings/frostvalley-jorgejacinto-16px.json": "a8817800ac7de2bbfa4d24893848488febb5a14d9613a9865b535ad389883989",
+    "common/src/main/resources/data/immersive_paintings/paintings/frostvalley-jorgejacinto-32px.json": "99f2cf7572841e558e9cf7f801d1f58bbef9ebec8b0326758a2458040737288a",
+    "common/src/main/resources/data/immersive_paintings/paintings/frostvalley-jorgejacinto-64px.json": "46db7c983607e106f8c009c24a327325c26b07e3c73793c113a8a5df6f742712",
+    "common/src/main/resources/data/immersive_paintings/paintings/gothiclandscape-sorokaalexej-128px.json": "e9d5fe4d3b1ba9fc34895fa75719a4e7874d439735e97ce72db73664e45c5fcb",
+    "common/src/main/resources/data/immersive_paintings/paintings/gothiclandscape-sorokaalexej-16px.json": "69f5ebad8b59be82f1ce259548b05b080836f24c78266bab4a8a66b248ef2801",
+    "common/src/main/resources/data/immersive_paintings/paintings/gothiclandscape-sorokaalexej-32px.json": "ec72d7af4ad9493c365169558c0695441782b56f08548c2d086106077823838f",
+    "common/src/main/resources/data/immersive_paintings/paintings/gothiclandscape-sorokaalexej-64px.json": "ab7d4b896956d44107c92479b2b12e01e447cc33c07540d808882c69cb0a9dcc",
+    "common/src/main/resources/data/immersive_paintings/paintings/hazycastle-davidfrasheski-128px.json": "3296daf911a98b23f515f7cab5a3ee9430284b055715702489197e6e3cea74f2",
+    "common/src/main/resources/data/immersive_paintings/paintings/hazycastle-davidfrasheski-16px.json": "8630e8935604b410361ec49c2fd9c0e31a122d725009ea7aaac74fbca4cd8c4f",
+    "common/src/main/resources/data/immersive_paintings/paintings/hazycastle-davidfrasheski-32px.json": "3215a6e19b875a2034feef30269252326aa63079f54ab3f5ec8faa098b8c7071",
+    "common/src/main/resources/data/immersive_paintings/paintings/hazycastle-davidfrasheski-64px.json": "fb3dae1993eaa5139525d761f7bd254b237e2b6ed2ba8c88c2d55e03f3244e2e",
+    "common/src/main/resources/data/immersive_paintings/paintings/ikrannebula-starkiteckt-128px.json": "e452c9e8d64f745c161e4b62019a2df5af99319e0ebd1f548718beaa5ed47c52",
+    "common/src/main/resources/data/immersive_paintings/paintings/ikrannebula-starkiteckt-16px.json": "8060be7fb72a199401c6e94610e25cb4aa515be3d77cd2c3047734ceaa853744",
+    "common/src/main/resources/data/immersive_paintings/paintings/ikrannebula-starkiteckt-32px.json": "c5b7f23b862d9bb6f7b8fa8a8eb0b4385d7f75b0072badd7103d23a21ab05406",
+    "common/src/main/resources/data/immersive_paintings/paintings/ikrannebula-starkiteckt-64px.json": "7fca686e0cbb9f514a7dc6c465d4496e22ee387ce1b5a844f4df16d78607d0d6",
+    "common/src/main/resources/data/immersive_paintings/paintings/lake-sareltheron-128px.json": "f7d67828cd8ad38bf5d0eab01ddb66a3c9c33f3b49e3219cb03fccf5e29c1182",
+    "common/src/main/resources/data/immersive_paintings/paintings/lake-sareltheron-16px.json": "ebb607f2027121f0267e62bb96e45c161c3c950179a8728538c6f99182e1e194",
+    "common/src/main/resources/data/immersive_paintings/paintings/lake-sareltheron-32px.json": "8eac9ec703d428f5264d812399f88abde679718ec7e785e32d8fe163a985e32e",
+    "common/src/main/resources/data/immersive_paintings/paintings/lake-sareltheron-64px.json": "8d002f46a6450acefff7fa21db9cbef8ca69f6779799f0f7cda96abc0f7fdb35",
+    "common/src/main/resources/data/immersive_paintings/paintings/lifeinthesky-vladimirkostuchek-128px.json": "4b1d907ea203a7b6a4390811ff8d7beefb836fee061429ae62ea310bbb59f21d",
+    "common/src/main/resources/data/immersive_paintings/paintings/lifeinthesky-vladimirkostuchek-16px.json": "9a5b04c050404ef8353c43e251afcd1e8df789cf33e3cd6329b2ad24fa79cbc6",
+    "common/src/main/resources/data/immersive_paintings/paintings/lifeinthesky-vladimirkostuchek-32px.json": "8c10543cb1d1379df95b7ea3d89f2ed0b2a559af1e195164a4437fa3be0ced03",
+    "common/src/main/resources/data/immersive_paintings/paintings/lifeinthesky-vladimirkostuchek-64px.json": "8b522d033a261e4b0c8ed39495a2c856d22c66c258107426076bee372eb329a4",
+    "common/src/main/resources/data/immersive_paintings/paintings/nevermore-josefbarton-128px.json": "b679813e084efa58c69f4cb3b78133df65928c61a80f512a1070752771797645",
+    "common/src/main/resources/data/immersive_paintings/paintings/nevermore-josefbarton-16px.json": "e9da9448bd3a30fc004a3e0da5bd8fbc61bff68322bf7b32ab12e0becc14f7d8",
+    "common/src/main/resources/data/immersive_paintings/paintings/nevermore-josefbarton-32px.json": "45f2d9b08123272e7adcfbf5c14f963996739eaeda8e586c794db6cea6da8294",
+    "common/src/main/resources/data/immersive_paintings/paintings/nevermore-josefbarton-64px.json": "e1ee946560ee713bbe72b25bc918eddf2cc71a1887a1fdab753819b26539ba41",
+    "common/src/main/resources/data/immersive_paintings/paintings/smallmemory-mikaelgustafsson-128px.json": "2f088a62ab0a7942a05a3ae3f124bcc7fd2c17efcbd349a9525018dbb00c0a95",
+    "common/src/main/resources/data/immersive_paintings/paintings/smallmemory-mikaelgustafsson-16px.json": "7f9fb466af8a8587580c0680038b69baeab6dbbd447511b025e68803cecf8ea7",
+    "common/src/main/resources/data/immersive_paintings/paintings/smallmemory-mikaelgustafsson-32px.json": "77223f4ced471bb137702598fcac09fe04f3a3048dcaf6d787aabd1a4589402c",
+    "common/src/main/resources/data/immersive_paintings/paintings/smallmemory-mikaelgustafsson-64px.json": "71f58dbaac3df96824051b08d69301baef1629a6084347937d866559a4cc1773",
+    "common/src/main/resources/data/immersive_paintings/paintings/theancientones-jessicawoulfe-128px.json": "32a13a27f167cd81db16db33d6d734645eafba22b47548127bf41252217052ce",
+    "common/src/main/resources/data/immersive_paintings/paintings/theancientones-jessicawoulfe-16px.json": "9f26825ca9a463f98c6dc934f5bcaff372f254281ef7ed4ce2a25f4287525063",
+    "common/src/main/resources/data/immersive_paintings/paintings/theancientones-jessicawoulfe-32px.json": "c35193ee8bd316380ea2dcac1515488e75966d004a402f855197881ca86c4e99",
+    "common/src/main/resources/data/immersive_paintings/paintings/theancientones-jessicawoulfe-64px.json": "b6afaa5eee2e3260c1b8baa56146d8e0c2dc63cc74f0cb55c09aeacddb0ab453",
+    "common/src/main/resources/data/immersive_paintings/paintings/theesteemedpalace-chrisostrowski-128px.json": "d2f8e7cfebac7a46fdb677a371e805799597ae9fd4cec653623c4b16748d90b8",
+    "common/src/main/resources/data/immersive_paintings/paintings/theesteemedpalace-chrisostrowski-16px.json": "e75bed61c0c532f474c83f9b3dbe694e978d0741b5bc00da9ed37ec95f595e73",
+    "common/src/main/resources/data/immersive_paintings/paintings/theesteemedpalace-chrisostrowski-32px.json": "f0af9f675f72d927902bac66c3f2517c69145ee801c125e4b3b90939b5f47dee",
+    "common/src/main/resources/data/immersive_paintings/paintings/theesteemedpalace-chrisostrowski-64px.json": "abba9744cc38a9b1ce625de292d734f4c3a5b759e328a4902d1e19acec1e1718",
+    "common/src/main/resources/data/immersive_paintings/paintings/thelostlegend-xutianhua-128px.json": "fe39867887d0157e0893e9ffd1795591f66ace6528c967919421f1f773fb8f75",
+    "common/src/main/resources/data/immersive_paintings/paintings/thelostlegend-xutianhua-16px.json": "5a8c291e981f9edb4b7ad323894987f7e5d549f499100910b9a72ff4e9671a3b",
+    "common/src/main/resources/data/immersive_paintings/paintings/thelostlegend-xutianhua-32px.json": "8e2e91e948586914d5dcc9b0a3d8dd62331ba61749d46c463dcfeef22d78d0a8",
+    "common/src/main/resources/data/immersive_paintings/paintings/thelostlegend-xutianhua-64px.json": "1170d4ae48b395dd7ab71d4d204e418a9703262024e032c3db4776966ce3bd3c",
+    "common/src/main/resources/data/immersive_paintings/paintings/thetorch-starkiteckt-128px.json": "207d5251f4b1f57b110018b7447bcd2003374791692af087daa30ce40981f0ac",
+    "common/src/main/resources/data/immersive_paintings/paintings/thetorch-starkiteckt-16px.json": "fee50b361b3ecdd1c95049d0e91cf36806517a8794a6f067ff7fba0a4956a423",
+    "common/src/main/resources/data/immersive_paintings/paintings/thetorch-starkiteckt-32px.json": "afcbca43246922739c4db4b23fb49409ef8f9f84263397c67b2e8da5e3b4554c",
+    "common/src/main/resources/data/immersive_paintings/paintings/thetorch-starkiteckt-64px.json": "c5cbfd911f058a8f96b127b7b98fa82ef0f523922c4c07c01b7fb0efe35be886",
+    "common/src/main/resources/data/immersive_paintings/paintings/tranquilsundaywalk-scilex-16px.json": "2a9aa1093edd0e66b57890d80eda3a3315c6a2c7965376d55a437c637bb9c687",
+    "common/src/main/resources/data/immersive_paintings/paintings/tranquilsundaywalk-scilex-32px.json": "01d1168adbb7b1320aa78f3989c4af21582165148c869af1ae6dc6bd4000a763",
+    "common/src/main/resources/data/immersive_paintings/paintings/underwater-tox5000-32px.json": "b87a06ec1d8b7307a2664ff52a2c5efc49ae68d6f29c290ef44fbdc8a9c3626d",
+    "common/src/main/resources/data/immersive_paintings/paintings/venedig-verena-128px.json": "0566ce26e12580de3f20e217eae2750005a989bfa21962acb0a01e9fc8936e03",
+    "common/src/main/resources/data/immersive_paintings/paintings/venedig-verena-16px.json": "fe0f137e23032915eaafd70b7000e2f54052dacf802c832edb4ba3043bea1e42",
+    "common/src/main/resources/data/immersive_paintings/paintings/venedig-verena-32px.json": "caf43fe1ccd6bf3004d37cb6f7291b16ad17933d5c1a59705f3395148f1bfeda",
+    "common/src/main/resources/data/immersive_paintings/paintings/venedig-verena-64px.json": "e0da9096a213a5e4a1414e14fb5d374606cd99e368a0b20b4ba2eeaa042b2487",
+    "common/src/main/resources/data/immersive_paintings/paintings/windmilltown-darekzabrocki-128px.json": "0930abb9513fd0e255e39a555a18b6edf6bc30c7589aa5fc5b1c07a1cbb0a4c1",
+    "common/src/main/resources/data/immersive_paintings/paintings/windmilltown-darekzabrocki-16px.json": "dac7ee5c6a8c0b2cd100bc35c5c57f5cb822feeae5f4be9234dd7d716c5b5923",
+    "common/src/main/resources/data/immersive_paintings/paintings/windmilltown-darekzabrocki-32px.json": "65a0deff3b520dd00d99d9827cdb62bc9bd652f22e59165b34bf0918541d5bcd",
+    "common/src/main/resources/data/immersive_paintings/paintings/windmilltown-darekzabrocki-64px.json": "0a08949ab0651c41e93a0a65525b6c4e982482f17aa8a223fcceddbcd2927cb1",
+    "common/src/main/resources/data/immersive_paintings/recipe/glow_graffiti.json": "7193ca776e429f8fe29b46e4131f1c684dcd5708102612f82e6bf22904cbd01a",
+    "common/src/main/resources/data/immersive_paintings/recipe/glow_painting.json": "7aaad41520af058cbbbe0a8549e82986678b5c076c52824561e090c2046f67d3",
+    "common/src/main/resources/data/immersive_paintings/recipe/graffiti.json": "3f15544198c8f5b9907e4d9d040d2f52cdfd7ca472b67fb41ecc862d80fb9a64",
+    "common/src/main/resources/data/immersive_paintings/recipe/painting.json": "cd002fb7ffe8b1df263e55df6613534d2f95448125f885cfdf2d7bf757336154",
+    "common/src/main/resources/data/immersive_paintings/tags/item/dye.json": "600abacc871fb0743a1823cc9a316a2a003d5510f9e9d2c5360244c38426fddd",
+    "common/src/main/resources/immersive_paintings.accesswidener": "d6381577a6fc58d4e1f9a603b39e61e4165e1e0e3668940e8cdc55ee909d30fc",
+    "common/src/main/resources/immersive_paintings.mixins.json": "f04ee725ef1b0308721d426b0e2e0416c6839d4dfad62cd6181bd0971dd30508",
+    "fabric/build.gradle": "6c6db69f75c133243d1804e56405ffc61ceaeebab815974a9fe7a971ee252883",
+    "fabric/src/main/java/net/conczin/immersive_paintings/fabric/ClientFabric.java": "cc71c7ca7487e615ccd0c612e7b2c1c5a300f9a9216507f5e2e6f2b162ed7c80",
+    "fabric/src/main/java/net/conczin/immersive_paintings/fabric/CommonFabric.java": "a8221dd8132c3b17238787e8544919cf3ddcd52f672935e32973992cd0ccc883",
+    "fabric/src/main/java/net/conczin/immersive_paintings/fabric/compat/LuckPerms.java": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fabric/src/main/java/net/conczin/immersive_paintings/fabric/platform/FabricPlatformHelper.java": "ef0846f921f1b75d9b3be73e0c276cb921b5fe4dc24f238cabb50d081f3a79f0",
+    "fabric/src/main/java/net/conczin/immersive_paintings/fabric/resources/FabricFrameLoader.java": "84a3d54d2430faa49cc8fc095fa25e36c40ed30c59876ead734807093aa8727d",
+    "fabric/src/main/java/net/conczin/immersive_paintings/fabric/resources/FabricObjectLoader.java": "f8940eb8c541e38c8b02ad552048faa15292301a768fb70465f21b905c7ec6b1",
+    "fabric/src/main/java/net/conczin/immersive_paintings/fabric/resources/FabricPaintings.java": "0e5ea232938f50603a6766487810840c746939c01510a987b0c5905cca78d101",
+    "fabric/src/main/resources/META-INF/services/net.conczin.immersive_paintings.platform.IPlatformHelper": "df8f14646c2f8feca53830d4fef8bacbef47dde716ad445d2a488afdc08711e6",
+    "fabric/src/main/resources/fabric.mod.json": "37c64ea764c31aba52a852d9bf05a3c0457e6c5bf6b49b47957eb1aab9792ec5",
+    "gradle.properties": "3d885b7c1e73fca35744495d24aa24456318af472083acdfa7b71b16952c7591",
+    "gradle/wrapper/gradle-wrapper.properties": "151f4cc2be8b384d1abb0311d3157dbca29b72e8ea39861c9baaff0a4ac91419",
+    "licenses/TwelveMonkeys-BSD-3-Clause.txt": "2163d73e180b56a4c4ae968b139c6a4aa56c8a289af4b762b9ee1df2301a2d1d",
+    "neoforge/build.gradle": "6227e9a57e57707876915b891d521e97698b380ceccdb818d71ea8606d1dd294",
+    "neoforge/src/main/java/net/conczin/immersive_paintings/neoforge/CommonNeoForge.java": "4337cd519249d35748bf63befb0736b61dfb1d64d41c65cbec98ef77beb4ea2d",
+    "neoforge/src/main/java/net/conczin/immersive_paintings/neoforge/EventBus.java": "9cfb03e77431076b8e813d762a84af06d14a65c76f2409695c4c79dbe8c2d870",
+    "neoforge/src/main/java/net/conczin/immersive_paintings/neoforge/compat/MineAstrImageCodec.java": "002096fc453ecb6fa2a3f2cee7d154b558cfec14e20f50ab63742a897f1e3916",
+    "neoforge/src/main/java/net/conczin/immersive_paintings/neoforge/platform/NeoForgePlatformHelper.java": "d4ddc55e1787bf84b7750c1e583e95dc874470080fd688ce16af4f789fc01e28",
+    "neoforge/src/main/resources/META-INF/neoforge.mods.toml": "d4b12707c07b087e4cc675c7c14baa449cd5965f9e502f6340dd2a3737a244bb",
+    "neoforge/src/main/resources/META-INF/services/net.conczin.immersive_paintings.platform.IPlatformHelper": "e74a5eb77111d68c119fcdad52635c33d49e9e1d027b963931f6e770af565210",
+    "neoforge/src/main/resources/pack.mcmeta": "bf3619a560d1ba44ad58fd48281065850107a6e922d9b5fc26223fbc02445b19",
+    "neoforge/src/test/java/net/conczin/immersive_paintings/neoforge/compat/MineAstrTranslationCompatTest.java": "a3d50b427d6a21a63af1ee6c0783d092edd40a3eb2e646e4fcf1aeeaa25c66dd",
+    "settings.gradle": "84822ae9b329efed875cb26b87be74f00dd068cb62666756ec9593ff59bf37f5"
+  },
+  "serverComponents": {
+    "synaxis-survival-wiring": [
+      [
+        "LICENSE",
+        [
+          1980,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        25165824,
+        8
+      ],
+      [
+        "org/motiquies/synaxiswiring/ChairAccess.class",
+        [
+          1980,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        25165824,
+        8
+      ],
+      [
+        "org/motiquies/synaxiswiring/mixin/ChairOwnerChangeMixin.class",
+        [
+          1980,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        25165824,
+        8
+      ],
+      [
+        "org/motiquies/synaxiswiring/mixin/ControlChairOutputMixin.class",
+        [
+          1980,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        25165824,
+        8
+      ],
+      [
+        "org/motiquies/synaxiswiring/mixin/ControllerWirePermissionsMixin.class",
+        [
+          1980,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        25165824,
+        8
+      ],
+      [
+        "org/motiquies/synaxiswiring/mixin/ReceiverReplacementMixin.class",
+        [
+          1980,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        25165824,
+        8
+      ],
+      [
+        "org/motiquies/synaxiswiring/mixin/SableMoveBlocksMixin.class",
+        [
+          1980,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        25165824,
+        8
+      ],
+      [
+        "org/motiquies/synaxiswiring/ReceiverOwners$Receiver.class",
+        [
+          1980,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        25165824,
+        8
+      ],
+      [
+        "org/motiquies/synaxiswiring/ReceiverOwners.class",
+        [
+          1980,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        25165824,
+        8
+      ],
+      [
+        "org/motiquies/synaxiswiring/SurvivalWiring.class",
+        [
+          1980,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        25165824,
+        8
+      ],
+      [
+        "org/motiquies/synaxiswiring/WireAssembly$ReceiverMove.class",
+        [
+          1980,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        25165824,
+        8
+      ],
+      [
+        "org/motiquies/synaxiswiring/WireAssembly.class",
+        [
+          1980,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        25165824,
+        8
+      ],
+      [
+        "data/motiquies/advancement/recipes/redstone/synaxis_controller_wire.json",
+        [
+          1980,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        25165824,
+        8
+      ],
+      [
+        "data/motiquies/recipe/synaxis_controller_wire.json",
+        [
+          1980,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        25165824,
+        8
+      ],
+      [
+        "META-INF/neoforge.mods.toml",
+        [
+          1980,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        25165824,
+        8
+      ],
+      [
+        "motiquies-synaxis-survival-wiring.mixins.json",
+        [
+          1980,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        25165824,
+        8
+      ]
+    ],
+    "synaxis-panel-owner": [
+      [
+        "org/motiquies/synaxiscompat/mixin/PanelOwnerMixin.class",
+        [
+          2026,
+          12,
+          5,
+          23,
+          10,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/synaxiscompat/OwnerBatch$Change.class",
+        [
+          2026,
+          12,
+          5,
+          23,
+          10,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/synaxiscompat/OwnerBatch$Location.class",
+        [
+          2026,
+          12,
+          5,
+          23,
+          10,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/synaxiscompat/OwnerBatch.class",
+        [
+          2026,
+          12,
+          5,
+          23,
+          10,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "org/motiquies/synaxiscompat/PanelOwnerCompat.class",
+        [
+          2026,
+          12,
+          5,
+          23,
+          10,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "META-INF/neoforge.mods.toml",
+        [
+          2026,
+          12,
+          5,
+          22,
+          41,
+          54
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "motiquies-synaxis-owner.mixins.json",
+        [
+          2026,
+          12,
+          5,
+          21,
+          29,
+          50
+        ],
+        2176188416,
+        8
+      ]
+    ],
+    "jewelry-guide": [
+      [
+        "META-INF/MANIFEST.MF",
+        [
+          1980,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        25165824,
+        8
+      ],
+      [
+        "META-INF/neoforge.mods.toml",
+        [
+          1980,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        25165824,
+        8
+      ],
+      [
+        "org/motiquies/jewelryguide/JewelryGuideServer.class",
+        [
+          1980,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        25165824,
+        8
+      ]
+    ],
+    "teleport-guard": [
+      [
+        "META-INF/neoforge.mods.toml",
+        [
+          2026,
+          12,
+          12,
+          14,
+          28,
+          26
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "motiquies.teleport.mixins.json",
+        [
+          2026,
+          12,
+          12,
+          14,
+          28,
+          28
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "moe/motiquies/teleport/mixin/TeleportMixin.class",
+        [
+          2026,
+          12,
+          12,
+          14,
+          28,
+          30
+        ],
+        2176188416,
+        8
+      ],
+      [
+        "moe/motiquies/teleport/TeleportGuard.class",
+        [
+          2026,
+          12,
+          12,
+          14,
+          28,
+          30
+        ],
+        2176188416,
+        8
+      ]
+    ]
+  },
+  "gameplay": {
+    "sha256": "8874be8a58f0c1517dd044dfcc0ed5f5ceddef325b63d60e4946deb54a1b435e",
+    "count": 3746,
+    "omit": [
+      "configureddefaults/options.txt",
+      "kubejs/assets/aeroworks/lang/zh_cn.json",
+      "kubejs/assets/alloy_smelter/lang/zh_cn.json",
+      "kubejs/assets/armoreddoggo/lang/zh_cn.json",
+      "kubejs/assets/armoroftheages/lang/zh_cn.json",
+      "kubejs/assets/bhc/lang/zh_cn.json",
+      "kubejs/assets/brewinandchewin/lang/zh_cn.json",
+      "kubejs/assets/colorwheel/lang/zh_cn.json",
+      "kubejs/assets/create/models/block/item_vault.json",
+      "kubejs/assets/create_compressed/lang/zh_cn.json",
+      "kubejs/assets/create_connected/models/block/item_silo.json",
+      "kubejs/assets/create_easy_structures/lang/zh_cn.json",
+      "kubejs/assets/create_hypertube/lang/zh_cn.json",
+      "kubejs/assets/create_mechanical_spawner/lang/zh_cn.json",
+      "kubejs/assets/create_pattern_schematics/lang/zh_cn.json",
+      "kubejs/assets/createages/blockstates/andesite_machine.json",
+      "kubejs/assets/createages/blockstates/brass_machine.json",
+      "kubejs/assets/createages/blockstates/copper_machine.json",
+      "kubejs/assets/createages/blockstates/redstone_machine.json",
+      "kubejs/assets/createages/lang/zh_cn.json",
+      "kubejs/assets/createages/models/block/andesite_machine.json",
+      "kubejs/assets/createages/models/block/brass_machine.json",
+      "kubejs/assets/createages/models/block/copper_machine.json",
+      "kubejs/assets/createages/models/block/machine.json",
+      "kubejs/assets/createages/models/block/redstone_machine.json",
+      "kubejs/assets/createages/textures/block/andesite_machine/andesite_casing.png",
+      "kubejs/assets/createages/textures/block/andesite_machine/andesite_casing_short.png",
+      "kubejs/assets/createages/textures/block/andesite_machine/andesite_casing_very_short.png",
+      "kubejs/assets/createages/textures/block/andesite_machine/andesite_funnel_plating.png",
+      "kubejs/assets/createages/textures/block/andesite_machine/axis.png",
+      "kubejs/assets/createages/textures/block/andesite_machine/axis_top.png",
+      "kubejs/assets/createages/textures/block/andesite_machine/cogwheel.png",
+      "kubejs/assets/createages/textures/block/andesite_machine/mechanical_press_pole.png",
+      "kubejs/assets/createages/textures/block/brass_machine/axis.png",
+      "kubejs/assets/createages/textures/block/brass_machine/axis_top.png",
+      "kubejs/assets/createages/textures/block/brass_machine/brass_casing.png",
+      "kubejs/assets/createages/textures/block/brass_machine/brass_casing_belt.png",
+      "kubejs/assets/createages/textures/block/brass_machine/mechanical_arm.png",
+      "kubejs/assets/createages/textures/block/brass_machine/nixie_tube.png",
+      "kubejs/assets/createages/textures/block/copper_machine/copper_casing.png",
+      "kubejs/assets/createages/textures/block/copper_machine/copper_plating.png",
+      "kubejs/assets/createages/textures/block/copper_machine/fluid_pipe.png",
+      "kubejs/assets/createages/textures/block/copper_machine/fluid_tank_connected.png",
+      "kubejs/assets/createages/textures/block/copper_machine/fluid_tank_window.png",
+      "kubejs/assets/createages/textures/block/copper_machine/hose_pulley_rope.png",
+      "kubejs/assets/createages/textures/block/copper_machine/item_drain_side.png",
+      "kubejs/assets/createages/textures/block/copper_machine/item_drain_top.png",
+      "kubejs/assets/createages/textures/block/redstone_machine/andesite_casing_connected.png",
+      "kubejs/assets/createages/textures/block/redstone_machine/brass_casing_connected.png",
+      "kubejs/assets/createages/textures/block/redstone_machine/flap_display_front.png",
+      "kubejs/assets/createages/textures/block/redstone_machine/flap_display_inside.png",
+      "kubejs/assets/createages/textures/block/redstone_machine/flap_display_side.png",
+      "kubejs/assets/createages/textures/block/redstone_machine/link_base_powered.png",
+      "kubejs/assets/createages/textures/block/redstone_machine/nixie_tube.png",
+      "kubejs/assets/createages/textures/block/redstone_machine/redstone_antenna.png",
+      "kubejs/assets/createages/textures/block/redstone_machine/redstone_bridge.png",
+      "kubejs/assets/createages/textures/item/copper_mechanism.png",
+      "kubejs/assets/createages/textures/item/cured_rubber.png",
+      "kubejs/assets/createages/textures/item/incomplete_andesite_mechanism.png",
+      "kubejs/assets/createages/textures/item/incomplete_brass_mechanism.png",
+      "kubejs/assets/createages/textures/item/incomplete_copper_mechanism.png",
+      "kubejs/assets/createages/textures/item/iron_mechanism.png",
+      "kubejs/assets/createages/textures/item/rubber.png",
+      "kubejs/assets/createages/textures/item/zinc_hand.png",
+      "kubejs/assets/createdeco/lang/zh_cn.json",
+      "kubejs/assets/createdeco/models/block/shipping_container.json",
+      "kubejs/assets/createpropulsion/lang/zh_cn.json",
+      "kubejs/assets/createrailgrinding/lang/zh_cn.json",
+      "kubejs/assets/darkdoppelganger/lang/zh_cn.json",
+      "kubejs/assets/dawnoftimebuilder/lang/zh_cn.json",
+      "kubejs/assets/displaydelight/lang/zh_cn.json",
+      "kubejs/assets/enchdesc/lang/zh_cn.json",
+      "kubejs/assets/extendedwrenches/lang/zh_cn.json",
+      "kubejs/assets/extra_gauges/lang/zh_cn.json",
+      "kubejs/assets/frequency/lang/zh_cn.json",
+      "kubejs/assets/ftblibrary/lang/zh_cn.json",
+      "kubejs/assets/ftbquests/lang/zh_cn.json",
+      "kubejs/assets/ftbquests/textures/alloy_smelter.png",
+      "kubejs/assets/ftbquests/textures/end_deep_dark.png",
+      "kubejs/assets/ftbquests/textures/end_flower_forest.png",
+      "kubejs/assets/ftbquests/textures/end_ice_spike.png",
+      "kubejs/assets/ftbquests/textures/end_islands.png",
+      "kubejs/assets/ftbquests/textures/end_warped.png",
+      "kubejs/assets/ftbquests/textures/nvpujitian.png",
+      "kubejs/assets/ftbteams/lang/zh_cn.json",
+      "kubejs/assets/ftbultimine/lang/zh_cn.json",
+      "kubejs/assets/fxntstorage/lang/zh_cn.json",
+      "kubejs/assets/gnkinetics/lang/zh_cn.json",
+      "kubejs/assets/goblintraders/lang/zh_cn.json",
+      "kubejs/assets/horseman/lang/zh_cn.json",
+      "kubejs/assets/hotbath/lang/zh_cn.json",
+      "kubejs/assets/irons_jewelry/lang/zh_cn.json",
+      "kubejs/assets/irons_jewelry/textures/palettes/ancient_metal.png",
+      "kubejs/assets/irons_jewelry/textures/palettes/black_steel.png",
+      "kubejs/assets/irons_jewelry/textures/palettes/chaos.png",
+      "kubejs/assets/irons_jewelry/textures/palettes/chlorophyte.png",
+      "kubejs/assets/irons_jewelry/textures/palettes/cursium.png",
+      "kubejs/assets/irons_jewelry/textures/palettes/ignitium.png",
+      "kubejs/assets/irons_jewelry/textures/palettes/miracle.png",
+      "kubejs/assets/irons_jewelry/textures/palettes/netherites_diamond.png",
+      "kubejs/assets/irons_jewelry/textures/palettes/netherites_emerald.png",
+      "kubejs/assets/irons_jewelry/textures/palettes/netherites_gold.png",
+      "kubejs/assets/irons_jewelry/textures/palettes/netherites_iron.png",
+      "kubejs/assets/irons_jewelry/textures/palettes/witherite.png",
+      "kubejs/assets/kaleidoscope_doll/lang/zh_cn.json",
+      "kubejs/assets/kubejs/lang/zh_cn.json",
+      "kubejs/assets/kubejs/models/block/overlay_cube.json",
+      "kubejs/assets/kubejs/models/block/overlay_cube_column.json",
+      "kubejs/assets/kubejs/models/block/warped_stem_chlorophyte.json",
+      "kubejs/assets/kubejs/textures/block/chlorophyte_hl.png",
+      "kubejs/assets/kubejs/textures/block/compressed_tuff.png",
+      "kubejs/assets/kubejs/textures/block/example_block.png",
+      "kubejs/assets/kubejs/textures/block/oiled_lapis.png",
+      "kubejs/assets/kubejs/textures/item/chlorophyte_ingot.png",
+      "kubejs/assets/kubejs/textures/item/chlorophyte_sword.png",
+      "kubejs/assets/kubejs/textures/item/cooked_andesite_alloy.png",
+      "kubejs/assets/kubejs/textures/item/curse_of_timid.png",
+      "kubejs/assets/kubejs/textures/item/example_item.png",
+      "kubejs/assets/kubejs/textures/item/malefic_pendant.png",
+      "kubejs/assets/kubejs/textures/item/momentum_boots.png",
+      "kubejs/assets/kubejs/textures/item/reinforced_carapace.png",
+      "kubejs/assets/kubejs/textures/item/ticket.png",
+      "kubejs/assets/kubejs/textures/item/utility_belt.png",
+      "kubejs/assets/kubejs/textures/item/ward_breaker.png",
+      "kubejs/assets/lootbeams/lang/zh_cn.json",
+      "kubejs/assets/mighty_mail/lang/zh_cn.json",
+      "kubejs/assets/mynethersdelight/lang/zh_cn.json",
+      "kubejs/assets/sable/lang/zh_cn.json",
+      "kubejs/assets/simulated_gauges/lang/zh_cn.json",
+      "kubejs/assets/sootychimneys/lang/zh_cn.json",
+      "kubejs/assets/structurecompass/lang/zh_cn.json",
+      "kubejs/assets/takesapillage/lang/zh_cn.json",
+      "kubejs/assets/tooltips/lang/zh_cn.json",
+      "kubejs/assets/touhou_little_maid/lang/zh_cn.json",
+      "kubejs/assets/tracks/lang/zh_cn.json",
+      "kubejs/assets/tradeworks/lang/zh_cn.json",
+      "kubejs/assets/ultramarine/lang/zh_cn.json",
+      "kubejs/assets/vibrant_tooltips/textures/gui/golden_frame.png",
+      "kubejs/assets/vibrant_tooltips/textures/gui/particle/legendary_star.png",
+      "kubejs/assets/vibrant_tooltips/textures/gui/particle/star.png",
+      "kubejs/assets/vibrant_tooltips/textures/gui/purple_frame.png",
+      "kubejs/assets/vibrant_tooltips/textures/gui/silver_frame.png",
+      "kubejs/assets/vibrant_tooltips/tooltips/definition/cursed.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/definition/enchanted.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/definition/rarity_epic.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/definition/rarity_legendary.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/definition/rarity_low.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/definition/rarity_mythic.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/definition/rarity_rare.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/element/effect/curse_light.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/element/effect/curse_particles.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/element/effect/enchantment_light.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/element/effect/enchantment_particles.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/element/effect/epic_icon_particles.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/element/effect/epic_ray_glow.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/element/effect/epic_shimmer.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/element/effect/legendary_icon_particles.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/element/effect/legendary_light.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/element/effect/legendary_particles.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/element/effect/legendary_ray_glow.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/element/effect/legendary_shimmer.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/element/effect/mythic_ray_glow.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/element/effect/mythic_shimmer.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/element/frame/golden.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/element/frame/purple.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/element/frame/silver.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/element/icon/epic.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/element/icon/rare.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/element/panel/golden.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/element/panel/silver.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/style/cursed.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/style/enchanted.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/style/rarity/epic.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/style/rarity/legendary.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/style/rarity/low.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/style/rarity/mythic.json",
+      "kubejs/assets/vibrant_tooltips/tooltips/style/rarity/rare.json",
+      "kubejs/assets/xaerominimap/lang/zh_cn.json",
+      "kubejs/assets/xaeroworldmap/lang/zh_cn.json",
+      "kubejs/assets/yuushya/lang/en_us.json",
+      "kubejs/assets/yuushya/lang/zh_cn.json",
+      "kubejs/client_scripts/main.js",
+      "kubejs/client_scripts/tooltips.js",
+      "kubejs/config/client.json",
+      "kubejs/data/minecraft/worldgen/dimension_type/overworld.json",
+      "kubejs/server_scripts/main.js"
+    ],
+    "changed": {
+      "kubejs/data/minecraft/dimension_type/overworld.json": "7dddebfd2936bfeaac9fc00b792838eef99b6e5d98fd29da38530d4e35046e1c",
+      "kubejs/data/minecraft/tags/block/logs.json": "3d2283f1420a3eb3b388519b8996af510da04efc0647041496649ba533cf6078",
+      "kubejs/data/minecraft/tags/block/logs_that_burn.json": "3d2283f1420a3eb3b388519b8996af510da04efc0647041496649ba533cf6078",
+      "kubejs/data/minecraft/tags/block/needs_stone_tool.json": "e79cd9ca81ec426df489685700180ae19c0d94287186c7cb62aabbf61c1e21e9",
+      "kubejs/data/minecraft/tags/block/mineable/pickaxe.json": "47157d6feb3c44a42ca9627bf1060c80efa1551088d91762c3e9195c3562d9ac"
+    }
+  }
+}

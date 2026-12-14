@@ -2,6 +2,8 @@
 
 [官网更新日志](https://motiquies.yuchan.moe/server-download.html#release-3-4-0-rc3) · [全部模组](https://motiquies.yuchan.moe/server-mods.html#all-mods) · [安装教程](https://motiquies.yuchan.moe/help/launcher-import.html) · [网站源码](https://github.com/YU322142/Motiquies-web) · [复现范围](../../docs/REPRODUCTION-GAPS.md)
 
+[重建发行文件和隔离服模组目录](../../rebuild/rc3/) · [电脑帧时间对比](../../rebuild/rc3/desktop.md)
+
 ## 从 RC2 到 RC3
 
 2026-12-14 的客户端内置 JAR 由 298 个增至 300 个。「梦想与欲望」仍从作者渠道取得。新增更新器 1.0.0、安卓轻量组件 0.2.2 和本地版本标记。菜单 0.2.5 升至 0.2.7。沉浸画框仍为 0.7.15，原色上传已有，本次增加 F7 按需翻译。KubeJS 只调整窗口标题，配方和服务端模组组合沿用 RC2。PCL2 便携版更新安装说明和包内的 modpack.zip，另 58 个文件内容相同。

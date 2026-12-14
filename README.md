@@ -6,7 +6,9 @@ Motiquies 的定制修复、兼容层、数据迁移和构建工具。目标是�
 
 **[3.4.0-RC3 与 RC2 的区别、19 个新增公开组件及复编记录](modules/rc3/)**　[官网](https://motiquies.yuchan.moe/) · [安装与更新](https://motiquies.yuchan.moe/server-download.html) · [网站源码](https://github.com/YU322142/Motiquies-web) · [组件登记](registry/components.json)
 
-本仓库提供逐组件复编记录，整服仍有外部依赖与授权缺口。
+**[从 RC2 重建 RC3 标准包、便携包和服务端升级包](rebuild/rc3/)**　[电脑实测对照](rebuild/rc3/desktop.md)
+
+三个发行文件已通过完整 SHA-256 比对。另核对了隔离环境的 258 个模组与 3,746 个玩法文件。完整开服仍有外部依赖与授权缺口。
 
 完整范围与逐项验收条件见[全部定制复现标准](docs/COMPLETE-REPRODUCTION.md)，当前不足见[缺口清单](docs/REPRODUCTION-GAPS.md)。
 
