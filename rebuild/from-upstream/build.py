@@ -22,6 +22,31 @@ SOURCES = json.loads((HERE / 'inputs.json').read_bytes())
 FILES = json.loads((HERE / 'client.json').read_bytes())
 BASE = 'overrides/'
 DND = 'DnDesires-1.21.1-2.3a-BETA.jar'
+DUMMY_MODULE = ROOT / 'modules/server-guards/dummy-damage-log-fix'
+
+
+def dummy_targets(lock):
+    dep, = (x for x in lock['classpath'] if x['fileName'].startswith('powerful_dummy-'))
+    name = dep['fileName']
+    guard = PurePosixPath(lock['reference']['member']).name
+    check(PurePosixPath(name).name == name and SOURCES['server'].get(name) == dep['sha256'],
+          'unexpected server dummy dependency')
+    check(FILES['overrides/mods/' + name][0] == dep['sha256'], 'unexpected client dummy dependency')
+    check(SOURCES['server'].get(guard) == lock['reference']['memberSha256'],
+          'unexpected dummy guard target')
+    return name, guard
+
+
+def build_dummy(args, root):
+    check(args.java_home, '--dummy-sdk needs --java-home')
+    name, guard = dummy_targets(json.loads((DUMMY_MODULE / 'dependencies.lock.json').read_bytes()))
+    work = root / 'dummy-damage-log-fix'
+    subprocess.run([sys.executable, '-B', DUMMY_MODULE / 'build.py',
+                    '--sdk', args.dummy_sdk, '--jdk', args.java_home, '--output', work], check=True)
+    # Both RC3 targets use the same hotfix, unlike the original upstream pack.
+    for src in (args.dummy_sdk / name, work / guard):
+        check(digest(src) == SOURCES['server'][src.name], 'dummy input or generated JAR changed')
+        yield src
 EXTRA = json.loads((HERE / 'components.json').read_bytes())
 CONFIG = json.loads((HERE / 'configs.json').read_bytes())
 
@@ -168,6 +193,9 @@ def build(args):
     deps = {e['fileID']: e['sha256'] for e in SOURCES['dependencies']}
     allowed = set(deps.values()) | set(SOURCES['modrinth']) | {SOURCES['server'][DND]}
     available = {}
+    if args.dummy_sdk:
+        for result in build_dummy(args, root):
+            available[digest(result)] = result
     if args.book_sdk:
         for result in build_books(args, root):
             available[digest(result)] = result
@@ -284,6 +312,7 @@ if __name__ == '__main__':
     cli.add_argument('--cache', type=Path, action='append', default=[])
     cli.add_argument('--sdk', type=Path)
     cli.add_argument('--book-sdk', type=Path, help='SDK root for both Patchouli integrations')
+    cli.add_argument('--dummy-sdk', type=Path, help='Locked server dummy and Sponge Mixin directory')
     cli.add_argument('--vanilla', type=Path)
     cli.add_argument('--java-home', type=Path)
     sys.exit(build(cli.parse_args()))

@@ -13,6 +13,8 @@
 
 5. 若要同时重建两份 Patchouli 客户端兼容补丁，追加 `--book-sdk ../book-sdk` 并指定 `--java-home`。按[图标补丁](../../modules/patchouli-flagged-icons/dependencies.lock.json)和[快捷键补丁](../../modules/patchouli-jei-keys/dependencies.lock.json)的相对路径和摘要准备依赖。将上游的 Patchouli 和 JEI 放在 `book-sdk/game/mods`，将锁定的开发库放在 `book-sdk/original/.minecraft/libraries`。工具执行原模块的编译和测试，按 RC3 的 NeoForge 21.1.248 声明重新打包，并校验完整 JAR。未提供此选项时保留这两个缺口。
 
+6. 使用可选参数 `--dummy-sdk ../dummy-sdk` 和 `--java-home` 复建 RC3 双端的训练假人依赖及服务端日志修复组件。按[依赖清单](../../modules/server-guards/dummy-damage-log-fix/dependencies.lock.json)将 [Powerful Dummy 0.0.9-hotfix](https://www.curseforge.com/minecraft/mc-mods/powerful-dummy/files/8232901) 和 Sponge Mixin 放进同一目录。工具校验官方原件和编译输出的摘要。省略这个目录时，客户端少一个文件，服务端少两个。上游包的 0.0.10 不能替代 RC3 使用的 0.0.9-hotfix。
+
 在仓库根目录运行，将示例路径换成自己的输入，输出目录须尚不存在。
 
 ```sh
@@ -22,7 +24,7 @@ python -B rebuild/from-upstream/build.py --upstream ../Mechanomania-1.1.13.1.zip
 
 ## 看懂结果
 
-在一次使用完整开发依赖的本地复核中，客户端 4,874 个目标文件有 4,623 个摘要一致，服务端 258 个模组有 195 个一致，3,746 个玩法文件有 3,742 个一致。三组按文件计数，不能据此判断能否启动。未把 Motiquies 旧发行包用作输入。不同机器的实际覆盖取决于可用原件和开发依赖。
+在一次使用完整开发依赖的本地复核中，客户端 4,874 个目标文件有 4,624 个摘要一致，服务端 258 个模组有 197 个一致，3,746 个玩法文件有 3,742 个一致。三组按文件计数，不能据此判断能否启动。未把 Motiquies 旧发行包用作输入。不同机器的实际覆盖取决于可用原件和开发依赖。
 
 - 工具逐项校验写出的文件。输出目录含 client、server 和 coverage.json。退出码 2 表示仍缺输入或规则，unresolved 给出目标路径与预期 SHA-256。输入错误、内容不符和已有输出目录都会中断构建。只把全部校验完成后的报告作为证据。
 - [configs.json](configs.json) 记录 27 份上游配置文件的原行索引、换行方式和局部变更。数字索引从 0 开始，字符串是目标值。仅对锁定版本应用，并对每份输出再次核验。

@@ -12,6 +12,15 @@ import dh_budget as budget
 
 
 class TestDirect(unittest.TestCase):
+    def test_dummy_source_matches_server_lock(self):
+        lock = json.loads((direct.DUMMY_MODULE / 'dependencies.lock.json').read_bytes())
+        dummy, guard = direct.dummy_targets(lock)
+        self.assertEqual(dummy, 'powerful_dummy-21-0.0.9-hotfix.jar')
+        self.assertEqual(guard, 'motiquies-dummy-quiet-0.1.0.jar')
+        lock['reference']['memberSha256'] = '0' * 64
+        with self.assertRaises(ValueError):
+            direct.dummy_targets(lock)
+
     def test_locks(self):
         self.assertEqual(len(direct.FILES), 4874)
         self.assertEqual(len(direct.SOURCES['dependencies']), 199)
