@@ -36,6 +36,8 @@
 | [安卓渲染适配](android-compat/) | RC3 客户端 | `motiquies_android_client_compat` | 9/10 | MIT |
 | [Punchy 反射查找缓存](lookup-cache/) | RC3 客户端 | motiquies_punchy_tacz_lookup | 5/5 | MIT |
 
+关联项目包括[标识系统源码](https://github.com/YU322142/Motiquies-Sign-System)、[历史移植项目](https://github.com/YU322142/migration-collab-repo)及[网页说明](https://motiquies.yuchan.moe/server-help.html?article=common-questions#rc3-update)。
+
 另见 [MapSyncer](../mapsync-hybrid-server/)、[汤姆存储](../server-mods/tom-storage-performance/)、[女仆餐厅](../restaurant-workpoint/)、[服务端保护](../server-guards/)、[资源与兼容补丁](../server-overlays/)、[安卓渲染器](../krypton-android/) 与 [MineAstr](https://github.com/YU322142/MineAstr/tree/minecraft-neoforge-1.21.1)。
 
 ## 重编 19 个组件
