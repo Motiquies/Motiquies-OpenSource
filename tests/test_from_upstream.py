@@ -196,6 +196,19 @@ class TestDirect(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     downloader.ftb_url(invalid)
 
+    def test_veil_pinned_maven(self):
+        name = 'veil-neoforge-1.21.1-4.1.3.jar'
+        key = direct.FILES['overrides/mods/' + name][0]
+        self.assertEqual(key, direct.SOURCES['server'][name])
+        entry = direct.SOURCES['veil'][key]
+        self.assertEqual(entry, downloader.LOCK[key])
+        self.assertEqual(downloader.veil_url(entry),
+                         'https://maven.blamejared.com/foundry/veil/veil-neoforge-1.21.1/4.1.3/' + name)
+        for url in ['http://maven.blamejared.com/' + name, entry['url'] + '?file=x',
+                    entry['url'].replace('4.1.3', '4.1.4')]:
+            with self.assertRaises(ValueError):
+                downloader.veil_url(dict(entry, url=url))
+
     def test_official_curseforge_cache(self):
         import cardboard
         import courier

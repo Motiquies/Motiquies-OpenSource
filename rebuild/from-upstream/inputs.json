@@ -2258,6 +2258,12 @@
       "sha512": "2f25e36d0d8ee93ed1e6a283d73c6fd2e724ea51f05ebc10fd7e897d41bec2abb6aeb208a261b0f4ddf2dbc95add8534faca5f7fc77742cbcce82263a053699d"
     }
   },
+  "veil": {
+    "d4e93828164e0c6d2dff913d0217faa3d8427f712c93b24da5f5230f52979b5a": {
+      "url": "https://maven.blamejared.com/foundry/veil/veil-neoforge-1.21.1/4.1.3/veil-neoforge-1.21.1-4.1.3.jar",
+      "sha512": "3bf31e6bd84530fe2c2778a3f9e7807f2db13bddd6d45c921b4ef166974707ec669d16febc1da1315334b5e1ac421e6bec9086f5ed8ca37ece466dd6486bf641"
+    }
+  },
   "ftb": {
     "603e7c9fc8e7020642f2ff6d3a904ef5cb12f7cf8b683c5ff8b08f120d083cff": {
       "artifact": "ftb-library-neoforge",

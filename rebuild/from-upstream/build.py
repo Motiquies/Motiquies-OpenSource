@@ -383,7 +383,9 @@ def build(args):
     root = args.output.resolve()
     root.mkdir(parents=True, exist_ok=False)
     deps = {e['fileID']: e['sha256'] for e in SOURCES['dependencies']}
-    allowed = set(deps.values()) | set(SOURCES['modrinth']) | set(SOURCES['curseforge']) | set(SOURCES['ftb'])
+    allowed = set(deps.values())
+    for registry in ('modrinth', 'curseforge', 'ftb', 'veil'):
+        allowed.update(SOURCES[registry])
     allowed.add(speed_hash())
     check(not args.hotbath_source or args.shared_sdk, '--hotbath-source requires --shared-sdk')
     if args.shared_sdk:

@@ -9,7 +9,14 @@ import json
 import re
 
 SOURCES = json.loads(Path(__file__).with_name('inputs.json').read_bytes())
-LOCK = SOURCES['modrinth'] | SOURCES['curseforge'] | SOURCES['ftb']
+LOCK = SOURCES['modrinth'] | SOURCES['curseforge'] | SOURCES['ftb'] | SOURCES['veil']
+
+
+def veil_url(entry):
+    path = 'foundry/veil/veil-neoforge-1.21.1/4.1.3/veil-neoforge-1.21.1-4.1.3.jar'
+    if entry['url'] != 'https://maven.blamejared.com/' + path:
+        raise ValueError('unexpected Veil location')
+    return entry['url']
 
 
 def ftb_url(entry):
@@ -44,6 +51,8 @@ def fetch(root, key):
         url = official_url(entry)
     elif key in SOURCES['ftb']:
         url = ftb_url(entry)
+    elif key in SOURCES['veil']:
+        url = veil_url(entry)
     else:
         url = entry['url']
         parsed = urlsplit(url)
