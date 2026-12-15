@@ -25,6 +25,12 @@
 
    工具仅在本机按历史编码读取两项原版资源，逐项验证，再用编译所得文件核对双端的整个 JAR。仓库不包含这些资源，许可不随本项目变更。输出仅供本机比对，不要上传含有原版素材的文件。缺少该参数时跳过这一项。
 
+10. 画框使用 `--painting-source ../ImmersivePaintings --painting-sdk ../painting-sdk`、基础 SDK 和 `--java-home`。取 [NeoForge 移植版的固定提交](https://github.com/YU322142/ImmersivePaintings/tree/0d407af721a4ebbe1beb115c594ac0709741fa51) 并解压，将包含 `gradle.properties` 的目录交给工具。按[画框锁文件](painting.lock.json)的 sdk 节准备四份 TwelveMonkeys 3.12.0、annotations 24.1.0、lwjgl-tinyfd 3.3.3 及 Fzzy Config 0.7.6 的 NeoForge 版。校验过的缓存可直接供应 Fzzy Config。原包的 KotlinForForge 可提供额外的编译期注解。无需安装旧版动静交映客户端。
+
+    工具从原始工程编译 90 个服务端类，用[保留原色的源码改动](../../modules/rc3/painting-key/rgb-delta.json)及 F7 交互代码生成 91 个客户端类。输出目录 `painting-build` 下的 `server-source` 和 `client-source` 是分开的工程。检查修改时请用后者。按历史字节复现的客户端 JAR 内置源码 ZIP 沿用了修改原色功能前的五个 Java 文件，单独解压这个 ZIP 会缺少改动。另见[源码补正记录和许可](../../modules/rc3/painting-key/SOURCE-NOTES.md)。
+
+11. 使用 `--server-resources` 和 `--java-home` 可以生成三份仅在服务器端使用的资源修订。构建器先输出未经这三项修改的客户端文件，再按原件的 SHA-256 选择 [Create Dragons Plus](../../modules/server-overlays/create-dragons-plus-server-resources/)、[Kaleidoscope Nether](../../modules/server-overlays/kaleidoscope-nether-server-resources/) 和 [Yuushya](../../modules/server-overlays/yuushya-patchouli-safe/) 的输入。前两件可由本次客户端构建提供，Yuushya 原件从 `--cache` 提供。各模块校验工具版本、原件与成品，证据写入 `resource-builds`。缺少原件会留在未完成清单中。
+
 在仓库根目录运行，将示例路径换成自己的输入，输出目录须尚不存在。
 
 ```sh
@@ -62,7 +68,7 @@ FTB 官方仓库提供 [FTB Library 2101.1.34](https://maven.ftb.dev/releases/de
 
 ## 看懂结果
 
-本次复核从空目录生成文件，使用了地图、迁移、轻量组件、保护组件的依赖和两个版本的原版输入。客户端 4,874 个目标文件有 4,682 个摘要一致，服务端 258 个模组有 211 个一致，3,746 个玩法文件有 3,744 个一致。三组按文件计数，不能据此判断能否启动。未把 Motiquies 旧发行包用作输入。不同机器的实际覆盖取决于可用原件和开发依赖。
+本次复核从空目录生成文件，使用了地图、迁移、轻量组件、保护组件的依赖、两个版本的原版输入、画框源码与依赖和三项服务端资源修订。客户端 4,874 个目标文件有 4,683 个摘要一致，服务端 258 个模组有 215 个一致，3,746 个玩法文件有 3,744 个一致。三组按文件计数，不能据此判断能否启动。未把 Motiquies 旧发行包用作输入。不同机器的实际覆盖取决于可用原件和开发依赖。
 
 [安装配置](pack_settings.py)生成六份默认选项，从上游模板推导五项属性范围，并还原 Flywheel、铁魔法书和 ModernFix 的配置差异。只写入新输出目录，现有玩家实例不会被读取或覆盖。
 

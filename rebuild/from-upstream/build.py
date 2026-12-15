@@ -310,6 +310,36 @@ def build_mobile(args, root, available):
     return jar
 
 
+def overlay_specs(server):
+    modules = ROOT / 'modules/server-overlays'
+    selected = []
+    for slug in ('create-dragons-plus-server-resources', 'kaleidoscope-nether-server-resources',
+                 'yuushya-patchouli-safe'):
+        module = modules / slug
+        spec = json.loads((module / 'producer.json').read_bytes())
+        name = spec['artifact']
+        check(PurePosixPath(name).name == name and not any(c in name for c in '\\:\0')
+              and spec['outputSha256'] == server.get(name), 'unexpected server resource overlay')
+        selected.append((module, spec))
+    return selected
+
+
+def build_server_resources(args, root, available):
+    check(args.java_home, '--server-resources needs --java-home')
+    for module, spec in overlay_specs(SOURCES['server']):
+        source = available.get(spec['inputSha256'])
+        if source is None:
+            print('missing upstream JAR for', module.name)
+            continue
+        check(digest(source) == spec['inputSha256'], 'changed server resource input')
+        stage = root / 'resource-builds' / module.name
+        subprocess.run([sys.executable, '-B', module / 'build.py', '--input-jar', source,
+                        '--output', stage, '--java-home', args.java_home], check=True)
+        result = child(stage, spec['artifact'])
+        check(digest(result) == spec['outputSha256'], 'server resource overlay digest mismatch')
+        yield result
+
+
 def build(args):
     check(digest(args.upstream) == SOURCES['upstream'], 'incorrect Mechanomania ZIP')
     if args.carrier_client:
@@ -351,6 +381,10 @@ def build(args):
             result = build_extra(slug, args, root)
             if result:
                 available[digest(result)] = result
+    if args.painting_source or args.painting_sdk:
+        from painting import paintings
+        for result in paintings(args, root, available, FILES, SOURCES['server']):
+            available[digest(result)] = result
     if args.guard_sdk:
         from guards import build_guards
         modules = ROOT / 'modules/server-guards'
@@ -413,6 +447,10 @@ def build(args):
             emit(dst, data, expected)
             available[expected] = dst
             counts[method] += 1
+    if args.server_resources:
+        # Apply server deltas only after the unmodified client inputs have been emitted.
+        for result in build_server_resources(args, root, available):
+            available[digest(result)] = result
     for name, expected in SOURCES['server'].items():
         key = 'server/mods/' + name
         if expected in available:
@@ -469,6 +507,9 @@ if __name__ == '__main__':
     cli.add_argument('--dummy-sdk', type=Path, help='Locked server dummy and Sponge Mixin directory')
     cli.add_argument('--guard-sdk', type=Path, help='Additional locked dependencies for five shared guards')
     cli.add_argument('--carrier-client', type=Path, help='Local Java 1.21.11 client JAR for the legacy carrier only')
+    cli.add_argument('--painting-source', type=Path, help='Pinned Immersive Paintings source checkout')
+    cli.add_argument('--painting-sdk', type=Path, help='Pinned painting compilation and ImageIO dependencies')
+    cli.add_argument('--server-resources', action='store_true', help='Build the three pinned server resource overlays')
     cli.add_argument('--vanilla', type=Path)
     cli.add_argument('--java-home', type=Path)
     sys.exit(build(cli.parse_args()))

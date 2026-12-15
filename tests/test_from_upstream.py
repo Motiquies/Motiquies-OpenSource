@@ -13,6 +13,18 @@ import fetch as downloader
 
 
 class TestDirect(unittest.TestCase):
+    def test_server_overlay_targets_are_distinct_from_clients(self):
+        selected = direct.overlay_specs(direct.SOURCES['server'])
+        self.assertEqual(len(selected), 3)
+        allowed = set(direct.SOURCES['modrinth']) | {v['sha256'] for v in direct.SOURCES['dependencies']}
+        for _, spec in selected:
+            self.assertIn(spec['inputSha256'], allowed)
+            self.assertEqual(spec['outputSha256'], direct.SOURCES['server'][spec['artifact']])
+            self.assertNotEqual(spec['outputSha256'], direct.FILES.get(
+                'overrides/mods/' + spec['artifact'], [None])[0])
+        with self.assertRaises(ValueError):
+            direct.overlay_specs({})
+
     def test_generated_settings_and_attribute_limits(self):
         import pack_settings as settings
         for name, data in settings.client_defaults().items():

@@ -1,0 +1,525 @@
+{
+  "java": {
+    "common/src/main/java/net/conczin/immersive_paintings/ClientPaintingManager.java": {
+      "edits": [
+        [
+          18,
+          18,
+          [
+            "import java.util.HashSet;"
+          ]
+        ],
+        [
+          20,
+          20,
+          [
+            "import java.util.Set;"
+          ]
+        ],
+        [
+          26,
+          26,
+          [
+            "    private static final Set<ResourceLocation> translucentTextures = Collections.synchronizedSet(new HashSet<>());"
+          ]
+        ],
+        [
+          39,
+          39,
+          [
+            "    }",
+            "",
+            "    public static boolean isTranslucentTexture(ResourceLocation texture) {",
+            "        return translucentTextures.contains(texture);"
+          ]
+        ],
+        [
+          160,
+          160,
+          [
+            "                translucentTextures.remove(id);"
+          ]
+        ],
+        [
+          194,
+          194,
+          [
+            "            Painting painting = paintings.get(identifier);",
+            "            boolean translucent = painting != null && painting.is(Painting.Type.PAINTING) && !painting.has(Painting.Flag.GRAFFITI)",
+            "                    && ImageManipulations.hasTransparency(finalTarget);"
+          ]
+        ],
+        [
+          195,
+          195,
+          [
+            "                if (textureMap.get(identifier) != mapping) return;"
+          ]
+        ],
+        [
+          196,
+          196,
+          [
+            "                if (translucent) translucentTextures.add(id);"
+          ]
+        ]
+      ],
+      "sha256": "7ad194e54274fd213c9c15793cd7e460bbee28b159df250784a74da9dc827a42"
+    },
+    "common/src/main/java/net/conczin/immersive_paintings/util/ImageManipulations.java": {
+      "edits": [
+        [
+          119,
+          119,
+          [
+            "        resize(image, source, zoom, ox, oy, false);",
+            "    }",
+            "",
+            "    public static void resize(BufferedImage image, BufferedImage source, float zoom, int ox, int oy, boolean legacyOpaqueSource) {"
+          ]
+        ],
+        [
+          128,
+          128,
+          [
+            "                        if (legacyOpaqueSource) {",
+            "                            elements = legacyOpaqueElements(sourceModel, elements);",
+            "                        }"
+          ]
+        ],
+        [
+          148,
+          148,
+          [
+            "    }",
+            "",
+            "    public static boolean hasTransparency(BufferedImage image) {",
+            "        if (!image.getColorModel().hasAlpha()) return false;",
+            "        int width = image.getWidth();",
+            "        int[] row = new int[width];",
+            "        for (int y = 0; y < image.getHeight(); y++) {",
+            "            image.getRGB(0, y, width, 1, row, 0, width);",
+            "            for (int pixel : row) {",
+            "                if ((pixel >>> 24) != 255) return true;",
+            "            }",
+            "        }",
+            "        return false;"
+          ]
+        ],
+        [
+          248,
+          248,
+          [
+            "        return scanForPixelArtMultiple(image, false);",
+            "    }",
+            "",
+            "    public static int scanForPixelArtMultiple(BufferedImage image, boolean legacyOpaqueSource) {"
+          ]
+        ],
+        [
+          250,
+          251,
+          [
+            "            if (image.getWidth() % multiple == 0 && image.getHeight() % multiple == 0",
+            "                    && isPixelArtMultiple(image, multiple, legacyOpaqueSource)) {"
+          ]
+        ],
+        [
+          258,
+          259,
+          [
+            "    private static boolean isPixelArtMultiple(BufferedImage image, int multiple, boolean legacyOpaqueSource) {"
+          ]
+        ],
+        [
+          261,
+          262,
+          [
+            "                if (!isSingleColorTile(image, tileX, tileY, multiple, legacyOpaqueSource)) {"
+          ]
+        ],
+        [
+          269,
+          270,
+          [
+            "    private static boolean isSingleColorTile(BufferedImage image, int tileX, int tileY, int size, boolean legacyOpaqueSource) {"
+          ]
+        ],
+        [
+          278,
+          279,
+          [
+            "                int color = pixelArtColor(image, x, y, legacyOpaqueSource);"
+          ]
+        ],
+        [
+          294,
+          295,
+          [
+            "                int color = pixelArtColor(image, x, y, legacyOpaqueSource);"
+          ]
+        ],
+        [
+          304,
+          304,
+          [
+            "    private static int pixelArtColor(BufferedImage image, int x, int y, boolean legacyOpaqueSource) {",
+            "        if (!legacyOpaqueSource) return image.getRGB(x, y);",
+            "        ColorModel model = image.getColorModel();",
+            "        return model.getRGB(legacyOpaqueElements(model, image.getRaster().getDataElements(x, y, null)));",
+            "    }",
+            "",
+            "    private static Object legacyOpaqueElements(ColorModel model, Object elements) {",
+            "        // Match the former setRGB operation without modifying the original import.",
+            "        return model.getAlpha(elements) == 255 ? elements : model.getDataElements(model.getRGB(elements) | 0xff000000, elements);",
+            "    }",
+            ""
+          ]
+        ]
+      ],
+      "sha256": "4072aef28d602e5df0a57ee58dab8bda338c07b9b57b8d9d6dfaa93f4d874d33"
+    },
+    "common/src/main/java/net/conczin/immersive_paintings/client/render/ImmersivePaintingEntityRenderer.java": {
+      "edits": [
+        [
+          98,
+          99,
+          [
+            "        ResourceLocation texture = getTextureLocation(entity);",
+            "        RenderType canvasType;",
+            "        if (graffiti) {",
+            "            canvasType = RenderType.entityTranslucent(texture);",
+            "        } else if (ClientPaintingManager.isTranslucentTexture(texture)) {",
+            "            canvasType = RenderType.entityTranslucentCull(texture);",
+            "        } else {",
+            "            canvasType = RenderType.entitySolid(texture);",
+            "        }",
+            "        vertexConsumer = buffer.getBuffer(canvasType);"
+          ]
+        ],
+        [
+          177,
+          178,
+          [
+            "}"
+          ]
+        ]
+      ],
+      "sha256": "256369e9378caf3091cd18fc49c80677f2123e8d78ba6714b7f04222e0497913"
+    },
+    "common/src/main/java/net/conczin/immersive_paintings/client/gui/ImmersivePaintingScreen.java": {
+      "edits": [
+        [
+          2,
+          2,
+          [
+            "import com.mojang.blaze3d.systems.RenderSystem;"
+          ]
+        ],
+        [
+          79,
+          80,
+          []
+        ],
+        [
+          91,
+          92,
+          [
+            "    private boolean shouldUpload;",
+            "    private boolean previewPending;",
+            "    private Button saveWidget;"
+          ]
+        ],
+        [
+          162,
+          165,
+          [
+            "                if (shouldReProcess && !previewPending && currentImage != null) {",
+            "                    queuePreview();"
+          ]
+        ],
+        [
+          166,
+          166,
+          [
+            "                saveWidget.active = canSavePreview();"
+          ]
+        ],
+        [
+          181,
+          183,
+          [
+            "                boolean originalColors = settings.keepOriginalColors;",
+            "                if (originalColors) {",
+            "                    RenderSystem.enableBlend();",
+            "                    RenderSystem.defaultBlendFunc();",
+            "                }",
+            "                try {",
+            "                    graphics.blit(Main.locate(\"temp_pixelated\"), 0, 0, 0, 0, tw, th, tw, th);",
+            "                } finally {",
+            "                    if (originalColors) RenderSystem.disableBlend();",
+            "                    poseStack.popPose();",
+            "                }"
+          ]
+        ],
+        [
+          377,
+          378,
+          [
+            "                })).active = settings.usesColorEffects();"
+          ]
+        ],
+        [
+          384,
+          385,
+          [
+            "                })).active = settings.usesColorEffects();",
+            "",
+            "                if (!entity.isGraffiti()) {",
+            "                    addRenderableWidget(Checkbox.builder(Component.translatable(\"immersive_paintings.gui.original_colors\"), font)",
+            "                            .pos(width / 2 - 200, y + 22)",
+            "                            .maxWidth(100)",
+            "                            .selected(settings.keepOriginalColors)",
+            "                            .tooltip(Tooltip.create(Component.translatable(\"immersive_paintings.gui.original_colors.tooltip\")))",
+            "                            .onValueChange((widget, checked) -> {",
+            "                                settings.keepOriginalColors = checked;",
+            "                                shouldReProcess = true;",
+            "                                refreshPage();",
+            "                            })",
+            "                            .build());",
+            "                }"
+          ]
+        ],
+        [
+          453,
+          454,
+          [
+            "                saveWidget = addRenderableWidget(Button.builder("
+          ]
+        ],
+        [
+          455,
+          455,
+          [
+            "                                    if (!canSavePreview()) return;"
+          ]
+        ],
+        [
+          484,
+          484,
+          [
+            "                saveWidget.active = canSavePreview();"
+          ]
+        ],
+        [
+          837,
+          838,
+          []
+        ],
+        [
+          839,
+          840,
+          [
+            "                                settings = importSettings(currentImage);"
+          ]
+        ],
+        [
+          1079,
+          1080,
+          []
+        ],
+        [
+          1082,
+          1083,
+          [
+            "            settings = importSettings(currentImage);"
+          ]
+        ],
+        [
+          1102,
+          1103,
+          [
+            "                clearError();"
+          ]
+        ],
+        [
+          1121,
+          1149,
+          []
+        ],
+        [
+          1150,
+          1151,
+          [
+            "        double zoom = settings.pixelArtZoom(currentImage);"
+          ]
+        ],
+        [
+          1156,
+          1156,
+          [
+            "        shouldReProcess = false;"
+          ]
+        ],
+        [
+          1158,
+          1158,
+          [
+            "        if (saveWidget != null) saveWidget.active = canSavePreview();",
+            "    }",
+            "",
+            "    private PixelatorSettings importSettings(BufferedImage image) {",
+            "        PixelatorSettings imported = new PixelatorSettings(image, minResolution, maxResolution);",
+            "        imported.legacyOpaqueSource = !entity.isGraffiti();",
+            "        return imported;",
+            "    }",
+            "",
+            "    private boolean canSavePreview() {",
+            "        return pixelatedImage != null && !shouldReProcess && !previewPending;",
+            "    }",
+            "",
+            "    private void queuePreview() {",
+            "        BufferedImage input = currentImage;",
+            "        PixelatorSettings activeSettings = settings;",
+            "        PixelatorSettings snapshot = activeSettings.snapshot();",
+            "        shouldReProcess = false;",
+            "        previewPending = true;",
+            "        service.submit(() -> {",
+            "            BufferedImage result = null;",
+            "            try {",
+            "                result = pixelateImage(input, snapshot);",
+            "            } catch (RuntimeException e) {",
+            "                Main.LOGGER.error(\"could not render painting preview\", e);",
+            "            }",
+            "            BufferedImage finished = result;",
+            "            Minecraft.getInstance().execute(() -> {",
+            "                previewPending = false;",
+            "                if (page == Page.CREATE && currentImage == input && settings == activeSettings && !shouldReProcess) {",
+            "                    pixelatedImage = finished;",
+            "                    shouldUpload = finished != null;",
+            "                }",
+            "            });",
+            "        });"
+          ]
+        ],
+        [
+          1166,
+          1167,
+          [
+            "            zoom = settings.pixelArtZoom(currentImage);"
+          ]
+        ],
+        [
+          1182,
+          1183,
+          [
+            "        ImageManipulations.resize(pixelatedImage, currentImage, zoom, ox, oy,",
+            "                settings.legacyOpaqueSource && !settings.keepOriginalColors);"
+          ]
+        ],
+        [
+          1185,
+          1186,
+          [
+            "        if (settings.dither > 0 && settings.usesColorEffects()) {"
+          ]
+        ],
+        [
+          1194,
+          1195,
+          [
+            "        if (settings.colors > 1 && settings.usesColorEffects()) {"
+          ]
+        ],
+        [
+          1235,
+          1235,
+          [
+            "        public boolean keepOriginalColors;",
+            "        public boolean legacyOpaqueSource;",
+            "        private int pixelArtMultiple = -1;"
+          ]
+        ],
+        [
+          1248,
+          1248,
+          [
+            "        }",
+            "",
+            "        private boolean usesColorEffects() {",
+            "            return !pixelArt && !keepOriginalColors;",
+            "        }",
+            "",
+            "        private int pixelArtZoom(BufferedImage currentImage) {",
+            "            if (pixelArtMultiple < 0) {",
+            "                pixelArtMultiple = ImageManipulations.scanForPixelArtMultiple(currentImage, legacyOpaqueSource);",
+            "            }",
+            "            return pixelArtMultiple;",
+            "        }",
+            "",
+            "        private PixelatorSettings snapshot() {",
+            "            PixelatorSettings copy = new PixelatorSettings(dither, colors, resolution, width, height, offsetX, offsetY, zoom, pixelArt);",
+            "            copy.keepOriginalColors = keepOriginalColors;",
+            "            copy.legacyOpaqueSource = legacyOpaqueSource;",
+            "            copy.pixelArtMultiple = pixelArtMultiple;",
+            "            return copy;"
+          ]
+        ]
+      ],
+      "sha256": "3e336517e766bd2ec5340961a5d11a8cb0d2f056c1808c5bd532711b72811275"
+    },
+    "common/src/main/java/net/conczin/immersive_paintings/client/gui/widget/PaintingWidget.java": {
+      "edits": [
+        [
+          2,
+          2,
+          [
+            "import com.mojang.blaze3d.systems.RenderSystem;"
+          ]
+        ],
+        [
+          4,
+          4,
+          [
+            "import net.conczin.immersive_paintings.ClientPaintingManager;"
+          ]
+        ],
+        [
+          74,
+          76,
+          [
+            "        boolean translucent = ClientPaintingManager.isTranslucentTexture(identifier);",
+            "        if (translucent) {",
+            "            RenderSystem.enableBlend();",
+            "            RenderSystem.defaultBlendFunc();",
+            "        }",
+            "        try {",
+            "            graphics.blit(identifier, 0, 0, 0, 0, paintingWidth, paintingHeight, paintingWidth, paintingHeight);",
+            "        } finally {",
+            "            if (translucent) RenderSystem.disableBlend();",
+            "            pose.popPose();",
+            "        }"
+          ]
+        ],
+        [
+          77,
+          78,
+          [
+            "}"
+          ]
+        ]
+      ],
+      "sha256": "583e5c7060731e7023222d8f18f9fae1a29f3e697fda16173cb6153ee37f4551"
+    }
+  },
+  "translations": {
+    "assets/immersive_paintings/lang/en_us.json": {
+      "immersive_paintings.gui.original_colors": "Original colors",
+      "immersive_paintings.gui.original_colors.tooltip": "Keep the image colors and transparency. Painting size, crop, zoom and resolution still apply."
+    },
+    "assets/immersive_paintings/lang/zh_cn.json": {
+      "immersive_paintings.gui.original_colors": "保留原色",
+      "immersive_paintings.gui.original_colors.tooltip": "保留图片的颜色和透明度，仍可调整画作尺寸、裁切、缩放和分辨率。"
+    }
+  }
+}

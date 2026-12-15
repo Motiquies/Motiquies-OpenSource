@@ -104,15 +104,20 @@ def deflate(java, classes, contents):
         raise ValueError('Unexpected trailing compression output')
 
 
-def pack(names, contents, compressed):
-    """Small ZIP32 archives with Gradle's UTF-8 flags, permissions and 1980-02-01 timestamp."""
+def pack(names, contents, compressed, stamps=None):
+    """Small ZIP32 archives with Gradle's UTF-8 flags, permissions and DOS timestamps."""
     output = io.BytesIO()
     central = []
-    for name, data, block in zip(names, contents, compressed, strict=True):
+    if stamps is None:
+        stamps = [(1980, 2, 1, 0, 0, 0)] * len(names)
+    for name, data, block, stamp in zip(names, contents, compressed, stamps, strict=True):
+        year, month, day, hour, minute, second = stamp
+        clock = (hour << 11) | (minute << 5) | (second >> 1)
+        date = ((year - 1980) << 9) | (month << 5) | day
         position = output.tell()
         path = name.encode('utf8')
         mode = (0o40755 << 16) | 16 if name.endswith('/') else 0o100644 << 16
-        header = struct.pack('<5H3I2H', 20, 0x800, 8, 0, 65, zlib.crc32(data),
+        header = struct.pack('<5H3I2H', 20, 0x800, 8, clock, date, zlib.crc32(data),
                              len(block), len(data), len(path), 0)
         output.write(b'PK\x03\x04' + header + path + block)
         central.append(b'PK\x01\x02' + struct.pack('<H', 0x314) + header

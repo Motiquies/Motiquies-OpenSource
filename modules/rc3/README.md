@@ -14,14 +14,14 @@
 
 ## 公开范围
 
-以下按源码公开批次列出，只有上文所列的四个客户端组件发生版本或内容变化。比对基准为 RC3 客户端和兼容的 RC2 服务端测试样本。表中分子是成功重编且字节相同的类数，分母是参考文件中的类总数。每行保留独立许可。菜单的 Lucide 图标保留单独声明，沉浸画框沿用上游 GPL，完整对应源码随发布的画框 JAR 提供。
+以下按源码公开批次列出，只有上文所列的四个客户端组件发生版本或内容变化。比对基准为 RC3 客户端和兼容的 RC2 服务端测试样本。表中分子是成功重编且字节相同的类数，分母是参考文件中的类总数。每行保留独立许可。菜单的 Lucide 图标保留单独声明。沉浸画框沿用上游 GPL，历史 JAR 的内置源码 ZIP 缺原色改动，详见[源码补正和重建办法](painting-key/)。
 
 | 功能 | 对照样本 | 标识 | 类文件 | 许可 |
 |---|---|---|---:|---|
 | [签名增量更新](updater/) | RC3 客户端 | `motiquies_updater` | 7/7 | MIT |
 | [安卓轻量与流畅模式](mobile-lite/) | RC3 客户端 | `motiquies_mobile_lite` | 10/10 | MIT |
 | [主界面、连接与更新确认](menus/) | RC3 客户端 | `motiquies_menus` | 53/53 | MIT AND ISC |
-| [沉浸画框按键翻译](painting-key/) | RC3 客户端 | `immersive_paintings` | 6/91 | GPL-3.0-only |
+| [沉浸画框原色与按键翻译](painting-key/) | 客户端及服务端 | `immersive_paintings` | 客户端 91/91，服务端 90/90 | GPL-3.0-only |
 | [控制学面板归属](synaxis-panel-owner/) | 服务端样本 | `motiquies_synaxis_panel_owner` | 5/5 | MIT |
 | [控制线缆、授权与装拆](synaxis-survival-wiring/) | 服务端样本 | `motiquies_synaxis_survival_wiring` | 11/11 | MIT |
 | [铁魔法书传送保护](teleport-guard/) | 服务端样本 | `motiquies_teleport_guard` | 2/2 | MIT |
@@ -45,7 +45,7 @@
 ## 重编 19 个组件
 
 1. 用 Python 3.11 或更新版本和 JDK 21。比对环境使用 Temurin 21.0.10。每个子目录的 `dependencies.lock.json` 记录参考 JAR、输入及各个类的 SHA-256。
-2. 在仓库外建立一个平铺的 SDK 目录，只需准备目标模块的 `classpath` 所列文件。游戏与 NeoForge 21.1.248 库来自自己的合法安装，模组取自对应的原始实例。内嵌依赖包括 NeoForge 内的 MixinExtras、Create 内的 Registrate 和 Ponder、Sable 的 companion。画框改动以 RC2 的原色版本为编译输入。缺少对应构建时先核实来源，保留原有哈希检查。
+2. 在仓库外建立一个平铺的 SDK 目录，只需准备目标模块的 `classpath` 所列文件。游戏与 NeoForge 21.1.248 库来自自己的合法安装，模组取自对应的原始实例。内嵌依赖包括 NeoForge 内的 MixinExtras、Create 内的 Registrate 和 Ponder、Sable 的 companion。画框的单独翻译测试仍以原色版为输入。要复建整个画框，请使用[从上游重建](../../rebuild/from-upstream/)，无需 RC2。
 3. 从仓库根目录运行下面的命令。每次选择新的外部输出目录，其他组件把 menus 改为表格链接的目录名。
 
 ```sh
