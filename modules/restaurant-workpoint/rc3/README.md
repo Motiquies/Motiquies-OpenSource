@@ -1,0 +1,9 @@
+# Restaurant Workpoint 1.1.0
+
+This is the shared RC3 compatibility addon for Minecraft 1.21.1 and NeoForge 21.1.248. It extends the two sources from the parent 1.0.0 project with PotWorkpointMixin.java. Its additional filter keeps the native predicate, rejects unloaded pots, asks the restaurant for a valid heated work block and checks for a loaded chair available to the maid. The original generated mod filename carries the suffix -test.
+
+The addon uses the parent project's BSD-3-Clause terms. Keep LICENSE.txt and THIRD-PARTY-NOTICES.txt together with this note. The chair eligibility helper follows the upstream interoperability rule credited to MasterMarisa in the parent notices. The new filter and compatibility integration are Motiquies contributions. No upstream mod or game files are included. The historical archive has an old All Rights Reserved metadata field. That field is reproduced solely to match the old output. The accompanying BSD license and copyright notices apply to the published addon sources.
+
+The build entry is rebuild/from-upstream/build.py in the public source repository. Supply the original Mechanomania archive, its dependencies including Touhou Little Maid file 8061852, Maid Restaurant file 8422238, the flat SDK and Java 21.0.10 as described in the upstream rebuild guide. The tool verifies the four-field restaurant metadata adjustment before compiling. Original and book-adjusted Little Maid inputs produced the same three class files during review. The locked build uses the original Little Maid dependency. No previous Motiquies package is required.
+
+dependencies.lock.json pins the eight compile inputs, three sources, two resource templates, three class hashes and shared JAR digest. The older standalone project retains its separate NeoForge 21.1.241 build and dependency lock. Local SHA-256 parity does not establish live game behavior.

@@ -67,7 +67,7 @@
       "path": "modules/restaurant-workpoint",
       "role": "candidate-source",
       "license": "BSD-3-Clause; MasterMarisa attribution retained",
-      "runtimeComparison": "two runtime classes match tested candidate; BSD3 notices/metadata differ",
+      "runtimeComparison": "1.0.0 public build retains two classes with BSD3 notices. rc3/ reproduces all three 1.1.0 classes and the shared historical JAR with notices alongside.",
       "knownGaps": [],
       "sourceStatus": "reviewed-source-export",
       "buildStatus": "two-fresh-builds-byte-identical-with-pinned-tested-toolchain",

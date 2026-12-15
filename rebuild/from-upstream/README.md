@@ -7,7 +7,7 @@
 ## 准备
 
 1. 从 [Mechanomania 官方页面](https://www.curseforge.com/minecraft/modpacks/mechanomania)获取 1.1.13.1。使用支持 CurseForge 的启动器按原包清单取得依赖。原包 SHA-256 以及 199 个项目 ID、文件 ID 和摘要在 [inputs.json](inputs.json)。
-2. 准备 Python 3.14 和 Java 21.0.10。将原包依赖放到仓库外的独立目录。文件可重命名，保留 .jar 或 .zip 后缀。另可运行下方 fetch.py 取得 Modrinth、CurseForge 和 FTB 官方原件，每项均检查 SHA-256 与 SHA-512。下载失败时保留已校验文件，可重复运行。[梦想与欲望](https://www.curseforge.com/minecraft/mc-mods/create-dreams-desires/files/8037481)的 2.3a-BETA 从作者的 Modrinth 入口下载，供本机服务端复建使用。客户端清单仍引用 CurseForge 项目 864781 的文件 8037481。两个入口的原件哈希一致，仓库不分发 JAR。
+2. 准备 Python 3.14 和 Java 21.0.10。将原包依赖放到仓库外的独立目录。文件可重命名，保留 .jar 或 .zip 后缀。另可运行下方 fetch.py 取得 Modrinth、CurseForge、FTB、Veil 和 MineAstr 官方原件，每项均检查 SHA-256 与 SHA-512。下载失败时保留已校验文件，可重复运行。[梦想与欲望](https://www.curseforge.com/minecraft/mc-mods/create-dreams-desires/files/8037481)的 2.3a-BETA 从作者的 Modrinth 入口下载，供本机服务端复建使用。客户端清单仍引用 CurseForge 项目 864781 的文件 8037481。两个入口的原件哈希一致，仓库不分发 JAR。
 3. 可选参数 --vanilla 指向本机 NeoForge 安装生成的 client-1.21.1-20240808.144430-extra.jar。可选参数 --sdk 指向平铺的开发依赖目录，要求文件名和摘要同时匹配。基础集合是 [modules/rc3](../../modules/rc3/) 中 updater、synaxis-survival-wiring、synaxis-panel-owner、jewelry-guide 与 teleport-guard 五份 dependencies.lock.json 的 classpath 并集。缺少 SDK 时省略此参数，工具会保留对应缺口。
 4. 补齐 [components.json](components.json) 所列八个模块的 classpath 后，工具可额外编译 GD656 在线名单、反射缓存、幻翼流体、陶罐、Railways 贴图、动态 JEI、Sable 传送门兼容和地图朝向组件。地图的三枚方向标记由本项目的 [独立绘制脚本](draw_map_markers.py) 在本机生成。十三个组件合计使用 36 个去重后的开发依赖。Railways 编译输入使用本工具从上游 JAR 修订得到的版本，可先不传 --sdk 构建一次，再从新输出的 client/overrides/mods 取用。编译器会验证每个类的摘要，打包器按历史顺序、压缩参数及元数据还原后再验证整个 JAR。历史二进制中的许可字段不改变公开源码的许可。
 
@@ -52,6 +52,10 @@
 17. 另外把[女仆餐厅 0.2.9](https://www.curseforge.com/minecraft/mc-mods/maid-restaurant/files/8422238) 与[建筑之杖 KOTS 2.16.9](https://www.curseforge.com/minecraft/mc-mods/construction-wand-kots/files/8317049)的原件放进缓存。女仆餐厅的实际下载文件名是 `maid_restaurant-0.2.9.jar`。只修正其模组描述中的四个版本字段，保留另外 288 个条目。
 18. 建筑之杖需要 `--java-home` 和[开发依赖清单](../../modules/wand-toms-null-guard/dependencies.lock.json)内三个 ASM 9.8 库。可复用具备这些路径的 `--map-sdk` 或指定 `--wand-sdk ../wand-sdk`。工具先在 `wand-reference` 运行[公开补丁及缺货、空返回值、重复提取等独立测试](../../modules/wand-toms-null-guard/)，再只替换原件中的一个处理类并核对完整历史摘要。重建产物旁的 `notices/wand-toms-null-guard` 保留 MIT 条款、原作者版权与修改声明，须与产物一并保留。带内嵌许可的独立构建也保留在 `wand-reference`。以上测试未启动完整游戏。
 
+19. [女仆餐厅工作点 1.1.0](../../modules/restaurant-workpoint/rc3/)的八个依赖中，六个来自 --sdk，另两个是第 17 项生成的女仆餐厅和上游 8061852 的东方女仆原件。提供 --java-home 后，工具从源码编译汤锅、炒锅与注册入口，逐个核对三个类，再比对两端完整 JAR。请同时保留 notices/restaurant-workpoint 下的许可和署名文件。旧版 1.0.0 的独立入口不变。
+
+20. 客户端使用 [MineAstr v0.8](https://github.com/YU322142/MineAstr/releases/tag/v0.8) 的 mineastr-neoforge-1.21.1-0.8.jar。下载器仅接受该附件的一次指定跳转。下载失败时，可从发行页手动取得原件并放进缓存。不要用其他版本或源码包替代。这项是使用公开发行件复建客户端，未验证从 MineAstr 源码重新编译。
+
 新装配置在 `overrides/configureddefaults/options.txt` 中生成。使用版本号 3955，开启自动跳跃并将音乐音量设为 0。E 打开物品栏，V 打开机械动力背包，B 打开汤姆存储终端，新建路标点与 Iris 重载均不指定按键。工具只在新建输出目录写入预设，不读写玩家个人配置。另用程序生成输入法、聊天图片、两份画框设置、动作按键、Modern UI 启动、语音分类音量与 LibJF 文件服务设置。历史配置中的文件服务保持关闭。资源包的初始记录使用固定的 NBT 结构生成。客户端 KubeJS 的 main.js 从上游文件 8083208 内校验过的初始化模板生成，仅有启动示例，没有加入服务端配方。
 
 在仓库根目录运行，将示例路径换成自己的输入，输出目录须尚不存在。
@@ -75,7 +79,7 @@ python -B rebuild/from-upstream/build.py --upstream ../Mechanomania-1.1.13.1.zip
 
 ## 补齐官方依赖
 
-下载器支持 118 个 Modrinth 文件、15 个 CurseForge 文件、2 个 FTB 官方 Maven 文件与 1 个 [Veil 4.1.3 Maven 原件](https://maven.blamejared.com/foundry/veil/veil-neoforge-1.21.1/4.1.3/)。Veil 使用 NeoForge 的运行时 JAR，下载器只接受清单指定的 4.1.3 路径。若自动请求失败，可手动取得第 16 和 17 项的文件，其余入口为 [AeroWorks 1.2.11](https://www.curseforge.com/minecraft/mc-mods/create-aeroworks/files/8185390)、[Cosmetic Armor Reworked 1.21.1 v1](https://www.curseforge.com/minecraft/mc-mods/cosmetic-armor-reworked/files/5610814)、[Modular Golems 3.1.40](https://www.curseforge.com/minecraft/mc-mods/modulargolems/files/8237400)、[TerraBlender 4.1.0.8](https://www.curseforge.com/minecraft/mc-mods/terrablender-neoforge/files/6054947)、[SMSN 1.4.3](https://www.curseforge.com/minecraft/mc-mods/smsn/files/8399041)、[Create More Package Couriers 2.3.0](https://www.curseforge.com/minecraft/mc-mods/create-more-package-couriers/files/8127223) 和 [Fluid Logistics 1.2.0](https://www.curseforge.com/minecraft/mc-mods/create-fluidlogistic/files/8379522)，放进单独的目录并作为 `--cache` 传给 build.py。重建时按 SHA-256 核对文件，自动下载时额外核对 SHA-512。
+下载器支持 118 个 Modrinth 文件、15 个 CurseForge 文件、2 个 FTB 官方 Maven 文件、1 个 MineAstr 发行件与 1 个 [Veil 4.1.3 Maven 原件](https://maven.blamejared.com/foundry/veil/veil-neoforge-1.21.1/4.1.3/)。Veil 使用 NeoForge 的运行时 JAR，下载器只接受清单指定的 4.1.3 路径。若自动请求失败，可手动取得第 16 和 17 项的文件，其余入口为 [AeroWorks 1.2.11](https://www.curseforge.com/minecraft/mc-mods/create-aeroworks/files/8185390)、[Cosmetic Armor Reworked 1.21.1 v1](https://www.curseforge.com/minecraft/mc-mods/cosmetic-armor-reworked/files/5610814)、[Modular Golems 3.1.40](https://www.curseforge.com/minecraft/mc-mods/modulargolems/files/8237400)、[TerraBlender 4.1.0.8](https://www.curseforge.com/minecraft/mc-mods/terrablender-neoforge/files/6054947)、[SMSN 1.4.3](https://www.curseforge.com/minecraft/mc-mods/smsn/files/8399041)、[Create More Package Couriers 2.3.0](https://www.curseforge.com/minecraft/mc-mods/create-more-package-couriers/files/8127223) 和 [Fluid Logistics 1.2.0](https://www.curseforge.com/minecraft/mc-mods/create-fluidlogistic/files/8379522)，放进单独的目录并作为 `--cache` 传给 build.py。重建时按 SHA-256 核对文件，自动下载时额外核对 SHA-512。
 
 FTB 官方仓库提供 [FTB Library 2101.1.34](https://maven.ftb.dev/releases/dev/ftb/mods/ftb-library-neoforge/2101.1.34/) 和 [FTB Ultimine 2101.1.15](https://maven.ftb.dev/releases/dev/ftb/mods/ftb-ultimine-neoforge/2101.1.15/)。两者均用于客户端和服务端。手动准备时选择常规 JAR，源码和文档归档无法通过摘要校验。
 
@@ -91,7 +95,7 @@ FTB 官方仓库提供 [FTB Library 2101.1.34](https://maven.ftb.dev/releases/de
 
 ## 看懂结果
 
-本次复核从空目录生成文件，使用了地图、迁移、轻量组件、保护组件的依赖、两个版本的原版输入、画框源码与依赖、三项服务端资源修订、六项双端修订和第 14 项的四份上游原件、第 16 项的六份原件、第 17 项两份原件和 Veil 4.1.3。未提供私有菜单图像。客户端 4,874 个目标文件有 4,713 个摘要一致，服务端 258 个模组有 233 个一致，3,746 个玩法文件有 3,744 个一致。三组按文件计数，不能据此判断能否启动。未把 Motiquies 旧发行包用作输入。不同机器的实际覆盖取决于可用原件和开发依赖。
+本次复核从空目录生成文件，使用了地图、迁移、轻量组件、保护组件的依赖、两个版本的原版输入、画框源码与依赖、三项服务端资源修订、六项双端修订和第 14 项的四份上游原件、第 16 项的六份原件、第 17 项两份原件、工作点源码、MineAstr 0.8 和 Veil 4.1.3。未提供私有菜单图像。客户端 4,874 个目标文件有 4,715 个摘要一致，服务端 258 个模组有 234 个一致，3,746 个玩法文件有 3,744 个一致。三组按文件计数，不能据此判断能否启动。未把 Motiquies 旧发行包用作输入。不同机器的实际覆盖取决于可用原件和开发依赖。
 
 [安装配置](pack_settings.py)生成六份默认选项，从上游模板推导五项属性范围，并还原 Flywheel、铁魔法书和 ModernFix 的配置差异。只写入新输出目录，现有玩家实例不会被读取或覆盖。
 

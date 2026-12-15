@@ -9,7 +9,19 @@ import json
 import re
 
 SOURCES = json.loads(Path(__file__).with_name('inputs.json').read_bytes())
-LOCK = SOURCES['modrinth'] | SOURCES['curseforge'] | SOURCES['ftb'] | SOURCES['veil']
+LOCK = SOURCES['modrinth'] | SOURCES['curseforge'] | SOURCES['ftb'] | SOURCES['veil'] | SOURCES['mineastr']
+MINEASTR = 'https://github.com/YU322142/MineAstr/releases/download/v0.8/mineastr-neoforge-1.21.1-0.8.jar'
+MINEASTR_CDN = ('https://release-assets.githubusercontent.com/github-production-release-asset/'
+                '1314608752/5244fec5-de3e-4366-9ea1-35d66259edc5')
+
+
+class MineAstrRedirect(HTTPRedirectHandler):
+    """Allow one GitHub redirect to this release asset. Never keep its signed query."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if (req.full_url != MINEASTR or req.get_method() != 'GET' or code != 302
+                or newurl.partition('?')[0] != MINEASTR_CDN or '#' in newurl):
+            return None
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 def veil_url(entry):
@@ -53,6 +65,10 @@ def fetch(root, key):
         url = ftb_url(entry)
     elif key in SOURCES['veil']:
         url = veil_url(entry)
+    elif key in SOURCES['mineastr']:
+        url = entry['url']
+        if url != MINEASTR:
+            raise ValueError('unexpected MineAstr release')
     else:
         url = entry['url']
         parsed = urlsplit(url)
@@ -64,7 +80,8 @@ def fetch(root, key):
         data = path.read_bytes()
     else:
         request = Request(url, headers={'User-Agent': 'YU322142/Motiquies-OpenSource/rc3-rebuild'})
-        with build_opener(NoRedirect).open(request, timeout=55) as response:
+        redirects = MineAstrRedirect if key in SOURCES['mineastr'] else NoRedirect
+        with build_opener(redirects).open(request, timeout=55) as response:
             data = response.read(150 * 1024 * 1024)
     if hashlib.sha256(data).hexdigest() != key or hashlib.sha512(data).hexdigest() != entry['sha512']:
         raise ValueError('artifact verification failed')

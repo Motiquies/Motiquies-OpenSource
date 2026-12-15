@@ -209,6 +209,65 @@ class TestDirect(unittest.TestCase):
             with self.assertRaises(ValueError):
                 downloader.veil_url(dict(entry, url=url))
 
+    def test_mineastr_github_asset(self):
+        name = 'mineastr-neoforge-1.21.1-0.8.jar'
+        key = direct.FILES['overrides/mods/' + name][0]
+        self.assertNotIn(name, direct.SOURCES['server'])
+        self.assertEqual(downloader.LOCK[key]['url'], downloader.MINEASTR)
+        allowed = downloader.MINEASTR_CDN + '?example=value'
+        first = downloader.Request(downloader.MINEASTR)
+        handler = downloader.MineAstrRedirect()
+        def redirect(request, destination, status=302):
+            return handler.redirect_request(request, None, status, '', {}, destination)
+        second = redirect(first, allowed)
+        self.assertEqual(second.full_url, allowed)
+        self.assertIsNone(redirect(second, allowed))
+        self.assertIsNone(redirect(first, allowed, 301))
+        for url in (allowed.replace('https:', 'http:'), allowed.replace('1314608752', '0'),
+                    allowed.replace('.com/', '.com.example/'), allowed + '#fragment', allowed + '#'):
+            self.assertIsNone(redirect(first, url))
+        self.assertIsNone(downloader.NoRedirect().redirect_request(first, None, 302, '', {}, allowed))
+        with tempfile.TemporaryDirectory() as path:
+            (Path(path) / (key + '.jar')).write_bytes(b'incorrect')
+            with self.assertRaises(ValueError):
+                downloader.fetch(Path(path), key)
+
+    def test_restaurant_workpoint_inputs(self):
+        import workpoint
+        from types import SimpleNamespace
+        spec = workpoint.SPEC
+        name = spec['artifact']
+        self.assertEqual(spec['sha256'], direct.SOURCES['server'][name])
+        self.assertEqual(spec['sha256'], direct.FILES['overrides/mods/' + name][0])
+        self.assertEqual(len(spec['classes']), 3)
+        self.assertEqual(len(spec['sourceFiles']), 5)
+        for path, key in spec['sourceFiles'].items():
+            self.assertTrue(workpoint.checked(workpoint.BASE, path, key).is_file())
+        restaurant, maid = spec['classpath'][-2:]
+        self.assertEqual(restaurant['sha256'], direct.SOURCES['server'][restaurant['fileName']])
+        self.assertEqual(maid['sha256'], next(x['sha256'] for x in direct.SOURCES['dependencies']
+                                             if x['fileID'] == 8061852))
+        with tempfile.TemporaryDirectory() as path:
+            args = SimpleNamespace(sdk=Path(path), java_home=Path(path))
+            self.assertIsNone(workpoint.build(args, Path(path), direct.FILES, direct.SOURCES['server'], {}))
+            with self.assertRaises(ValueError):
+                workpoint.build(args, Path(path), direct.FILES, {name: 'incorrect'}, {})
+            with self.assertRaises(ValueError):
+                workpoint.package(Path(path) / name, Path(path))
+            self.assertFalse(list(Path(path).iterdir()))
+
+    def test_restaurant_workpoint_resource_layout(self):
+        import workpoint
+        data = workpoint.resources()
+        self.assertIn(b'version="1.1.0"\r\n', data[workpoint.META])
+        self.assertIn(b'versionRange="[21.1.248]"', data[workpoint.META])
+        self.assertEqual(json.loads(data[workpoint.CONFIG])['mixins'],
+                         ['StockpotWorkpointMixin', 'PotWorkpointMixin'])
+        self.assertEqual(hashlib.sha256(data[workpoint.META]).hexdigest(),
+                         '7c5ad6ceb0cc4ff45f916e069b1144c212eabe98308467698ec84795ef42a786')
+        self.assertEqual(hashlib.sha256(data[workpoint.CONFIG]).hexdigest(),
+                         '1570a7a547400b403494c0d2113f5a56dc4ae4363d480b1ae2fcc4069a8942f7')
+
     def test_official_curseforge_cache(self):
         import cardboard
         import courier

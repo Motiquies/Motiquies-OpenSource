@@ -384,7 +384,7 @@ def build(args):
     root.mkdir(parents=True, exist_ok=False)
     deps = {e['fileID']: e['sha256'] for e in SOURCES['dependencies']}
     allowed = set(deps.values())
-    for registry in ('modrinth', 'curseforge', 'ftb', 'veil'):
+    for registry in ('modrinth', 'curseforge', 'ftb', 'veil', 'mineastr'):
         allowed.update(SOURCES[registry])
     allowed.add(speed_hash())
     check(not args.hotbath_source or args.shared_sdk, '--hotbath-source requires --shared-sdk')
@@ -447,6 +447,10 @@ def build(args):
                 available[digest(result)] = result
     import verified_overlays
     for result in verified_overlays.build(args, root, FILES, SOURCES['server'], available):
+        available[digest(result)] = result
+    import workpoint
+    result = workpoint.build(args, root, FILES, SOURCES['server'], available)
+    if result:
         available[digest(result)] = result
     if args.menu_art:
         from menu_assets import build_menu

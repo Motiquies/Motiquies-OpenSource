@@ -1,5 +1,7 @@
 # restaurant-workpoint
 
+[RC3 workpoint 1.1.0](rc3/) adds the stir-fry pot on NeoForge 21.1.248. The following standalone instructions cover the earlier stockpot-only 1.0.0 source.
+
 Own runtime compatibility source for Minecraft1.21.1 / NeoForge21.1.241.
 License: BSD-3-Clause; full terms in LICENSE.txt. Original dependency JARs are external inputs and retain their own licenses.
 

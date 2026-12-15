@@ -1,0 +1,51 @@
+{
+  "artifact": "motiquies-restaurant-workpoint-1.1.0-test.jar",
+  "sha256": "3335abba919c19c9edf1d2b6829a9f2d72fc8f4421abfc11ddac9a6808a3efe0",
+  "javacVersion": "javac 21.0.10",
+  "classpath": [
+    {
+      "fileName": "neoforge-21.1.248-client.jar",
+      "sha256": "01ba27020f208050884661ff393be3c392e02853d91825f9d5f1bb694282e83b"
+    },
+    {
+      "fileName": "sponge-mixin-0.15.2+mixin.0.8.7.jar",
+      "sha256": "1d45cfe3ae4a2eab38dc74276803748cf799088986260d6d912e50ddb35d15c5"
+    },
+    {
+      "fileName": "client-1.21.1-20240808.144430-srg.jar",
+      "sha256": "a649bd3ce77f122d0f83ae1b37b4b303e662470f928b9bee5fbc76580805ffd4"
+    },
+    {
+      "fileName": "loader-4.0.43.jar",
+      "sha256": "ba406038d0ce8242391bb23b9974648748d217b67332c0db620fcabf50edbc37"
+    },
+    {
+      "fileName": "mergetool-2.0.0-api.jar",
+      "sha256": "0260881294d8b218afe3d673f084d3745a55c28b35205d07d5e62d7f22202a00"
+    },
+    {
+      "fileName": "neoforge-21.1.248-universal.jar",
+      "sha256": "90a56f70425711b4e1a4b94ff0c2904ae9f6d74ca6478b3b2152ac794a07b8e5"
+    },
+    {
+      "fileName": "maid_restaurant-0.2.9+motiquies-metadata.1.jar",
+      "sha256": "abe85b3883185827d18a55e666692a19eb4f9d39ea899407bc61c84190176e36"
+    },
+    {
+      "fileName": "touhoulittlemaid-1.5.3-neoforge+mc1.21.1.jar",
+      "sha256": "f6db04195820c8508704277ea76d63723804ff236a7b780369ba59ebe5cd9c27"
+    }
+  ],
+  "sourceFiles": {
+    "src/main/java/org/motiquies/restaurantworkpoint/RestaurantWorkpointMod.java": "686b13a3be97b4dd3be6db91dd549b9b15c26de67ff7244c5bd9fc9f3de8b521",
+    "src/main/java/org/motiquies/restaurantworkpoint/mixin/StockpotWorkpointMixin.java": "a43340ee63c7b085bf02656b69a5afdd390b24e23493a978bdb93e91847dc2a2",
+    "rc3/PotWorkpointMixin.java": "ddf3bb0de093360867b7240d66520e0244bcfed8650edff502c7af991b5f0cf6",
+    "src/main/resources/META-INF/neoforge.mods.toml": "3d63a3c68c850d589e070b27b40edaf1749355cd717402c714b29e6318f4c680",
+    "src/main/resources/motiquies_restaurant_workpoint.mixins.json": "7bb3a675f9ab358a939988912d37cef6c292b49e1e008b9e880aa48158daed72"
+  },
+  "classes": {
+    "org/motiquies/restaurantworkpoint/RestaurantWorkpointMod.class": "3e32fc5e226802979b8ff20575462e5a1cb7bce8e7d3061e4db692c1c1b0ba42",
+    "org/motiquies/restaurantworkpoint/mixin/StockpotWorkpointMixin.class": "0a8b6c553378fa3aeb045ea139742d12764b78b12502c074ea019620a5711e0a",
+    "org/motiquies/restaurantworkpoint/mixin/PotWorkpointMixin.class": "fc66d24ee2387ccf6453c702873f66367bdf3f4b7031c3a594c7c3a3bf601a56"
+  }
+}
