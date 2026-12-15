@@ -2167,6 +2167,30 @@
     "DnDesires-1.21.1-2.3a-BETA.jar": "d3f7f2384e8327c81671f2d48df15a0bba98ef04b727a430079cfc9145a7a379"
   },
   "curseforge": {
+    "edb34c388fe17ea88d0a7fd11174bbf8ae8f28a4c8ce886f1bf9a5cf0ebc36b8": {
+      "fileID": 6054947,
+      "file": "TerraBlender-neoforge-1.21.1-4.1.0.8.jar",
+      "page": "https://www.curseforge.com/minecraft/mc-mods/terrablender-neoforge/files/6054947",
+      "sha512": "d51720b21b4cdaeaf962416575f27209219941b8a0067b0bccab478227f32ad9d91a2b94469925bb7b810ffb446d15b02a5381a5425b3f54739f2f174034870e"
+    },
+    "52af12f26e469759aa073a1d9d0badab4ae54b2994441f914d29fdb04e3fe4e6": {
+      "fileID": 8399041,
+      "file": "smsn-neoforge-1.4.3-1.21.1.jar",
+      "page": "https://www.curseforge.com/minecraft/mc-mods/smsn/files/8399041",
+      "sha512": "98f568ab50093fb4621ca5ed2d77b5d0f3c763d3b5c5d510183fa4837b89d4173301ba96e451836a1d2424df01b203c2f018081695a36283cd1ce57924c17221"
+    },
+    "6c6a6081e5feda8aa2cdd380dfd8a56354317aca7c9d37f740ff92da06deeae6": {
+      "fileID": 8379522,
+      "file": "fluidlogistics-1.2.0.jar",
+      "page": "https://www.curseforge.com/minecraft/mc-mods/create-fluidlogistic/files/8379522",
+      "sha512": "41ef66fc7e2185c9f1b3de9a14172d020e508e5d7059d0ca7d7d6a78fc3c221f37ef82ada1521160b61977960c49cf96c05dbfef21704eae9260a19388abd375"
+    },
+    "76e728a765ee04a53e566eda6b302a05ff855965dcf0230cc33f3dd2c1836e8b": {
+      "fileID": 8127223,
+      "file": "cmpackagecouriers-neoforge-2.3.0.jar",
+      "page": "https://www.curseforge.com/minecraft/mc-mods/create-more-package-couriers/files/8127223",
+      "sha512": "b5a96cbeb8fd6db72a3cfe2f60c68b13503f207aad080a8d9011364212a051801cf9ed2b25ecccd8423b660a156815203ab8bcd6c8b6152ccc699aa1f91e12ff"
+    },
     "198fdccc4f745455fa45f29c3cf594f0cdadbf64223eb01d792a3e894c806e78": {
       "file": "aeroworks-1.2.11.jar",
       "fileID": 8185390,

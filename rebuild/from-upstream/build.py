@@ -238,6 +238,20 @@ def license_inputs(caches):
     return result
 
 
+def player_defaults():
+    # Initial defaults only. Never read from or write to an installed player's options.txt.
+    controls = {
+        'key_key.inventory': 'e',
+        'key_gui.xaero_new_waypoint': 'unknown',
+        'key_hotKey.fxntstorage.toggle_backpack': 'v',
+        'key_key.toms_storage.open_terminal': 'b',
+        'key_iris.keybind.reload': 'unknown',
+    }
+    values = ['version:3955', 'autoJump:true', 'soundCategory_music:0.0']
+    values.extend(f'{name}:key.keyboard.{key}' for name, key in controls.items())
+    return ('\n'.join(values) + '\n').encode()
+
+
 def local_metadata(available):
     config = {
         'drivebywire-common.toml': 'shouldConsumeWires = false\r\n',
@@ -249,6 +263,7 @@ def local_metadata(available):
         'tt20/block_entity_mask.json': json.dumps(dict(type='whitelist', blocks=['*:*']), indent=2),
     }
     files = {'overrides/config/' + k: v.encode() for k, v in config.items()}
+    files['overrides/configureddefaults/options.txt'] = player_defaults()
     files.update({k: v.encode() for k, v in json.loads((HERE / 'notices.json').read_bytes()).items()})
     for name, src in [('ConstructionWand-MIT.txt', 'wand-toms-null-guard/LICENSE-UPSTREAM-ConstructionWand.txt'),
                       ('Motiquies-compat-e31-MIT.txt', 'common-compat/LICENSE.txt')]:
@@ -347,6 +362,10 @@ def build(args):
         check(args.guard_sdk, '--carrier-client needs --guard-sdk')
         require_client(args.carrier_client, digest)
     legacy = legacy_files(args.legacy_upstream)
+    import cardboard
+    import courier
+    if args.legacy_fluid:
+        check(args.sdk and digest(args.legacy_fluid) == cardboard.OLD, 'need --sdk and original Fluid Logistics 1.2.0')
     root = args.output.resolve()
     root.mkdir(parents=True, exist_ok=False)
     deps = {e['fileID']: e['sha256'] for e in SOURCES['dependencies']}
@@ -379,6 +398,13 @@ def build(args):
                 key = digest(src)
                 if key in allowed:
                     available[key] = src
+    if args.legacy_fluid or (args.sdk and cardboard.OLD in available):
+        original = args.legacy_fluid or available[cardboard.OLD]
+        result = cardboard.rebuild(args, root, FILES, SOURCES['server'], original)
+        available[digest(result)] = result
+    if courier.ORIGINAL in available:
+        result = courier.rebuild(available[courier.ORIGINAL], root, FILES, SOURCES['server'])
+        available[digest(result)] = result
     if args.codec_sdk:
         if codec_key in available:
             result = codec_rebuild.rebuild(args, root, available[codec_key])
@@ -403,6 +429,10 @@ def build(args):
             result = build_extra(slug, args, root)
             if result:
                 available[digest(result)] = result
+    if args.menu_art:
+        from menu_assets import build_menu
+        result = build_menu(args, root, FILES)
+        available[digest(result)] = result
     if args.painting_source or args.painting_sdk:
         from painting import paintings
         for result in paintings(args, root, available, FILES, SOURCES['server']):
@@ -518,6 +548,8 @@ if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--upstream', type=Path, required=True)
     cli.add_argument('--legacy-upstream', type=Path, help='Optional official Mechanomania 1.1.12.0 archive')
+    cli.add_argument('--legacy-fluid', type=Path, help='Optional original Fluid Logistics 1.2.0 for legacy cardboard')
+    cli.add_argument('--menu-art', type=Path, help='Optional twelve original menu PNGs supplied by the rights holder')
     cli.add_argument('--output', type=Path, required=True)
     cli.add_argument('--cache', type=Path, action='append', default=[])
     cli.add_argument('--sdk', type=Path)

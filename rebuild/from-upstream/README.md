@@ -15,7 +15,7 @@
 
 6. 使用可选参数 `--dummy-sdk ../dummy-sdk` 和 `--java-home` 复建 RC3 双端的训练假人依赖及服务端日志修复组件。按[依赖清单](../../modules/server-guards/dummy-damage-log-fix/dependencies.lock.json)将 [Powerful Dummy 0.0.9-hotfix](https://www.curseforge.com/minecraft/mc-mods/powerful-dummy/files/8232901) 和 Sponge Mixin 放进同一目录。工具校验官方原件和编译输出的摘要。省略这个目录时，客户端少一个文件，服务端少两个。上游包的 0.0.10 不能替代 RC3 使用的 0.0.9-hotfix。
 
-7. 安卓轻量组件使用[公开菜单源码](../../modules/rc3/menus/)编译得到的 53 个已校验类。在基础 SDK 补入菜单依赖清单锁定的 maven-artifact 3.8.5、LWJGL 与 LWJGL GLFW 3.3.3。使用上游原包的 Iris 1.8.14-beta.1 接口和 [DH 3.2.0-b](https://modrinth.com/mod/distanthorizons/version/ZpKb4kZp) 编译。该 Iris 仅用于编译，不能用它替换 RC3 的本地光影运行库。工具核验全部十个类和完整轻量组件 JAR。菜单品牌资源仍有缺口，因此没有把菜单 JAR 计入产出。
+7. 安卓轻量组件使用[公开菜单源码](../../modules/rc3/menus/)编译得到的 53 个已校验类。在基础 SDK 补入菜单依赖清单锁定的 maven-artifact 3.8.5、LWJGL 与 LWJGL GLFW 3.3.3。使用上游原包的 Iris 1.8.14-beta.1 接口和 [DH 3.2.0-b](https://modrinth.com/mod/distanthorizons/version/ZpKb4kZp) 编译。该 Iris 仅用于编译，不能用它替换 RC3 的本地光影运行库。工具核验全部十个类和完整轻量组件 JAR。完整菜单另需第 15 项的授权品牌原图。
 
 8. 使用 `--guard-sdk ../guard-sdk`，同时提供 `--sdk` 和 `--java-home`，可从[保护组件源码](../../modules/server-guards/)重建两端共用的五个 JAR。包括 CC:Tweaked 启停保护、车厢朝向、溜槽卸载保护、高度图兼容和路标与火焰规则。按各模块的 `dependencies.lock.json` 提供编译依赖。在本轮基础 SDK 之外，补充 NeoForge 21.1.241 的 client、universal 和 error_prone_annotations 2.18.0。CC:Tweaked 1.120.0 优先复用已校验的下载缓存，也可放入补充 SDK。用 JDK 21.0.10 编译并压缩，最后逐个核对两端锁定的 SHA-256。
 
@@ -44,6 +44,11 @@
 
     [公开补丁](../../modules/server-overlays/zstdnet-production-frame-fix/)保留其单独重建结果与许可。组合构建在 `codec-build` 中保留源码的 SPDX 声明，收起包名下的一个空行，对齐调试行号，再以作者原件的条目顺序重建历史对照 JAR。单独工具的收据描述它自己的输出。历史构建命令仍未找回。[E31 组件](../../modules/common-compat/)在 `e31-build/public` 生成源码版本。对照副本保留 RC3 的 NeoForge 21.1.248 依赖声明和打包格式。两端所需的独立许可位于 `notices`。上述操作均不启动游戏或发送网络消息。
 
+14. 将下方列出的四份新增 CurseForge 原件放入 `--cache`。提供 `--sdk` 后，工具从 Fluid Logistics 1.2.0 提取旧防水纸板方块所需的 13 个资源，与重新编译的两个类打包。也可用 `--legacy-fluid ../fluidlogistics-1.2.0.jar` 单独指定这份原件。信使模组只对一个配方补上 `create_factory_logistics` 加载条件，未改动 Java 类。TerraBlender 用于双端，SMSN 1.4.3 仅匹配客户端。服务端另需其自身版本。以上输出均须通过目标摘要校验。
+15. 菜单另有可选参数 `--menu-art ../design/gui`。输入目录直接包含[锁定的 12 张设计原图](menu-assets.lock.json)，须由权利人合法提供。程序使用 `--sdk` 独立复编的 53 个类以及仓库内其余资源，核验整个菜单 JAR。未提供图像时仍可复编菜单类，完整菜单 JAR 留在缺口内。
+
+新装配置在 `overrides/configureddefaults/options.txt` 中生成。使用版本号 3955，开启自动跳跃并将音乐音量设为 0。E 打开物品栏，V 打开机械动力背包，B 打开汤姆存储终端，新建路标点与 Iris 重载均不指定按键。工具只在新建输出目录写入预设，不读写玩家个人配置。
+
 在仓库根目录运行，将示例路径换成自己的输入，输出目录须尚不存在。
 
 ```sh
@@ -65,7 +70,7 @@ python -B rebuild/from-upstream/build.py --upstream ../Mechanomania-1.1.13.1.zip
 
 ## 补齐官方依赖
 
-下载器支持 118 个 Modrinth 文件、3 个 CurseForge 文件和 2 个 FTB 官方 Maven 文件。若自动请求失败，可从作者页面手动下载 [AeroWorks 1.2.11](https://www.curseforge.com/minecraft/mc-mods/create-aeroworks/files/8185390)、[Cosmetic Armor Reworked 1.21.1 v1](https://www.curseforge.com/minecraft/mc-mods/cosmetic-armor-reworked/files/5610814) 与 [Modular Golems 3.1.40](https://www.curseforge.com/minecraft/mc-mods/modulargolems/files/8237400)，放进单独的目录并作为 `--cache` 传给 build.py。重建时按 SHA-256 核对文件，自动下载时额外核对 SHA-512。
+下载器支持 118 个 Modrinth 文件、7 个 CurseForge 文件和 2 个 FTB 官方 Maven 文件。若自动请求失败，可从作者页面手动下载 [AeroWorks 1.2.11](https://www.curseforge.com/minecraft/mc-mods/create-aeroworks/files/8185390)、[Cosmetic Armor Reworked 1.21.1 v1](https://www.curseforge.com/minecraft/mc-mods/cosmetic-armor-reworked/files/5610814)、[Modular Golems 3.1.40](https://www.curseforge.com/minecraft/mc-mods/modulargolems/files/8237400)、[TerraBlender 4.1.0.8](https://www.curseforge.com/minecraft/mc-mods/terrablender-neoforge/files/6054947)、[SMSN 1.4.3](https://www.curseforge.com/minecraft/mc-mods/smsn/files/8399041)、[Create More Package Couriers 2.3.0](https://www.curseforge.com/minecraft/mc-mods/create-more-package-couriers/files/8127223) 和 [Fluid Logistics 1.2.0](https://www.curseforge.com/minecraft/mc-mods/create-fluidlogistic/files/8379522)，放进单独的目录并作为 `--cache` 传给 build.py。重建时按 SHA-256 核对文件，自动下载时额外核对 SHA-512。
 
 FTB 官方仓库提供 [FTB Library 2101.1.34](https://maven.ftb.dev/releases/dev/ftb/mods/ftb-library-neoforge/2101.1.34/) 和 [FTB Ultimine 2101.1.15](https://maven.ftb.dev/releases/dev/ftb/mods/ftb-ultimine-neoforge/2101.1.15/)。两者均用于客户端和服务端。手动准备时选择常规 JAR，源码和文档归档无法通过摘要校验。
 
@@ -81,7 +86,7 @@ FTB 官方仓库提供 [FTB Library 2101.1.34](https://maven.ftb.dev/releases/de
 
 ## 看懂结果
 
-本次复核从空目录生成文件，使用了地图、迁移、轻量组件、保护组件的依赖、两个版本的原版输入、画框源码与依赖、三项服务端资源修订和六项双端修订。客户端 4,874 个目标文件有 4,689 个摘要一致，服务端 258 个模组有 221 个一致，3,746 个玩法文件有 3,744 个一致。三组按文件计数，不能据此判断能否启动。未把 Motiquies 旧发行包用作输入。不同机器的实际覆盖取决于可用原件和开发依赖。
+本次复核从空目录生成文件，使用了地图、迁移、轻量组件、保护组件的依赖、两个版本的原版输入、画框源码与依赖、三项服务端资源修订、六项双端修订和第 14 项的四份上游原件。未提供私有菜单图像。客户端 4,874 个目标文件有 4,694 个摘要一致，服务端 258 个模组有 224 个一致，3,746 个玩法文件有 3,744 个一致。三组按文件计数，不能据此判断能否启动。未把 Motiquies 旧发行包用作输入。不同机器的实际覆盖取决于可用原件和开发依赖。
 
 [安装配置](pack_settings.py)生成六份默认选项，从上游模板推导五项属性范围，并还原 Flywheel、铁魔法书和 ModernFix 的配置差异。只写入新输出目录，现有玩家实例不会被读取或覆盖。
 

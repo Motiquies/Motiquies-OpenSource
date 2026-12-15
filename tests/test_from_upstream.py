@@ -197,10 +197,27 @@ class TestDirect(unittest.TestCase):
                     downloader.ftb_url(invalid)
 
     def test_official_curseforge_cache(self):
-        for sha, entry in direct.SOURCES['curseforge'].items():
+        import cardboard
+        import courier
+        files = direct.SOURCES['curseforge']
+        self.assertEqual(files[cardboard.OLD]['fileID'], 8379522)
+        self.assertEqual(files[courier.ORIGINAL]['fileID'], 8127223)
+        for sha, entry in files.items():
             name, fid = entry['file'], entry['fileID']
-            self.assertEqual(sha, direct.FILES['overrides/mods/' + name][0])
-            self.assertEqual(sha, direct.SOURCES['server'][name])
+            if sha == cardboard.OLD:
+                self.assertNotIn('overrides/mods/' + name, direct.FILES)
+                self.assertNotIn(name, direct.SOURCES['server'])
+            elif sha == courier.ORIGINAL:
+                self.assertEqual(name, courier.FILE)
+                self.assertNotEqual(sha, direct.SOURCES['server'][name])
+                self.assertEqual(direct.FILES['overrides/mods/' + name][0], direct.SOURCES['server'][name])
+            elif fid == 8399041:
+                self.assertEqual(name, 'smsn-neoforge-1.4.3-1.21.1.jar')
+                self.assertEqual(sha, direct.FILES['overrides/mods/' + name][0])
+                self.assertNotIn(name, direct.SOURCES['server'])
+            else:
+                self.assertEqual(sha, direct.FILES['overrides/mods/' + name][0])
+                self.assertEqual(sha, direct.SOURCES['server'][name])
             self.assertIn(sha, downloader.LOCK)
             self.assertEqual(downloader.official_url(entry),
                              f'https://mediafilez.forgecdn.net/files/{fid // 1000}/{fid % 1000}/{name}')
