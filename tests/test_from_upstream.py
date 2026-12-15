@@ -211,6 +211,10 @@ class TestDirect(unittest.TestCase):
                 self.assertEqual(name, courier.FILE)
                 self.assertNotEqual(sha, direct.SOURCES['server'][name])
                 self.assertEqual(direct.FILES['overrides/mods/' + name][0], direct.SOURCES['server'][name])
+            elif fid == 8012314:
+                self.assertEqual(name, 'smsn-neoforge-1.4.1-1.21.1.jar')
+                self.assertEqual(sha, direct.SOURCES['server'][name])
+                self.assertNotIn('overrides/mods/' + name, direct.FILES)
             elif fid == 8399041:
                 self.assertEqual(name, 'smsn-neoforge-1.4.3-1.21.1.jar')
                 self.assertEqual(sha, direct.FILES['overrides/mods/' + name][0])
@@ -219,8 +223,9 @@ class TestDirect(unittest.TestCase):
                 self.assertEqual(sha, direct.FILES['overrides/mods/' + name][0])
                 self.assertEqual(sha, direct.SOURCES['server'][name])
             self.assertIn(sha, downloader.LOCK)
+            encoded = 'Epic%20Villages%201.3.0%20%281.21%2B%29.jar' if fid == 7996778 else name
             self.assertEqual(downloader.official_url(entry),
-                             f'https://mediafilez.forgecdn.net/files/{fid // 1000}/{fid % 1000}/{name}')
+                             f'https://mediafilez.forgecdn.net/files/{fid // 1000}/{fid % 1000}/{encoded}')
             with self.assertRaises(ValueError):
                 downloader.official_url(dict(entry, file='../file.jar'))
             with self.assertRaises(ValueError):

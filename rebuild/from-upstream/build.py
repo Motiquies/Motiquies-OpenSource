@@ -18,6 +18,7 @@ from adjust import transform
 from draw_map_markers import marker_files
 from terrain import DATA, FALLBACKS, encode, make_frontier, overworld, terrain_names
 from overlays import extras
+import client_settings
 
 SOURCES = json.loads((HERE / 'inputs.json').read_bytes())
 FILES = json.loads((HERE / 'client.json').read_bytes())
@@ -216,6 +217,12 @@ def legacy_files(path):
                 data = archive.read(name)
                 check(digest(data) == FILES[name][0], 'incorrect legacy member')
                 result[name] = data
+            name = client_settings.C2ME
+            if name in names:
+                check(names[name] == 1, 'duplicate C2ME configuration')
+                data = client_settings.legacy_c2me(archive.read(name))
+                check(digest(data) == FILES[name][0], 'incorrect legacy C2ME result')
+                result[name] = data
     return result
 
 
@@ -262,6 +269,9 @@ def local_metadata(available):
         'tm_archery_server.jsonc': json.dumps(dict(enableFletchingTable=True), indent=4),
         'tt20/block_entity_mask.json': json.dumps(dict(type='whitelist', blocks=['*:*']), indent=2),
     }
+    more = client_settings.settings()
+    check(config.keys().isdisjoint(more), 'duplicate client setting')
+    config.update(more)
     files = {'overrides/config/' + k: v.encode() for k, v in config.items()}
     files['overrides/configureddefaults/options.txt'] = player_defaults()
     files.update({k: v.encode() for k, v in json.loads((HERE / 'notices.json').read_bytes()).items()})

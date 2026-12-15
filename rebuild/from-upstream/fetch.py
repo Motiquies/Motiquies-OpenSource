@@ -1,6 +1,6 @@
 """Opt-in download of fixed public artifacts to a local cache. No redistribution."""
 from concurrent.futures import ThreadPoolExecutor
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 from urllib.request import build_opener, HTTPRedirectHandler, Request
 from pathlib import Path
 import argparse
@@ -22,11 +22,13 @@ def ftb_url(entry):
 
 def official_url(entry):
     fid, name = entry['fileID'], entry['file']
-    if (type(fid) is not int or fid <= 0 or not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9._-]*\.jar', name)
+    ordinary = re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9._-]*\.jar', name)
+    village = fid == 7996778 and name == 'Epic Villages 1.3.0 (1.21+).jar'
+    if (type(fid) is not int or fid <= 0 or not (ordinary or village)
             or not re.fullmatch(r'https://www\.curseforge\.com/minecraft/mc-mods/[a-z0-9-]+/files/' + str(fid),
                                 entry['page'])):
         raise ValueError('unexpected CurseForge source')
-    return f'https://mediafilez.forgecdn.net/files/{fid // 1000}/{fid % 1000}/{name}'
+    return f'https://mediafilez.forgecdn.net/files/{fid // 1000}/{fid % 1000}/' + quote(name, safe='')
 
 
 class NoRedirect(HTTPRedirectHandler):
