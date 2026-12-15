@@ -31,6 +31,19 @@
 
 11. 使用 `--server-resources` 和 `--java-home` 可以生成三份仅在服务器端使用的资源修订。构建器先输出未经这三项修改的客户端文件，再按原件的 SHA-256 选择 [Create Dragons Plus](../../modules/server-overlays/create-dragons-plus-server-resources/)、[Kaleidoscope Nether](../../modules/server-overlays/kaleidoscope-nether-server-resources/) 和 [Yuushya](../../modules/server-overlays/yuushya-patchouli-safe/) 的输入。前两件可由本次客户端构建提供，Yuushya 原件从 `--cache` 提供。各模块校验工具版本、原件与成品，证据写入 `resource-builds`。缺少原件会留在未完成清单中。
 
+12. 双端共用的四项修改使用 `--shared-sdk ../shared-sdk --cache ../originals --hotbath-source ../ExtraEventsRegister.java` 并提供 `--java-home`。将四个作者原件放入 originals。每个模块的 `UPSTREAM.md` 和 `dependencies.lock.json` 记录来源、依赖和适用的编译环境。
+
+    - [Content Backport 1.5](../../modules/server-overlays/backport-cat-serializer/) 使用单独取得的 [8203022](https://www.curseforge.com/minecraft/mc-mods/content-backport/files/8203022) 和 ASM 9.7.1。保留原项目的授权争议说明。
+    - [Hot Bath 3.0.0](../../modules/server-overlays/hotbath-registry-fix/) 使用原件 [7300421](https://www.curseforge.com/minecraft/mc-mods/hotbath/files/7300421) 和[指定提交的 Java 源文件](https://github.com/CrabMods/hotBath/blob/5e382931c20744b2ffe43abc26b917e59f7a21cd/src/main/java/com/crabmod/hotbath/registers/ExtraEventsRegister.java)，保留 LF 换行。单项工具核对修改内容后，组合构建再从这些内容生成与历史字节一致的容器。完整上游源码和 GPL 许可仍须保留。
+    - [Tracks 1.0.1](../../modules/server-overlays/tracks-block-tag-fix/) 使用原件 [7968280](https://www.curseforge.com/minecraft/mc-mods/create-tracks/files/7968280)。双端沿用原文件名，内容按修订后的摘要核验。
+    - [WorldEdit 7.3.8](../../modules/server-overlays/worldedit-direction/) 使用原件 [5830452](https://www.curseforge.com/minecraft/mc-mods/worldedit/files/5830452) 和单独取得的锁定服务端开发库。原始 GPL 代码和许可说明见组件目录。
+
+    构建证据在 `shared-builds`，许可与来源在两端的 `notices` 下。构建工具不会联网或发布原件。校验一致不代表已获准分发成品。缺少某一原件时，只跳过依赖这份原件的修改。
+
+13. 使用 `--codec-sdk ../codec-sdk --cache ../originals` 及 `--java-home` 复建 ZstdNet。准备[官方 1.4.9](https://www.curseforge.com/minecraft/mc-mods/zstdnet/files/8986886)，并按[编译库锁文件](../../modules/server-overlays/zstdnet-production-frame-fix/dependencies.lock.json)提供 ASM 9.8 与 Netty 4.1.97.Final 的 buffer、codec 和 common。另行提供 `--sdk` 时，加入 Netty transport 4.1.97.Final，使用下载缓存内的 [Jade 15.10.6](https://modrinth.com/mod/jade/version/eYz2YBGT) 和本次已生成的 ZstdNet 构建 E31。编译环境继续使用对应锁文件的工具版本。
+
+    [公开补丁](../../modules/server-overlays/zstdnet-production-frame-fix/)保留其单独重建结果与许可。组合构建在 `codec-build` 中保留源码的 SPDX 声明，收起包名下的一个空行，对齐调试行号，再以作者原件的条目顺序重建历史对照 JAR。单独工具的收据描述它自己的输出。历史构建命令仍未找回。[E31 组件](../../modules/common-compat/)在 `e31-build/public` 生成源码版本。对照副本保留 RC3 的 NeoForge 21.1.248 依赖声明和打包格式。两端所需的独立许可位于 `notices`。上述操作均不启动游戏或发送网络消息。
+
 在仓库根目录运行，将示例路径换成自己的输入，输出目录须尚不存在。
 
 ```sh
@@ -68,7 +81,7 @@ FTB 官方仓库提供 [FTB Library 2101.1.34](https://maven.ftb.dev/releases/de
 
 ## 看懂结果
 
-本次复核从空目录生成文件，使用了地图、迁移、轻量组件、保护组件的依赖、两个版本的原版输入、画框源码与依赖和三项服务端资源修订。客户端 4,874 个目标文件有 4,683 个摘要一致，服务端 258 个模组有 215 个一致，3,746 个玩法文件有 3,744 个一致。三组按文件计数，不能据此判断能否启动。未把 Motiquies 旧发行包用作输入。不同机器的实际覆盖取决于可用原件和开发依赖。
+本次复核从空目录生成文件，使用了地图、迁移、轻量组件、保护组件的依赖、两个版本的原版输入、画框源码与依赖、三项服务端资源修订和六项双端修订。客户端 4,874 个目标文件有 4,689 个摘要一致，服务端 258 个模组有 221 个一致，3,746 个玩法文件有 3,744 个一致。三组按文件计数，不能据此判断能否启动。未把 Motiquies 旧发行包用作输入。不同机器的实际覆盖取决于可用原件和开发依赖。
 
 [安装配置](pack_settings.py)生成六份默认选项，从上游模板推导五项属性范围，并还原 Flywheel、铁魔法书和 ModernFix 的配置差异。只写入新输出目录，现有玩家实例不会被读取或覆盖。
 

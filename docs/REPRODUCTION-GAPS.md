@@ -4,7 +4,9 @@
 
 ## 2026-12-15 · 从上游直接重建 RC3
 
-[从 Mechanomania 原包开始](../rebuild/from-upstream/)的流程在空目录运行，不使用任何 Motiquies 旧包。客户端还有 191 个文件缺失，隔离服还缺 43 个模组和 2 个玩法文件。逐项摘要见每次生成的 `coverage.json`。此处的服务端范围仅含模组和登记的玩法文件，不能替代部署配置、运行和存档恢复验证。
+[从 Mechanomania 原包开始](../rebuild/from-upstream/)的流程在空目录运行，不使用任何 Motiquies 旧包。客户端还有 185 个文件缺失，隔离服还缺 37 个模组和 2 个玩法文件。逐项摘要见每次生成的 `coverage.json`。此处的服务端范围仅含模组和登记的玩法文件，不能替代部署配置、运行和存档恢复验证。
+
+新增 Content Backport、Hot Bath、Tracks、WorldEdit、ZstdNet 和 E31 的双端复建入口。六项都用同一份输出分别比对两端的目标 SHA-256。Hot Bath 与 ZstdNet 的单项工具使用不同的容器格式，组合流程增加了历史格式复建，保留独立工具的源码、许可和核验凭据。ZstdNet 辅助类还需对齐源码行号。未将第三方原件放入仓库。
 
 沉浸画框现可从固定的公开工程重建客户端与服务端，分别核对 91 和 90 个类及完整 JAR。复现历史客户端时，内附源码包也会保留原样。需要修改或再构建时，请用[补全五个 Java 文件的源码](../modules/rc3/painting-key/SOURCE-NOTES.md)。服务端还补入三项资源修订，分别来自 Create Dragons Plus、Kaleidoscope Nether 和 Yuushya。
 

@@ -352,6 +352,15 @@ def build(args):
     deps = {e['fileID']: e['sha256'] for e in SOURCES['dependencies']}
     allowed = set(deps.values()) | set(SOURCES['modrinth']) | set(SOURCES['curseforge']) | set(SOURCES['ftb'])
     allowed.add(speed_hash())
+    check(not args.hotbath_source or args.shared_sdk, '--hotbath-source requires --shared-sdk')
+    if args.shared_sdk:
+        from shared_fixes import providers, build_shared
+        shared = providers(FILES, SOURCES['server'])
+        allowed.update(shared)
+    if args.codec_sdk:
+        import codec_rebuild
+        codec_key = codec_rebuild.input_key(FILES, SOURCES['server'])
+        allowed.add(codec_key)
     available = {}
     if any((args.map_sdk, args.map_source, args.map_base, args.migration_sdk)):
         from map_chain import map_chain
@@ -370,6 +379,19 @@ def build(args):
                 key = digest(src)
                 if key in allowed:
                     available[key] = src
+    if args.codec_sdk:
+        if codec_key in available:
+            result = codec_rebuild.rebuild(args, root, available[codec_key])
+            available[digest(result)] = result
+            if args.sdk:
+                result = codec_rebuild.build_e31(args, root, FILES, SOURCES['server'], available)
+                if result:
+                    available[digest(result)] = result
+        else:
+            print('missing original ZstdNet 1.4.9')
+    if args.shared_sdk:
+        for result in build_shared(args, root, shared, available):
+            available[digest(result)] = result
     if args.sdk:
         mobile = build_mobile(args, root, available)
         if mobile:
@@ -509,6 +531,9 @@ if __name__ == '__main__':
     cli.add_argument('--carrier-client', type=Path, help='Local Java 1.21.11 client JAR for the legacy carrier only')
     cli.add_argument('--painting-source', type=Path, help='Pinned Immersive Paintings source checkout')
     cli.add_argument('--painting-sdk', type=Path, help='Pinned painting compilation and ImageIO dependencies')
+    cli.add_argument('--codec-sdk', type=Path, help='ASM 9.8 and locked Netty APIs for ZstdNet 1.4.9')
+    cli.add_argument('--shared-sdk', type=Path, help='Compile-time dependencies for the four shared overlays')
+    cli.add_argument('--hotbath-source', type=Path, help='Original LF ExtraEventsRegister.java for Hot Bath 3.0.0')
     cli.add_argument('--server-resources', action='store_true', help='Build the three pinned server resource overlays')
     cli.add_argument('--vanilla', type=Path)
     cli.add_argument('--java-home', type=Path)
