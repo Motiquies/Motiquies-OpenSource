@@ -65,6 +65,30 @@ python -B rebuild/from-upstream/fetch.py ../modrinth
 python -B rebuild/from-upstream/build.py --upstream ../Mechanomania-1.1.13.1.zip --cache ../upstream-files --cache ../modrinth --cache ../author --vanilla ../client-1.21.1-20240808.144430-extra.jar --sdk ../sdk --java-home ../jdk21 --output ../stage
 ```
 
+## 旧版主线与航空学分支
+
+这部分依靠独立的上游版本。无需以前的 Motiquies 发行包、整合后的 Ultimate 分支、玩家实例、世界或运营目录。只有主线 1.1.13.1 时，请保留未复现清单。用 `--history-upstream` 分别指定自己有权使用的旧 ZIP，文件名可更改。[历史输入锁](history.lock.json)逐个列出原包 SHA-256 和可读取的成员。工具拒绝未知归档、重复传入同一归档、成员缺失和重复路径。只把与 RC3 目标哈希相同的内容写入新输出，重叠文件只计一次。
+
+| 自备输入 | 直接匹配的客户端文件 | 用途 |
+|---|---:|---|
+| [Mechanomania 1.1.11.1](https://www.curseforge.com/minecraft/modpacks/mechanomania/files/all) | 4 | 旧配置与历史任务文本 |
+| Mechanomania 航空学 0.0.8 | 45 | 38 个配置、2 份语言文件、3 个模组与 2 份原有光影归档 |
+| Mechanomania 航空学 0.0.10 | 37 | 35 个配置、2 份语言文件。不能替代 0.0.8 的三个模组 |
+
+1.1.11.1 和 0.0.8 合计直接匹配 47 份客户端文件。加入 0.0.10 不会重复计数。历史文件还原不启用 FTB Quests。航空学和 Sable 两个模组也与服务端清单一致。两份航空学原包均已在本地核对，目前没有确认公众可以直接下载且哈希一致的入口。本仓库不托管这些文件，不对旧分支的再分发作授权承诺。
+
+上述数字不含另外五个由[配置转换工具](history_settings.py)生成的文件。航空学分支提供 ComputerCraft 和控制器的配置模板。0.0.8 另含 Xaero 实体雷达模板。ComputerCraft 和 Xaero 仅调整顺序，工具会解析验证配置值不变。控制器在主菜单的配置按钮行号设为 0。1.1.11.1 或 0.0.10 的 JEI 模板与已校验的 JEI 19.44.0.403 原件一起生成客户端与调试配置。中文名称和说明直接读取本机依赖，未提供正确 JEI 版本时保留两项缺口。只写入新目录。
+
+用 0.0.8 时，若平铺的 `--sdk` 缺少指定的 Sable，工具会从锁定的旧包临时配齐。控制学面板、控制线缆与荒野传送门兼容组件共享此输入。临时目录只使用清单中按名称和摘要核对过的依赖，在退出时清理。若原 SDK 已有同名文件但内容不同会报错，不覆盖已有文件。
+
+[DH 与 Iris 兼容层](../../modules/dh-iris-pass-compat/)需要 `--pass-sdk` 和 `--java-home`，以及 0.0.8 里的 Iris 和锁定的 DH 3.2.0-b。按[模块锁](../../modules/dh-iris-pass-compat/dependencies.lock.json)提供 original/.minecraft/libraries 下的 127 份库，也可复用具备这些库的 `--book-sdk` 目录。工具运行独立构建、边界检查与八项适配器测试，核对两个类和整个 RC3 客户端 JAR。完整的第一方许可说明见 `client/notices/dh-iris-pass-compat`。这些步骤没有验证实际显卡或光影画面。
+
+在上面命令中追加以下参数。已有 1.1.12.0 的 `--legacy-upstream` 参数仍可保留。
+
+```text
+--history-upstream ../Mechanomania-1.1.11.1.zip --history-upstream ../Mechanomania-航空学-0.0.8.zip --pass-sdk ../book-sdk
+```
+
 ## 地图同步与迁移
 
 向上述 build.py 命令追加以下参数。前三项配合 --sdk 和 --java-home 重建地图两端，最后一项可选，用于重建客户端迁移组件。
@@ -95,7 +119,7 @@ FTB 官方仓库提供 [FTB Library 2101.1.34](https://maven.ftb.dev/releases/de
 
 ## 看懂结果
 
-本次复核从空目录生成文件，使用了地图、迁移、轻量组件、保护组件的依赖、两个版本的原版输入、画框源码与依赖、三项服务端资源修订、六项双端修订和第 14 项的四份上游原件、第 16 项的六份原件、第 17 项两份原件、工作点源码、MineAstr 0.8 和 Veil 4.1.3。未提供私有菜单图像。客户端 4,874 个目标文件有 4,715 个摘要一致，服务端 258 个模组有 234 个一致，3,746 个玩法文件有 3,744 个一致。三组按文件计数，不能据此判断能否启动。未把 Motiquies 旧发行包用作输入。不同机器的实际覆盖取决于可用原件和开发依赖。
+本次复核从空目录生成文件，使用了地图、迁移、轻量组件、保护组件的依赖、两个版本的原版输入、画框源码与依赖、三项服务端资源修订、六项双端修订和第 14 项的四份上游原件、第 16 项的六份原件、第 17 项两份原件、工作点源码、MineAstr 0.8 和 Veil 4.1.3。另有上游 1.1.11.1、航空学 0.0.8 与 DH 兼容层编译库。未提供私有菜单图像。客户端 4,874 个目标文件有 4,768 个摘要一致，服务端 258 个模组有 236 个一致，3,746 个玩法文件有 3,744 个一致。三组按文件计数，不能据此判断能否启动。未把 Motiquies 旧发行包用作输入。不同机器的实际覆盖取决于可用原件和开发依赖。
 
 [安装配置](pack_settings.py)生成六份默认选项，从上游模板推导五项属性范围，并还原 Flywheel、铁魔法书和 ModernFix 的配置差异。只写入新输出目录，现有玩家实例不会被读取或覆盖。
 

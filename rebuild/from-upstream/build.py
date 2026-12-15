@@ -371,6 +371,14 @@ def build_server_resources(args, root, available):
 
 def build(args):
     check(digest(args.upstream) == SOURCES['upstream'], 'incorrect Mechanomania ZIP')
+    import history_inputs
+    historical, templates = history_inputs.load(args.history_upstream, FILES)
+    modules = ['updater', 'menus', 'mobile-lite', *LOCK['serverComponents'], *EXTRA]
+    with history_inputs.compiler_sdk(args.sdk, historical, COMPONENTS, modules) as sdk:
+        return assemble(argparse.Namespace(**(vars(args) | {'sdk': sdk})), historical, templates)
+
+
+def assemble(args, historical, templates):
     if args.carrier_client:
         from guards import require_client
         check(args.guard_sdk, '--carrier-client needs --guard-sdk')
@@ -417,6 +425,10 @@ def build(args):
     if args.legacy_fluid or (args.sdk and cardboard.OLD in available):
         original = args.legacy_fluid or available[cardboard.OLD]
         result = cardboard.rebuild(args, root, FILES, SOURCES['server'], original)
+        available[digest(result)] = result
+    if args.pass_sdk:
+        import dh_pass
+        result = dh_pass.build(args, root, FILES, available, historical)
         available[digest(result)] = result
     if courier.ORIGINAL in available:
         result = courier.rebuild(available[courier.ORIGINAL], root, FILES, SOURCES['server'])
@@ -474,6 +486,8 @@ def build(args):
         from pack_settings import pack_settings
         edits = dict(extras(archive, FILES, available))
         edits.update(pack_settings(archive))
+        import history_settings
+        edits.update(history_settings.convert(templates, available, FILES))
         edits.update(local_metadata(available))
         edits.update(license_inputs(args.cache))
         if args.vanilla:
@@ -490,7 +504,10 @@ def build(args):
         for name, (expected, recipe) in FILES.items():
             method, *parts = recipe or ['dependency']
             data = None
-            if name in legacy:
+            if name in historical:
+                method = 'history'
+                data = historical[name]
+            elif name in legacy:
                 method = 'legacy'
                 data = legacy[name]
             elif name in CONFIG:
@@ -571,6 +588,10 @@ if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--upstream', type=Path, required=True)
     cli.add_argument('--legacy-upstream', type=Path, help='Optional official Mechanomania 1.1.12.0 archive')
+    cli.add_argument('--history-upstream', type=Path, action='append', default=[],
+                     help='Repeat for original 1.1.11.1 and aviation 0.0.8 or 0.0.10 archives')
+    cli.add_argument('--pass-sdk', type=Path,
+                     help='B10 SDK library root, requires the 0.0.8 aviation archive and DH original')
     cli.add_argument('--legacy-fluid', type=Path, help='Optional original Fluid Logistics 1.2.0 for legacy cardboard')
     cli.add_argument('--menu-art', type=Path, help='Optional twelve original menu PNGs supplied by the rights holder')
     cli.add_argument('--wand-sdk', type=Path, help='ASM 9.8 SDK for Construction Wand (or reuse matching --map-sdk)')
