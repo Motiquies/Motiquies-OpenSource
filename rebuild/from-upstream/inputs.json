@@ -2167,6 +2167,18 @@
     "DnDesires-1.21.1-2.3a-BETA.jar": "d3f7f2384e8327c81671f2d48df15a0bba98ef04b727a430079cfc9145a7a379"
   },
   "curseforge": {
+    "cf6ed4cf33d7cd44e026c4e6d2d337d022db7050a861ee11cae92c6bb3507b8f": {
+      "fileID": 8317049,
+      "file": "constructionwand-kots-1.21.1-2.16.9.jar",
+      "page": "https://www.curseforge.com/minecraft/mc-mods/construction-wand-kots/files/8317049",
+      "sha512": "c20edbde1db6a4f5ba3bd7f184a29854c7a11c929529c4325494ae524308591be3517770c8055c1fc5077fa56d3c061348aeff73c2e8d4619125a1372d5918bd"
+    },
+    "cc80278a000b3c7abb91ac923bfebacc60afc7cc7e605d0a63e6eb75373c98a0": {
+      "fileID": 8422238,
+      "file": "maid_restaurant-0.2.9.jar",
+      "page": "https://www.curseforge.com/minecraft/mc-mods/maid-restaurant/files/8422238",
+      "sha512": "35475f5536afcfac28b6d1291baa3b7f7c65dd97224a897566cb016f0a820172067d2717be6cec739feff9779f0b39a40f0686fb621ad1cc2189148a2e1cfe6b"
+    },
     "d5409479af7220ae86425a3d6244b3f7b7b794fb1cf66e5f4434e9204686af7d": {
       "fileID": 5439731,
       "file": "StructureCompass-1.21-4.0.0.jar",

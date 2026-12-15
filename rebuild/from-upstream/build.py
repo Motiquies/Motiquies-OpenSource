@@ -274,6 +274,10 @@ def local_metadata(available):
     config.update(more)
     files = {'overrides/config/' + k: v.encode() for k, v in config.items()}
     files['overrides/configureddefaults/options.txt'] = player_defaults()
+    files['overrides/data/fabricDefaultResourcePacks.dat'] = client_settings.fabric_default()
+    kube = available.get(FILES['overrides/mods/kubejs-neoforge-2101.7.2-build.368.jar'][0])
+    if kube:
+        files['overrides/kubejs/server_scripts/main.js'] = client_settings.script_example(kube)
     files.update({k: v.encode() for k, v in json.loads((HERE / 'notices.json').read_bytes()).items()})
     for name, src in [('ConstructionWand-MIT.txt', 'wand-toms-null-guard/LICENSE-UPSTREAM-ConstructionWand.txt'),
                       ('Motiquies-compat-e31-MIT.txt', 'common-compat/LICENSE.txt')]:
@@ -439,6 +443,9 @@ def build(args):
             result = build_extra(slug, args, root)
             if result:
                 available[digest(result)] = result
+    import verified_overlays
+    for result in verified_overlays.build(args, root, FILES, SOURCES['server'], available):
+        available[digest(result)] = result
     if args.menu_art:
         from menu_assets import build_menu
         result = build_menu(args, root, FILES)
@@ -560,6 +567,7 @@ if __name__ == '__main__':
     cli.add_argument('--legacy-upstream', type=Path, help='Optional official Mechanomania 1.1.12.0 archive')
     cli.add_argument('--legacy-fluid', type=Path, help='Optional original Fluid Logistics 1.2.0 for legacy cardboard')
     cli.add_argument('--menu-art', type=Path, help='Optional twelve original menu PNGs supplied by the rights holder')
+    cli.add_argument('--wand-sdk', type=Path, help='ASM 9.8 SDK for Construction Wand (or reuse matching --map-sdk)')
     cli.add_argument('--output', type=Path, required=True)
     cli.add_argument('--cache', type=Path, action='append', default=[])
     cli.add_argument('--sdk', type=Path)

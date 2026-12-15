@@ -1,5 +1,9 @@
 """Recreate selected RC3 seed values. No access to an installed instance."""
+import gzip
+import hashlib
 import json
+import struct
+import zipfile
 
 C2ME = 'overrides/config/c2me.toml'
 
@@ -14,6 +18,33 @@ def legacy_c2me(contents):
             raise ValueError('unexpected legacy C2ME default annotation')
         lines[index] = lines[index].replace(marker, f'# (Default: {new})'.encode(), 1)
     return b''.join(lines)
+
+
+def fabric_default():
+    # NBT root compound with one string in a list named "values".
+    name = b'sodium_programmer_art'
+    payload = b'\x0a\x00\x00\x09\x00\x06values\x08\x00\x00\x00\x01'
+    payload += struct.pack('>H', len(name)) + name + b'\x00'
+    return gzip.compress(payload, compresslevel=6, mtime=0)
+
+
+def script_example(jar):
+    # Extract the initializer only from KubeJS 2101.7.2-build.368, not from a game folder.
+    origin = 'dev/latvian/mods/kubejs/script/ScriptManager.class'
+    with zipfile.ZipFile(jar) as src:
+        if src.namelist().count(origin) != 1:
+            raise ValueError('unexpected KubeJS class count')
+        data = src.read(origin)
+    if hashlib.sha256(data).hexdigest() != 'fa7aa1cc217acebdaf720645d37b973e9ed24f7c818fb5d62cc808a472fe4fb3':
+        raise ValueError('unexpected KubeJS script generator')
+    # Locked CONSTANT_Utf8 entry, used by the string concatenation bootstrap.
+    start = 10186
+    if data[start-3:start] != struct.pack('>BH', 1, 111):
+        raise ValueError('invalid KubeJS constant header')
+    template = data[start:start+111]
+    if template.count(b'\x01') != 1:
+        raise ValueError('invalid KubeJS placeholder')
+    return template.replace(b'\x01', b'server')
 
 
 def painting_values(**values):

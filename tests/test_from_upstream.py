@@ -211,6 +211,13 @@ class TestDirect(unittest.TestCase):
                 self.assertEqual(name, courier.FILE)
                 self.assertNotEqual(sha, direct.SOURCES['server'][name])
                 self.assertEqual(direct.FILES['overrides/mods/' + name][0], direct.SOURCES['server'][name])
+            elif fid in (8317049, 8422238):
+                import verified_overlays as overlays
+                pin, target = ((overlays.WAND_SHA, overlays.WAND_TARGET) if fid == 8317049
+                               else (overlays.MAID_SHA, overlays.MAID_TARGET))
+                self.assertEqual(sha, pin)
+                self.assertNotEqual(sha, direct.SOURCES['server'][target])
+                self.assertEqual(direct.FILES['overrides/mods/' + target][0], direct.SOURCES['server'][target])
             elif fid == 8012314:
                 self.assertEqual(name, 'smsn-neoforge-1.4.1-1.21.1.jar')
                 self.assertEqual(sha, direct.SOURCES['server'][name])

@@ -33,6 +33,23 @@ class ClientSettingsTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 settings.legacy_c2me(wrong)
 
+    def test_resource_pack_defaults(self):
+        import gzip
+        raw = settings.fabric_default()
+        self.assertEqual(build.digest(raw), build.FILES['overrides/data/fabricDefaultResourcePacks.dat'][0])
+        self.assertEqual(raw[4:8], bytes(4))
+        self.assertTrue(gzip.decompress(raw).endswith(b'\x00\x15sodium_programmer_art\x00'))
+
+    def test_do_not_use_unverified_script_text(self):
+        import io
+        import zipfile
+        self.assertNotIn('overrides/kubejs/server_scripts/main.js', build.local_metadata({}))
+        with io.BytesIO() as buffer:
+            with zipfile.ZipFile(buffer, 'w') as archive:
+                archive.writestr('dev/latvian/mods/kubejs/script/ScriptManager.class', b'altered')
+            with self.assertRaisesRegex(ValueError, 'unexpected KubeJS script generator'):
+                settings.script_example(buffer)
+
     def test_cdn_name_is_not_a_general_path(self):
         village = next(e for e in fetch.SOURCES['curseforge'].values() if e['fileID'] == 7996778)
         self.assertTrue(fetch.official_url(village).endswith('/7996/778/Epic%20Villages%201.3.0%20%281.21%2B%29.jar'))
