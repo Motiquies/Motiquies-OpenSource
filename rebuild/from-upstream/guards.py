@@ -1,4 +1,4 @@
-"""Recreate five RC3 compatibility archives from the audited public modules."""
+"""Recreate five shared RC3 archives and an optional local-only legacy carrier."""
 from pathlib import Path, PurePosixPath
 import io
 import json
@@ -13,6 +13,41 @@ import zlib
 MODULES = ('cctweaked-startup-shutdown-guard', 'create-carriage-orientation-guard',
            'create-chute-unload-guard', 'heightmap-384-to-544-compat', 'waypoint-fire-equivalence')
 MANIFEST = 'META-INF/MANIFEST.MF'
+CARRIER = 'deferred-content-protection'
+CLIENT_SHA = '1473c9489ac50fda3c435049a76a70d61a10b8610db27f5ba9d8756b686cd3bd'
+TEXTURES = 'assets/minecraft/textures/'
+RESOURCE_INPUTS = {
+    TEXTURES + 'entity/horse/armor/horse_armor_netherite.png': ('entity/equipment/horse_body/netherite.png', 'argb'),
+    TEXTURES + 'item/netherite_horse_armor.png': ('item/netherite_horse_armor.png', 'indexed'),
+}
+
+
+def require_client(path, digest):
+    if digest(path) != CLIENT_SHA:
+        raise ValueError('Expected the unmodified Java Edition 1.21.11 client JAR')
+
+
+def local_entries(provenance):
+    files = provenance['excludedAssets']
+    keys = {v['path'].removeprefix('src/main/resources/'): v['sha256'] for v in files}
+    if len(files) != len(RESOURCE_INPUTS) or keys.keys() != RESOURCE_INPUTS.keys():
+        raise ValueError('Unexpected local-only resources')
+    return keys
+
+
+def local_resources(jar, provenance, java, classes, digest):
+    require_client(jar, digest)
+    results = {}
+    with zipfile.ZipFile(jar) as archive:
+        for target_name, expected in local_entries(provenance).items():
+            member, layout_name = RESOURCE_INPUTS[target_name]
+            raw = archive.read(TEXTURES + member)
+            data = subprocess.check_output([java, '-Djava.awt.headless=true', '-cp', classes,
+                                            'LocalPng', layout_name], input=raw)
+            if digest(data) != expected:
+                raise ValueError('Local resource digest mismatch')
+            results[target_name] = data
+    return results
 
 
 def target(spec, provenance, client, server):
@@ -50,6 +85,8 @@ def audit_entries(entries, spec):
 
 
 def normalized(name, data):
+    if name == 'assets/minecraft/models/item/netherite_horse_armor.json':
+        return data.replace(b'\r\n', b'\n').replace(b'\n', b'\r\n')
     return data.replace(b'\r\n', b'\n') if name.endswith(('.json', '.toml')) else data
 
 
@@ -107,12 +144,20 @@ def build_guards(args, root, sources, client, server, available, digest):
     javac, java = [args.java_home.resolve() / 'bin' / (k + suffix) for k in ('javac', 'java')]
     subprocess.run([javac, '--release', '21', '-proc:none', '-d', work,
                     Path(__file__).with_name('GuardDeflate.java')], check=True)
-    for slug in MODULES:
+    modules = MODULES
+    if args.carrier_client:
+        subprocess.run([javac, '--release', '21', '-proc:none', '-d', work,
+                        Path(__file__).with_name('LocalPng.java')], check=True)
+        modules += (CARRIER,)
+    for slug in modules:
         module = sources / slug
         spec = json.loads((module / 'module.json').read_bytes())
         provenance = json.loads((module / 'PROVENANCE.json').read_bytes())
         name, expected = target(spec, provenance, client, server)
-        names = layout(spec)
+        supplied = {}
+        if slug == CARRIER:
+            supplied = local_resources(args.carrier_client, provenance, java, work, digest)
+        names = layout(dict(spec, resources=spec['resources'] + list(supplied)))
         stage = work / slug
         subprocess.run([sys.executable, '-B', module / 'build.py', '--sdk', args.sdk,
                         '--dependency-dir', args.guard_sdk, '--dependency-dir', api,
@@ -128,7 +173,14 @@ def build_guards(args, root, sources, client, server, available, digest):
                     path = root / side / 'notices' / slug / notice
                     path.parent.mkdir(parents=True, exist_ok=True)
                     path.write_bytes(text)
-            contents = [b'' if n.endswith('/') else normalized(n, public.read(n)) for n in names]
+            contents = []
+            for member in names:
+                if member.endswith('/'):
+                    contents.append(b'')
+                elif member in supplied:
+                    contents.append(supplied[member])
+                else:
+                    contents.append(normalized(member, public.read(member)))
         data = pack(names, contents, deflate(java, work, contents))
         if digest(data) != expected:
             raise ValueError('Historical guard digest mismatch for ' + slug)

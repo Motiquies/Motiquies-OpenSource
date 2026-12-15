@@ -48,6 +48,25 @@ class TestDirect(unittest.TestCase):
             with self.assertRaises(ValueError):
                 guards.layout(dict(spec, classes=spec['classes'] * 2))
 
+    def test_local_resources_are_pinned_and_optional(self):
+        import guards
+        self.assertNotIn(guards.CARRIER, guards.MODULES)
+        path = 'assets/minecraft/models/item/netherite_horse_armor.json'
+        self.assertEqual(guards.normalized(path, b'a\r\nb\nc'), b'a\r\nb\r\nc')
+        module = direct.ROOT / 'modules/server-guards' / guards.CARRIER
+        spec = json.loads((module / 'module.json').read_bytes())
+        provenance = json.loads((module / 'PROVENANCE.json').read_bytes())
+        names = guards.local_entries(provenance)
+        self.assertEqual(len(names), 2)
+        self.assertTrue(all(n.startswith('assets/minecraft/textures/') for n in names))
+        self.assertTrue(set(names).isdisjoint(guards.layout(spec)))
+        name, sha = guards.target(spec, provenance, direct.FILES, direct.SOURCES['server'])
+        self.assertEqual(direct.SOURCES['server'][name], sha)
+        with self.assertRaises(ValueError):
+            guards.local_entries(dict(provenance, excludedAssets=provenance['excludedAssets'][:1]))
+        with self.assertRaises(ValueError):
+            guards.require_client(Path('unused'), lambda path: 'incorrect')
+
     def test_guard_archive_reader(self):
         import guards
         import io

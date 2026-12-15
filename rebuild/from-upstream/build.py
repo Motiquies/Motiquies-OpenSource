@@ -312,6 +312,10 @@ def build_mobile(args, root, available):
 
 def build(args):
     check(digest(args.upstream) == SOURCES['upstream'], 'incorrect Mechanomania ZIP')
+    if args.carrier_client:
+        from guards import require_client
+        check(args.guard_sdk, '--carrier-client needs --guard-sdk')
+        require_client(args.carrier_client, digest)
     legacy = legacy_files(args.legacy_upstream)
     root = args.output.resolve()
     root.mkdir(parents=True, exist_ok=False)
@@ -464,6 +468,7 @@ if __name__ == '__main__':
     cli.add_argument('--book-sdk', type=Path, help='SDK root for both Patchouli integrations')
     cli.add_argument('--dummy-sdk', type=Path, help='Locked server dummy and Sponge Mixin directory')
     cli.add_argument('--guard-sdk', type=Path, help='Additional locked dependencies for five shared guards')
+    cli.add_argument('--carrier-client', type=Path, help='Local Java 1.21.11 client JAR for the legacy carrier only')
     cli.add_argument('--vanilla', type=Path)
     cli.add_argument('--java-home', type=Path)
     sys.exit(build(cli.parse_args()))
