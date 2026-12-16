@@ -11,6 +11,8 @@ import build
 import community_defaults as defaults
 import profile_templates as profiles
 import search_isolation as isolation
+import menu_themes
+import storage_defaults
 
 
 class PublicDefaults(unittest.TestCase):
@@ -33,7 +35,8 @@ class PublicDefaults(unittest.TestCase):
     def test_profiles_are_locked_and_optional(self):
         self.assertEqual(profiles.materialize({}, build.FILES), {})
         source = json.loads(profiles.SPEC.read_bytes())
-        self.assertEqual(len(source), 13)
+        self.assertEqual(len(source), 14)
+        self.assertIn('DistantHorizons.toml', source)
         for key, entry in source.items():
             self.assertIn(profiles.CONFIG + key, build.FILES)
             self.assertIn('overrides/mods/' + entry['jar'], build.FILES)
@@ -43,6 +46,25 @@ class PublicDefaults(unittest.TestCase):
             wanted = build.FILES['overrides/mods/' + profiles.KONKRETE][0]
             with self.assertRaisesRegex(ValueError, 'incorrect dependency'):
                 profiles.materialize({wanted: path}, build.FILES)
+
+    def test_storage_profiles(self):
+        files = storage_defaults.generate(build.FILES)
+        self.assertEqual(len(files), 2)
+        for name, data in files.items():
+            self.assertEqual(hashlib.sha256(data).hexdigest(), build.FILES[name][0])
+            self.assertNotIn(b'inventoryConnectorMaxSlots', data)
+        with self.assertRaisesRegex(ValueError, 'storage profile digest'):
+            storage_defaults.generate({name: ['bad'] for name in files})
+
+    def test_historical_themes_are_external(self):
+        self.assertEqual(menu_themes.export(None, None, None, None, build.FILES), {})
+        expected = {k for k in build.FILES if k.startswith(menu_themes.PREFIX)}
+        self.assertEqual(expected, {menu_themes.PREFIX + n + '.json' for n in menu_themes.THEMES})
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'wrong.jar'
+            path.write_bytes(b'wrong')
+            with self.assertRaisesRegex(ValueError, 'unexpected theme dependency'):
+                menu_themes.export(path, Path(tmp), Path(tmp), Path(tmp), build.FILES)
 
     def test_fragments(self):
         self.assertEqual(profiles.read_fragment([0, 1, 2], [b'abc']), 'bc')

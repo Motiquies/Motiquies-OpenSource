@@ -2979,5 +2979,4980 @@
       "    ioLogs: false",
       "}"
     ]
+  },
+  "DistantHorizons.toml": {
+    "jar": "DistantHorizons-3.2.0-b-1.21.1-fabric-neoforge.jar",
+    "comments": [
+      "assets/distanthorizons/lang/en_us.json",
+      "com/seibel/distanthorizons/core/config/Config$Server.class",
+      "com/seibel/distanthorizons/core/config/Config$Common$LodBuilding.class",
+      "com/seibel/distanthorizons/core/config/Config$Common$LodBuilding$Experimental.class",
+      "com/seibel/distanthorizons/core/config/Config$Common$MultiThreading.class",
+      "com/seibel/distanthorizons/core/config/Config$Common$Logging.class",
+      "com/seibel/distanthorizons/core/config/Config$Common$Logging$Warning.class",
+      "com/seibel/distanthorizons/core/config/Config$Common$WorldGenerator.class",
+      "com/seibel/distanthorizons/core/config/Config$Client.class",
+      "com/seibel/distanthorizons/core/config/Config$Client$Advanced$AutoUpdater.class",
+      "com/seibel/distanthorizons/core/config/Config$Client$Advanced$Debugging.class",
+      "com/seibel/distanthorizons/core/config/Config$Client$Advanced$Debugging$DebugWireframe.class",
+      "com/seibel/distanthorizons/core/config/Config$Client$Advanced$Debugging$OpenGl.class",
+      "com/seibel/distanthorizons/core/config/Config$Client$Advanced$Debugging$F3Screen.class",
+      "com/seibel/distanthorizons/core/config/Config$Client$Advanced$Graphics.class",
+      "com/seibel/distanthorizons/core/config/Config$Client$Advanced$Graphics$Culling.class",
+      "DistantHorizons/libraries/electronwill/nightconfig/core/file/AsyncFileConfig.class",
+      "com/seibel/distanthorizons/core/config/Config$Client$Advanced$Graphics$Texture.class",
+      "com/seibel/distanthorizons/core/config/Config$Client$Advanced$Graphics$NoiseTexture.class",
+      "com/seibel/distanthorizons/core/config/Config$Client$Advanced$Graphics$Experimental.class",
+      "com/seibel/distanthorizons/core/config/Config$Client$Advanced$Graphics$GenericRendering.class",
+      "com/seibel/distanthorizons/core/config/Config$Client$Advanced$Graphics$Quality.class",
+      "com/seibel/distanthorizons/core/config/Config$Client$Advanced$Graphics$Fog.class",
+      "com/seibel/distanthorizons/core/config/Config$Client$Advanced$Graphics$Fog$HeightFog.class",
+      "com/seibel/distanthorizons/core/config/Config$Client$Advanced$Multiplayer.class"
+    ],
+    "crlf": true,
+    "lines": [
+      "_version = 4",
+      "",
+      "[server]",
+      "\t#",
+      [
+        "\t# ",
+        [
+          0,
+          53766,
+          60
+        ],
+        ""
+      ],
+      "\trealTimeUpdateDistanceRadiusInChunks = 64",
+      "\t#",
+      [
+        "\t# ",
+        [
+          0,
+          52171,
+          45
+        ],
+        ""
+      ],
+      [
+        "\t# ",
+        [
+          0,
+          52218,
+          77
+        ],
+        ""
+      ],
+      [
+        "\t# ",
+        [
+          0,
+          52297,
+          74
+        ],
+        ""
+      ],
+      "\tlevelKeyPrefix = \"\"",
+      "\t#",
+      [
+        "\t# ",
+        [
+          0,
+          54566,
+          66
+        ],
+        " "
+      ],
+      [
+        "\t# ",
+        [
+          0,
+          54634,
+          77
+        ],
+        ""
+      ],
+      "\tmaxSyncOnLoadRequestDistance = 256",
+      "\t#",
+      [
+        "\t# ",
+        [
+          0,
+          53987,
+          76
+        ],
+        ""
+      ],
+      "\tsynchronizeOnLoad = true",
+      "\t#",
+      [
+        "\t# ",
+        [
+          1,
+          2532,
+          82
+        ],
+        ""
+      ],
+      [
+        "\t# ",
+        [
+          1,
+          2615,
+          67
+        ],
+        ""
+      ],
+      [
+        "\t# ",
+        [
+          1,
+          2683,
+          75
+        ],
+        ""
+      ],
+      [
+        "\t# ",
+        [
+          1,
+          2759,
+          54
+        ],
+        ""
+      ],
+      "\tserverKey = \"\"",
+      "\t#",
+      [
+        "\t# ",
+        [
+          0,
+          53230,
+          59
+        ],
+        ""
+      ],
+      "\tmaxGenerationRequestDistance = 256",
+      "\t#",
+      [
+        "\t# ",
+        [
+          0,
+          52542,
+          85
+        ],
+        ""
+      ],
+      "\t# ",
+      [
+        "\t# ",
+        [
+          0,
+          52631,
+          69
+        ],
+        ""
+      ],
+      "\tenableServerGeneration = true",
+      "\t#",
+      [
+        "\t# ",
+        [
+          0,
+          51914,
+          48
+        ],
+        ""
+      ],
+      [
+        "\t# ",
+        [
+          0,
+          51964,
+          60
+        ],
+        ""
+      ],
+      "\tsendLevelKeys = true",
+      "\t#",
+      [
+        "\t# ",
+        [
+          1,
+          2285,
+          48
+        ],
+        ""
+      ],
+      [
+        "\t# ",
+        [
+          1,
+          2334,
+          79
+        ],
+        ""
+      ],
+      [
+        "\t# ",
+        [
+          1,
+          2414,
+          70
+        ],
+        ""
+      ],
+      "\tserverId = 545923840",
+      "\t#",
+      [
+        "\t# ",
+        [
+          0,
+          52893,
+          65
+        ],
+        " "
+      ],
+      [
+        "\t# ",
+        [
+          0,
+          52960,
+          80
+        ],
+        ""
+      ],
+      "\tgenerationRequestRateLimit = 10",
+      "\t#",
+      [
+        "\t# ",
+        [
+          0,
+          54231,
+          59
+        ],
+        " "
+      ],
+      [
+        "\t# ",
+        [
+          1,
+          4159,
+          82
+        ],
+        ""
+      ],
+      "\tsyncOnLoadRateLimit = 50",
+      "\t#",
+      [
+        "\t# ",
+        [
+          0,
+          53458,
+          100
+        ],
+        ""
+      ],
+      "\tenableRealTimeUpdates = true",
+      "\t#",
+      [
+        "\t# ",
+        [
+          0,
+          55155,
+          64
+        ],
+        ""
+      ],
+      [
+        "\t# ",
+        [
+          0,
+          54956,
+          30
+        ],
+        ""
+      ],
+      "\tglobalBandwidthLimit = 0",
+      "\t#",
+      [
+        "\t# ",
+        [
+          0,
+          54886,
+          68
+        ],
+        ""
+      ],
+      [
+        "\t# ",
+        [
+          0,
+          54956,
+          30
+        ],
+        ""
+      ],
+      "\tplayerBandwidthLimit = 256",
+      "\t#",
+      [
+        "\t# ",
+        [
+          0,
+          55436,
+          60
+        ],
+        ""
+      ],
+      [
+        "\t# ",
+        [
+          0,
+          55498,
+          79
+        ],
+        ""
+      ],
+      [
+        "\t# ",
+        [
+          0,
+          55579,
+          43
+        ],
+        ""
+      ],
+      "\tenableAdaptiveTransferSpeed = true",
+      "",
+      "\t[server.experimental]",
+      "\t\t#",
+      [
+        "\t\t# ",
+        [
+          0,
+          55894,
+          109
+        ],
+        ""
+      ],
+      [
+        "\t\t# ",
+        [
+          0,
+          56005,
+          75
+        ],
+        ""
+      ],
+      [
+        "\t\t# ",
+        [
+          0,
+          56082,
+          118
+        ],
+        ""
+      ],
+      "\t\tenableNSizedGeneration = true",
+      "",
+      "\t[common.lodBuilding]",
+      "\t\t#",
+      [
+        "\t\t# ",
+        [
+          0,
+          47144,
+          59
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          0,
+          46736,
+          54
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          0,
+          46793,
+          63
+        ],
+        ""
+      ],
+      [
+        "\t\t# ",
+        [
+          0,
+          47329,
+          45
+        ],
+        ""
+      ],
+      "\t\t# ",
+      [
+        "\t\t# ",
+        [
+          0,
+          27894,
+          17
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          2,
+          3560,
+          53
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          2,
+          3615,
+          79
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          2,
+          3696,
+          31
+        ],
+        ""
+      ],
+      "\t\t# ",
+      [
+        "\t\t# ",
+        [
+          0,
+          62950,
+          14
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          2,
+          3737,
+          62
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          2,
+          3801,
+          36
+        ],
+        "  "
+      ],
+      [
+        "\t\t# ",
+        [
+          2,
+          3840,
+          31
+        ],
+        ""
+      ],
+      "\t\tworldCompression = \"VISUALLY_EQUAL\"",
+      "\t\tdataCompression = \"Z_STD_BLOCK\"",
+      "\t\t#",
+      [
+        "\t\t# ",
+        [
+          2,
+          2184,
+          61
+        ],
+        ""
+      ],
+      [
+        "\t\t# ",
+        [
+          2,
+          2246,
+          56
+        ],
+        ""
+      ],
+      "\t\t# ",
+      [
+        "\t\t# ",
+        [
+          2,
+          2304,
+          75
+        ],
+        ""
+      ],
+      [
+        "\t\t# ",
+        [
+          2,
+          2380,
+          25
+        ],
+        ""
+      ],
+      "\t\t# ",
+      [
+        "\t\t# ",
+        [
+          2,
+          2407,
+          74
+        ],
+        ""
+      ],
+      [
+        "\t\t# ",
+        [
+          0,
+          46411,
+          67
+        ],
+        ""
+      ],
+      [
+        "\t\t# ",
+        [
+          0,
+          46480,
+          25
+        ],
+        ""
+      ],
+      "\t\tdisableUnchangedChunkCheck = false",
+      "",
+      "\t\t[common.lodBuilding.experimental]",
+      "\t\t\t#",
+      [
+        "\t\t\t# ",
+        [
+          0,
+          47798,
+          52
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          0,
+          47853,
+          71
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          0,
+          47927,
+          47
+        ],
+        " "
+      ],
+      "\t\t\t# ",
+      [
+        "\t\t\t# ",
+        [
+          3,
+          1554,
+          60
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          3,
+          1616,
+          69
+        ],
+        " "
+      ],
+      "\t\t\t# ",
+      [
+        "\t\t\t# ",
+        [
+          3,
+          1688,
+          13
+        ],
+        ""
+      ],
+      [
+        "\t\t\t# ",
+        [
+          3,
+          1702,
+          56
+        ],
+        ""
+      ],
+      [
+        "\t\t\t# ",
+        [
+          3,
+          1759,
+          29
+        ],
+        ""
+      ],
+      "\t\t\tupsampleLowerDetailLodsToFillHoles = false",
+      "",
+      "\t[common.multiThreading]",
+      "\t\t#",
+      [
+        "\t\t# ",
+        [
+          4,
+          1864,
+          52
+        ],
+        ""
+      ],
+      "\t\tnumberOfThreads = 4",
+      "\t\t#",
+      [
+        "\t\t# ",
+        [
+          4,
+          2167,
+          58
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          4,
+          2227,
+          46
+        ],
+        " "
+      ],
+      "\t\t# ",
+      [
+        "\t\t# ",
+        [
+          4,
+          2276,
+          56
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          4,
+          2334,
+          56
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          4,
+          2392,
+          21
+        ],
+        ""
+      ],
+      "\t\tthreadRunTimeRatio = \"1.0\"",
+      "\t\t#",
+      [
+        "\t\t# ",
+        [
+          0,
+          48660,
+          68
+        ],
+        " "
+      ],
+      "\t\t# ",
+      [
+        "\t\t# ",
+        [
+          0,
+          48732,
+          58
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          0,
+          48793,
+          67
+        ],
+        ""
+      ],
+      "\t\tthreadPriority = 5",
+      "",
+      "\t[common.logging]",
+      "\t\t#",
+      [
+        "\t\t# ",
+        [
+          5,
+          2726,
+          108
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          5,
+          2633,
+          33
+        ],
+        ""
+      ],
+      "\t\tlogRendererEventToFile = \"INFO\"",
+      "\t\t#",
+      [
+        "\t\t# ",
+        [
+          5,
+          2555,
+          76
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          5,
+          2633,
+          33
+        ],
+        ""
+      ],
+      "\t\tlogWorldGenEventToFile = \"INFO\"",
+      "\t\t#",
+      [
+        "\t\t# ",
+        [
+          5,
+          2885,
+          75
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          5,
+          2633,
+          33
+        ],
+        ""
+      ],
+      "\t\tlogRendererGLEventToChat = \"ERROR\"",
+      "\t\t#",
+      "\t\t# ",
+      "\t\tglobalChatMaxLevel = \"ERROR\"",
+      "\t\t#",
+      [
+        "\t\t# ",
+        [
+          5,
+          2555,
+          76
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          5,
+          2633,
+          33
+        ],
+        ""
+      ],
+      "\t\tlogWorldGenChunkLoadEventToFile = \"INFO\"",
+      "\t\t#",
+      [
+        "\t\t# ",
+        [
+          5,
+          2885,
+          75
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          5,
+          2633,
+          33
+        ],
+        ""
+      ],
+      "\t\tlogRendererGLEventToFile = \"INFO\"",
+      "\t\t#",
+      [
+        "\t\t# ",
+        [
+          5,
+          3050,
+          66
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          5,
+          2633,
+          33
+        ],
+        ""
+      ],
+      "\t\tlogNetworkEventToFile = \"INFO\"",
+      "\t\t#",
+      [
+        "\t\t# ",
+        [
+          5,
+          3224,
+          61
+        ],
+        ""
+      ],
+      "\t\tlogConnectionConfigChangesToFile = \"WARN\"",
+      "\t\t#",
+      "\t\t# ",
+      "\t\tglobalFileMaxLevel = \"INFO\"",
+      "",
+      "\t\t[common.logging.warning]",
+      "\t\t\t#",
+      [
+        "\t\t\t# ",
+        [
+          6,
+          3323,
+          78
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          0,
+          31655,
+          12
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          6,
+          3203,
+          43
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          6,
+          3248,
+          57
+        ],
+        ""
+      ],
+      "\t\t\tshowExplicitGcDisabledWarning = false",
+      "\t\t\t#",
+      [
+        "\t\t\t# ",
+        [
+          6,
+          2432,
+          72
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          6,
+          2506,
+          20
+        ],
+        ""
+      ],
+      "\t\t\tshowSlowWorldGenSettingWarnings = false",
+      "\t\t\t#",
+      [
+        "\t\t\t# ",
+        [
+          6,
+          2432,
+          72
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          6,
+          2506,
+          20
+        ],
+        ""
+      ],
+      "\t\t\tshowUpdateQueueOverloadedChatWarning = false",
+      "\t\t\t#",
+      [
+        "\t\t\t# ",
+        [
+          6,
+          3120,
+          67
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          0,
+          31655,
+          12
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          6,
+          3203,
+          43
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          6,
+          3248,
+          57
+        ],
+        ""
+      ],
+      "\t\t\tlogExplicitGcDisabledWarning = true",
+      "\t\t\t#",
+      [
+        "\t\t\t# ",
+        [
+          6,
+          1716,
+          72
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          6,
+          1790,
+          32
+        ],
+        ""
+      ],
+      "\t\t\tshowLowMemoryWarningOnStartup = false",
+      "\t\t\t#",
+      [
+        "\t\t\t# ",
+        [
+          6,
+          2286,
+          69
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          6,
+          2357,
+          57
+        ],
+        ""
+      ],
+      "\t\t\tshowReplayWarningOnStartup = false",
+      "\t\t\t#",
+      [
+        "\t\t\t# ",
+        [
+          6,
+          2554,
+          75
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          6,
+          2631,
+          30
+        ],
+        ""
+      ],
+      "\t\t\tshowModCompatibilityWarningsOnStartup = false",
+      "\t\t\t#",
+      [
+        "\t\t\t# ",
+        [
+          6,
+          2679,
+          61
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          6,
+          2742,
+          22
+        ],
+        ""
+      ],
+      "\t\t\tshowDeprecatedRendererWarningOnStartup = false",
+      "\t\t\t#",
+      [
+        "\t\t\t# ",
+        [
+          6,
+          2152,
+          60
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          6,
+          2214,
+          54
+        ],
+        ""
+      ],
+      "\t\t\tshowHighVanillaRenderDistanceWarning = false",
+      "\t\t\t#",
+      [
+        "\t\t\t# ",
+        [
+          6,
+          2022,
+          58
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          6,
+          2082,
+          52
+        ],
+        ""
+      ],
+      "\t\t\tshowPoolInsufficientMemoryWarning = false",
+      "\t\t\t#",
+      [
+        "\t\t\t# ",
+        [
+          6,
+          2782,
+          51
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          6,
+          2835,
+          42
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          6,
+          2879,
+          46
+        ],
+        ""
+      ],
+      "\t\t\tlogGarbageCollectorWarning = true",
+      "\t\t\t#",
+      [
+        "\t\t\t# ",
+        [
+          6,
+          2943,
+          67
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          6,
+          2835,
+          42
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          6,
+          2879,
+          46
+        ],
+        ""
+      ],
+      "\t\t\tshowGarbageCollectorWarning = false",
+      "",
+      "\t[common.worldGenerator]",
+      "\t\t#",
+      [
+        "\t\t# ",
+        [
+          7,
+          2828,
+          74
+        ],
+        " "
+      ],
+      "\t\t# ",
+      [
+        "\t\t# ",
+        [
+          0,
+          61303,
+          17
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          7,
+          3068,
+          50
+        ],
+        " "
+      ],
+      "\t\t# ",
+      "\t\t# ",
+      [
+        "\t\t# ",
+        [
+          0,
+          61638,
+          7
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          7,
+          3150,
+          27
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          7,
+          3179,
+          28
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          7,
+          3209,
+          14
+        ],
+        " "
+      ],
+      "\t\t# ",
+      [
+        "\t\t# ",
+        [
+          0,
+          61726,
+          8
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          7,
+          3234,
+          38
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          7,
+          3274,
+          106
+        ],
+        " "
+      ],
+      "\t\t# ",
+      [
+        "\t\t# ",
+        [
+          0,
+          61816,
+          15
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          7,
+          3419,
+          49
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          7,
+          3470,
+          67
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          7,
+          3539,
+          36
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          7,
+          3577,
+          66
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          7,
+          3645,
+          25
+        ],
+        ""
+      ],
+      "\t\tdistantGeneratorMode = \"INTERNAL_SERVER\"",
+      "\t\t#",
+      [
+        "\t\t# ",
+        [
+          7,
+          4051,
+          51
+        ],
+        " "
+      ],
+      "\t\t# ",
+      [
+        "\t\t# ",
+        "OVERLAY",
+        [
+          7,
+          4131,
+          21
+        ],
+        "CHAT",
+        [
+          7,
+          4175,
+          28
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          0,
+          62050,
+          4
+        ],
+        " "
+      ],
+      "\t\t# LOG ",
+      [
+        "\t\t# ",
+        [
+          0,
+          59045,
+          8
+        ],
+        ""
+      ],
+      "\t\tshowGenerationProgress = \"LOG\"",
+      "\t\t#",
+      [
+        "\t\t# ",
+        [
+          7,
+          5576,
+          84
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          7,
+          5662,
+          95
+        ],
+        " "
+      ],
+      "\t\t# ",
+      [
+        "\t\t# ",
+        [
+          7,
+          5760,
+          87
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          7,
+          5849,
+          79
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          7,
+          5930,
+          25
+        ],
+        ""
+      ],
+      "\t\tgenerationMaxChunkRadius = 0",
+      "\t\t#",
+      [
+        "\t\t# ",
+        [
+          7,
+          4485,
+          61
+        ],
+        ""
+      ],
+      "\t\tgenerationProgressDisplayIntervalInSeconds = 2",
+      "\t\t#",
+      [
+        "\t\t# ",
+        [
+          0,
+          45983,
+          70
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          0,
+          46056,
+          20
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          0,
+          46079,
+          51
+        ],
+        ""
+      ],
+      "\t\tgenerationProgressIncludeChunksPerSecond = true",
+      "\t\t#",
+      [
+        "\t\t# ",
+        [
+          0,
+          45520,
+          99
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          0,
+          45622,
+          112
+        ],
+        ""
+      ],
+      "\t\tgenerationProgressDisableMessageDisplayTimeInSeconds = 20",
+      "\t\t#",
+      [
+        "\t\t# ",
+        [
+          7,
+          5443,
+          77
+        ],
+        ""
+      ],
+      "\t\tgenerationCenterChunkZ = 0",
+      "\t\t#",
+      [
+        "\t\t# ",
+        [
+          7,
+          2289,
+          44
+        ],
+        " "
+      ],
+      [
+        "\t\t#  ",
+        [
+          7,
+          2336,
+          36
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          7,
+          2374,
+          65
+        ],
+        " "
+      ],
+      [
+        "\t\t# ",
+        [
+          7,
+          2441,
+          33
+        ],
+        ""
+      ],
+      "\t\tenableDistantGeneration = true",
+      "\t\t#",
+      [
+        "\t\t# ",
+        [
+          7,
+          5311,
+          77
+        ],
+        ""
+      ],
+      "\t\tgenerationCenterChunkX = 0",
+      "",
+      "[client]",
+      "\t#",
+      [
+        "\t# ",
+        [
+          8,
+          4007,
+          99
+        ],
+        ""
+      ],
+      "\tshowDhOptionsButtonInMinecraftUi = true",
+      "",
+      "\t\t[client.advanced.autoUpdater]",
+      "\t\t\t#",
+      [
+        "\t\t\t# ",
+        [
+          9,
+          2146,
+          90
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          9,
+          2238,
+          4
+        ],
+        "AUTO",
+        [
+          9,
+          2373,
+          86
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          9,
+          2461,
+          113
+        ],
+        ""
+      ],
+      "\t\t\tupdateBranch = \"AUTO\"",
+      "\t\t\t#",
+      [
+        "\t\t\t# ",
+        [
+          9,
+          1537,
+          47
+        ],
+        ""
+      ],
+      "\t\t\tenableAutoUpdater = false",
+      "\t\t\t#",
+      [
+        "\t\t\t# ",
+        [
+          9,
+          1784,
+          82
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          9,
+          1868,
+          74
+        ],
+        ""
+      ],
+      "\t\t\tenableSilentUpdates = false",
+      "",
+      "\t\t[client.advanced.debugging]",
+      "\t\t\t#",
+      [
+        "\t\t\t# ",
+        [
+          0,
+          33957,
+          64
+        ],
+        " "
+      ],
+      "\t\t\t# ",
+      [
+        "\t\t\t# ",
+        [
+          0,
+          34026,
+          52
+        ],
+        " "
+      ],
+      [
+        "\t\t\t#    ",
+        [
+          0,
+          34081,
+          43
+        ],
+        " "
+      ],
+      [
+        "\t\t\t#    ",
+        [
+          0,
+          34127,
+          36
+        ],
+        ""
+      ],
+      "\t\t\tlodOnlyMode = false",
+      "\t\t\t#",
+      [
+        "\t\t\t# ",
+        [
+          10,
+          3130,
+          24
+        ],
+        " "
+      ],
+      "\t\t\t# ",
+      [
+        "\t\t\t# ",
+        "DEFAULT",
+        [
+          10,
+          3288,
+          22
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        "DEBUG_TRIANGLE",
+        [
+          10,
+          3345,
+          24
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        "DISABLED",
+        [
+          10,
+          3398,
+          19
+        ],
+        ""
+      ],
+      "\t\t\trendererMode = \"DEFAULT\"",
+      "\t\t\t#",
+      [
+        "\t\t\t# ",
+        [
+          0,
+          35271,
+          81
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          0,
+          35355,
+          45
+        ],
+        ""
+      ],
+      "\t\t\tshowOverlappingQuadErrors = false",
+      "\t\t\t#",
+      [
+        "\t\t\t# ",
+        [
+          0,
+          35620,
+          55
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          0,
+          35678,
+          46
+        ],
+        ""
+      ],
+      "\t\t\tlogBufferGarbageCollection = false",
+      "\t\t\t#",
+      [
+        "\t\t\t# ",
+        [
+          10,
+          3820,
+          50
+        ],
+        " "
+      ],
+      "\t\t\t# ",
+      [
+        "\t\t\t# ",
+        "OFF",
+        [
+          10,
+          3879,
+          46
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        "SHOW_DETAIL",
+        [
+          10,
+          3957,
+          50
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        "SHOW_BLOCK_MATERIAL",
+        [
+          10,
+          4047,
+          46
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        "SHOW_OVERLAPPING_QUADS",
+        [
+          10,
+          4136,
+          84
+        ],
+        ""
+      ],
+      "\t\t\tdebugRenderingColors = \"OFF\"",
+      "\t\t\t#",
+      [
+        "\t\t\t# ",
+        [
+          10,
+          4760,
+          38
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          0,
+          35025,
+          28
+        ],
+        ""
+      ],
+      "\t\t\tenableWhiteWorld = false",
+      "\t\t\t#",
+      [
+        "\t\t\t# ",
+        [
+          0,
+          34348,
+          45
+        ],
+        ""
+      ],
+      "\t\t\trenderWireframe = false",
+      "\t\t\t#",
+      [
+        "\t\t\t# ",
+        [
+          0,
+          34600,
+          56
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          0,
+          34659,
+          33
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          0,
+          34695,
+          38
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          0,
+          34736,
+          54
+        ],
+        ""
+      ],
+      "\t\t\tenableDebugKeybindings = false",
+      "",
+      "\t\t\t[client.advanced.debugging.debugWireframe]",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          11,
+          2434,
+          26
+        ],
+        ""
+      ],
+      "\t\t\t\tshowRenderSectionStatus = false",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          11,
+          2377,
+          41
+        ],
+        ""
+      ],
+      "\t\t\t\tshowNetworkSyncOnLoadQueue = false",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          11,
+          2526,
+          36
+        ],
+        ""
+      ],
+      "\t\t\t\tshowFullDataUpdateStatus = false",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          11,
+          2331,
+          30
+        ],
+        ""
+      ],
+      "\t\t\t\tshowWorldGenQueue = false",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          11,
+          2476,
+          34
+        ],
+        ""
+      ],
+      "\t\t\t\tshowQuadTreeRenderStatus = false",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          36456,
+          78
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          11,
+          1899,
+          36
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t#    ",
+        [
+          11,
+          1940,
+          60
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t#    ",
+        [
+          11,
+          2005,
+          35
+        ],
+        ""
+      ],
+      "\t\t\t\tenableRendering = false",
+      "",
+      "\t\t\t[client.advanced.debugging.openGl]",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          37627,
+          38
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t#  ",
+        [
+          0,
+          37668,
+          39
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          37710,
+          46
+        ],
+        ""
+      ],
+      "\t\t\t\toverrideVanillaGLLogger = true",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          37627,
+          38
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          38592,
+          57
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        "IGNORE",
+        [
+          12,
+          2803,
+          13
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        "LOG",
+        [
+          12,
+          2824,
+          28
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        "LOG_THROW",
+        [
+          12,
+          2882,
+          42
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t#            ",
+        [
+          12,
+          2937,
+          68
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t#            ",
+        [
+          12,
+          3018,
+          65
+        ],
+        ""
+      ],
+      "\t\t\t\tglErrorHandlingMode = \"IGNORE\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          37970,
+          52
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          38026,
+          53
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          38082,
+          56
+        ],
+        " "
+      ],
+      "\t\t\t\t#  ",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          38143,
+          57
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          38203,
+          86
+        ],
+        ""
+      ],
+      "\t\t\t\tonlyLogGlErrorsOnce = true",
+      "",
+      "\t\t\t[client.advanced.debugging.exampleConfigScreen]",
+      "\t\t\t\tshortTest = \"69\"",
+      "\t\t\t\tmapTest = \"{}\"",
+      "\t\t\t\tbyteTest = \"8\"",
+      "\t\t\t\tlongTest = \"42069\"",
+      "\t\t\t\tlistTest = [\"option 1\", \"option 2\", \"option 3\"]",
+      "\t\t\t\tboolTest = false",
+      "\t\t\t\tdoubleTest = \"420.69\"",
+      "\t\t\t\tfloatTest = \"0.42069\"",
+      "\t\t\t\tlinkableTest = 420",
+      "\t\t\t\tintTest = 69420",
+      "\t\t\t\tstringTest = \"Test input box\"",
+      "",
+      "\t\t\t[client.advanced.debugging.f3Screen]",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          13,
+          2365,
+          41
+        ],
+        ""
+      ],
+      "\t\t\t\tshowRenderThreadTasks = false",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          13,
+          2589,
+          85
+        ],
+        ""
+      ],
+      "\t\t\t\tshowQueuedChunkUpdateCount = true",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          13,
+          2511,
+          62
+        ],
+        ""
+      ],
+      "\t\t\t\tshowSeparatedObjectPools = false",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          13,
+          1717,
+          32
+        ],
+        ""
+      ],
+      "\t\t\t\tshowPlayerPos = true",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          13,
+          2422,
+          73
+        ],
+        ""
+      ],
+      "\t\t\t\tshowCombinedObjectPools = false",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          13,
+          2159,
+          72
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          13,
+          2233,
+          64
+        ],
+        ""
+      ],
+      "\t\t\t\tplayerPosSectionDetailLevel = 6",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          13,
+          2783,
+          47
+        ],
+        ""
+      ],
+      "\t\t\t\tonlyShowRenderingLevels = true",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          13,
+          2315,
+          34
+        ],
+        ""
+      ],
+      "\t\t\t\tshowThreadPools = true",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          13,
+          2690,
+          77
+        ],
+        ""
+      ],
+      "\t\t\t\tshowLevelStatus = true",
+      "",
+      "\t\t\t[client.advanced.debugging.positionFinderDebugging]",
+      "\t\t\t\tpositionFinderEnable = false",
+      "\t\t\t\tpositionFinderMinBlockY = -64",
+      "\t\t\t\tpositionFinderZPos = 0",
+      "\t\t\t\tpositionFinderXPos = 0",
+      "\t\t\t\tpositionFinderMaxBlockY = 125",
+      "\t\t\t\tpositionFinderDetailLevel = 6",
+      "\t\t\t\tpositionFinderMarginPercent = \"0.0\"",
+      "",
+      "\t\t[client.advanced.graphics]",
+      "\t\t\t#",
+      [
+        "\t\t\t# ",
+        [
+          14,
+          3072,
+          37
+        ],
+        ""
+      ],
+      "\t\t\tenableSsao = false",
+      "\t\t\t#",
+      [
+        "\t\t\t# ",
+        [
+          0,
+          30343,
+          68
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        [
+          0,
+          30414,
+          47
+        ],
+        " "
+      ],
+      "\t\t\t#  ",
+      [
+        "\t\t\t# ",
+        [
+          0,
+          30466,
+          61
+        ],
+        " "
+      ],
+      [
+        "\t\t\t#    ",
+        [
+          0,
+          30530,
+          45
+        ],
+        ""
+      ],
+      "\t\t\toverrideVanillaGraphicsSettings = true",
+      "",
+      "\t\t\t[client.advanced.graphics.culling]",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          24578,
+          73
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          24654,
+          56
+        ],
+        ""
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          15,
+          2635,
+          69
+        ],
+        ""
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          24785,
+          90
+        ],
+        ""
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          15,
+          2797,
+          33
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          24922,
+          69
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          24996,
+          83
+        ],
+        ""
+      ],
+      "\t\t\t\toverdrawPrevention = \"-1.0\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          27268,
+          45
+        ],
+        ""
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          27334,
+          55
+        ],
+        ""
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          27392,
+          38
+        ],
+        ""
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          27435,
+          43
+        ],
+        ""
+      ],
+      "\t\t\t\tdisableShadowPassFrustumCulling = false",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          28757,
+          81
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          28841,
+          42
+        ],
+        ""
+      ],
+      "\t\t\t\twaterSubSurfaceBlockReplacementCsv = \"minecraft:kelp,minecraft:tall_seagrass,minecraft:seagrass\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          27690,
+          80
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          27773,
+          36
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          16,
+          6841,
+          5
+        ],
+        ""
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          27822,
+          48
+        ],
+        ""
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          27873,
+          65
+        ],
+        ""
+      ],
+      "\t\t\t\tignoredRenderBlockCsv = \"minecraft:barrier,minecraft:structure_void,minecraft:light,minecraft:tripwire,minecraft:brown_mushroom\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          29123,
+          71
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          29197,
+          21
+        ],
+        ""
+      ],
+      "\t\t\t\twaterSurfaceBlockReplacementCsv = \"minecraft:lily_pad\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          29415,
+          47
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        "NONE",
+        [
+          15,
+          7273,
+          32
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        "NON_COLLIDING",
+        [
+          15,
+          7313,
+          82
+        ],
+        ""
+      ],
+      "\t\t\t\tblocksToIgnore = \"NON_COLLIDING\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          15,
+          4613,
+          40
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          26799,
+          41
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          15,
+          4699,
+          46
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          26893,
+          48
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          26946,
+          72
+        ],
+        ""
+      ],
+      "\t\t\t\tdisableFrustumCulling = false",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          15,
+          4374,
+          80
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          15,
+          4456,
+          37
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          15,
+          4496,
+          73
+        ],
+        ""
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          15,
+          4570,
+          26
+        ],
+        ""
+      ],
+      "\t\t\t\tdisableBeaconDistanceCulling = true",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          29892,
+          80
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          15,
+          7496,
+          52
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          15,
+          7550,
+          66
+        ],
+        ""
+      ],
+      "\t\t\t\ttintWithAvoidedBlocks = true",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          15,
+          3615,
+          35
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t#  ",
+        [
+          15,
+          3654,
+          41
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t#  ",
+        [
+          15,
+          3698,
+          40
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t#  ",
+        [
+          15,
+          3741,
+          48
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t#  ",
+        [
+          15,
+          3792,
+          16
+        ],
+        ""
+      ],
+      "\t\t\t\tenableCaveCulling = true",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          26140,
+          42
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          15,
+          4291,
+          57
+        ],
+        ""
+      ],
+      "\t\t\t\tcaveCullingHeight = 60",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          28163,
+          77
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          28243,
+          46
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          27773,
+          36
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          28333,
+          92
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          28428,
+          79
+        ],
+        ""
+      ],
+      "\t\t\t\tignoredRenderCaveBlockCsv = \"\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          25326,
+          61
+        ],
+        ""
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          25390,
+          41
+        ],
+        ""
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          25436,
+          54
+        ],
+        ""
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          25493,
+          47
+        ],
+        ""
+      ],
+      "\t\t\t\treduceOverdrawWithFastMovement = true",
+      "",
+      "\t\t\t[client.advanced.graphics.texture]",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          21386,
+          50
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          21903,
+          57
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          21475,
+          62
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          17,
+          3126,
+          39
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          21588,
+          26
+        ],
+        ""
+      ],
+      "\t\t\t\tblocksDontUseSideTextureCsv = \"grass_block,mycelium,nylium,dirt_path\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          20889,
+          68
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          20960,
+          56
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          17,
+          2484,
+          81
+        ],
+        " "
+      ],
+      "\t\t\t\t#  ",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          21085,
+          40
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          21128,
+          26
+        ],
+        ""
+      ],
+      "\t\t\t\tmaxTexturedLodDetailLevel = 2",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          20313,
+          64
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          17,
+          1371,
+          46
+        ],
+        " "
+      ],
+      "\t\t\t\t#  ",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          20446,
+          71
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          20520,
+          36
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          17,
+          1532,
+          41
+        ],
+        ""
+      ],
+      "\t\t\t\tenableTexturedLods = true",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          21386,
+          50
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          21439,
+          33
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          21475,
+          62
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          17,
+          3126,
+          39
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          21588,
+          26
+        ],
+        ""
+      ],
+      "\t\t\t\tblocksDontRenderTextureCsv = \"minecraft:bamboo\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          22348,
+          35
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          21903,
+          57
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          17,
+          3639,
+          30
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          21588,
+          26
+        ],
+        ""
+      ],
+      "\t\t\t\tblockTagsDontUseSideTextureCsv = \"grass_blocks,nylium\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          21386,
+          50
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          22810,
+          43
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          22856,
+          18
+        ],
+        ""
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          22878,
+          48
+        ],
+        ""
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          22929,
+          51
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          17,
+          3958,
+          27
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          21588,
+          26
+        ],
+        ""
+      ],
+      "\t\t\t\tblocksAlwaysRasterizeTextureCsv = \"minecraft:beacon\"",
+      "",
+      "\t\t\t[client.advanced.graphics.noiseTexture]",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          18,
+          1661,
+          42
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          18,
+          1706,
+          73
+        ],
+        ""
+      ],
+      "\t\t\t\tenableNoiseTexture = true",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          24154,
+          81
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          24239,
+          42
+        ],
+        ""
+      ],
+      "\t\t\t\tnoiseDropoff = 1024",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          18,
+          2191,
+          50
+        ],
+        ""
+      ],
+      "\t\t\t\tnoiseSteps = 4",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          18,
+          2316,
+          39
+        ],
+        ""
+      ],
+      "\t\t\t\tnoiseIntensity = \"0.05\"",
+      "",
+      "\t\t\t[client.advanced.graphics.experimental]",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          31296,
+          77
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          19,
+          2893,
+          49
+        ],
+        ""
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          16,
+          6841,
+          5
+        ],
+        ""
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          31567,
+          59
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          31629,
+          38
+        ],
+        ""
+      ],
+      "\t\t\t\tignoredDimensionCsv = \"\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          31876,
+          29
+        ],
+        " "
+      ],
+      "\t\t\t\t#  ",
+      [
+        "\t\t\t\t# ",
+        [
+          19,
+          3471,
+          8
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        "AUTO",
+        [
+          19,
+          3612,
+          59
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        "OPEN_GL",
+        " - ",
+        [
+          0,
+          28333,
+          7
+        ],
+        "",
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        "BLAZE_3D",
+        " - Only supported on MC 1.21.11",
+        ""
+      ],
+      "\t\t\t\trenderingApi = \"AUTO\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          31876,
+          29
+        ],
+        " "
+      ],
+      "\t\t\t\t#  ",
+      [
+        "\t\t\t\t# ",
+        [
+          19,
+          3471,
+          8
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        "AUTO",
+        [
+          19,
+          3612,
+          59
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        "OPEN_GL",
+        [
+          19,
+          3699,
+          63
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        "BLAZE_3D",
+        [
+          19,
+          3791,
+          56
+        ],
+        ""
+      ],
+      "\t\t\t\trenderingEngine = \"AUTO\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          19,
+          1799,
+          71
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          19,
+          1872,
+          53
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          19,
+          1928,
+          17
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          19,
+          1947,
+          29
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          19,
+          1978,
+          30
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          19,
+          2010,
+          33
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          19,
+          2046,
+          55
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          19,
+          2103,
+          56
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          19,
+          2161,
+          28
+        ],
+        ""
+      ],
+      "\t\t\t\tearthCurveRatio = 0",
+      "",
+      "\t\t\t[client.advanced.graphics.genericRendering]",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          12667,
+          93
+        ],
+        ""
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          20,
+          3261,
+          48
+        ],
+        ""
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          12820,
+          32
+        ],
+        ""
+      ],
+      "\t\t\t\tdimensionEnabledCloudRenderingCsv = \"minecraft:overworld\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          12362,
+          36
+        ],
+        ""
+      ],
+      "\t\t\t\tenableCloudRendering = true",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          11814,
+          69
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          11886,
+          26
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          11915,
+          61
+        ],
+        ""
+      ],
+      "\t\t\t\texpandDistantBeacons = true",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          11490,
+          50
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          11541,
+          40
+        ],
+        ""
+      ],
+      "\t\t\t\tbeaconRenderHeight = 6000",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          12087,
+          42
+        ],
+        ""
+      ],
+      "\t\t\t\tenableBeaconRendering = true",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          11055,
+          51
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          11109,
+          29
+        ],
+        ""
+      ],
+      "\t\t\t\tenableGenericRendering = true",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          13092,
+          72
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          13167,
+          62
+        ],
+        ""
+      ],
+      "\t\t\t\tenableMultiLayerClouds = true",
+      "",
+      "\t\t\t[client.advanced.graphics.quality]",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          21,
+          4698,
+          46
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          21,
+          4746,
+          51
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        "CHUNK",
+        [
+          21,
+          4949,
+          30
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        "HALF_CHUNK",
+        [
+          21,
+          5010,
+          31
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        "FOUR_BLOCKS",
+        [
+          21,
+          5073,
+          32
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        "TWO_BLOCKS",
+        [
+          21,
+          5136,
+          32
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        "BLOCK",
+        [
+          21,
+          5176,
+          54
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          46923,
+          9
+        ],
+        "CHUNK",
+        ""
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          21,
+          5249,
+          10
+        ],
+        "BLOCK",
+        ""
+      ],
+      "\t\t\t\tmaxHorizontalResolution = \"BLOCK\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          8324,
+          54
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          8381,
+          70
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          8454,
+          67
+        ],
+        ""
+      ],
+      "\t\t\t\tditherDhFade = true",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          9282,
+          54
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          9339,
+          70
+        ],
+        ""
+      ],
+      "\t\t\t\tdhFadeFarClipPlane = false",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          9623,
+          26
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          9653,
+          9
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          9665,
+          10
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          9678,
+          14
+        ],
+        ""
+      ],
+      "\t\t\t\tbrightnessMultiplier = \"1.0\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          5905,
+          51
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          5959,
+          33
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          5995,
+          43
+        ],
+        " "
+      ],
+      "\t\t\t\t#  ",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          6043,
+          46
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          6092,
+          89
+        ],
+        ""
+      ],
+      "\t\t\t\tuseCameraPositionForQualityDropOff = true",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          21,
+          7126,
+          26
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        "AUTO",
+        [
+          21,
+          7161,
+          57
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        "ENABLED",
+        [
+          21,
+          7246,
+          47
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t#               ",
+        [
+          21,
+          7309,
+          57
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        "DISABLED",
+        [
+          21,
+          7384,
+          58
+        ],
+        ""
+      ],
+      "\t\t\t\tlodShading = \"AUTO\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          6908,
+          62
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          6973,
+          62
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          7038,
+          55
+        ],
+        " "
+      ],
+      "\t\t\t\t#  ",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          7098,
+          67
+        ],
+        ""
+      ],
+      "\t\t\t\tmaxZoomQualityIncrease = 4",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          9906,
+          29
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          9939,
+          19
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          9665,
+          10
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          21,
+          9356,
+          18
+        ],
+        ""
+      ],
+      "\t\t\t\tsaturationMultiplier = \"1.0\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          21,
+          5470,
+          43
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          21,
+          5515,
+          40
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          21,
+          5557,
+          88
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          21,
+          5648,
+          16
+        ],
+        "HEIGHT_MAP",
+        ""
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          21,
+          5694,
+          17
+        ],
+        "PIXEL_ART",
+        ""
+      ],
+      "\t\t\t\tverticalQuality = \"LOW\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        "What blocks shouldn't ",
+        [
+          0,
+          29442,
+          19
+        ],
+        "?",
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        "NONE",
+        ": Represent ",
+        [
+          0,
+          29486,
+          22
+        ],
+        "",
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        "NON_COLLIDING",
+        ": Only represent ",
+        [
+          0,
+          29542,
+          51
+        ],
+        " won't count for a ",
+        "LOD",
+        "'s height)",
+        ""
+      ],
+      "\t\t\t\tblocksToIgnore = \"NON_COLLIDING\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          21,
+          3241,
+          61
+        ],
+        ""
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          4525,
+          35
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          4563,
+          60
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          4626,
+          41
+        ],
+        ""
+      ],
+      "\t\t\t\tlodChunkRenderDistanceRadius = 32",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          8069,
+          59
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        "AS_GRASS",
+        [
+          21,
+          7721,
+          61
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        "FADE_TO_DIRT",
+        [
+          21,
+          7790,
+          32
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        "AS_DIRT",
+        [
+          21,
+          7850,
+          32
+        ],
+        ""
+      ],
+      "\t\t\t\tgrassSideRendering = \"FADE_TO_DIRT\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          29892,
+          80
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          15,
+          7496,
+          52
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          15,
+          7550,
+          66
+        ],
+        ""
+      ],
+      "\t\t\t\ttintWithAvoidedBlocks = true",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          4874,
+          54
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          4932,
+          56
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          4990,
+          39
+        ],
+        ""
+      ],
+      "\t\t\t\thorizontalQuality = \"LOW\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          21,
+          6830,
+          39
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        "COMPLETE",
+        [
+          21,
+          6878,
+          31
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        "DISABLED",
+        [
+          21,
+          6938,
+          22
+        ],
+        ""
+      ],
+      "\t\t\t\ttransparency = \"DISABLED\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          21,
+          8833,
+          65
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t#     ",
+        [
+          0,
+          10254,
+          57
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t#     ",
+        [
+          21,
+          8968,
+          55
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t#     ",
+        [
+          0,
+          10364,
+          46
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t#     ",
+        [
+          0,
+          10413,
+          48
+        ],
+        ""
+      ],
+      "\t\t\t\tlodBiomeBlending = 1",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          8721,
+          61
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          8787,
+          77
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          8867,
+          88
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          8958,
+          109
+        ],
+        ""
+      ],
+      "\t\t\t\tvanillaFadeMode = \"SINGLE_PASS\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          6419,
+          63
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          6485,
+          37
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          6527,
+          55
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          6587,
+          54
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          6644,
+          42
+        ],
+        ""
+      ],
+      "\t\t\t\tincreaseQualityWhenZoomedIn = true",
+      "",
+      "\t\t\t[client.advanced.graphics.fog]",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          22,
+          3154,
+          30
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          22,
+          3186,
+          48
+        ],
+        ""
+      ],
+      "\t\t\t\tenableVanillaFog = false",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          15421,
+          34
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          23,
+          4923,
+          12
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          23,
+          4937,
+          22
+        ],
+        ""
+      ],
+      "\t\t\t\tfarFogMax = \"1.0\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          13499,
+          38
+        ],
+        ""
+      ],
+      "\t\t\t\tenableDhFog = false",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          22,
+          3411,
+          42
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          22,
+          3456,
+          41
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          22,
+          3499,
+          67
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          22,
+          3568,
+          63
+        ],
+        ""
+      ],
+      "\t\t\t\tfarFogStart = \"0.9\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          15160,
+          34
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          23,
+          4923,
+          12
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          23,
+          4937,
+          22
+        ],
+        ""
+      ],
+      "\t\t\t\tfarFogMin = \"0.0\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          22,
+          2850,
+          26
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        "USE_WORLD_FOG_COLOR",
+        [
+          22,
+          3010,
+          28
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        "USE_SKY_COLOR",
+        [
+          22,
+          3072,
+          22
+        ],
+        ""
+      ],
+      "\t\t\t\tcolorMode = \"USE_WORLD_FOG_COLOR\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          15694,
+          50
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          15749,
+          56
+        ],
+        ""
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          15807,
+          37
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          0,
+          15847,
+          48
+        ],
+        ""
+      ],
+      "\t\t\t\tfarFogFalloff = \"EXPONENTIAL_SQUARED\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          22,
+          4469,
+          41
+        ],
+        ""
+      ],
+      "\t\t\t\tfarFogDensity = \"2.5\"",
+      "\t\t\t\t#",
+      [
+        "\t\t\t\t# ",
+        [
+          22,
+          3647,
+          29
+        ],
+        " "
+      ],
+      "\t\t\t\t# ",
+      [
+        "\t\t\t\t# ",
+        [
+          22,
+          3679,
+          35
+        ],
+        ""
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          22,
+          3715,
+          65
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t# ",
+        [
+          22,
+          3782,
+          61
+        ],
+        ""
+      ],
+      "\t\t\t\tfarFogEnd = \"1.0\"",
+      "",
+      "\t\t\t\t[client.advanced.graphics.fog.heightFog]",
+      "\t\t\t\t\t#",
+      [
+        "\t\t\t\t\t# ",
+        [
+          23,
+          3510,
+          34
+        ],
+        " "
+      ],
+      "\t\t\t\t\t# ",
+      [
+        "\t\t\t\t\t# ",
+        "ABOVE_CAMERA",
+        [
+          23,
+          3578,
+          58
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t\t# ",
+        "BELOW_CAMERA",
+        [
+          23,
+          3669,
+          59
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t\t# ",
+        "ABOVE_AND_BELOW_CAMERA",
+        [
+          23,
+          3771,
+          73
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t\t# ",
+        "ABOVE_SET_HEIGHT",
+        [
+          23,
+          3881,
+          62
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t\t# ",
+        "BELOW_SET_HEIGHT",
+        [
+          23,
+          3951,
+          63
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t\t# ",
+        "ABOVE_AND_BELOW_SET_HEIGHT",
+        [
+          23,
+          4061,
+          76
+        ],
+        ""
+      ],
+      "\t\t\t\t\theightFogDirection = \"BELOW_SET_HEIGHT\"",
+      "\t\t\t\t\t#",
+      [
+        "\t\t\t\t\t# ",
+        [
+          0,
+          15160,
+          34
+        ],
+        " "
+      ],
+      "\t\t\t\t\t# ",
+      [
+        "\t\t\t\t\t# ",
+        [
+          23,
+          4923,
+          12
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t\t# ",
+        [
+          23,
+          4937,
+          22
+        ],
+        ""
+      ],
+      "\t\t\t\t\theightFogMin = \"0.0\"",
+      "\t\t\t\t\t#",
+      [
+        "\t\t\t\t\t# ",
+        [
+          0,
+          17931,
+          82
+        ],
+        ""
+      ],
+      "\t\t\t\t\theightFogBaseHeight = \"80.0\"",
+      "\t\t\t\t\t#",
+      [
+        "\t\t\t\t\t# ",
+        [
+          0,
+          15421,
+          34
+        ],
+        " "
+      ],
+      "\t\t\t\t\t# ",
+      [
+        "\t\t\t\t\t# ",
+        [
+          23,
+          4923,
+          12
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t\t# ",
+        [
+          23,
+          4937,
+          22
+        ],
+        ""
+      ],
+      "\t\t\t\t\theightFogMax = \"1.0\"",
+      "\t\t\t\t\t#",
+      [
+        "\t\t\t\t\t# ",
+        [
+          0,
+          19553,
+          57
+        ],
+        " "
+      ],
+      "\t\t\t\t\t# ",
+      [
+        "\t\t\t\t\t# ",
+        [
+          0,
+          19615,
+          54
+        ],
+        ""
+      ],
+      [
+        "\t\t\t\t\t# ",
+        [
+          0,
+          19671,
+          35
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t\t# ",
+        [
+          0,
+          19709,
+          46
+        ],
+        ""
+      ],
+      "\t\t\t\t\theightFogFalloff = \"EXPONENTIAL_SQUARED\"",
+      "\t\t\t\t\t#",
+      [
+        "\t\t\t\t\t# ",
+        [
+          0,
+          19974,
+          33
+        ],
+        ""
+      ],
+      "\t\t\t\t\theightFogDensity = \"20.0\"",
+      "\t\t\t\t\t#",
+      [
+        "\t\t\t\t\t# ",
+        [
+          23,
+          2210,
+          43
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t\t# ",
+        [
+          23,
+          2255,
+          57
+        ],
+        " "
+      ],
+      "\t\t\t\t\t# ",
+      [
+        "\t\t\t\t\t# ",
+        [
+          0,
+          16528,
+          54
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t\t# ",
+        [
+          0,
+          16585,
+          75
+        ],
+        " "
+      ],
+      "\t\t\t\t\t# ",
+      [
+        "\t\t\t\t\t# ",
+        [
+          0,
+          16663,
+          27
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t\t# ",
+        [
+          0,
+          16693,
+          28
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t\t# ",
+        [
+          0,
+          16724,
+          28
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t\t# ",
+        [
+          0,
+          16755,
+          48
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t\t# ",
+        [
+          0,
+          16806,
+          49
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t\t# ",
+        [
+          0,
+          16858,
+          46
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t\t# ",
+        [
+          0,
+          16907,
+          66
+        ],
+        " "
+      ],
+      [
+        "\t\t\t\t\t# ",
+        [
+          0,
+          16976,
+          35
+        ],
+        ""
+      ],
+      "\t\t\t\t\theightFogMixMode = \"SPHERICAL\"",
+      "\t\t\t\t\t#",
+      [
+        "\t\t\t\t\t# ",
+        [
+          23,
+          4552,
+          45
+        ],
+        " "
+      ],
+      "\t\t\t\t\t# ",
+      [
+        "\t\t\t\t\t# ",
+        [
+          23,
+          4600,
+          30
+        ],
+        ""
+      ],
+      [
+        "\t\t\t\t\t# ",
+        [
+          23,
+          4631,
+          73
+        ],
+        ""
+      ],
+      "\t\t\t\t\theightFogStart = \"0.0\"",
+      "\t\t\t\t\t#",
+      [
+        "\t\t\t\t\t# ",
+        [
+          23,
+          4725,
+          43
+        ],
+        " "
+      ],
+      "\t\t\t\t\t# ",
+      [
+        "\t\t\t\t\t# ",
+        [
+          23,
+          4771,
+          28
+        ],
+        ""
+      ],
+      [
+        "\t\t\t\t\t# ",
+        [
+          23,
+          4800,
+          70
+        ],
+        ""
+      ],
+      "\t\t\t\t\theightFogEnd = \"0.6\"",
+      "",
+      "\t\t[client.advanced.multiplayer]",
+      "\t\t\t#",
+      [
+        "\t\t\t# ",
+        [
+          24,
+          1539,
+          52
+        ],
+        " "
+      ],
+      "\t\t\t# ",
+      [
+        "\t\t\t# ",
+        "NAME_ONLY",
+        [
+          24,
+          1725,
+          29
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        "IP_ONLY",
+        [
+          24,
+          1782,
+          25
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        "NAME_IP",
+        [
+          24,
+          1835,
+          45
+        ],
+        " "
+      ],
+      [
+        "\t\t\t# ",
+        "NAME_IP_PORT",
+        [
+          24,
+          1913,
+          51
+        ],
+        "NAME_IP_PORT_MC_VERSION",
+        [
+          24,
+          2006,
+          70
+        ],
+        ""
+      ],
+      "\t\t\tserverFolderNameMode = \"NAME_ONLY\"",
+      ""
+    ]
   }
 }

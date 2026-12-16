@@ -376,7 +376,7 @@ def build(args):
     historical, templates = history_inputs.load(args.history_upstream, FILES)
     modules = ['updater', 'menus', 'mobile-lite', *LOCK['serverComponents'], *EXTRA]
     with history_inputs.compiler_sdk(args.sdk, historical, COMPONENTS, modules) as sdk:
-        return assemble(argparse.Namespace(**(vars(args) | {'sdk': sdk})), historical, templates)
+        return assemble(argparse.Namespace(**(vars(args) | {'sdk': sdk, 'theme_sdk': args.sdk})), historical, templates)
 
 
 def assemble(args, historical, templates):
@@ -507,6 +507,13 @@ def assemble(args, historical, templates):
         edits.update(animation_settings())
         from profile_templates import materialize
         edits.update(materialize(available, FILES))
+        import menu_themes
+        import storage_defaults
+        edits.update(storage_defaults.generate(FILES))
+        edits.update(menu_themes.export(args.theme_source, args.theme_sdk, args.java_home, root, FILES))
+        notices = root / 'notices/toms_storage'
+        notices.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(storage_defaults.MODULE / 'LICENSE', notices / 'LICENSE')
         edits.update(license_inputs(args.cache))
         if args.vanilla:
             check(digest(args.vanilla) == 'fd02f80f4eec9dfaa1714cb62595d013cbac03d52d19dd0623d1922b999c40b7',
@@ -643,4 +650,5 @@ if __name__ == '__main__':
                      help='Optional pinned local WinRAR 7.22.0 executable for historical client language streams')
     cli.add_argument('--vanilla', type=Path)
     cli.add_argument('--java-home', type=Path)
+    cli.add_argument('--theme-source', type=Path, help='Optional external FancyMenu 3.9.10 NeoForge original')
     sys.exit(build(cli.parse_args()))

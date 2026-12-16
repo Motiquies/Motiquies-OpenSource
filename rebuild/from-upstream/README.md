@@ -56,6 +56,10 @@
 
 20. 客户端使用 [MineAstr v0.8](https://github.com/YU322142/MineAstr/releases/tag/v0.8) 的 mineastr-neoforge-1.21.1-0.8.jar。下载器仅接受该附件的一次指定跳转。下载失败时，可从发行页手动取得原件并放进缓存。不要用其他版本或源码包替代。这项是使用公开发行件复建客户端，未验证从 MineAstr 源码重新编译。
 
+21. 如要对照旧版的九份菜单主题，把 [FancyMenu 3.9.10 NeoForge](https://modrinth.com/mod/fancymenu/version/3.9.10-1.21.1-neoforge) 原件放在仓库外，指定 `--theme-source ../fancymenu_neoforge_3.9.10_MC_1.21.1.jar`，同时提供 `--java-home` 与 `--sdk`。由[导出程序](menu_themes.py)核对原件、MC 开发库、Brigadier、Gson 和 Log4j API 的 SHA-256，随后在临时目录调用原版主题序列化接口。缺省时保留九个缺口。只复原 RC3 旧配置，不将 FancyMenu 加入运行模组，也不分发作者主题。
+
+[仓储设置](storage_defaults.py)从[公开的 Config.java](../../modules/server-mods/tom-storage-performance/src/main/java/com/tom/storagemod/Config.java)解析两份默认配置，输出随附 Tom 的 MIT 许可。仅生成设置，仓储 JAR 仍独立核对。DH 配置以锁定的 3.2.0-b 为说明文字来源，同时保留历史选项和旧版 LOD 注释差异。
+
 新装配置在 `overrides/configureddefaults/options.txt` 中生成。使用版本号 3955，开启自动跳跃并将音乐音量设为 0。E 打开物品栏，V 打开机械动力背包，B 打开汤姆存储终端，新建路标点与 Iris 重载均不指定按键。工具只在新建输出目录写入预设，不读写玩家个人配置。另用程序生成输入法、聊天图片、两份画框设置、动作按键、Modern UI 启动、语音分类音量与 LibJF 文件服务设置。历史配置中的文件服务保持关闭。资源包的初始记录使用固定的 NBT 结构生成。客户端 KubeJS 的 main.js 从上游文件 8083208 内校验过的初始化模板生成，仅有启动示例，没有加入服务端配方。
 
 在仓库根目录运行，将示例路径换成自己的输入，输出目录须尚不存在。
@@ -69,7 +73,7 @@ python -B rebuild/from-upstream/build.py --upstream ../Mechanomania-1.1.13.1.zip
 
 [生成器](community_defaults.py)重建两份已随客户端发布的玩法配方、八份首装偏好和三份发行说明。历史说明按当时的版本还原，不能用作当前版本的教程。服务端沿用两份配方，所有玩法文件都存在时会额外验证整个路径和摘要清单。
 
-[配置转换](profile_templates.py)通过 [配置模板](profile-templates.json) 从校验过的模组原件读取说明文字。每个数组片段给出成员索引、字节位置和长度。配置键值、换行和注释组合后再次校验。Konkrete 的四份本地化文件只做换行规范化。共 17 项，缺少输入的项目保持缺失。不会读取玩家实例。
+[配置转换](profile_templates.py)通过 [配置模板](profile-templates.json) 从校验过的模组原件读取说明文字。每个数组片段给出成员索引、字节位置和长度。配置键值、换行和注释组合后再次校验。Konkrete 的四份本地化文件只做换行规范化。共 18 项，缺少输入的项目保持缺失。不会读取玩家实例。
 
 [搜索兼容层](search_isolation.py)使用 [Tom 与 JEI 搜索隔离源码](../../modules/tom-jei-isolation/)。使用 --sdk 和 --java-home，按该模块锁提供 JEI、Mixin、Minecraft、Loader 和 Mergetool。Tom 是用类名指定的目标，客户端清单中的目标哈希必须与模块锁一致。单独复编桥接层不依赖 Tom 的实现，运行仍需对应的 Tom 模组。复现历史 JAR 时恢复当时的元数据，MIT 许可放在 search-isolation 目录。再分发时保留许可。
 
@@ -141,7 +145,7 @@ FTB 官方仓库提供 [FTB Library 2101.1.34](https://maven.ftb.dev/releases/de
 
 ## 看懂结果
 
-本次复核从空目录生成文件，使用了地图、迁移、轻量组件、保护组件的依赖、两个版本的原版输入、画框源码与依赖、三项服务端资源修订、六项双端修订和第 14 项的四份上游原件、第 16 项的六份原件、第 17 项两份原件、工作点源码、MineAstr 0.8 和 Veil 4.1.3。另有上游 1.1.11.1、航空学 0.0.8 与 DH 兼容层编译库。还启用了上述 WinRAR 本地转换。未提供私有菜单图像。客户端 4,874 个目标文件有 4,809 个摘要一致，服务端 258 个模组有 238 个一致，3,746 个玩法文件全部一致。三组按文件计数，不能据此判断能否启动。未把 Motiquies 旧发行包用作输入。不同机器的实际覆盖取决于可用原件和开发依赖。
+本次复核从空目录生成文件，使用了地图、迁移、轻量组件、保护组件的依赖、两个版本的原版输入、画框源码与依赖、三项服务端资源修订、六项双端修订和第 14 项的四份上游原件、第 16 项的六份原件、第 17 项两份原件、工作点源码、MineAstr 0.8 和 Veil 4.1.3。另有第 21 项的原始主题依赖、上游 1.1.11.1、航空学 0.0.8 与 DH 兼容层编译库。还启用了上述 WinRAR 本地转换。未提供私有菜单图像。客户端 4,874 个目标文件有 4,821 个摘要一致，服务端 258 个模组有 238 个一致，3,746 个玩法文件全部一致。三组按文件计数，不能据此判断能否启动。未把 Motiquies 旧发行包用作输入。不同机器的实际覆盖取决于可用原件和开发依赖。
 
 [安装配置](pack_settings.py)生成六份默认选项，从上游模板推导五项属性范围，并还原 Flywheel、铁魔法书和 ModernFix 的配置差异。只写入新输出目录，现有玩家实例不会被读取或覆盖。
 
