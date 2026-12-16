@@ -370,6 +370,7 @@ def build_server_resources(args, root, available):
 
 
 def build(args):
+    check(not args.yuushya_winrar or args.server_resources, '--yuushya-winrar requires --server-resources')
     check(digest(args.upstream) == SOURCES['upstream'], 'incorrect Mechanomania ZIP')
     import history_inputs
     historical, templates = history_inputs.load(args.history_upstream, FILES)
@@ -422,6 +423,9 @@ def assemble(args, historical, templates):
                 key = digest(src)
                 if key in allowed:
                     available[key] = src
+    import core_profiles
+    for result in core_profiles.build(root, FILES, SOURCES, available):
+        available[digest(result)] = result
     if args.legacy_fluid or (args.sdk and cardboard.OLD in available):
         original = args.legacy_fluid or available[cardboard.OLD]
         result = cardboard.rebuild(args, root, FILES, SOURCES['server'], original)
@@ -481,6 +485,10 @@ def assemble(args, historical, templates):
         modules = ROOT / 'modules/server-guards'
         for result in build_guards(args, root, modules, FILES, SOURCES['server'], available, digest):
             available[digest(result)] = result
+        import scarecrow
+        crow = scarecrow.build(args, root, FILES, SOURCES, available)
+        if crow:
+            available[digest(crow)] = crow
     gaps, counts = {}, Counter()
     client = root / 'client'
     with ExitStack() as stack:
@@ -495,6 +503,8 @@ def assemble(args, historical, templates):
         edits.update(local_metadata(available))
         from community_defaults import generated
         edits.update(generated())
+        from animation_settings import settings as animation_settings
+        edits.update(animation_settings())
         from profile_templates import materialize
         edits.update(materialize(available, FILES))
         edits.update(license_inputs(args.cache))
@@ -551,6 +561,15 @@ def assemble(args, historical, templates):
         # Apply server deltas only after the unmodified client inputs have been emitted.
         for result in build_server_resources(args, root, available):
             available[digest(result)] = result
+        if args.yuushya_winrar:
+            import townscape_client
+            entries = townscape_client.build(root, available, args.yuushya_winrar, FILES)
+            for name, content in entries.items():
+                key = 'client/' + name
+                check(key in gaps and gaps[key] == FILES[name][0], 'unexpected client overlay')
+                emit(child(client, name), content, gaps[key])
+                del gaps[key]
+                counts['townscape'] += 1
     for name, expected in SOURCES['server'].items():
         key = 'server/mods/' + name
         if expected in available:
@@ -620,6 +639,8 @@ if __name__ == '__main__':
     cli.add_argument('--shared-sdk', type=Path, help='Compile-time dependencies for the four shared overlays')
     cli.add_argument('--hotbath-source', type=Path, help='Original LF ExtraEventsRegister.java for Hot Bath 3.0.0')
     cli.add_argument('--server-resources', action='store_true', help='Build the three pinned server resource overlays')
+    cli.add_argument('--yuushya-winrar', type=Path,
+                     help='Optional pinned local WinRAR 7.22.0 executable for historical client language streams')
     cli.add_argument('--vanilla', type=Path)
     cli.add_argument('--java-home', type=Path)
     sys.exit(build(cli.parse_args()))

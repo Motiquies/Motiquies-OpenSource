@@ -14,7 +14,7 @@
     "AGENTS.md": "546b4a083ff015a95ee7bf579acd0ee48b5d14959e6171f8af6829ce5f5fe1e7",
     "docs/AUTHORSHIP-POLICY.md": "feb4ef1686e46a0d034ab7a370d0e95e4252bcc211c94383314c0854c4478ea7",
     "docs/COMPLETE-REPRODUCTION.md": "78c64da78ed1f8cfd4c967250c694cc901182c9e1d89fbadc660d5cd4cf2ae47",
-    "docs/REPRODUCTION-GAPS.md": "cc0a85344de42bfb19b6010f76db24d538a5f426f886178470e504a3052a9b76",
+    "docs/REPRODUCTION-GAPS.md": "2ab8fcc063d38a1104f796922e66d7f120c06d5da40daa9a4b23643cd88c4e62",
     "docs/SDK-COLD-REPRODUCTION-20261117.md": "434e19a42ccee1360b77569c929be63856fa174b2754192dac1b72fda98dc75a",
     "docs/UPSTREAM-MECHANOMANIA.md": "24e50e86fbd0414e8cb072239e1f9d30dfcccd90459abde34de97782ad70e4d1",
     "LICENSE": "848780b3605dce780144206da3acdee51b6060f7eac907b32f78500d4fca9d36",
@@ -1038,9 +1038,9 @@
     "tools/sdk-reproduction/test_compare.py": "8514c83a81f5821c9811fcb53aa4c9366311b571e857e7cb11a909a4219c4cfb",
     "tools/sdk-reproduction/test_hosted_sdk.py": "644b0272ec8fd2d59d40c69ad50f02cbae53735b1c97ed5633916062d722c3c5",
     "tools/sdk-reproduction/test_worker.py": "20bec2d458d6357bcc5e5f418951287d3a5854591d1f885af6f7f991ed70728b",
-    "rebuild/from-upstream/README.md": "44d1a61055ebaa3c2c533117ff1bc6e747d0bfeecb0bd6d1d6a6f8e85570321f",
+    "rebuild/from-upstream/README.md": "eed84ec33b5d2ec97583bd631018ce53176571b0134b9d5626162e040638bc67",
     "rebuild/from-upstream/adjust.py": "1e3545fbf91b0126891d3f85513b06f61fd3b1fa7f35ea387b4bd2825b74327b",
-    "rebuild/from-upstream/build.py": "5cb5a56c650f0b08a0882f0b21c6eac2d6d3391520e7c9d44cbcf7f8776277d6",
+    "rebuild/from-upstream/build.py": "fd6376ed2ccaeaff3bdff22ab8bd4c4e3eb5fb3f9958e6a75b7ba7308cf555d9",
     "rebuild/from-upstream/client.json": "24dad082caa334b382b1bf530f7ed87a20b89f0d17cb3421c79e05506ccc2ef9",
     "rebuild/from-upstream/dh_budget.py": "a576299f86280daa202f27912a06c4d548409b11d521c988ce325dcfc0ee5888",
     "rebuild/from-upstream/fetch.py": "46c51698e8e7485b1f9c5ec1c40f6b697986eed64eba626c5e52bcb23ca6dacb",
@@ -1123,7 +1123,12 @@
     "rebuild/from-upstream/release-text/install.txt": "479d00f7194271412638bce762939195be52e227241b9db442350761d0a45f10",
     "rebuild/from-upstream/release-text/sources.txt": "abd9d061d0feb8236ecce36551d78cd4bc401f12df0832694f0d167183df8f09",
     "rebuild/from-upstream/search_isolation.py": "fa02675aa20dd8fdd10b3bd9a5979c26bafaa157198b0c2fb36ef6f107eeda0e",
-    "tests/test_community_defaults.py": "edc00765d30b0cbc9282c83aa6241ca17fd617568b8555ab1fbe913208481a2a"
+    "tests/test_community_defaults.py": "edc00765d30b0cbc9282c83aa6241ca17fd617568b8555ab1fbe913208481a2a",
+    "rebuild/from-upstream/animation_settings.py": "9ebbd7ad10983f0196f5291a7112e9c15036d16c731232cb76fe1b6de0ca2ffb",
+    "rebuild/from-upstream/core_profiles.py": "97eb0493b4927b9ecc51f7adf27910386a9c02f9aa8357d262d3824b8ff553e8",
+    "rebuild/from-upstream/scarecrow.py": "ed554d61d8a0e1d419dc6f96e63796db8b73fb4d7f562a1222bf627a896ce9ba",
+    "rebuild/from-upstream/townscape_client.py": "e6a63da65fbf2b07f7f5f6cdb32678702696236abbc88a7eff13aa6d186f98a3",
+    "tests/test_historical_client.py": "44633db3d8d90d3e3a77b51b30a186d5cac57aef75dbc60e76cc3696a024a715"
   },
   "upstreamPackAttributionReviewComplete": false
 }
