@@ -368,6 +368,18 @@
       "gameReleaseApproval": false
     },
     {
+      "path": "modules/rc4/performance",
+      "role": "candidate-source",
+      "license": "MIT",
+      "runtimeComparison": "Two reproducible 0.3.7-lab builds and isolated desktop video settings checks. No production comparison.",
+      "knownGaps": [
+        "Android layout simulated on desktop. Device testing and full gameplay acceptance outstanding."
+      ],
+      "sourceStatus": "reviewed-source-export",
+      "buildStatus": "two-clean-jar-comparisons",
+      "gameReleaseApproval": false
+    },
+    {
       "path": "modules/rc3/updater",
       "role": "runtime-source",
       "license": "MIT",

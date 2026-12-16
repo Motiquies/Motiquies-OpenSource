@@ -1,0 +1,32 @@
+Motiquies 3.4.0-RC3 发布候选版
+用支持 CurseForge 的启动器导入此 ZIP，启用版本隔离。Windows 可使用 HMCL，安卓可使用 Zalith Launcher 2。
+本包使用 Minecraft 1.21.1、NeoForge 21.1.248 和 Java 21。已有同名实例时，可给新实例取名「Motiquies 3.4.0-RC3」。
+保留旧实例和个人资料。新实例可在主菜单的「选项」中打开「Motiquies 数据迁移」，选择需要导入的旧版资料。
+
+以下为上游发布的可选动作资源包。下载后放进 Motiquies 实例的 resourcepacks，按游戏资源包菜单启用。
+同时启用时，北极星位于 HyperPunchy 上方。
+Polaris1.5.zip
+https://cdn.modrinth.com/data/Zh8BOL1z/versions/wh4HCvky/Polaris1.5.zip
+SHA-512 813cef87527bfe7ff57b5c00c6510398860671a8ce8eafbc1a331ab6ad0ef3445e109dfd05dfb640fcb390471012a0f720c7b653dc489b9879dc9c16f251369d
+
+HyperPunchy-v2.8.zip
+https://cdn.modrinth.com/data/NVBMhec4/versions/kZtBCHN5/HyperPunchy-v2.8.zip
+SHA-512 b7e20bd6a046b8db7b564315c33015825c990920b75640daddfe981fceeea0a2d8ee53c8ce96a3676bf50bf657a99b22da86f1b634c91ba51db31186619ee972
+
+
+RC2 和更早版本需要手动安装本版。请先备份并保留旧实例。
+Factory Controller 1.2.4 已内置。启动器会联网下载梦想与欲望（约 1.19 MiB）以及缺少的原版和 NeoForge 依赖。无需手动再装这两个模组。
+
+
+RC3 首次安装后，兼容的更新可在启动时自动应用。在游戏选项里可以关闭自动更新。遇到文件冲突时请保留原实例，核对自己的模组与配置。
+Install RC3 manually first. Compatible updates can be applied at startup. Automatic updates can be disabled in Options. Keep your old instance and back up custom files before switching.
+
+
+安卓用户可从主菜单的「选项 → 轻量模式」预览并自愿调整视距、帧率上限、群系混合和粒子，随时从同一入口恢复。低内存推荐可关闭。请单独安装并选择 Motiquies Krypton 1.0，禁用 SFPEW。Windows 的 PCL2 便携版只供电脑使用。
+Android users can preview Lite mode under Options on the title screen. This optional preset limits view distance, FPS, biome blending and particles. Use the same screen to restore your settings or hide the suggestion. Install Motiquies Krypton 1.0 separately and disable SFPEW in Zalith. PCL2 Portable is for Windows only.
+
+门牌与导向牌请在 https://sign.motiquies.yuchan.moe/ 制作。导出 PNG 后，用沉浸画框上传并放到墙面。对准画框按 F7 可按需翻译图片，手机可以映射按键。
+Create door plates and wayfinding signs at https://sign.motiquies.yuchan.moe/ and export a PNG. Upload it using Immersive Paintings. Press F7 to request a translation while looking at a painting.
+
+低配安卓可在「选项 → 轻量模式 → 流畅优先」预览并启用。保留地图下载，合并频繁的地图更新提醒，自动刷新间隔至少 30 秒。视距最多 4 区块，帧率上限最多 40，关闭云、实体阴影、光影及 DH 远景绘制、生成与同步。可以恢复原设置。电脑不套用这些调整。
+Android only. In Options → Lite mode → Smooth mode, preview and apply the optional preset. It keeps map downloads, batches repeated map change notifications at 30-second intervals, limits view distance to 4 chunks and caps FPS at 40 or lower. It turns off clouds, entity shadows, shaders, DH rendering, generation and sync. Restore your settings in the same menu.

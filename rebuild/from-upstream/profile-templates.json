@@ -1,0 +1,2983 @@
+{
+  "ModernUI/client.toml": {
+    "jar": "[现代化 UI] ModernUI-NeoForge-1.21.1-3.13.0.1-universal.jar",
+    "comments": [
+      "icyllis/modernui/mc/neoforge/ConfigImpl$Client.class",
+      "assets/modernui/lang/en_us.json"
+    ],
+    "crlf": true,
+    "lines": [
+      [
+        "#",
+        [
+          0,
+          3155,
+          13
+        ],
+        ""
+      ],
+      "[screen]",
+      [
+        "\t#",
+        [
+          0,
+          3299,
+          89
+        ],
+        ""
+      ],
+      "\t# Default: 200",
+      "\t# Range: 0 ~ 800",
+      "\tanimationDuration = 700",
+      [
+        "\t#",
+        [
+          0,
+          3555,
+          81
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          3642,
+          95
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          3743,
+          83
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          3832,
+          92
+        ],
+        ""
+      ],
+      "\tbackgroundColor = [\"#66000000\"]",
+      [
+        "\t#",
+        [
+          0,
+          4722,
+          55
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          4783,
+          60
+        ],
+        ""
+      ],
+      "\tblurEffect = true",
+      [
+        "\t#",
+        [
+          0,
+          5048,
+          101
+        ],
+        ""
+      ],
+      "\tadditionalBlurEffect = false",
+      [
+        "\t#",
+        [
+          0,
+          5191,
+          72
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          5269,
+          78
+        ],
+        ""
+      ],
+      "\toverrideVanillaBlur = true",
+      [
+        "\t#",
+        [
+          0,
+          5388,
+          68
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          5462,
+          63
+        ],
+        ""
+      ],
+      "\t# Default: 7",
+      "\t# Range: 0 ~ 18",
+      "\tblurRadius = 13",
+      [
+        "\t#",
+        [
+          0,
+          5557,
+          78
+        ],
+        ""
+      ],
+      "\tblurBlacklist = [\"net.minecraft.client.gui.screens.ChatScreen\"]",
+      [
+        "\t#",
+        [
+          0,
+          5738,
+          74
+        ],
+        ""
+      ],
+      "\tinventoryPause = true",
+      [
+        "\t#",
+        [
+          0,
+          5848,
+          78
+        ],
+        ""
+      ],
+      "\t# Default: 30",
+      "\t# Range: 0 ~ 255",
+      "\tframerateInactive = 10",
+      [
+        "\t#",
+        [
+          0,
+          5965,
+          68
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          6039,
+          54
+        ],
+        ""
+      ],
+      "\t# Default: 0",
+      "\t# Range: 0 ~ 255",
+      "\tframerateMinimized = 0",
+      [
+        "\t#",
+        [
+          0,
+          6133,
+          87
+        ],
+        ""
+      ],
+      "\t# Default: 0.5",
+      "\t# Range: 0.0 ~ 1.0",
+      "\tmasterVolumeInactive = 0.8",
+      [
+        "\t#",
+        [
+          0,
+          6364,
+          81
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          6451,
+          58
+        ],
+        ""
+      ],
+      "\t# Default: 0.25",
+      "\t# Range: 0.0 ~ 1.0",
+      "\tmasterVolumeMinimized = 0.66",
+      "",
+      [
+        "#",
+        [
+          0,
+          6635,
+          14
+        ],
+        ""
+      ],
+      "[tooltip]",
+      [
+        "\t#",
+        [
+          0,
+          6668,
+          73
+        ],
+        ""
+      ],
+      "\tenable = false",
+      [
+        "\t#",
+        [
+          0,
+          6807,
+          63
+        ],
+        ""
+      ],
+      "\troundedShape = true",
+      [
+        "\t#",
+        [
+          0,
+          6904,
+          64
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          6974,
+          48
+        ],
+        ""
+      ],
+      "\tcenterTitle = true",
+      [
+        "\t#",
+        [
+          0,
+          7055,
+          55
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          7116,
+          61
+        ],
+        ""
+      ],
+      "\ttitleBreak = true",
+      [
+        "\t#",
+        [
+          0,
+          7209,
+          66
+        ],
+        ""
+      ],
+      "\texactPositioning = true",
+      [
+        "\t#",
+        [
+          0,
+          7313,
+          79
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          3642,
+          95
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          7398,
+          84
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          7488,
+          51
+        ],
+        ""
+      ],
+      "\tcolorFill = [\"#E6000000\"]",
+      [
+        "\t#",
+        [
+          0,
+          7638,
+          111
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          3642,
+          95
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          7398,
+          84
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          7488,
+          51
+        ],
+        ""
+      ],
+      "\tcolorStroke = [\"#FFC2D0D6\", \"#FFE7DAE5\", \"#FFCCDAC8\", \"#FFC8B9AC\"]",
+      [
+        "\t#",
+        [
+          0,
+          7850,
+          65
+        ],
+        ""
+      ],
+      "\t# Default: 1000",
+      "\t# Range: 0 ~ 5000",
+      "\tborderCycleTime = 1000",
+      [
+        "\t#",
+        [
+          0,
+          7952,
+          73
+        ],
+        ""
+      ],
+      "\t# Default: 1.3333333333333333",
+      "\t# Range: 0.5 ~ 2.5",
+      "\tborderWidth = 1.3333333333333333",
+      [
+        "\t#",
+        [
+          0,
+          8076,
+          81
+        ],
+        ""
+      ],
+      "\t# Default: 4.0",
+      "\t# Range: 0.0 ~ 8.0",
+      "\tcornerRadius = 4.0",
+      [
+        "\t#",
+        [
+          0,
+          8209,
+          74
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          8289,
+          25
+        ],
+        ""
+      ],
+      "\t# Default: 10.0",
+      "\t# Range: 0.0 ~ 32.0",
+      "\tshadowRadius = 10.0",
+      [
+        "\t#",
+        [
+          0,
+          8366,
+          68
+        ],
+        ""
+      ],
+      "\t# Default: 0.25",
+      "\t# Range: 0.0 ~ 1.0",
+      "\tshadowOpacity = 0.25",
+      [
+        "\t#",
+        [
+          0,
+          8469,
+          65
+        ],
+        ""
+      ],
+      "\tadaptiveColors = true",
+      [
+        "\t#",
+        [
+          0,
+          8570,
+          70
+        ],
+        ""
+      ],
+      "\t# Default: 60",
+      "\t# Range: 0 ~ 320",
+      "\tarrowScrollFactor = 60",
+      "",
+      [
+        "#",
+        [
+          0,
+          8679,
+          14
+        ],
+        ""
+      ],
+      "[general]",
+      [
+        "\t#",
+        [
+          0,
+          8712,
+          44
+        ],
+        ""
+      ],
+      "\tding = true",
+      [
+        "\t#",
+        [
+          0,
+          8782,
+          54
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          8842,
+          55
+        ],
+        ""
+      ],
+      "\tdingSound = \"\"",
+      [
+        "\t#",
+        [
+          0,
+          9042,
+          53
+        ],
+        ""
+      ],
+      "\t# Default: 0.25",
+      "\t# Range: 0.0 ~ 10.0",
+      "\tdingVolume = 0.25",
+      [
+        "\t#",
+        [
+          0,
+          9127,
+          62
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          9195,
+          49
+        ],
+        ""
+      ],
+      "\tzoom = true",
+      [
+        "\t#",
+        [
+          0,
+          9270,
+          50
+        ],
+        ""
+      ],
+      "\t#Allowed Values: NORMAL, FULLSCREEN, FULLSCREEN_BORDERLESS, MAXIMIZED, MAXIMIZED_BORDERLESS, WINDOWED, WINDOWED_BORDERLESS",
+      "\twindowMode = \"NORMAL\"",
+      [
+        "\t#",
+        [
+          0,
+          9537,
+          64
+        ],
+        ""
+      ],
+      "\tuseNewGuiScale = true",
+      [
+        "\t#",
+        [
+          0,
+          9637,
+          43
+        ],
+        ""
+      ],
+      "\tremoveTelemetry = false",
+      [
+        "\t#",
+        [
+          0,
+          9717,
+          77
+        ],
+        ""
+      ],
+      "\temojiShortcodes = true",
+      "",
+      [
+        "#",
+        [
+          0,
+          9831,
+          11
+        ],
+        ""
+      ],
+      "[view]",
+      [
+        "\t#",
+        [
+          0,
+          9858,
+          25
+        ],
+        ""
+      ],
+      "\ttheme = [\"modernui:style/Theme.Material3.Dark\", \"modernui:style/ThemeOverlay.Material3.Dark.Rust\"]",
+      [
+        "\t#",
+        [
+          0,
+          9978,
+          69
+        ],
+        ""
+      ],
+      "\tforceRtl = false",
+      [
+        "\t#",
+        [
+          0,
+          10077,
+          41
+        ],
+        ""
+      ],
+      "\t# Default: 1.0",
+      "\t# Range: 0.5 ~ 2.0",
+      "\tfontScale = 1.0",
+      [
+        "\t#",
+        [
+          0,
+          10158,
+          31
+        ],
+        ""
+      ],
+      "\t# Default: 4",
+      "\t# Range: 0 ~ 1024",
+      "\tscrollbarSize = 4",
+      [
+        "\t#",
+        [
+          0,
+          10224,
+          74
+        ],
+        ""
+      ],
+      "\t# Default: 4",
+      "\t# Range: 0 ~ 1024",
+      "\ttouchSlop = 4",
+      [
+        "\t#",
+        [
+          0,
+          10329,
+          78
+        ],
+        ""
+      ],
+      "\t# Default: 4",
+      "\t# Range: 0 ~ 1024",
+      "\thoverSlop = 4",
+      [
+        "\t#",
+        [
+          0,
+          10438,
+          57
+        ],
+        ""
+      ],
+      "\t# Default: 16",
+      "\t# Range: 0 ~ 1024",
+      "\tminScrollbarTouchTarget = 16",
+      [
+        "\t#",
+        [
+          0,
+          10540,
+          56
+        ],
+        ""
+      ],
+      "\t# Default: 50",
+      "\t# Range: 0 ~ 32767",
+      "\tminimumFlingVelocity = 50",
+      [
+        "\t#",
+        [
+          0,
+          10638,
+          56
+        ],
+        ""
+      ],
+      "\t# Default: 8000",
+      "\t# Range: 0 ~ 32767",
+      "\tmaximumFlingVelocity = 8000",
+      [
+        "\t#",
+        [
+          0,
+          10736,
+          54
+        ],
+        ""
+      ],
+      "\t# Default: 0.014999999664723873",
+      "\t# Range: 0.001 ~ 7.389",
+      "\tscrollFriction = 0.014999999664723873",
+      [
+        "\t#",
+        [
+          0,
+          10853,
+          52
+        ],
+        ""
+      ],
+      "\t# Default: 0",
+      "\t# Range: 0 ~ 1024",
+      "\toverscrollDistance = 0",
+      [
+        "\t#",
+        [
+          0,
+          10945,
+          51
+        ],
+        ""
+      ],
+      "\t# Default: 12",
+      "\t# Range: 0 ~ 1024",
+      "\toverflingDistance = 12",
+      [
+        "\t#",
+        [
+          0,
+          11035,
+          80
+        ],
+        ""
+      ],
+      "\t# Default: 64.0",
+      "\t# Range: 0.0 ~ 1024.0",
+      "\tverticalScrollFactor = 64.0",
+      [
+        "\t#",
+        [
+          0,
+          11175,
+          82
+        ],
+        ""
+      ],
+      "\t# Default: 64.0",
+      "\t# Range: 0.0 ~ 1024.0",
+      "\thorizontalScrollFactor = 64.0",
+      [
+        "\t#",
+        [
+          0,
+          11301,
+          79
+        ],
+        ""
+      ],
+      "\t# Default: 500",
+      "\t# Range: 0 ~ 1200",
+      "\thoverTooltipShowTimeout = 500",
+      [
+        "\t#",
+        [
+          0,
+          11425,
+          83
+        ],
+        ""
+      ],
+      "\t# Default: 30000",
+      "\t# Range: 3000 ~ 120000",
+      "\thoverTooltipHideTimeout = 30000",
+      "",
+      [
+        "#",
+        [
+          0,
+          11558,
+          11
+        ],
+        ""
+      ],
+      "[font]",
+      [
+        "\t#",
+        [
+          0,
+          11585,
+          56
+        ],
+        ""
+      ],
+      "\tfirstFontFamily = \"Inter Frozen Medium\"",
+      [
+        "\t#",
+        [
+          0,
+          11703,
+          65
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          11774,
+          66
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          11846,
+          51
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          11903,
+          57
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          11966,
+          71
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          12043,
+          33
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          12082,
+          20
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          12108,
+          38
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          12152,
+          44
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          12202,
+          54
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          12262,
+          83
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          12351,
+          89
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          12446,
+          79
+        ],
+        ""
+      ],
+      "\tfallbackFontFamilyList = [\"Source Han Sans CN Medium\", \"Noto Sans\", \"Segoe UI Variable\", \"Segoe UI\", \"San Francisco\", \"Open Sans\", \"SimHei\", \"STHeiti\", \"Segoe UI Symbol\", \"mui-i18n-compat\"]",
+      [
+        "\t#",
+        [
+          0,
+          12639,
+          60
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          1,
+          14647,
+          82
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          1,
+          14563,
+          83
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          12882,
+          82
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          12970,
+          87
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          13063,
+          66
+        ],
+        ""
+      ],
+      "\tfontRegistrationList = []",
+      [
+        "\t#",
+        [
+          0,
+          13245,
+          75
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          13326,
+          75
+        ],
+        ""
+      ],
+      "\tuseColorEmoji = true",
+      [
+        "\t#",
+        [
+          0,
+          13436,
+          105
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          1,
+          14139,
+          71
+        ],
+        ""
+      ],
+      "\tlinearMetrics = true",
+      ""
+    ]
+  },
+  "ModernUI/common.toml": {
+    "jar": "[现代化 UI] ModernUI-NeoForge-1.21.1-3.13.0.1-universal.jar",
+    "comments": [
+      "icyllis/modernui/mc/neoforge/ConfigImpl$Common.class"
+    ],
+    "crlf": true,
+    "lines": [
+      [
+        "#",
+        [
+          0,
+          1118,
+          16
+        ],
+        ""
+      ],
+      "[developer]",
+      [
+        "\t#",
+        [
+          0,
+          1268,
+          33
+        ],
+        ""
+      ],
+      "\tenableDeveloperMode = false",
+      "\t# Default: 0",
+      "\t# Range: > -2147483648",
+      "\toneTimeEvents = 0",
+      "",
+      [
+        "#",
+        [
+          0,
+          1646,
+          20
+        ],
+        ""
+      ],
+      "[autoShutdown]",
+      [
+        "\t#",
+        [
+          0,
+          1675,
+          32
+        ],
+        ""
+      ],
+      "\tenable = false",
+      [
+        "\t#",
+        [
+          0,
+          1735,
+          65
+        ],
+        ""
+      ],
+      "\ttimes = [\"04:00\", \"16:00\"]",
+      ""
+    ]
+  },
+  "ModernUI/text.toml": {
+    "jar": "[现代化 UI] ModernUI-NeoForge-1.21.1-3.13.0.1-universal.jar",
+    "comments": [
+      "icyllis/modernui/mc/neoforge/ConfigImpl$Text.class",
+      "assets/modernui/lang/en_us.json"
+    ],
+    "crlf": true,
+    "lines": [
+      [
+        "#",
+        [
+          0,
+          2748,
+          18
+        ],
+        ""
+      ],
+      "[text]",
+      [
+        "\t#",
+        [
+          0,
+          2895,
+          77
+        ],
+        ""
+      ],
+      "\tallowShadow = true",
+      [
+        "\t#",
+        [
+          0,
+          3128,
+          86
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          3220,
+          82
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          3308,
+          76
+        ],
+        ""
+      ],
+      "\tfixedResolution = false",
+      [
+        "\t#",
+        [
+          0,
+          3508,
+          81
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          3595,
+          77
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          3678,
+          43
+        ],
+        ""
+      ],
+      "\t# Default: 8.0",
+      "\t# Range: 6.5 ~ 9.5",
+      "\tbaseFontSize = 8.0",
+      [
+        "\t#",
+        [
+          0,
+          3891,
+          72
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          3969,
+          31
+        ],
+        ""
+      ],
+      "\t# Default: 7.0",
+      "\t# Range: 4.0 ~ 10.0",
+      "\tbaselineShift = 7.0",
+      [
+        "\t#",
+        [
+          0,
+          4062,
+          80
+        ],
+        ""
+      ],
+      "\t# Default: 0.5",
+      "\t# Range: 0.20000000298023224 ~ 2.0",
+      "\tshadowOffset = 1.0",
+      [
+        "\t#",
+        [
+          0,
+          4203,
+          81
+        ],
+        ""
+      ],
+      "\t# Default: 0.5",
+      "\t# Range: 0.20000000298023224 ~ 2.0",
+      "\toutlineOffset = 0.5000000029802323",
+      [
+        "\t#",
+        [
+          0,
+          4319,
+          69
+        ],
+        ""
+      ],
+      "\t# Default: 0.5",
+      "\t# Range: 0.0 ~ 1.0",
+      "\tbitmapOffset = 0.5",
+      [
+        "\t#",
+        [
+          0,
+          4422,
+          85
+        ],
+        ""
+      ],
+      "\t# Default: 6",
+      "\t# Range: 2 ~ 15",
+      "\tcacheLifespan = 6",
+      [
+        "\t#",
+        [
+          0,
+          4632,
+          80
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          4718,
+          64
+        ],
+        ""
+      ],
+      "\t#Allowed Values: FIRST_STRONG, ANY_RTL, LTR, RTL, LOCALE, FIRST_STRONG_LTR, FIRST_STRONG_RTL",
+      "\ttextDirection = \"FIRST_STRONG\"",
+      [
+        "\t#",
+        [
+          0,
+          5009,
+          61
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          5076,
+          86
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          5168,
+          76
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          5250,
+          43
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          3678,
+          43
+        ],
+        ""
+      ],
+      "\tuseTextShadersInWorld = true",
+      [
+        "\t#",
+        [
+          0,
+          5336,
+          74
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          5416,
+          45
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          5467,
+          111
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          5584,
+          64
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          5654,
+          42
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          5702,
+          74
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          5782,
+          74
+        ],
+        ""
+      ],
+      "\t#Allowed Values: IGNORE_ALL, KEEP_ASCII, KEEP_OTHER, KEEP_ALL, ONLY_INCLUDE, ONLY_EXCLUDE",
+      "\tdefaultFontBehavior = \"ONLY_EXCLUDE\"",
+      [
+        "\t#",
+        [
+          0,
+          5978,
+          69
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          6053,
+          77
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          6136,
+          67
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          6209,
+          61
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          6276,
+          59
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          6341,
+          56
+        ],
+        ""
+      ],
+      "\tdefaultFontRuleSet = [\"^minecraft:font\\\\/(nonlatin_european|accented|ascii|element_ideographs|cjk_punctuations|ellipsis|2em_dash)\\\\.png$\", \"^minecraft:include\\\\/space \\\\/ minecraft:space$\", \"^minecraft:font\\\\/(mcsans|emoji)_05_00\\\\d.png$\"]",
+      [
+        "\t#",
+        [
+          0,
+          7111,
+          75
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          7192,
+          75
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          7273,
+          88
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          7367,
+          62
+        ],
+        ""
+      ],
+      "\tuseComponentCache = true",
+      [
+        "\t#",
+        [
+          0,
+          7549,
+          70
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          7625,
+          61
+        ],
+        ""
+      ],
+      "\tallowAsyncLayout = true",
+      [
+        "\t#",
+        [
+          0,
+          7724,
+          88
+        ],
+        ""
+      ],
+      "\t#Allowed Values: AUTO, LOOSE, NORMAL, STRICT",
+      "\tlineBreakStyle = \"AUTO\"",
+      "\t#Allowed Values: AUTO, PHRASE",
+      "\tlineBreakWordStyle = \"AUTO\"",
+      [
+        "\t#",
+        [
+          1,
+          9104,
+          125
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          8146,
+          48
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          1,
+          9334,
+          75
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          8281,
+          80
+        ],
+        ""
+      ],
+      "\tsmartSDFShaders = true",
+      [
+        "\t#",
+        [
+          1,
+          9600,
+          141
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          1,
+          9743,
+          106
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          1,
+          9851,
+          68
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          3678,
+          43
+        ],
+        ""
+      ],
+      "\tcomputeDeviceFontSize = true",
+      [
+        "\t#",
+        [
+          1,
+          10099,
+          67
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          1,
+          10168,
+          80
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          3678,
+          43
+        ],
+        ""
+      ],
+      "\tallowSDFTextIn2D = true",
+      [
+        "\t#",
+        [
+          0,
+          8988,
+          71
+        ],
+        ""
+      ],
+      "\ttweakExperienceText = true",
+      [
+        "\t#",
+        [
+          0,
+          9100,
+          53
+        ],
+        ""
+      ],
+      "\tantiAliasing = true",
+      [
+        "\t#",
+        [
+          0,
+          9187,
+          71
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          1,
+          14139,
+          71
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          9341,
+          54
+        ],
+        ""
+      ],
+      "\tlinearMetrics = false",
+      [
+        "\t#",
+        [
+          0,
+          9553,
+          78
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          9637,
+          50
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          9693,
+          78
+        ],
+        ""
+      ],
+      "\t# Default: 4",
+      "\t# Range: 4 ~ 10",
+      "\tminPixelDensityForSDF = 4",
+      [
+        "\t#",
+        [
+          0,
+          9814,
+          82
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          9902,
+          83
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          9991,
+          89
+        ],
+        ""
+      ],
+      [
+        "\t#",
+        [
+          0,
+          10086,
+          50
+        ],
+        ""
+      ],
+      "\tlinearSamplingA8Atlas = false",
+      ""
+    ]
+  },
+  "betterpingdisplay-client.toml": {
+    "jar": "[更好的延迟显示] BetterPingDisplay-1.21.1-1.1.jar",
+    "comments": [
+      "com/vladmarica/betterpingdisplay/Config.class"
+    ],
+    "crlf": true,
+    "lines": [
+      [
+        "#",
+        [
+          0,
+          1209,
+          68
+        ],
+        "#A0A0A0",
+        ""
+      ],
+      "#",
+      [
+        "#",
+        [
+          0,
+          1378,
+          47
+        ],
+        ""
+      ],
+      "textColor = \"#A0A0A0\"",
+      [
+        "#",
+        [
+          0,
+          1730,
+          46
+        ],
+        ""
+      ],
+      [
+        "#",
+        [
+          0,
+          1782,
+          64
+        ],
+        ""
+      ],
+      [
+        "#",
+        [
+          0,
+          1852,
+          71
+        ],
+        ""
+      ],
+      "#Default: %dms",
+      "textFormatString = \"%dms\"",
+      [
+        "#",
+        [
+          0,
+          2067,
+          52
+        ],
+        ""
+      ],
+      "renderPingBars = false",
+      [
+        "#",
+        [
+          0,
+          2306,
+          56
+        ],
+        ""
+      ],
+      [
+        "#",
+        [
+          0,
+          2368,
+          48
+        ],
+        ""
+      ],
+      [
+        "#",
+        [
+          0,
+          2422,
+          64
+        ],
+        ""
+      ],
+      "autoColorText = true",
+      ""
+    ]
+  },
+  "chloride-client.toml": {
+    "jar": "chloride-NEOFORGE-mc1.21.1-v1.8.1.jar",
+    "comments": [
+      "me/srrapero720/chloride/ChlorideConfig.class",
+      "me/srrapero720/chloride/ChlorideConfig$FullscreenConfig.class",
+      "me/srrapero720/chloride/ChlorideConfig$FpsDisplayConfig.class",
+      "me/srrapero720/chloride/ChlorideConfig$FogConfig.class",
+      "me/srrapero720/chloride/ChlorideConfig$WorldConfig.class",
+      "me/srrapero720/chloride/ChlorideConfig$NametagsConfig.class",
+      "me/srrapero720/chloride/ChlorideConfig$DarknessConfig.class",
+      "me/srrapero720/chloride/ChlorideConfig$InterfaceConfig.class",
+      "me/srrapero720/chloride/ChlorideConfig$FastBlocksConfig.class",
+      "me/srrapero720/chloride/ChlorideConfig$ParticlesConfig.class",
+      "me/srrapero720/chloride/ChlorideConfig$CullingConfig.class",
+      "me/srrapero720/chloride/ChlorideConfig$ZoomConfig.class"
+    ],
+    "crlf": false,
+    "lines": [
+      [
+        "# ",
+        [
+          0,
+          3831,
+          46
+        ],
+        ""
+      ],
+      [
+        "# ",
+        [
+          0,
+          3066,
+          92
+        ],
+        ""
+      ],
+      "modpackMode = false",
+      "",
+      "[fullscreen]",
+      [
+        "  # ",
+        [
+          1,
+          1052,
+          41
+        ],
+        ""
+      ],
+      [
+        "  # ",
+        [
+          1,
+          610,
+          56
+        ],
+        ""
+      ],
+      "  # Accepted values are: [WINDOWED, BORDERLESS, FULLSCREEN]",
+      "  mode = \"WINDOWED\"",
+      "",
+      [
+        "  # ",
+        [
+          1,
+          669,
+          98
+        ],
+        ""
+      ],
+      "  disableBorderlessOptimizations = false",
+      "",
+      [
+        "  # ",
+        [
+          1,
+          770,
+          45
+        ],
+        ""
+      ],
+      "  # Accepted values are: [ATTACH, REPLACE, OFF]",
+      "  attachModeF11 = \"ATTACH\"",
+      "",
+      "[fpsDisplay]",
+      [
+        "  # ",
+        [
+          2,
+          1212,
+          30
+        ],
+        ""
+      ],
+      "  # Accepted values are: [OFF, SIMPLE, ADVANCED]",
+      "  mode = \"SIMPLE\"",
+      "",
+      "  # Accepted values are: [LEFT, CENTER, RIGHT]",
+      "  align = \"LEFT\"",
+      "",
+      "  # Accepted values are: [TOP, CENTER, BOTTOM]",
+      "  verticalAlign = \"TOP\"",
+      "",
+      "  # Accepted values are: [OFF, ALL, GPU_ONLY, RAM_ONLY]",
+      "  systemDetails = \"GPU_ONLY\"",
+      "",
+      "  # Value must be greater than 0",
+      "  margin = 12",
+      "",
+      "  # Value must be greater than 0",
+      "  verticalMargin = 12",
+      "  shadow = true",
+      "",
+      "[fog]",
+      [
+        "  # ",
+        [
+          3,
+          932,
+          35
+        ],
+        ""
+      ],
+      "  enabled = false",
+      "  onOverworld = true",
+      "  onNether = true",
+      "  onEnd = true",
+      "  blueBand = false",
+      "",
+      [
+        "  # ",
+        [
+          3,
+          548,
+          59
+        ],
+        ""
+      ],
+      "  custom = false",
+      "",
+      "  # Value must be less than '1000' and greater than '-1000'",
+      "  start = 0",
+      "",
+      "  # Value must be less than '10000' and greater than '100'",
+      "  end = 192",
+      "",
+      "  # Accepted values are: [SPHERE, CYLINDER]",
+      "  shape = \"CYLINDER\"",
+      "",
+      "[world]",
+      [
+        "  # ",
+        [
+          4,
+          1237,
+          22
+        ],
+        ""
+      ],
+      "  # Value must be less than '364' and greater than '64'",
+      "  cloudsHeight = 192",
+      "",
+      "  # Accepted values are: [OFF, FAST, SLOW]",
+      "  chunkFadeSpeed = \"SLOW\"",
+      "",
+      "  # Accepted values are: [ALL, OFF]",
+      "  leavesCulling = \"OFF\"",
+      "",
+      [
+        "  # ",
+        [
+          4,
+          757,
+          144
+        ],
+        ""
+      ],
+      "  # Value must be less than '256' and greater than '-64'",
+      "  lowerVoidHorizon = 63",
+      "",
+      [
+        "  # ",
+        [
+          4,
+          914,
+          96
+        ],
+        ""
+      ],
+      "  farSkybox = true",
+      "",
+      "[nametags]",
+      [
+        "  # ",
+        [
+          5,
+          561,
+          25
+        ],
+        ""
+      ],
+      "  entities = true",
+      "  players = true",
+      "  items = true",
+      "",
+      "[darkness]",
+      [
+        "  # ",
+        [
+          6,
+          1366,
+          21
+        ],
+        ""
+      ],
+      "  # Accepted values are: [VANILLA, DIM, DARK, DARKNESS, BLACK, BLACKNESS]",
+      "  mode = \"VANILLA\"",
+      "  onOverworld = true",
+      "  onNether = false",
+      "",
+      "  # Value must be less than '1.0' and greater than '0.0'",
+      "  netherFogBright = 0.5",
+      "  onEnd = false",
+      "",
+      "  # Value must be less than '1.0' and greater than '0.0'",
+      "  endFogBright = 0.5",
+      "",
+      [
+        "  # ",
+        [
+          6,
+          988,
+          70
+        ],
+        ""
+      ],
+      "  byDefault = false",
+      "",
+      "  # Allows empty arrays",
+      "  # Array size must be greater 2147483647",
+      "  dimensionWhitelist = []",
+      "  onNoSkyLight = false",
+      "  blockLightOnly = false",
+      "  affectedByMoonPhase = true",
+      "",
+      "  # Value must be less than '1.0' and greater than '0.0'",
+      "  newMoonBright = 0.0",
+      "",
+      "  # Value must be less than '1.0' and greater than '0.0'",
+      "  fullMoonBright = 0.25",
+      "",
+      "[interface]",
+      [
+        "  # ",
+        [
+          7,
+          927,
+          24
+        ],
+        ""
+      ],
+      [
+        "  # ",
+        [
+          7,
+          533,
+          74
+        ],
+        ""
+      ],
+      "  hideJREMI = true",
+      "  hideJREMIHint = false",
+      "  fontShadows = true",
+      "  fastLanguageReload = true",
+      "",
+      [
+        "  # ",
+        [
+          7,
+          610,
+          82
+        ],
+        ""
+      ],
+      "  # Accepted values are: [SODIUM, CHLORIDE, TEXTRUE, POPULI]",
+      "  settingsScreen = \"SODIUM\"",
+      "",
+      "[fastBlocks]",
+      [
+        "  # ",
+        [
+          8,
+          544,
+          53
+        ],
+        ""
+      ],
+      "  chests = false",
+      "  beds = false",
+      "",
+      "[particles]",
+      [
+        "  # ",
+        [
+          9,
+          905,
+          16
+        ],
+        ""
+      ],
+      "  rain = true",
+      "  rainDrops = true",
+      "  blockCracking = true",
+      "  blockDestroyed = true",
+      "",
+      [
+        "  # ",
+        [
+          9,
+          603,
+          67
+        ],
+        ""
+      ],
+      "  # Allows empty arrays",
+      "  # Array size must be greater 2147483647",
+      "  disabled = []",
+      "",
+      "[culling]",
+      [
+        "  # ",
+        [
+          10,
+          1441,
+          39
+        ],
+        ""
+      ],
+      "  tileEntities = true",
+      "",
+      [
+        "  # ",
+        [
+          10,
+          881,
+          37
+        ],
+        ""
+      ],
+      "  # Value must be less than '16384' and greater than '0'",
+      "  tileEntityDistanceX = 4096",
+      "",
+      "  # Value must be less than '256' and greater than '0'",
+      "  tileEntityDistanceY = 32",
+      "  entities = true",
+      "",
+      [
+        "  # ",
+        [
+          10,
+          1018,
+          49
+        ],
+        ""
+      ],
+      "  # Value must be less than '512' and greater than '0'",
+      "  entityLimit = 512",
+      "",
+      [
+        "  # ",
+        [
+          10,
+          881,
+          37
+        ],
+        ""
+      ],
+      "  # Value must be less than '16384' and greater than '0'",
+      "  entityDistanceX = 4096",
+      "",
+      "  # Value must be less than '256' and greater than '0'",
+      "  entityDistanceY = 32",
+      "  monsters = false",
+      "",
+      [
+        "  # ",
+        [
+          10,
+          881,
+          37
+        ],
+        ""
+      ],
+      "  # Value must be less than '16384' and greater than '0'",
+      "  monsterDistanceX = 16384",
+      "",
+      "  # Value must be less than '256' and greater than '0'",
+      "  monsterDistanceY = 64",
+      "",
+      [
+        "  # ",
+        [
+          10,
+          1150,
+          60
+        ],
+        ""
+      ],
+      "  # Allows empty arrays",
+      "  # Array size must be greater 2147483647",
+      "  entityWhitelist = [",
+      "    \"minecraft:ghast\",",
+      "    \"minecraft:ender_dragon\",",
+      "    \"iceandfire:all\",",
+      "    \"create:all\"",
+      "  ]",
+      "",
+      "  # Allows empty arrays",
+      "  # Array size must be greater 2147483647",
+      "  monsterWhitelist = []",
+      "",
+      "  # Allows empty arrays",
+      "  # Array size must be greater 2147483647",
+      "  tileEntityWhitelist = [",
+      "    \"waterframes:all\"",
+      "  ]",
+      "",
+      "[zoom]",
+      [
+        "  # ",
+        [
+          11,
+          645,
+          12
+        ],
+        ""
+      ],
+      "  enabled = false",
+      "",
+      "  # Value must be less than '100.0' and greater than '1.0'",
+      "  max = 50.0",
+      ""
+    ]
+  },
+  "cosmeticarmorreworked-client.toml": {
+    "jar": "cosmeticarmorreworked-1.21.1-v1-neoforge.jar",
+    "comments": [
+      "lain/mods/cos/impl/ModConfigs$1.class"
+    ],
+    "crlf": true,
+    "lines": [
+      [
+        "#",
+        [
+          0,
+          98,
+          34
+        ],
+        ""
+      ],
+      "[Client]",
+      [
+        "\t#",
+        [
+          0,
+          300,
+          68
+        ],
+        ""
+      ],
+      "\tCosArmorGuiButton_Hidden = false",
+      [
+        "\t#",
+        [
+          0,
+          676,
+          75
+        ],
+        ""
+      ],
+      "\t# Default: 65",
+      "\t# Range: > -2147483648",
+      "\tCosArmorGuiButton_Left = 65",
+      [
+        "\t#",
+        [
+          0,
+          1030,
+          72
+        ],
+        ""
+      ],
+      "\t# Default: 67",
+      "\t# Range: > -2147483648",
+      "\tCosArmorGuiButton_Top = 67",
+      [
+        "\t#",
+        [
+          0,
+          1183,
+          81
+        ],
+        ""
+      ],
+      "\tCosArmorToggleButton_Hidden = false",
+      [
+        "\t#",
+        [
+          0,
+          676,
+          75
+        ],
+        ""
+      ],
+      "\t# Default: 59",
+      "\t# Range: > -2147483648",
+      "\tCosArmorToggleButton_Left = 59",
+      [
+        "\t#",
+        [
+          0,
+          1440,
+          73
+        ],
+        ""
+      ],
+      "\t# Default: 72",
+      "\t# Range: > -2147483648",
+      "\tCosArmorToggleButton_Top = 72",
+      [
+        "\t#",
+        [
+          0,
+          1600,
+          89
+        ],
+        ""
+      ],
+      "\tCosArmorCreativeGuiButton_Hidden = false",
+      [
+        "\t#",
+        [
+          0,
+          1792,
+          77
+        ],
+        ""
+      ],
+      "\t# Default: 95",
+      "\t# Range: > -2147483648",
+      "\tCosArmorCreativeGuiButton_Left = 95",
+      [
+        "\t#",
+        [
+          0,
+          1968,
+          74
+        ],
+        ""
+      ],
+      "\t# Default: 38",
+      "\t# Range: > -2147483648",
+      "\tCosArmorCreativeGuiButton_Top = 38",
+      ""
+    ]
+  },
+  "cosmeticarmorreworked-common.toml": {
+    "jar": "cosmeticarmorreworked-1.21.1-v1-neoforge.jar",
+    "comments": [
+      "lain/mods/cos/impl/ModConfigs$2.class"
+    ],
+    "crlf": true,
+    "lines": [
+      [
+        "#",
+        [
+          0,
+          98,
+          45
+        ],
+        ""
+      ],
+      "[Common]",
+      [
+        "\t#",
+        [
+          0,
+          311,
+          81
+        ],
+        ""
+      ],
+      "\tCosArmorKeepThroughDeath = false",
+      [
+        "\t#",
+        [
+          0,
+          700,
+          70
+        ],
+        ""
+      ],
+      "\tCosArmorDisableRecipeBook = false",
+      [
+        "\t#",
+        [
+          0,
+          859,
+          44
+        ],
+        ""
+      ],
+      "\tCosArmorDisableCosHatCommand = false",
+      ""
+    ]
+  },
+  "cyclopscore-common.toml": {
+    "jar": "cyclopscore-1.21.1-neoforge-1.29.2.jar",
+    "comments": [
+      "org/cyclops/cyclopscore/GeneralConfig.class"
+    ],
+    "crlf": true,
+    "lines": [
+      "\t[general.general]",
+      [
+        "\t\t#",
+        [
+          0,
+          619,
+          66
+        ],
+        ""
+      ],
+      "\t\tdevDisableMusic = true",
+      [
+        "\t\t#",
+        [
+          0,
+          390,
+          126
+        ],
+        ""
+      ],
+      "\t\tdevWorldButton = true",
+      ""
+    ]
+  },
+  "irons_spellbooks_spell_config/global_config.json": {
+    "jar": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "comments": [
+      "io/redspace/ironsspellbooks/api/config/SpellConfigManager.class"
+    ],
+    "crlf": false,
+    "lines": [
+      "{",
+      [
+        "  \"_comment1\": \"",
+        [
+          0,
+          11086,
+          81
+        ],
+        "\","
+      ],
+      [
+        "  \"_comment2\": \"",
+        [
+          0,
+          11254,
+          44
+        ],
+        "\","
+      ],
+      [
+        "  \"_comment3\": \"",
+        [
+          0,
+          11319,
+          73
+        ],
+        "\""
+      ],
+      "}"
+    ]
+  },
+  "kaleidoscope_nether-common.toml": {
+    "jar": "kaleidoscope_nether-1.1.2-neoforge+mc1.21.1.jar",
+    "comments": [
+      "com/bmt/kaleidoscope_nether/config/MainConfig.class"
+    ],
+    "crlf": true,
+    "lines": [
+      "[star_dust_repair]",
+      [
+        "\t#",
+        [
+          0,
+          389,
+          49
+        ],
+        ""
+      ],
+      "\tenabled = true",
+      [
+        "\t#",
+        [
+          0,
+          676,
+          48
+        ],
+        ""
+      ],
+      "\t# Default: 25",
+      "\t# Range: 1 ~ 100",
+      "\tpercentage = 25",
+      [
+        "\t#",
+        [
+          0,
+          949,
+          67
+        ],
+        ""
+      ],
+      "\t# Default: 150",
+      "\t# Range: 1 ~ 1000",
+      "\tflat = 150",
+      "",
+      "[everlasting_flame_steak]",
+      [
+        "\t#",
+        [
+          0,
+          1169,
+          46
+        ],
+        ""
+      ],
+      "\tenabled = true",
+      [
+        "\t#",
+        [
+          0,
+          1265,
+          67
+        ],
+        ""
+      ],
+      "\t# Default: 300",
+      "\t# Range: 0 ~ 1200",
+      "\tcooldown = 300",
+      "",
+      "[warped_buff]",
+      [
+        "\t#",
+        [
+          0,
+          1414,
+          97
+        ],
+        ""
+      ],
+      "\taffectedMobs = [\"minecraft:piglin\", \"minecraft:piglin_brute\", \"minecraft:zombified_piglin\", \"minecraft:hoglin\", \"minecraft:zoglin\", \"minecraft:ghast\", \"minecraft:magma_cube\", \"minecraft:blaze\", \"minecraft:wither_skeleton\", \"minecraft:wither\"]",
+      "",
+      "[blaze_heart]",
+      [
+        "\t#",
+        [
+          0,
+          2179,
+          53
+        ],
+        ""
+      ],
+      "\tdestroyTerrain = false",
+      [
+        "\t#",
+        [
+          0,
+          2298,
+          56
+        ],
+        ""
+      ],
+      "\thurtOwner = false",
+      ""
+    ]
+  },
+  "mineastr-client.toml": {
+    "jar": "mineastr-neoforge-1.21.1-0.8.jar",
+    "comments": [
+      "com/mineastr/MineAstrClientConfig.class"
+    ],
+    "crlf": true,
+    "lines": [
+      [
+        "#",
+        [
+          0,
+          806,
+          70
+        ],
+        ""
+      ],
+      "localWorldServerEnabled = false",
+      [
+        "#",
+        [
+          0,
+          1147,
+          60
+        ],
+        ""
+      ],
+      "gameTranslationsEnabled = true",
+      [
+        "#",
+        [
+          0,
+          1280,
+          42
+        ],
+        ""
+      ],
+      "showOriginalTranslatedMessages = true",
+      [
+        "#",
+        [
+          0,
+          2916,
+          72
+        ],
+        ""
+      ],
+      "signTranslationsEnabled = true",
+      [
+        "#",
+        [
+          0,
+          3061,
+          54
+        ],
+        ""
+      ],
+      "# Default: 8",
+      "# Range: 1 ~ 32",
+      "signTranslationMaxDistance = 8",
+      [
+        "#",
+        [
+          0,
+          3195,
+          54
+        ],
+        ""
+      ],
+      "# Default: 1.0",
+      "# Range: 0.5 ~ 2.0",
+      "signTranslationScale = 1.0",
+      [
+        "#",
+        [
+          0,
+          3610,
+          47
+        ],
+        ""
+      ],
+      "#Allowed Values: ASK, AUTO, DISABLED",
+      "screenshotMode = \"ASK\"",
+      [
+        "#",
+        [
+          0,
+          4009,
+          42
+        ],
+        ""
+      ],
+      "# Default: 240",
+      "# Range: 64 ~ 1024",
+      "screenshotMaxWidth = 240",
+      [
+        "#",
+        [
+          0,
+          4114,
+          42
+        ],
+        ""
+      ],
+      "# Default: 135",
+      "# Range: 36 ~ 1024",
+      "screenshotMaxHeight = 135",
+      [
+        "#",
+        [
+          0,
+          4221,
+          44
+        ],
+        ""
+      ],
+      "# Default: 0.35",
+      "# Range: 0.1 ~ 0.95",
+      "screenshotJpegQuality = 0.35",
+      [
+        "#",
+        [
+          0,
+          4361,
+          42
+        ],
+        ""
+      ],
+      "# Default: 131072",
+      "# Range: 8192 ~ 524288",
+      "screenshotMaxBytes = 131072",
+      [
+        "#",
+        [
+          0,
+          1410,
+          125
+        ],
+        ""
+      ],
+      "receiveImageMessages = true",
+      [
+        "#",
+        [
+          0,
+          1567,
+          104
+        ],
+        ""
+      ],
+      "acceptBotImages = true",
+      [
+        "#",
+        [
+          0,
+          3487,
+          55
+        ],
+        ""
+      ],
+      "openConfigKeyEnabled = true",
+      [
+        "#",
+        [
+          0,
+          1698,
+          110
+        ],
+        ""
+      ],
+      "# Default: 16777215",
+      "# Range: 0 ~ 16777215",
+      "playerThemeColor = 8627711",
+      "# Default: 7530177",
+      "# Range: 0 ~ 16777215",
+      "playerThemeSecond = 7530177",
+      "# Default: 11909375",
+      "# Range: 0 ~ 16777215",
+      "playerThemeThird = 11909375",
+      "# Default: 1",
+      "# Range: 1 ~ 3",
+      "playerThemeStops = 2",
+      "# Default: 8000",
+      "# Range: 4000 ~ 20000",
+      "playerThemePeriod = 8000",
+      [
+        "#",
+        [
+          0,
+          2241,
+          78
+        ],
+        ""
+      ],
+      "# Default: 100",
+      "# Range: 50 ~ 300",
+      "chatImageScale = 100",
+      [
+        "#",
+        [
+          0,
+          2345,
+          64
+        ],
+        ""
+      ],
+      "chatAnimationsEnabled = true",
+      [
+        "#",
+        [
+          0,
+          2442,
+          76
+        ],
+        ""
+      ],
+      "# Default: 0",
+      "# Range: 0 ~ 100",
+      "chatMaxHeightPercent = 0",
+      [
+        "#",
+        [
+          0,
+          2586,
+          39
+        ],
+        ""
+      ],
+      "# Default: 180",
+      "# Range: 80 ~ 500",
+      "chatScrollDuration = 180",
+      [
+        "#",
+        [
+          0,
+          2688,
+          45
+        ],
+        ""
+      ],
+      "# Default: 200",
+      "# Range: 80 ~ 500",
+      "chatArrivalDuration = 200",
+      [
+        "#",
+        [
+          0,
+          2798,
+          53
+        ],
+        ""
+      ],
+      "# Default: 4",
+      "# Range: 0 ~ 12",
+      "chatArrivalDistance = 4",
+      ""
+    ]
+  },
+  "proplacer-client.toml": {
+    "jar": "[放置专家] ProPlacer-v21.1.1-1.21.1-NeoForge.jar",
+    "comments": [
+      "fuzs/proplacer/config/ClientConfig.class"
+    ],
+    "crlf": true,
+    "lines": [
+      [
+        "#",
+        [
+          0,
+          814,
+          182
+        ],
+        ""
+      ],
+      "#Default Value: false",
+      "bypass_use_block = false",
+      [
+        "#",
+        [
+          0,
+          603,
+          191
+        ],
+        ""
+      ],
+      "#Default Value: true",
+      "allow_reach_around_placement = true",
+      [
+        "#",
+        [
+          0,
+          1111,
+          58
+        ],
+        ""
+      ],
+      [
+        "#",
+        [
+          0,
+          1172,
+          428
+        ],
+        ""
+      ],
+      "#Default Value: [minecraft:scaffolding]",
+      "normal_placement_blocks = [\"minecraft:scaffolding\"]",
+      [
+        "#",
+        [
+          0,
+          221,
+          193
+        ],
+        ""
+      ],
+      [
+        "#",
+        [
+          0,
+          417,
+          107
+        ],
+        ""
+      ],
+      [
+        "#",
+        [
+          0,
+          527,
+          45
+        ],
+        ""
+      ],
+      "#Default Value: true",
+      "allow_fast_placement = true",
+      ""
+    ]
+  },
+  "respackopts/_respackopts.conf": {
+    "jar": "respackopts-4.14.0+1.21.1.forge.4.jar",
+    "comments": [
+      "assets/respackopts/lang/en_us.json"
+    ],
+    "crlf": false,
+    "lines": [
+      "{",
+      "    debugCommands: false,",
+      [
+        "    // ",
+        [
+          0,
+          418,
+          86
+        ],
+        ""
+      ],
+      "    debugLogs: false,",
+      [
+        "    // ",
+        [
+          0,
+          614,
+          70
+        ],
+        ""
+      ],
+      "    generateNames: true,",
+      [
+        "    // ",
+        [
+          0,
+          800,
+          74
+        ],
+        ""
+      ],
+      "    validationLayer: false,",
+      [
+        "    // ",
+        [
+          0,
+          963,
+          72
+        ],
+        ""
+      ],
+      "    ioLogs: false",
+      "}"
+    ]
+  }
+}

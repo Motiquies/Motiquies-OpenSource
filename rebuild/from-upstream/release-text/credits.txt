@@ -1,0 +1,6 @@
+Motiquies 的配置、KubeJS 脚本、配方和资源中含 Mechanomania 上游内容。
+Mechanomania 作者为 MoePus。历史目标版本为 1.1.11.2。原始内容和现有 Motiquies 修补分别维护，原作者保有版权。
+https://www.curseforge.com/minecraft/modpacks/mechanomania
+https://www.curseforge.com/minecraft/modpacks/mechanomania/license
+
+独立模组、脚本与资源保留各自的署名和许可。详见随包的版本及来源说明。

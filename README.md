@@ -1,5 +1,7 @@
 # Motiquies Open Source
 
+[从上游重建 RC3](rebuild/from-upstream/) · [逐项核对复建缺口](docs/REPRODUCTION-GAPS.md) · [RC4 性能自选实验版与构建方法](modules/rc4/performance/)
+
 Motiquies 的定制修复、兼容层、数据迁移和构建工具。目标是让服务器的全部定制修改可以从公开源码和明确的上游依赖复现，并遵守每个组件的许可证。
 
 服务器的大量内容来自 **[Mechanomania（MoePus）](https://www.curseforge.com/minecraft/modpacks/mechanomania)**。上游整合包、自带修改和 Motiquies 新增补丁分别追溯，不能因文件位于服务器或本仓库就认定为 Motiquies 原创。[上游归属与许可边界](docs/UPSTREAM-MECHANOMANIA.md)记录当前复核范围。

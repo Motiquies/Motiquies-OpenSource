@@ -447,6 +447,10 @@ def assemble(args, historical, templates):
         for result in build_shared(args, root, shared, available):
             available[digest(result)] = result
     if args.sdk:
+        import search_isolation
+        search = search_isolation.rebuild(args, root, FILES)
+        if search:
+            available[digest(search)] = search
         mobile = build_mobile(args, root, available)
         if mobile:
             available[digest(mobile)] = mobile
@@ -489,6 +493,10 @@ def assemble(args, historical, templates):
         import history_settings
         edits.update(history_settings.convert(templates, available, FILES))
         edits.update(local_metadata(available))
+        from community_defaults import generated
+        edits.update(generated())
+        from profile_templates import materialize
+        edits.update(materialize(available, FILES))
         edits.update(license_inputs(args.cache))
         if args.vanilla:
             check(digest(args.vanilla) == 'fd02f80f4eec9dfaa1714cb62595d013cbac03d52d19dd0623d1922b999c40b7',

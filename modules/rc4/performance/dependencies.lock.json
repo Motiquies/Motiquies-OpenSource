@@ -1,0 +1,27 @@
+{
+  "version": "0.3.7-lab",
+  "sha256": "b6645bcdff91cf470e715c48433621c7e6df03381cb6184e430fd6180faab132",
+  "sodium": {
+    "fileID": 8756580,
+    "member": "META-INF/jarjar/net.caffeinemc.sodium-neoforge-0.8.13+mc1.21.1-mod.jar",
+    "sha256": "d71acbffafd3d177add7624710114d8570cdd70d5553a2b5c8ab371852c59ce3"
+  },
+  "irisFileID": 8242804,
+  "classes": {
+    "org/motiquies/mobilelite/LiteProfile$Bounds.class": "ac9800ed5f3d20e357e9dcc62887431e8557b54f862b159c266add6bd9a08210",
+    "org/motiquies/mobilelite/LiteProfile$Decision.class": "d872c717b594a54d40f57bbccaa8d318aec13f8ae91b311508773c7fb21b07de",
+    "org/motiquies/mobilelite/LiteProfile$Extras.class": "9066065c47e0d898cbbd54bbf8e2952054699196d9f9841f887678236b71d8f3",
+    "org/motiquies/mobilelite/LiteProfile$State.class": "7d0f263db7e0b2c06ac63afdaf60bc8b72f37a13f9c619fab0cb8dfefa89a38e",
+    "org/motiquies/mobilelite/LiteProfile$Values.class": "c00fc033683028b577c3c9c2ffae0fe05f64afb1fe899d06e93be19bf23e0d07",
+    "org/motiquies/mobilelite/LiteProfile.class": "4667fb3af0a6c376c328441172d3be8fa1de2cb94a48de8fb42146703ea3813c",
+    "org/motiquies/mobilelite/LiteScreen.class": "96aa70fab11b65ed03388c7d0fad918c1003771390710840b2f18d5d42f9b78d",
+    "org/motiquies/mobilelite/MobileLite.class": "ca281a14bdba6c46d45d215fd3a61f5237333b03faa3735672c8f3fa120f3541",
+    "org/motiquies/mobilelite/PerformanceScreen.class": "041061f49a8cb68b801790e9663c460abf2d393208891d2ad468f23c94791f61",
+    "org/motiquies/mobilelite/Smooth.class": "0160d7f6cd91271213011c37fa5b67d2f0cd3b415924e83443faee91f7019eef",
+    "org/motiquies/mobilelite/VideoHub.class": "0a3ec7a0bd81ade49c97206475ade44e6c4ed703389257dc8a3e6141e48e8cff",
+    "org/motiquies/mobilelite/mixin/AutoDhMixin.class": "009bafc8f5fd56846d84663ff0ae063d9b6e2be522853d2fa8edfe73a8001165",
+    "org/motiquies/mobilelite/mixin/DhChunkMixin.class": "7c5d923e3927f9a3d425907ade8488620beff7a0e86095b5f70f98392174fc68",
+    "org/motiquies/mobilelite/mixin/DhSessionMixin.class": "1ce456db8579c6f17dfddf4a75c6f20f389bdaf1c7c60244d2ee5a4a6c02d5f2",
+    "org/motiquies/mobilelite/mixin/MapRefreshMixin.class": "1e155a69516383866def100b8139bfa435bc7ff735aea16910025f7a7c76c985"
+  }
+}

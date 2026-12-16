@@ -1,0 +1,3 @@
+TaCZ 1.2.0-hotfix GPLv3 and upstream source: https://www.curseforge.com/minecraft/mc-mods/timeless-and-classics-zero/files/9623169/additional-files
+Polaris 1.5: https://modrinth.com/resourcepack/polaris-animation-for-punchy/version/wh4HCvky
+Hyper Punchy 2.8: https://www.curseforge.com/minecraft/texture-packs/hyper-punchy/files/9364126
