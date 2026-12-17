@@ -7954,5 +7954,709 @@
       "\t\t\tserverFolderNameMode = \"NAME_ONLY\"",
       ""
     ]
+  },
+  "tacz-client.toml": {
+    "jar": "tacz-neoforge-1.21.1-1.2.0-hotfix.jar",
+    "crlf": true,
+    "comments": [
+      "com/tacz/guns/config/client/KeyConfig.class",
+      "com/tacz/guns/config/client/RenderConfig.class",
+      "com/tacz/guns/config/client/ResourceConfig.class",
+      "com/tacz/guns/config/client/SoundConfig.class",
+      "com/tacz/guns/config/client/ZoomConfig.class"
+    ],
+    "lines": [
+      "[key]",
+      [
+        "\t#",
+        [
+          0,
+          222,
+          54
+        ]
+      ],
+      "\tHoldToAim = true",
+      [
+        "\t#",
+        [
+          0,
+          546,
+          50
+        ]
+      ],
+      "\tHoldToCrawl = true",
+      [
+        "\t#",
+        [
+          0,
+          645,
+          49
+        ]
+      ],
+      "\tAutoReload = false",
+      "",
+      "[render]",
+      [
+        "\t#",
+        [
+          1,
+          225,
+          115
+        ]
+      ],
+      "\tEnableLaserFadeOut = true",
+      [
+        "\t#",
+        [
+          1,
+          1067,
+          56
+        ]
+      ],
+      "\t# Default: 0",
+      "\t# Range: > 0",
+      "\tGunLodRenderDistance = 0",
+      [
+        "\t#",
+        [
+          1,
+          1382,
+          52
+        ]
+      ],
+      "\t# Default: 400",
+      "\t# Range: > 0",
+      "\tBulletHoleParticleLife = 400",
+      [
+        "\t#",
+        [
+          1,
+          1506,
+          65
+        ]
+      ],
+      "\t# Default: 0.98",
+      "\t# Range: 0.0 ~ 1.0",
+      "\tBulletHoleParticleFadeThreshold = 0.98",
+      [
+        "\t#",
+        [
+          1,
+          2291,
+          32
+        ]
+      ],
+      "\t#Allowed Values: EMPTY, DOT_1, CIRCLE_1, CIRCLE_2, CIRCLE_3, CROSS_1, CROSS_2, CROSS_3, CROSS_4, CROSS_5, CROSS_6, LINE_1, LINE_2, LINE_3, SQUARE_1, SQUARE_2, SQUARE_3, SQUARE_4, SQUARE_5, SQUARE_6, TRIDENT_1, TRIDENT_2",
+      "\tCrosshairType = \"DOT_1\"",
+      [
+        "\t#",
+        [
+          1,
+          2685,
+          39
+        ]
+      ],
+      "\t# Default: 4.0",
+      "\t# Range: -1024.0 ~ 1024.0",
+      "\tHitMarketStartPosition = 4.0",
+      [
+        "\t#",
+        [
+          1,
+          2823,
+          48
+        ]
+      ],
+      "\tHeadShotDebugHitbox = false",
+      [
+        "\t#",
+        [
+          1,
+          2937,
+          39
+        ]
+      ],
+      "\tGunHUDEnable = true",
+      [
+        "\t#",
+        [
+          1,
+          3027,
+          41
+        ]
+      ],
+      "\tKillAmountEnable = true",
+      [
+        "\t#",
+        [
+          1,
+          3127,
+          42
+        ]
+      ],
+      "\t# Default: 3.0",
+      "\t# Range: 0.0 ~ 1.7976931348623157E308",
+      "\tKillAmountDurationSecond = 3.0",
+      [
+        "\t#",
+        [
+          1,
+          3285,
+          68
+        ]
+      ],
+      "\t# Default: 128",
+      "\t# Range: > 0",
+      "\tTargetRenderDistance = 128",
+      [
+        "\t#",
+        [
+          1,
+          3420,
+          50
+        ]
+      ],
+      "\tFirstPersonBulletTracerEnable = true",
+      [
+        "\t#",
+        [
+          1,
+          3557,
+          53
+        ]
+      ],
+      "\tDisableInteractHudText = false",
+      [
+        "\t#",
+        [
+          1,
+          3682,
+          137
+        ]
+      ],
+      "\tAutoSelectGunSmithTableFilter = true",
+      [
+        "\t#",
+        [
+          1,
+          4117,
+          38
+        ]
+      ],
+      "\t# Default: 2000",
+      "\t# Range: > 10",
+      "\tDamageCounterResetTime = 2000",
+      [
+        "\t#",
+        [
+          1,
+          4227,
+          76
+        ]
+      ],
+      "\tDisableMovementAttributeFov = true",
+      [
+        "\t#",
+        [
+          1,
+          4784,
+          81
+        ]
+      ],
+      "\tEnableTaczIdInTooltip = true",
+      [
+        "\t#",
+        [
+          1,
+          4936,
+          119
+        ]
+      ],
+      "\tEnableBlockEntityTranslucent = false",
+      "",
+      "[resource]",
+      [
+        "\t#",
+        [
+          2,
+          249,
+          85
+        ]
+      ],
+      [
+        "\t#",
+        [
+          2,
+          340,
+          63
+        ]
+      ],
+      [
+        "\t#",
+        [
+          2,
+          409,
+          91
+        ]
+      ],
+      "\tEnableLazyClientAssetLoad = true",
+      "",
+      "[sound]",
+      [
+        "\t#",
+        [
+          3,
+          224,
+          85
+        ]
+      ],
+      "\t# Default: 1",
+      "\t# Range: 0 ~ 128",
+      "\tHitSoundConcurrencyLimit = 1",
+      [
+        "\t#",
+        [
+          3,
+          613,
+          85
+        ]
+      ],
+      "\t# Default: 2",
+      "\t# Range: 0 ~ 128",
+      "\tDefaultSoundConcurrencyLimit = 2",
+      [
+        "\t#",
+        [
+          3,
+          782,
+          142
+        ]
+      ],
+      "\t# Default: 4",
+      "\t# Range: 0 ~ 128",
+      "\tHighFrequencySoundConcurrencyLimit = 4",
+      [
+        "\t#",
+        [
+          3,
+          1021,
+          206
+        ]
+      ],
+      "\tFirstPersonAnimationSoundTracking = false",
+      "",
+      "[Zoom]",
+      [
+        "\t#",
+        [
+          4,
+          223,
+          75
+        ]
+      ],
+      "\t# Default: 1.33",
+      "\t# Range: 0.0 ~ 3.0",
+      "\tScreenDistanceCoefficient = 1.33",
+      [
+        "\t#",
+        [
+          4,
+          626,
+          45
+        ]
+      ],
+      "\t# Default: 1.0",
+      "\t# Range: 0.0 ~ 2.0",
+      "\tZoomSensitivityBaseMultiplier = 1.0",
+      ""
+    ]
+  },
+  "tacz-server.toml": {
+    "jar": "tacz-neoforge-1.21.1-1.2.0-hotfix.jar",
+    "crlf": true,
+    "comments": [
+      "com/tacz/guns/config/sync/SyncConfig.class"
+    ],
+    "lines": [
+      "[interact_key]",
+      [
+        "\t#",
+        [
+          0,
+          424,
+          78
+        ]
+      ],
+      "\tInteractKeyWhitelistBlocks = []",
+      [
+        "\t#",
+        [
+          0,
+          867,
+          80
+        ]
+      ],
+      "\tInteractKeyWhitelistEntities = []",
+      [
+        "\t#",
+        [
+          0,
+          1031,
+          78
+        ]
+      ],
+      "\tInteractKeyBlacklistBlocks = []",
+      [
+        "\t#",
+        [
+          0,
+          1189,
+          80
+        ]
+      ],
+      "\tInteractKeyBlacklistEntities = []",
+      "",
+      "[base_multiplier]",
+      [
+        "\t#",
+        [
+          0,
+          1841,
+          51
+        ]
+      ],
+      "\t# Default: 1.0",
+      "\t# Range: 0.0 ~ 1.7976931348623157E308",
+      "\tDamageBaseMultiplier = 1.0",
+      [
+        "\t#",
+        [
+          0,
+          2159,
+          59
+        ]
+      ],
+      "\t# Default: 1.0",
+      "\t# Range: 0.0 ~ 1.7976931348623157E308",
+      "\tArmorIgnoreBaseMultiplier = 1.0",
+      [
+        "\t#",
+        [
+          0,
+          2296,
+          56
+        ]
+      ],
+      "\t# Default: 1.0",
+      "\t# Range: 0.0 ~ 1.7976931348623157E308",
+      "\tHeadShotBaseMultiplier = 1.0",
+      [
+        "\t#",
+        [
+          0,
+          2424,
+          135
+        ]
+      ],
+      "\t# Default: 0.015",
+      "\t# Range: -1.0 ~ 1.7976931348623157E308",
+      "\tWeightSpeedMultiplier = 0.015",
+      "",
+      "[misc]",
+      [
+        "\t#",
+        [
+          0,
+          2649,
+          44
+        ]
+      ],
+      [
+        "\t#",
+        [
+          0,
+          2699,
+          64
+        ]
+      ],
+      "\tHeadShotAABB = []",
+      [
+        "\t#",
+        [
+          0,
+          2814,
+          57
+        ]
+      ],
+      "\t# Default: 3",
+      "\t# Range: > 1",
+      "\tAmmoBoxStackSize = 3",
+      [
+        "\t#",
+        [
+          0,
+          3106,
+          44
+        ]
+      ],
+      "\tClientGunPackDownloadUrls = []",
+      [
+        "\t#",
+        [
+          0,
+          3229,
+          59
+        ]
+      ],
+      "\tEnableCrawl = true",
+      [
+        "\t#",
+        [
+          0,
+          4223,
+          56
+        ]
+      ],
+      "\tEnableDefaultGunSmithTableFilter = true",
+      [
+        "\t#",
+        [
+          0,
+          4543,
+          65
+        ]
+      ],
+      "\tServerShootNetworkCheck = true",
+      [
+        "\t#",
+        [
+          0,
+          4678,
+          248
+        ]
+      ],
+      "\tServerShootCooldownCheck = true",
+      ""
+    ]
+  },
+  "tacz-common.toml": {
+    "jar": "tacz-neoforge-1.21.1-1.2.0-hotfix.jar",
+    "crlf": true,
+    "comments": [
+      "com/tacz/guns/config/common/GunConfig.class",
+      "com/tacz/guns/config/common/AmmoConfig.class",
+      "com/tacz/guns/config/common/OtherConfig.class"
+    ],
+    "lines": [
+      "[gun]",
+      [
+        "\t#",
+        [
+          0,
+          222,
+          36
+        ]
+      ],
+      "\t# Default: 64",
+      "\t# Range: > 0",
+      "\tDefaultGunFireSoundDistance = 64",
+      [
+        "\t#",
+        [
+          0,
+          595,
+          45
+        ]
+      ],
+      "\t# Default: 16",
+      "\t# Range: > 0",
+      "\tDefaultGunSilenceSoundDistance = 16",
+      [
+        "\t#",
+        [
+          0,
+          729,
+          58
+        ]
+      ],
+      "\t# Default: 16",
+      "\t# Range: > 0",
+      "\tDefaultGunOtherSoundDistance = 16",
+      [
+        "\t#",
+        [
+          0,
+          1493,
+          60
+        ]
+      ],
+      "\tCreativePlayerConsumeAmmo = true",
+      [
+        "\t#",
+        [
+          0,
+          1631,
+          68
+        ]
+      ],
+      "\tAutoReloadWhenRespawn = false",
+      "",
+      "[ammo]",
+      [
+        "\t#",
+        [
+          1,
+          223,
+          56
+        ]
+      ],
+      "\tExplosiveAmmoDestroysBlock = true",
+      [
+        "\t#",
+        [
+          1,
+          585,
+          72
+        ]
+      ],
+      "\tExplosiveAmmoFire = false",
+      [
+        "\t#",
+        [
+          1,
+          718,
+          55
+        ]
+      ],
+      "\tExplosiveAmmoKnockBack = true",
+      [
+        "\t#",
+        [
+          1,
+          1043,
+          54
+        ]
+      ],
+      "\t# Default: 192",
+      "\t# Range: > 0",
+      "\tExplosiveAmmoVisibleDistance = 192",
+      "\t#Those blocks that the ammo can pass through",
+      "\tPassThroughBlocks = []",
+      "\t#Whether a ammo can break the glass",
+      "\tDestroyGlass = true",
+      [
+        "\t#",
+        [
+          1,
+          2954,
+          35
+        ]
+      ],
+      "\tIgniteBlock = true",
+      [
+        "\t#",
+        [
+          1,
+          3037,
+          36
+        ]
+      ],
+      "\tIgniteEntity = true",
+      [
+        "\t#",
+        [
+          1,
+          3781,
+          107
+        ]
+      ],
+      [
+        "\t#",
+        [
+          1,
+          3894,
+          95
+        ]
+      ],
+      "\t# Default: 2.0",
+      "\t# Range: 0.01 ~ 20.0",
+      "\tGlobalBulletSpeedModifier = 2.0",
+      "",
+      "[other]",
+      "\t#Deprecated: now move to .minecraft/config/tacz-pre.toml or <your version>/config/tacz-pre.toml",
+      "\t#When enabled, the reload command will not overwrite the default model file under config",
+      "\tDefaultPackDebug = false",
+      [
+        "\t#",
+        [
+          2,
+          777,
+          67
+        ]
+      ],
+      "\t# Default: 128",
+      "\t# Range: > 0",
+      "\tTargetSoundDistance = 128",
+      [
+        "\t#",
+        [
+          2,
+          1258,
+          77
+        ]
+      ],
+      "\t# Default: 3.0",
+      "\t# Range: -1.7976931348623157E308 ~ 1.7976931348623157E308",
+      "\tServerHitboxOffset = 3.0",
+      [
+        "\t#",
+        [
+          2,
+          1600,
+          25
+        ]
+      ],
+      "\tServerHitboxLatencyFix = true",
+      [
+        "\t#",
+        [
+          2,
+          1697,
+          77
+        ]
+      ],
+      "\t# Default: 1000.0",
+      "\t# Range: 250.0 ~ 1.7976931348623157E308",
+      "\tServerHitboxLatencyMaxSaveMs = 1000.0",
+      ""
+    ]
+  },
+  "tacz-pre.toml": {
+    "jar": "tacz-neoforge-1.21.1-1.2.0-hotfix.jar",
+    "crlf": true,
+    "comments": [
+      "com/tacz/guns/config/PreLoadConfig.class"
+    ],
+    "lines": [
+      "[gunpack]",
+      [
+        "\t#",
+        [
+          0,
+          402,
+          86
+        ]
+      ],
+      [
+        "\t#",
+        [
+          0,
+          489,
+          86
+        ]
+      ],
+      "\tDefaultPackDebug = false",
+      ""
+    ]
   }
 }

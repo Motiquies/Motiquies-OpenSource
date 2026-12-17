@@ -1,0 +1,677 @@
+{
+  "voicechat/voicechat-client.properties": {
+    "comments": [
+      "de/maxhenkel/voicechat/config/ClientConfig.class"
+    ],
+    "crlf": true,
+    "lines": [
+      "# Simple Voice Chat client config v1.21.1-2.6.21",
+      "",
+      [
+        "# ",
+        [
+          0,
+          2475,
+          39
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          2520,
+          33
+        ]
+      ],
+      "config_version=1",
+      [
+        "# ",
+        [
+          0,
+          2801,
+          54
+        ]
+      ],
+      "onboarding_finished=true",
+      [
+        "# ",
+        [
+          0,
+          3108,
+          21
+        ]
+      ],
+      "voice_chat_volume=1.0",
+      [
+        "# ",
+        [
+          0,
+          3377,
+          53
+        ]
+      ],
+      "voice_activation_threshold=-50.0",
+      [
+        "# ",
+        [
+          0,
+          3476,
+          43
+        ]
+      ],
+      "voice_activity_detection=true",
+      [
+        "# ",
+        [
+          0,
+          3574,
+          30
+        ]
+      ],
+      "microphone_gain=0.0",
+      [
+        "# ",
+        [
+          0,
+          3648,
+          29
+        ]
+      ],
+      "automatic_gain_control=true",
+      [
+        "# ",
+        [
+          0,
+          3872,
+          32
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          3910,
+          34
+        ]
+      ],
+      "microphone_activation_type=PTT",
+      [
+        "# ",
+        [
+          0,
+          4124,
+          48
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          4178,
+          54
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          4238,
+          63
+        ]
+      ],
+      "output_buffer_size=5",
+      [
+        "# ",
+        [
+          0,
+          4517,
+          107
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          4630,
+          84
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          4720,
+          24
+        ]
+      ],
+      "audio_packet_threshold=3",
+      [
+        "# ",
+        [
+          0,
+          4790,
+          78
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          4874,
+          63
+        ]
+      ],
+      "voice_deactivation_delay=25",
+      [
+        "# ",
+        [
+          0,
+          4981,
+          74
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          4874,
+          63
+        ]
+      ],
+      "ptt_deactivation_delay=5",
+      [
+        "# ",
+        [
+          0,
+          5080,
+          37
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          5123,
+          37
+        ]
+      ],
+      "microphone=",
+      [
+        "# ",
+        [
+          0,
+          5325,
+          34
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          5123,
+          37
+        ]
+      ],
+      "speaker=",
+      [
+        "# ",
+        [
+          0,
+          5378,
+          74
+        ]
+      ],
+      "muted=false",
+      [
+        "# ",
+        [
+          0,
+          5471,
+          61
+        ]
+      ],
+      "disabled=false",
+      [
+        "# ",
+        [
+          0,
+          5564,
+          79
+        ]
+      ],
+      "hide_icons=false",
+      [
+        "# ",
+        [
+          0,
+          5683,
+          62
+        ]
+      ],
+      "show_nametag_icons=true",
+      [
+        "# ",
+        [
+          0,
+          5781,
+          52
+        ]
+      ],
+      "show_hud_icons=true",
+      [
+        "# ",
+        [
+          0,
+          5869,
+          39
+        ]
+      ],
+      "show_group_hud=true",
+      [
+        "# ",
+        [
+          0,
+          5949,
+          89
+        ]
+      ],
+      "show_own_group_icon=true",
+      [
+        "# ",
+        [
+          0,
+          6107,
+          51
+        ]
+      ],
+      "group_hud_icon_scale=2.0",
+      [
+        "# ",
+        [
+          0,
+          6365,
+          57
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          6428,
+          44
+        ]
+      ],
+      "group_player_icon_orientation=VERTICAL",
+      [
+        "# ",
+        [
+          0,
+          6527,
+          56
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          6589,
+          51
+        ]
+      ],
+      "group_player_icon_pos_x=4",
+      [
+        "# ",
+        [
+          0,
+          6685,
+          56
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          6747,
+          52
+        ]
+      ],
+      "group_player_icon_pos_y=4",
+      [
+        "# ",
+        [
+          0,
+          6835,
+          49
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          6589,
+          51
+        ]
+      ],
+      "hud_icon_pos_x=16",
+      [
+        "# ",
+        [
+          0,
+          6920,
+          49
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          6747,
+          52
+        ]
+      ],
+      "hud_icon_pos_y=-16",
+      [
+        "# ",
+        [
+          0,
+          7005,
+          85
+        ]
+      ],
+      "hud_icon_scale=1.0",
+      [
+        "# ",
+        [
+          0,
+          7133,
+          45
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          7184,
+          39
+        ]
+      ],
+      "recording_destination=",
+      [
+        "# ",
+        [
+          0,
+          7262,
+          44
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          7312,
+          39
+        ]
+      ],
+      "recording_quality=2",
+      [
+        "# ",
+        [
+          0,
+          7370,
+          38
+        ]
+      ],
+      "denoiser=true",
+      [
+        "# ",
+        [
+          0,
+          7446,
+          74
+        ]
+      ],
+      "run_local_server=true",
+      [
+        "# ",
+        [
+          0,
+          7572,
+          78
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          7656,
+          160
+        ]
+      ],
+      "java_microphone_implementation=false",
+      [
+        "# ",
+        [
+          0,
+          7871,
+          63
+        ]
+      ],
+      "macos_check_microphone_permission=true",
+      [
+        "# ",
+        [
+          0,
+          7986,
+          66
+        ]
+      ],
+      "show_fake_players_disconnected=false",
+      [
+        "# ",
+        [
+          0,
+          8106,
+          70
+        ]
+      ],
+      "offline_player_volume_adjustment=false",
+      [
+        "# ",
+        [
+          0,
+          8344,
+          17
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          8367,
+          47
+        ]
+      ],
+      "audio_type=NORMAL",
+      [
+        "# ",
+        [
+          0,
+          8447,
+          53
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          8506,
+          199
+        ]
+      ],
+      "use_natives=true",
+      [
+        "# ",
+        [
+          0,
+          8877,
+          66
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          8949,
+          38
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          8993,
+          214
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          9213,
+          89
+        ]
+      ],
+      "freecam_mode=CAMERA",
+      [
+        "# ",
+        [
+          0,
+          9336,
+          64
+        ]
+      ],
+      "mute_on_join=false",
+      ""
+    ]
+  },
+  "voicechat/translations.properties": {
+    "comments": [
+      "de/maxhenkel/voicechat/config/Translations.class"
+    ],
+    "crlf": true,
+    "lines": [
+      [
+        "# ",
+        [
+          0,
+          464,
+          30
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          500,
+          77
+        ]
+      ],
+      "",
+      [
+        "# ",
+        [
+          0,
+          811,
+          116
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          933,
+          93
+        ]
+      ],
+      [
+        "force_voicechat_kick_message=",
+        [
+          0,
+          768,
+          37
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          1344,
+          87
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          1437,
+          93
+        ]
+      ],
+      [
+        "voicechat_not_compatible_message=",
+        [
+          0,
+          1226,
+          78
+        ],
+        "\\\\n",
+        [
+          0,
+          1306,
+          32
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          1658,
+          121
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          933,
+          42
+        ]
+      ],
+      [
+        "voicechat_needed_for_command_message=",
+        [
+          0,
+          1588,
+          64
+        ]
+      ],
+      [
+        "# ",
+        [
+          0,
+          1922,
+          96
+        ]
+      ],
+      [
+        "player_command_message=",
+        [
+          0,
+          1871,
+          45
+        ]
+      ],
+      ""
+    ]
+  }
+}

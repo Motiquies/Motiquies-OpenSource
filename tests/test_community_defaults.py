@@ -35,7 +35,7 @@ class PublicDefaults(unittest.TestCase):
     def test_profiles_are_locked_and_optional(self):
         self.assertEqual(profiles.materialize({}, build.FILES), {})
         source = json.loads(profiles.SPEC.read_bytes())
-        self.assertEqual(len(source), 14)
+        self.assertEqual(len(source), 18)
         self.assertIn('DistantHorizons.toml', source)
         for key, entry in source.items():
             self.assertIn(profiles.CONFIG + key, build.FILES)
@@ -46,6 +46,20 @@ class PublicDefaults(unittest.TestCase):
             wanted = build.FILES['overrides/mods/' + profiles.KONKRETE][0]
             with self.assertRaisesRegex(ValueError, 'incorrect dependency'):
                 profiles.materialize({wanted: path}, build.FILES)
+
+    def test_tacz_and_voice_require_their_own_verified_inputs(self):
+        tacz = 'overrides/mods/tacz-neoforge-1.21.1-1.2.0-hotfix.jar'
+        self.assertEqual(build.SOURCES['modrinth'][profiles.VOICE]['version'], 'dbzBkplC')
+        self.assertNotIn(profiles.VOICE, {row[0] for row in build.FILES.values()})
+        self.assertNotIn(profiles.VOICE, build.SOURCES['server'].values())
+        self.assertEqual(set(json.loads(profiles.VOICE_SPEC.read_bytes())),
+                         {'voicechat/voicechat-client.properties', 'voicechat/translations.properties'})
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'wrong.jar'
+            path.write_bytes(b'wrong')
+            for digest in (profiles.VOICE, build.FILES[tacz][0]):
+                with self.assertRaisesRegex(ValueError, 'incorrect dependency'):
+                    profiles.materialize({digest: path}, build.FILES)
 
     def test_storage_profiles(self):
         files = storage_defaults.generate(build.FILES)

@@ -11,6 +11,9 @@ WATER = 'META-INF/jarjar/waterconfig-gamelib-1.0.0.2.jar'
 WATER_DIGEST = '4b63f23628e22fb8dbdc4a174d6e75bf671ca702352f14b4cf65ea88c98c9980'
 CONFIG = 'overrides/config/'
 SPEC = Path(__file__).with_name('profile-templates.json')
+VOICE_SPEC = SPEC.with_name('voice-templates.json')
+# This historical dependency supplies config text only. Never install it in the pack.
+VOICE = '901c4917960ce975cecc9a39c15d32c22beabc23ed3c36f0ce75df5a6cdd9366'
 
 
 def read_fragment(piece, comments):
@@ -42,8 +45,12 @@ def water_defaults(nested):
 def materialize(available, files):
     templates = json.loads(SPEC.read_bytes())
     outputs = {}
-    for jar in sorted({v['jar'] for v in templates.values()} | {KONKRETE}):
-        expected = files['overrides/mods/' + jar][0]
+    dependencies = {jar: files['overrides/mods/' + jar][0]
+                    for jar in {v['jar'] for v in templates.values()} | {KONKRETE}}
+    dependencies['voice-templates'] = VOICE
+    for path, spec in json.loads(VOICE_SPEC.read_bytes()).items():
+        templates[path] = dict(spec, jar='voice-templates')
+    for jar, expected in sorted(dependencies.items()):
         if expected not in available:
             continue
         with available[expected].open('rb') as source:

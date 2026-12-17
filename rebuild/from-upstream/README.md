@@ -57,6 +57,9 @@
 20. 客户端使用 [MineAstr v0.8](https://github.com/YU322142/MineAstr/releases/tag/v0.8) 的 mineastr-neoforge-1.21.1-0.8.jar。下载器仅接受该附件的一次指定跳转。下载失败时，可从发行页手动取得原件并放进缓存。不要用其他版本或源码包替代。这项是使用公开发行件复建客户端，未验证从 MineAstr 源码重新编译。
 
 21. 如要对照旧版的九份菜单主题，把 [FancyMenu 3.9.10 NeoForge](https://modrinth.com/mod/fancymenu/version/3.9.10-1.21.1-neoforge) 原件放在仓库外，指定 `--theme-source ../fancymenu_neoforge_3.9.10_MC_1.21.1.jar`，同时提供 `--java-home` 与 `--sdk`。由[导出程序](menu_themes.py)核对原件、MC 开发库、Brigadier、Gson 和 Log4j API 的 SHA-256，随后在临时目录调用原版主题序列化接口。缺省时保留九个缺口。只复原 RC3 旧配置，不将 FancyMenu 加入运行模组，也不分发作者主题。
+22. 需要还原早期迁移组件时，检出 [migration-collab-repo 固定版本](https://github.com/YU322142/migration-collab-repo/tree/354bf6af8d186d7b154c8423cbafa3e9a28a7349)，把根目录传给 `--migration-sources`，配合 `--sdk`、`--guard-sdk` 和 `--java-home`。工具读取 [迁移输入锁](migration-inputs.json) 指定的文件，校验后从源码编译复活视角、快乐恶魂和万象下界兼容组件，并重建 Create Nerfad 与 Potted Farms。每个 JAR 都需同时命中两端的锁定摘要。没有 `--guard-sdk` 时跳过快乐恶魂和万象下界。原作者及资源许可沿用对应项目，外部输入留在本机。
+23. 上述迁移源也用于生成三份 RC3 客户端历史默认设置。它们只用于发行件比对，不能拿来覆盖正在运行的认证配置。TaCZ 四份设置由锁定的 1.2.0-hotfix 原件和历史选项生成。两份语音设置使用 [Simple Voice Chat 2.6.21](https://modrinth.com/mod/simple-voice-chat/version/dbzBkplC) 的配置说明。该原件只作为编译输入，不会被加入成品。所有配置均逐文件核对目标 SHA-256。
+
 
 [仓储设置](storage_defaults.py)从[公开的 Config.java](../../modules/server-mods/tom-storage-performance/src/main/java/com/tom/storagemod/Config.java)解析两份默认配置，输出随附 Tom 的 MIT 许可。仅生成设置，仓储 JAR 仍独立核对。DH 配置以锁定的 3.2.0-b 为说明文字来源，同时保留历史选项和旧版 LOD 注释差异。
 
@@ -129,7 +132,7 @@ python -B rebuild/from-upstream/build.py --upstream ../Mechanomania-1.1.13.1.zip
 
 ## 补齐官方依赖
 
-下载器支持 118 个 Modrinth 文件、15 个 CurseForge 文件、2 个 FTB 官方 Maven 文件、1 个 MineAstr 发行件与 1 个 [Veil 4.1.3 Maven 原件](https://maven.blamejared.com/foundry/veil/veil-neoforge-1.21.1/4.1.3/)。Veil 使用 NeoForge 的运行时 JAR，下载器只接受清单指定的 4.1.3 路径。若自动请求失败，可手动取得第 16 和 17 项的文件，其余入口为 [AeroWorks 1.2.11](https://www.curseforge.com/minecraft/mc-mods/create-aeroworks/files/8185390)、[Cosmetic Armor Reworked 1.21.1 v1](https://www.curseforge.com/minecraft/mc-mods/cosmetic-armor-reworked/files/5610814)、[Modular Golems 3.1.40](https://www.curseforge.com/minecraft/mc-mods/modulargolems/files/8237400)、[TerraBlender 4.1.0.8](https://www.curseforge.com/minecraft/mc-mods/terrablender-neoforge/files/6054947)、[SMSN 1.4.3](https://www.curseforge.com/minecraft/mc-mods/smsn/files/8399041)、[Create More Package Couriers 2.3.0](https://www.curseforge.com/minecraft/mc-mods/create-more-package-couriers/files/8127223) 和 [Fluid Logistics 1.2.0](https://www.curseforge.com/minecraft/mc-mods/create-fluidlogistic/files/8379522)，放进单独的目录并作为 `--cache` 传给 build.py。重建时按 SHA-256 核对文件，自动下载时额外核对 SHA-512。
+下载器支持 119 个 Modrinth 文件、15 个 CurseForge 文件、2 个 FTB 官方 Maven 文件、1 个 MineAstr 发行件与 1 个 [Veil 4.1.3 Maven 原件](https://maven.blamejared.com/foundry/veil/veil-neoforge-1.21.1/4.1.3/)。Veil 使用 NeoForge 的运行时 JAR，下载器只接受清单指定的 4.1.3 路径。若自动请求失败，可手动取得第 16 和 17 项的文件，其余入口为 [AeroWorks 1.2.11](https://www.curseforge.com/minecraft/mc-mods/create-aeroworks/files/8185390)、[Cosmetic Armor Reworked 1.21.1 v1](https://www.curseforge.com/minecraft/mc-mods/cosmetic-armor-reworked/files/5610814)、[Modular Golems 3.1.40](https://www.curseforge.com/minecraft/mc-mods/modulargolems/files/8237400)、[TerraBlender 4.1.0.8](https://www.curseforge.com/minecraft/mc-mods/terrablender-neoforge/files/6054947)、[SMSN 1.4.3](https://www.curseforge.com/minecraft/mc-mods/smsn/files/8399041)、[Create More Package Couriers 2.3.0](https://www.curseforge.com/minecraft/mc-mods/create-more-package-couriers/files/8127223) 和 [Fluid Logistics 1.2.0](https://www.curseforge.com/minecraft/mc-mods/create-fluidlogistic/files/8379522)，放进单独的目录并作为 `--cache` 传给 build.py。重建时按 SHA-256 核对文件，自动下载时额外核对 SHA-512。
 
 FTB 官方仓库提供 [FTB Library 2101.1.34](https://maven.ftb.dev/releases/dev/ftb/mods/ftb-library-neoforge/2101.1.34/) 和 [FTB Ultimine 2101.1.15](https://maven.ftb.dev/releases/dev/ftb/mods/ftb-ultimine-neoforge/2101.1.15/)。两者均用于客户端和服务端。手动准备时选择常规 JAR，源码和文档归档无法通过摘要校验。
 
@@ -145,14 +148,14 @@ FTB 官方仓库提供 [FTB Library 2101.1.34](https://maven.ftb.dev/releases/de
 
 ## 看懂结果
 
-上次全量复核从空目录生成文件，使用了地图、迁移、轻量组件、保护组件的依赖、两个版本的原版输入、画框源码与依赖、三项服务端资源修订、六项双端修订和第 14 项的四份上游原件、第 16 项的六份原件、第 17 项两份原件、工作点源码、MineAstr 0.8 和 Veil 4.1.3。另有第 21 项的原始主题依赖、上游 1.1.11.1、航空学 0.0.8 与 DH 兼容层编译库。还启用了上述 WinRAR 本地转换。未提供私有菜单图像。客户端 4,874 个目标文件有 4,821 个摘要一致，单项复核补齐 WaterConfig 后为 4,822 个。服务端 258 个模组有 238 个一致，3,746 个玩法文件全部一致。三组按文件计数，不能据此判断能否启动。未把 Motiquies 旧发行包用作输入。不同机器的实际覆盖取决于可用原件和开发依赖。
+上次全量复核从空目录生成文件，使用了地图、迁移、轻量组件、保护组件的依赖、两个版本的原版输入、画框源码与依赖、三项服务端资源修订、六项双端修订和第 14 项的四份上游原件、第 16 项的六份原件、第 17 项两份原件、工作点源码、MineAstr 0.8 和 Veil 4.1.3。另有第 21 项的原始主题依赖、上游 1.1.11.1、航空学 0.0.8 与 DH 兼容层编译库。还启用了上述 WinRAR 本地转换。未提供私有菜单图像。本次加入第 22、23 项后，客户端 4,874 个目标文件有 4,836 个摘要一致。服务端 258 个模组有 243 个一致，3,746 个玩法文件全部一致。三组按文件计数，不能据此判断能否启动。未把 Motiquies 旧发行包用作输入。不同机器的实际覆盖取决于可用原件和开发依赖。
 
 [安装配置](pack_settings.py)生成六份默认选项，从上游模板推导五项属性范围，并还原 Flywheel、铁魔法书和 ModernFix 的配置差异。只写入新输出目录，现有玩家实例不会被读取或覆盖。
 
 - 工具逐项校验写出的文件。输出目录含 client、server 和 coverage.json。退出码 2 表示仍缺输入或规则，unresolved 给出目标路径与预期 SHA-256。输入错误、内容不符和已有输出目录都会中断构建。只把全部校验完成后的报告作为证据。
 - [configs.json](configs.json) 记录 36 份上游配置文件的原行索引、换行方式和局部变更。数字索引从 0 开始，字符串是目标值。仅对锁定版本应用，并对每份输出再次核验。
 - 探索维度沿用 Mechanomania 的数据，在本机迁移引用。主世界使用本机原版数据。工具还会从东方女仆原件提取指定资源，重新生成七份修订 JAR 和客户端清单，并按服务端目标应用高度与标签差异。末地城战利品沿用上游 1.1.13.1 的物品标识和池结构，应用本服航空分支的四个新增池、数量和概率差异，并还原混合换行。输入脚本和输出文件分别核验。
-- 服务端玩法还缺活力之剑和钴粉兼容两个配方文件。客户端另缺部分翻译、脚本、模组和配置。第三方依赖无法取得、旧版独有资源和未确认公开权限的内容均保留为缺口。此路径尚未生成完整标准包、便携包或生产服镜像。
+- 服务端登记的配方已全部匹配。客户端仍缺部分模组、历史菜单布局、资源和配置。第三方依赖无法取得、旧版独有资源和未确认公开权限的内容均保留为缺口。此路径尚未生成完整标准包、便携包或生产服镜像。
 
 ## 可选的电脑端性能实验
 

@@ -611,6 +611,18 @@
       "sourceStatus": "reviewed-source-export",
       "buildStatus": "two-clean-class-comparisons",
       "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/rc4/dnd-legacy-core",
+      "role": "candidate-source",
+      "license": "MIT",
+      "runtimeComparison": "0.1.1 verified against the isolated dual-side candidate. No production comparison.",
+      "knownGaps": [
+        "No production or ARM64 acceptance."
+      ],
+      "sourceStatus": "reviewed-source-export",
+      "buildStatus": "recompiled-jar-comparison",
+      "gameReleaseApproval": false
     }
   ],
   "upstreamPack": {

@@ -1904,6 +1904,12 @@
       "project": "JmybsfWs",
       "version": "bqMxf6Ua",
       "sha512": "c2d70c5ef259d20ba60a66fa146fc0d37b588c5c42c0028a650af1e10678c4e4604966aa46efd25f3824df4620ef719daa8e54fc82220d7a1b22a7fcaa4e2077"
+    },
+    "901c4917960ce975cecc9a39c15d32c22beabc23ed3c36f0ce75df5a6cdd9366": {
+      "url": "https://cdn.modrinth.com/data/9eGKb6K1/versions/dbzBkplC/voicechat-neoforge-1.21.1-2.6.21.jar",
+      "project": "9eGKb6K1",
+      "version": "dbzBkplC",
+      "sha512": "85b39efaab7f9b8aabd78d8a5eb80bd6964c4a3f737f6e1327d7864726e4ad1319ce51f121fb6fe2be5b3b761c51af2591b66348c4404610dc03fc458a8ea007"
     }
   },
   "server": {

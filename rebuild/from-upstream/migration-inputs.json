@@ -1,0 +1,3745 @@
+{
+  "repository": "YU322142/migration-collab-repo",
+  "commit": "354bf6af8d186d7b154c8423cbafa3e9a28a7349",
+  "respawn": {
+    "artifact": "respawn-pitch-compat-1.0.0+mc1.21.1.jar",
+    "sha256": "fd71d70cefac0d4068df854d856d612e1103aecd38c0321f195d729d4042a5a9",
+    "classpath": {
+      "asm-9.10.1.jar": "ed825d10ab1399c8c0cb669e688cf0c8c82629b4c8399b58352b68e92ca10fcb",
+      "brigadier-1.3.10.jar": "c8ee4136e474ac7723ca2b432ec8d1a2bc88ef7d1ec57c314ba9e33cdc83dd75",
+      "bus-8.0.5.jar": "705e24f37752809499a5cd0c7dd31eaabf3d933c5d3b2060168e94e9ef62593a",
+      "client-1.21.1-20240808.144430-srg.jar": "a649bd3ce77f122d0f83ae1b37b4b303e662470f928b9bee5fbc76580805ffd4",
+      "datafixerupper-8.0.16.jar": "ffc138bc2596c291781b0d5e211ccac51f0f2345f27fc2742f335cedf7e2870d",
+      "guava-32.1.2-jre.jar": "bc65dea7cfd9e4dacf8419d8af0e741655857d27885bb35d943d7187fc3a8fce",
+      "loader-4.0.43.jar": "ba406038d0ce8242391bb23b9974648748d217b67332c0db620fcabf50edbc37",
+      "mergetool-2.0.0-api.jar": "0260881294d8b218afe3d673f084d3745a55c28b35205d07d5e62d7f22202a00",
+      "neoforge-21.1.248-client.jar": "01ba27020f208050884661ff393be3c392e02853d91825f9d5f1bb694282e83b",
+      "neoforge-21.1.248-universal.jar": "90a56f70425711b4e1a4b94ff0c2904ae9f6d74ca6478b3b2152ac794a07b8e5",
+      "sponge-mixin-0.15.2+mixin.0.8.7.jar": "1d45cfe3ae4a2eab38dc74276803748cf799088986260d6d912e50ddb35d15c5"
+    },
+    "sources": {
+      "respawn-pitch-compat/gradle.properties": "636e2f8cd1ef42d8a417277fa30c9bf248b465bb804dbfbd652fb899f8ece809",
+      "respawn-pitch-compat/src/main/java/com/bmt/respawnpitchcompat/CompatSpawnCommand.java": "a1ab9e55ba2689cd10a4030e6682813b7a7aa760ba650a82af6bc4bad917df45",
+      "respawn-pitch-compat/src/main/java/com/bmt/respawnpitchcompat/mixin/ServerPlayerMixin.java": "c8b8523768703b2bef0b9963126d125db9fe95571bafab66e8d208e09353710a",
+      "respawn-pitch-compat/src/main/java/com/bmt/respawnpitchcompat/mixin/SetSpawnCommandMixin.java": "53d0f83dbb03e968de9c1be8f96be5c2d8a65d0ba50c979b5df97c3810949282",
+      "respawn-pitch-compat/src/main/java/com/bmt/respawnpitchcompat/RespawnPitchAccess.java": "8c92d53d5a2f57eb0c1626b87fe7ed22725477f465bda8382b27c395382b4d1f",
+      "respawn-pitch-compat/src/main/java/com/bmt/respawnpitchcompat/RespawnPitchCompat.java": "35228aac18699354159cf58c00af64cd8bbbd58e39e70376cac614ea538b7dc5",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/af_za.json": "9820aea2b4afea5adddb167f3c992b9d5c5d8595a602d199b5fe6cfa73973c77",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/ar_sa.json": "12bb572e26fffb72e536196b5babbd603418ed1d80dddc8548c0d2e4faa975f7",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/ast_es.json": "7cdae0ee37498071af64b39c49fed69f92bcc6db9b98f3230c2b43b757ea03f8",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/az_az.json": "0f2cef811cc1a12a6c585e044e7f3261a8f6092252373996486a89fa00e2e36f",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/ba_ru.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/bar.json": "df72e440670c1cede4a6f26cbb7c21ddcba3a9ad1187e38f082d477dec5d2787",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/be_by.json": "73f6bb08c0292e480e8d6a77759598108931cc1e19c2aa911c54585b2c9dc7c5",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/be_latn.json": "bce55d673cc8f6b9669ae3a313b9bc9a0bdac760741ec04d62f4030442dcf97e",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/bg_bg.json": "cb28671e6c4470a21d000505f790e37b8030f0085503a315ef89d7373ac3276b",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/br_fr.json": "1e08c5d9bcea529e5b01604e4f54f6a5a8338d3ef8d573c71a1173eaead93e70",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/brb.json": "b776ba0770fa33162582e747d9462626b229b6fa55763385d7c33860c26b6583",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/bs_ba.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/ca_es.json": "3442ffad84f1bc72ffe99ce90da3e5c54ce2cb9c171c3fae85fc86fe3b3cb4f7",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/cs_cz.json": "fc49fa6556ae43fdac6184655558e0983e3e2d61aa9bf397b69d06ce1c1dd799",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/cv_cu.json": "d0411e09dd153308e5bf00807faaaaf9f9a3e475ad5fd0797eaf31bd4c623036",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/cy_gb.json": "e0e48d48e76c60a7f5de686a68dee5e69285843adc00b282448f29431d4bee78",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/da_dk.json": "51b1417d91abfe423edf9a7615c11c13f9fc8ece35fd3e137344b1ddb0867d83",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/de_at.json": "8beeeedf68d10dd7df1b94f87a49d0ef6207715c742db066c3bd6ea808e38cb6",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/de_ch.json": "268c91af4d87731366cd2fc6e90c6b32e95b69d5e89a18641cbb517ea31ece1a",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/de_de.json": "0d72d912640f3424209cd2d5ba7cebb243b943a029d0d1c47a9479b97b95a0a4",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/el_gr.json": "588895a3a5d92e3869718d05e5dd008e69d7a6177cb9dfa80d164cde232cb8bf",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/en_au.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/en_ca.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/en_gb.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/en_nz.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/en_pt.json": "04eb2a231b981d2ff21561a5bada9d7c61cfad4a55ae7e2041699e95570a609b",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/en_ud.json": "3ddf771bf1838fc6cdc4a2d57f66f3be7e7c0c4d691ce72b7283837b212889d3",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/en_us.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/enp.json": "71d07707075e001694cd8ed13851934f7fcff8eea953583d5a17c51d825eade5",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/enws.json": "c08963857c4bd6fc2dcc026cc9681820575875f63e0dd36846055538f77d8149",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/eo_uy.json": "cb6c97d8d061282a9c5e1c7069f4ba838bcea85c74daceda4f8d34488e5df73f",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/es_ar.json": "c3040382e188892fb731606d6e1051bee4796c2edf5f342dd2701cc71bd4cedb",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/es_cl.json": "783cd36ea6ad02d700e04a0a747f14b1745c210e2f48a67ea212fec1088f7001",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/es_ec.json": "c3040382e188892fb731606d6e1051bee4796c2edf5f342dd2701cc71bd4cedb",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/es_es.json": "c3040382e188892fb731606d6e1051bee4796c2edf5f342dd2701cc71bd4cedb",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/es_mx.json": "b19c0a7a7eaf8b7d4ddf57444ba82ed59be09274937fc8e2ff8796d63653987e",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/es_uy.json": "783cd36ea6ad02d700e04a0a747f14b1745c210e2f48a67ea212fec1088f7001",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/es_ve.json": "5f5649069ad6ab065600a763df9df174d10541cb5f791c26c49dd001c8d364de",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/esan.json": "693b5f1c1125c4c425483978e9f58528db6b7d2b8a06ecbe505c585e2673d261",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/et_ee.json": "af66e6e6ad1174a4258454f13976ee9639c87c405021d41247f9b8b81d904e19",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/eu_es.json": "820c47be9928692370b0c0511b08d6b4182db255a3eaccd91904bf3b8bd98d69",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/fa_ir.json": "aa52bcc96aaeb97f5f864020a75611adaec2b322798ad30554549f8a39a63d1f",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/fi_fi.json": "59fdeb2f14fc757b267f0da8f547015c5e996b593961f2888c165d56541a2a0c",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/fil_ph.json": "c215d278f71b55e3397827d94c6f475c21096bbea76f9b99bff2c623a3ba54a3",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/fo_fo.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/fr_ca.json": "a401545f8df89041843292766ed6d93dfa80a43b82379057d80a578161535961",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/fr_ch.json": "b6e1114ba17692d5525e6008210b7897447ece9cdb89fe7da47846488dac6104",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/fr_fr.json": "b6e1114ba17692d5525e6008210b7897447ece9cdb89fe7da47846488dac6104",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/fra_de.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/fur_it.json": "36211df6d1d0978abb4aa704293a6b1b9b7dc7d78522bd011ec73b4d1a15c643",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/fy_nl.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/ga_ie.json": "d5a76bad841433a787cabde53518158eb6ce586a31ee68bcf2b8d43be37305a4",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/gd_gb.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/gl_es.json": "69795ceb9699a391db2c004f0f2065065f67d7c353a0d18a1602ca506104f997",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/go_fr.json": "a7192067487b4662eed2c9359b5c6ddd12a3364f0bea303765cc6b78f835a431",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/got_de.json": "b28466a8640eb10f7aa48ad3f0a1579c45c18f94265ab355e90a56d9f1ee1f96",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/hal_ua.json": "c3e3fbfda5acb349842e611935d952f36ab441c41f0f2a99308ed3645de3b866",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/haw_us.json": "4c6ca3ea4b02b5901ec4f2395e8255c5c36afac3011d228e69c69381ab4a660e",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/he_il.json": "3ca2d58466e5ec4549cef45451f7411e54ecf14d505109805e8ed897784c462d",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/hi_in.json": "7fc39d3ed2a134551e7f3d4394f5487b62b3a23e543330019934addb52537175",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/hn_no.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/hr_hr.json": "5a10554effcd63e552bd9a66ba81974aef71689e1224c9ed926e3103961b5c90",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/hu_hu.json": "fac7ac945017c521c2855dc0ec7352c7722de804f174ee472a740048acffc18c",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/hy_am.json": "ba8ed10a2cb8d346d3e289818263193c6ecf74fd9a18769b18680563741e8632",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/id_id.json": "814e728a151218164cdee4bd185fafa581024e625f7c1680638a7af36b197717",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/ig_ng.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/io_en.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/is_is.json": "a74c4d3376ae68ebbd9b0988742fb838e3a041914c0d030b08148097792fe8ca",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/isv.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/it_it.json": "b4437bb38677036f4855f87e5c328e0e069716f0e4ff450d0735aade4c6a0e8d",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/ja_jp.json": "320ec0e628348abaaa9f5c5b6eee69398dd1902632a0e2e0ac979a275b245e7d",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/jbo_en.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/ka_ge.json": "419596183d6454247ea7d6193c6919e43ede78c5c5c200fd7fa7c993ffe66ffd",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/kk_kz.json": "f837f126134fd09d4261ba5a4efbf103d09dc05db333ae2658f49171e3dee421",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/kn_in.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/ko_kr.json": "c2e16b7e155adaaea316d9683418b6010fa7d82e654b14ea43ce48e1041aa2e2",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/ksh.json": "0d72d912640f3424209cd2d5ba7cebb243b943a029d0d1c47a9479b97b95a0a4",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/kw_gb.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/ky_kg.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/la_la.json": "e4f963c5e55c8cf61232f7b0d50ac210aefe4be5fa7b6d4468b26cb445890b24",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/lb_lu.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/li_li.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/lmo.json": "b4437bb38677036f4855f87e5c328e0e069716f0e4ff450d0735aade4c6a0e8d",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/lo_la.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/lol_us.json": "94f688aceae5cea9c55710721fddcf24e98222fba7e7234d91cf0b199bce74f6",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/lt_lt.json": "b5e2a8fb2f136fe526d24642c43d5198bd9bec0f801d7514c6d92b01af90d87a",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/lv_lv.json": "d4354a3c76e758d03397c4d0bb3b9bebe9191fff2ecdeea05be913cbedf10eea",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/lzh.json": "7315d776a630f3ae1875045e4615b7b0927bfb82ee951f8f12b272e57186d41a",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/mk_mk.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/mn_mn.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/ms_my.json": "184f58ccd1a05e589872d67f85467497a099cffd4975667d89080d9176e530ae",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/mt_mt.json": "2cbef39caab9ee8ccba8020ea8a28123dfdf43045321b6902bea089322071585",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/nah.json": "dc9ee7cbdc52f9e4a3a451566e9de4d05f7e545238ab26e2da6b4038c5c534ca",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/nds_de.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/nl_be.json": "b776ba0770fa33162582e747d9462626b229b6fa55763385d7c33860c26b6583",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/nl_nl.json": "b776ba0770fa33162582e747d9462626b229b6fa55763385d7c33860c26b6583",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/nn_no.json": "7ed23711cb5d8fa5d4dd5173ade7c2cf4e766d94cd372aa3dcca7d88e5d64426",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/no_no.json": "2c8a2acbca0faa183e674e557494a28718309b3db3d4c182f6bbe612753dff6b",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/oc_fr.json": "3f1e3d7a69debd4deac9760a6edc3ee29aada51bdedc64178fbcb6bfed7da05e",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/ovd.json": "b9a932698875d375a786995d006359f631561f96cdae56928bb22c5b7e8e719d",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/pl_pl.json": "36ce67e63a973bf4430a558dce7c5a2ee8a11ec6c3eca6d210e8688c31ef7faf",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/pls.json": "618026ab3382085c915e9565d233ce24eea7b8356db31f0d5fb28cfbbdca2917",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/pt_br.json": "e076c642ce14740cfb8677854a0ab9c2ae99f15d8318f9b579d3993353871bbe",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/pt_pt.json": "e076c642ce14740cfb8677854a0ab9c2ae99f15d8318f9b579d3993353871bbe",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/qcb_es.json": "c3040382e188892fb731606d6e1051bee4796c2edf5f342dd2701cc71bd4cedb",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/qid.json": "ad19120ff526c95109ecf72a640c77a6c292e0e87c481b034ca1ee23b9a94598",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/qya_aa.json": "833e6abe2586f40e657bb65917c9ab16fff8e66bf1c6a5bd566446b90a615ae8",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/ro_ro.json": "b99ac4242bda0f887ea70858e3cdaed5bf6d1307a75a8d932d8c1117c79404fe",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/rpr.json": "da635324b762253dcf26d01a318e68e5ca854e16f4c5cd4e25e4a7a53392835f",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/ru_ru.json": "f29493cacd15ff29316afe53f29ca596bf6e642ecaca96b5398fc33a8ecef392",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/ry_ua.json": "5501499cbac10e70ed471e4371e6017a73d27992e0dc4f85596f95bf702a4668",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/sah_sah.json": "1e8abb389ecb3f594e749ac7fc423828aa2d3f0362e405559ee4ee3d21943a2d",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/se_no.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/sk_sk.json": "8968e3c6d874540d27fb20578386b370f70ad1bd46c1dcc07fb9a650c36b8933",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/sl_si.json": "dd0a45053ad7e2ae92d63616e77a1221d5722037939c29dab73468507c286296",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/so_so.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/sq_al.json": "9e596373da343da3f138f1bbb142df8b72720ea303c91b644432891f885c1802",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/sr_cs.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/sr_sp.json": "4fcba75b22a609af6ba1e33ee1ca3f5e9930860fc34f66e6b450aa5617293275",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/sv_se.json": "b9a932698875d375a786995d006359f631561f96cdae56928bb22c5b7e8e719d",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/sxu.json": "0d72d912640f3424209cd2d5ba7cebb243b943a029d0d1c47a9479b97b95a0a4",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/szl.json": "28e66d9abfc5b8aaf6fa78e4f216322fa6556e0cca93e7172135a68f20f07815",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/ta_in.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/th_th.json": "924442390960c4bcc574c5efcd5eb9301921dbac726ac48e2635d7a51fcfe086",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/tl_ph.json": "c215d278f71b55e3397827d94c6f475c21096bbea76f9b99bff2c623a3ba54a3",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/tlh_aa.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/tok.json": "d34a98172ffafcdccc909af14e85e03c30b1b6c710967e160923dadc11153b4c",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/tr_tr.json": "f83aeb1be25d2aeb9f85a8a1d5bc70c184152e2e64f05ed8116c185b14bb9ebc",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/tt_ru.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/tzo_mx.json": "233f90c57356915849c0b6af8e1a738ba77a7ff6a98e88971e6aebb8d14c123e",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/uk_ua.json": "b4f5fba81e8ac64eb611aa8646374feb0f0dece8abd3285180641224e8ac4972",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/uz_uz.json": "c3b429ee5ae84aee616ee349e0acfbe5a02e5819ed2b99e5469e42bb4784b72b",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/val_es.json": "58829fad28981a18f9000aa28f5e876ba7d02a28456d7afa9500453c25ee653a",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/vec_it.json": "52363cdb8aeb1ad838d248a02be185e2aae89648b898565745f09674267b5200",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/vi_vn.json": "ad659a4223d468d779db3f29784333dbcce895102ef74cdf7a94e2a8cc69e32a",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/vp_vl.json": "b5e91ea6eb33bff1547f318378bd8bf8f7b7a873f2eb5791eb896633ddcc92d9",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/vro.json": "c16d61f289c44cb754eb9d9af0861d43977cbaa9f6a79ba8ec1f0006b27e6364",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/yi_de.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/yo_ng.json": "d8251c0a4d119df3247867486e9e4c5eaf49bb54a574e289e2fd9192d9381456",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/zh_cn.json": "9e7ada1b45a4788ed37fa78aba3ed1e36cc4fad8f96e06d1bfccf3dc082fe2b3",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/zh_hk.json": "4e788749e3b86627449a5e3dbb014d846d552adab73c4b64d5de7f3fd8827617",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/zh_tw.json": "8fc7d354a15954f9b10687acac1e36da5014c021674719f28ef364dc1ef4489b",
+      "respawn-pitch-compat/src/main/resources/assets/minecraft/lang/zlm_arab.json": "957c2b0f9c8552a1c79ebc1cc0c440895fa9e41f8a55661b042e160a346659c1",
+      "respawn-pitch-compat/src/main/resources/META-INF/neoforge.mods.toml": "208a8f537e24431aa980669b1f8f08bab7ec53326cd69181f2696ebd35c8be7a",
+      "respawn-pitch-compat/src/main/resources/respawn_pitch_compat.mixins.json": "93a92b20852c29acc08298ee8ed10ee6c92e9dca9781f5b966dfc361236f4d23"
+    }
+  },
+  "clientTemplates": {
+    "overrides/config/trueuuid-common.toml": {
+      "source": "trueuuid-login-proxy-fix/platform/neoforge/common/src/main/java/cn/alini/trueuuid/config/TrueuuidConfig.java",
+      "sha256": "797b37a12040a550c1696b7fefb923425e1d04083ccaad59daf8b5be63fc746c",
+      "lines": [
+        "[auth]",
+        [
+          "\t#",
+          [
+            2250,
+            92
+          ],
+          ""
+        ],
+        "\t# Default: 30000",
+        "\t# Range: 1000 ~ 600000",
+        "\ttimeoutMs = 120000",
+        [
+          "\t#",
+          [
+            2469,
+            102
+          ],
+          ""
+        ],
+        "\tallowOfflineOnTimeout = false",
+        [
+          "\t#",
+          [
+            5234,
+            101
+          ],
+          ""
+        ],
+        "\tallowOfflineOnFailure = true",
+        [
+          "\t#",
+          [
+            2928,
+            55
+          ],
+          ""
+        ],
+        "\tshowJoinFeedback = true",
+        [
+          "\t#",
+          [
+            5448,
+            88
+          ],
+          ""
+        ],
+        "\tknownPremiumDenyOffline = true",
+        [
+          "\t#",
+          [
+            5655,
+            72
+          ],
+          ""
+        ],
+        "\tallowOfflineForUnknownOnly = true",
+        [
+          "\t#",
+          [
+            6306,
+            109
+          ],
+          ""
+        ],
+        "\tdebug = true",
+        [
+          "\t#",
+          [
+            3080,
+            140
+          ],
+          ""
+        ],
+        "\tshowJoinTitle = false",
+        [
+          "\t#",
+          [
+            3327,
+            128
+          ],
+          ""
+        ],
+        "\tshowOperatorNotifications = false",
+        [
+          "\t#",
+          [
+            3567,
+            72
+          ],
+          ""
+        ],
+        "\tshowAccountOverlay = true",
+        [
+          "\t#",
+          [
+            3762,
+            91
+          ],
+          ""
+        ],
+        [
+          "\t#",
+          [
+            3881,
+            91
+          ],
+          ""
+        ],
+        [
+          "\t#",
+          [
+            4000,
+            61
+          ],
+          ""
+        ],
+        [
+          "\toverlayCorner = \"",
+          [
+            2083,
+            12
+          ],
+          "\""
+        ],
+        [
+          "\t#",
+          [
+            4484,
+            88
+          ],
+          ""
+        ],
+        "\t# Default: 0",
+        "\t# Range: -4096 ~ 4096",
+        "\toverlayOffsetX = 0",
+        [
+          "\t#",
+          [
+            4685,
+            85
+          ],
+          ""
+        ],
+        "\t# Default: 0",
+        "\t# Range: -4096 ~ 4096",
+        "\toverlayOffsetY = 0",
+        [
+          "\t#",
+          [
+            4905,
+            73
+          ],
+          ""
+        ],
+        [
+          "\t#",
+          [
+            5006,
+            107
+          ],
+          ""
+        ],
+        "\t# Default: 1.0",
+        "\t# Range: 0.5 ~ 4.0",
+        "\toverlayScale = 1.0",
+        "",
+        "\t[auth.recentIpGrace]",
+        [
+          "\t\t#",
+          [
+            5842,
+            113
+          ],
+          ""
+        ],
+        "\t\tenabled = true",
+        [
+          "\t\t#",
+          [
+            6081,
+            106
+          ],
+          ""
+        ],
+        "\t\t# Default: 10",
+        "\t\t# Range: 1 ~ 60",
+        "\t\tttlSeconds = 10",
+        "",
+        "\t[auth.yggdrasil]",
+        [
+          "\t\t#",
+          [
+            2674,
+            80
+          ],
+          ""
+        ],
+        "\t\tapiRootWhitelist = []",
+        ""
+      ]
+    },
+    "overrides/config/xiyuslogin-common.toml": {
+      "source": "xiyuslogin-migration/src/main/java/org/xiyu/yee/xiyuslogin/config/XiyusLoginConfig.java",
+      "sha256": "83ef8a8f0fbc9b84821a82d40d930b91441b9dcf3cdb40d9b1ff2135b6c5af06",
+      "lines": [
+        [
+          "#",
+          [
+            349,
+            25
+          ],
+          ""
+        ],
+        "# Default: 60",
+        "# Range: 10 ~ 300",
+        "freezeDuration = 60",
+        [
+          "#",
+          [
+            546,
+            27
+          ],
+          ""
+        ],
+        "# Default: 3",
+        "# Range: 0 ~ 10",
+        "passwordError = 3",
+        [
+          "#",
+          [
+            745,
+            14
+          ],
+          ""
+        ],
+        "# Default: 32",
+        "# Range: 4 ~ 64",
+        "maxPasswordLength = 32",
+        [
+          "#",
+          [
+            936,
+            14
+          ],
+          ""
+        ],
+        "# Default: 4",
+        "# Range: 1 ~ 32",
+        "minPasswordLength = 4",
+        [
+          "#",
+          [
+            1133,
+            46
+          ],
+          ""
+        ],
+        "loginAliases = []",
+        [
+          "#",
+          [
+            1401,
+            50
+          ],
+          ""
+        ],
+        "registerAliases = []",
+        [
+          "#",
+          [
+            1662,
+            234
+          ],
+          ""
+        ],
+        "#Allowed Values: INVENTORY_ONLY, FAKE_POSITION, FLAT_CHUNK, VOID_UNLOADED",
+        [
+          "authViewMode = \"",
+          [
+            1691,
+            14
+          ],
+          "\""
+        ],
+        [
+          "#",
+          [
+            2068,
+            62
+          ],
+          ""
+        ],
+        "# Default: 0.5",
+        "# Range: -3.0E7 ~ 3.0E7",
+        "fakePositionX = 0.5",
+        [
+          "#",
+          [
+            2300,
+            62
+          ],
+          ""
+        ],
+        "# Default: 80.0",
+        "# Range: -2048.0 ~ 4096.0",
+        "fakePositionY = 80.0",
+        [
+          "#",
+          [
+            2535,
+            62
+          ],
+          ""
+        ],
+        "# Default: 0.5",
+        "# Range: -3.0E7 ~ 3.0E7",
+        "fakePositionZ = 0.5",
+        [
+          "#",
+          [
+            2773,
+            54
+          ],
+          ""
+        ],
+        "# Default: 3",
+        "# Range: 0 ~ 10",
+        "fakeChunkUnloadRadius = 3",
+        [
+          "#",
+          [
+            2996,
+            98
+          ],
+          ""
+        ],
+        "# Default: 1",
+        "# Range: 0 ~ 4",
+        "fakeFlatChunkRadius = 1",
+        [
+          "#",
+          [
+            3258,
+            101
+          ],
+          ""
+        ],
+        "# Default: 79",
+        "# Range: -2048 ~ 4096",
+        "fakeFlatPlatformY = 79",
+        [
+          "#",
+          [
+            3535,
+            98
+          ],
+          ""
+        ],
+        [
+          "fakeFlatBlock = \"",
+          [
+            3615,
+            17
+          ],
+          "\""
+        ],
+        [
+          "#",
+          [
+            3811,
+            44
+          ],
+          ""
+        ],
+        "protectUnauthenticatedPlayers = true",
+        [
+          "#",
+          [
+            4036,
+            52
+          ],
+          ""
+        ],
+        "legalizeUnauthenticatedFloating = true",
+        [
+          "#",
+          [
+            4473,
+            32
+          ],
+          ""
+        ],
+        "enableIpSession = false",
+        "#Only auto-authenticate when the current TrueUUID callback reports status.isPremium()=true; never use historical names or migration flags.",
+        "enableTrueUuidPremiumAutoLogin = true",
+        [
+          "#",
+          [
+            4663,
+            36
+          ],
+          ""
+        ],
+        "# Default: 300",
+        "# Range: 0 ~ 86400",
+        "ipSessionDurationSeconds = 300",
+        [
+          "#",
+          [
+            4887,
+            121
+          ],
+          ""
+        ],
+        "enablePasswordResetCommand = false",
+        [
+          "#",
+          [
+            4267,
+            42
+          ],
+          ""
+        ],
+        "blindUnauthenticatedPlayers = false",
+        ""
+      ]
+    },
+    "overrides/config/xiyuslogin-language.toml": {
+      "source": "xiyuslogin-migration/src/main/java/org/xiyu/yee/xiyuslogin/config/XiyusLoginLanguageConfig.java",
+      "sha256": "cffd48b8f19f2daf6369ff7ddfa861e29e3c3fcd336290f602307c32cffe0d8b",
+      "lines": [
+        [
+          "loginCommandArguments = \"",
+          [
+            338,
+            4
+          ],
+          "\""
+        ],
+        [
+          "registerCommandArguments = \"",
+          [
+            469,
+            11
+          ],
+          "\""
+        ],
+        [
+          "commandUsageSeparator = \"",
+          [
+            601,
+            3
+          ],
+          "\""
+        ],
+        [
+          "welcomeLogin = \"",
+          [
+            707,
+            31
+          ],
+          "\""
+        ],
+        [
+          "welcomeRegister = \"",
+          [
+            846,
+            30
+          ],
+          "\""
+        ],
+        [
+          "forgetPasswordPrefix = \"",
+          [
+            995,
+            7
+          ],
+          "\""
+        ],
+        [
+          "forgetPasswordSuggestCommand = \"",
+          [
+            1138,
+            22
+          ],
+          "\""
+        ],
+        [
+          "forgetPasswordHover = \"",
+          [
+            1277,
+            40
+          ],
+          "\""
+        ],
+        [
+          "forgetPasswordSuffix = \"",
+          [
+            1436,
+            9
+          ],
+          "\""
+        ],
+        [
+          "passwordTooShort = \"",
+          [
+            1557,
+            22
+          ],
+          "\""
+        ],
+        [
+          "passwordTooLong = \"",
+          [
+            1688,
+            22
+          ],
+          "\""
+        ],
+        [
+          "passwordMismatch = \"",
+          [
+            1820,
+            13
+          ],
+          "\""
+        ],
+        [
+          "usernameRegistered = \"",
+          [
+            1947,
+            11
+          ],
+          "\""
+        ],
+        [
+          "registerSuccess = \"",
+          [
+            2066,
+            15
+          ],
+          "\""
+        ],
+        [
+          "registerFailed = \"",
+          [
+            2187,
+            11
+          ],
+          "\""
+        ],
+        [
+          "usernameNotRegisteredWithCommand = \"",
+          [
+            2343,
+            36
+          ],
+          "\""
+        ],
+        [
+          "usernameNotRegistered = \"",
+          [
+            2343,
+            10
+          ],
+          "\""
+        ],
+        [
+          "loginSuccess = \"",
+          [
+            2612,
+            12
+          ],
+          "\""
+        ],
+        [
+          "sessionRestored = \"",
+          [
+            2732,
+            15
+          ],
+          "\""
+        ],
+        [
+          "passwordErrorFirst = \"",
+          [
+            2862,
+            22
+          ],
+          "\""
+        ],
+        [
+          "passwordErrorCount = \"",
+          [
+            2999,
+            17
+          ],
+          "\""
+        ],
+        [
+          "passwordErrorKick = \"",
+          [
+            3129,
+            36
+          ],
+          "\""
+        ],
+        [
+          "passwordResetLength = \"",
+          [
+            3282,
+            31
+          ],
+          "\""
+        ],
+        [
+          "passwordResetSubmitted = \"",
+          [
+            3436,
+            37
+          ],
+          "\""
+        ],
+        [
+          "authChatBlocked = \"",
+          [
+            3582,
+            21
+          ],
+          "\""
+        ],
+        [
+          "frozenCommandBlocked = \"",
+          [
+            3722,
+            16
+          ],
+          "\""
+        ],
+        [
+          "freezeTimeout = \"",
+          [
+            3842,
+            30
+          ],
+          "\""
+        ],
+        [
+          "adminReloadUnimplemented = \"",
+          [
+            4000,
+            12
+          ],
+          "\""
+        ],
+        [
+          "adminPlayerNotRegistered = \"",
+          [
+            4140,
+            17
+          ],
+          "\""
+        ],
+        [
+          "adminPlayerInfo = \"",
+          [
+            4266,
+            121
+          ],
+          "\""
+        ],
+        [
+          "adminUnknownTime = \"",
+          [
+            4498,
+            2
+          ],
+          "\""
+        ],
+        [
+          "adminNeverLogin = \"",
+          [
+            4609,
+            4
+          ],
+          "\""
+        ],
+        [
+          "adminResetPasswordSuccess = \"",
+          [
+            4743,
+            20
+          ],
+          "\""
+        ],
+        [
+          "adminResetPasswordFailed = \"",
+          [
+            4891,
+            8
+          ],
+          "\""
+        ],
+        [
+          "adminUnregisterUnimplemented = \"",
+          [
+            5034,
+            10
+          ],
+          "\""
+        ],
+        [
+          "adminNoResetRequests = \"",
+          [
+            5164,
+            12
+          ],
+          "\""
+        ],
+        [
+          "adminResetRequestsHeader = \"",
+          [
+            5304,
+            21
+          ],
+          "\""
+        ],
+        [
+          "adminResetRequestLine = \"",
+          [
+            5447,
+            53
+          ],
+          "\""
+        ],
+        [
+          "adminResetPasswordHidden = \"",
+          [
+            5628,
+            10
+          ],
+          "\""
+        ],
+        [
+          "adminApproveButton = \"",
+          [
+            5753,
+            6
+          ],
+          "\""
+        ],
+        [
+          "adminApproveHover = \"",
+          [
+            5872,
+            21
+          ],
+          "\""
+        ],
+        [
+          "adminRejectButton = \"",
+          [
+            6006,
+            7
+          ],
+          "\""
+        ],
+        [
+          "adminRejectHover = \"",
+          [
+            6124,
+            21
+          ],
+          "\""
+        ],
+        [
+          "adminResetRequestSeparator = \"",
+          [
+            6277,
+            48
+          ],
+          "\""
+        ],
+        [
+          "adminApproveSuccess = \"",
+          [
+            6442,
+            24
+          ],
+          "\""
+        ],
+        [
+          "adminApproveNotify = \"",
+          [
+            6581,
+            22
+          ],
+          "\""
+        ],
+        [
+          "adminApproveNotFound = \"",
+          [
+            6723,
+            15
+          ],
+          "\""
+        ],
+        [
+          "adminRejectSuccess = \"",
+          [
+            6853,
+            24
+          ],
+          "\""
+        ],
+        [
+          "adminRejectNotify = \"",
+          [
+            6990,
+            15
+          ],
+          "\""
+        ],
+        [
+          "adminRejectNotFound = \"",
+          [
+            6723,
+            15
+          ],
+          "\""
+        ],
+        [
+          "adminForceAuthSuccess = \"",
+          [
+            7260,
+            18
+          ],
+          "\""
+        ],
+        [
+          "adminForceAuthNotify = \"",
+          [
+            7398,
+            15
+          ],
+          "\""
+        ],
+        [
+          "adminForceAuthFailed = \"",
+          [
+            7533,
+            16
+          ],
+          "\""
+        ],
+        ""
+      ]
+    }
+  },
+  "ports": {
+    "create-nerfad": {
+      "artifact": "create-nerfad-1.2.3-neoforge+mc1.21.1.jar",
+      "sha256": "3aa4e8fc9db8babe4c4487e94b88e182a59656dca08bc3bde0a1b46e53d20422",
+      "base": "create-nerfad-1.21.1-neoforge",
+      "sourceRoot": "",
+      "inputs": {
+        "META-INF/mods.toml": "6a2ecce7d9c1018d5e30f6e99e5e27723b21addd4ae003e18d428f82d086b416",
+        "META-INF/neoforge.mods.toml": "f4b18435c7b6a4c309cd8299532463d9d991e3fd2e2c6bc5dcfa080bcc140b69",
+        "data/create_nerfad/recipe/compacting/asurine_from_zinc_and_gravel.json": "bc2bb65264ed24e3b0a091e7efb3eb2f88dcb49d732df3f1e8b4a084ce3d8f90",
+        "data/create_nerfad/recipe/compacting/cobble_from_cobble.json": "e9ede2041af60f3639f5c0431813cdeec2170d7411d617ad2f0391386194da2f",
+        "data/create_nerfad/recipe/compacting/crimsite_from_iron.json": "818140e329e79f623419e3a1cc1b923f2be2eefba82454516194d781d8986e97",
+        "data/create_nerfad/recipe/compacting/diamond_from_coal_blocks.json": "b7ac15fae55bffb1cf5559c639c3668992d904c0a16f10e0d64d75a9ed39a383",
+        "data/create_nerfad/recipe/compacting/gravel_from_gravel.json": "cb78a03ae2e637895a530b1bf094238cf76c075cc51da5e6cfea7b307fd9c50a",
+        "data/create_nerfad/recipe/compacting/stone_from_stone.json": "eeac23002cf6c166a2df530b68ec93ab2501c419114eded229a43f0fb1250935",
+        "data/create_nerfad/recipe/compacting/veridium_from_copper_and_gravel.json": "f86c1e76681ca1c8e43ddb2e1af8a2cfa10d2e260bbd610e67b84c17eb8de129",
+        "data/create_nerfad/recipe/crushing/cinder_flour_from_rf.json": "81083c38deca6e2c86a0fdbac50f498d715210bcf9352862b3c86ff0c8f8c83b",
+        "data/create_nerfad/recipe/crushing/glowstone_from_soul_sand.json": "f68624285e285c9e893e97524ea77c14163746d6e7eddc538e0aec57063f4d7a",
+        "data/create_nerfad/recipe/crushing/netherrack_from_blackstone.json": "2060f4a0dcf36b27518b49c6e1be0c51976680ddc64f2e910ffe622888ec8051",
+        "data/create_nerfad/recipe/haunting/coal_from_charcoal.json": "ac0e90bfbdac280fcd99e51afeb7c24393e94844551ffaf0ff8aba8d4b2771bc",
+        "data/create_nerfad/recipe/haunting/leather_from_rf.json": "6510c7a6038a44cc5aad5b6d9cb559b568cbc7f037ce08f896c33467e0c8d443",
+        "data/create_nerfad/recipe/mixing/obsidian_from_flint.json": "a7607d1e2907c578f4126e449f34311ce969e842404feccc9cb1a09bdb9f02ae",
+        "data/create_nerfad/recipe/mixing/stone_from_stone.json": "2edd7222ff8db45fad197ec6aa64cadf17afeef4a66e194f78080dea31c36679",
+        "data/create_nerfad/recipe/mixing/tuff_from_cobble.json": "97e8b83e549ce628a0b3db1dd7d4e862748e1b3e3e59a1be45467d4f80bec702",
+        "data/create_nerfad/recipe/smoking/bonemeal_from_rf.json": "53d5e3b151de60e37e12a8a6255a6693517529429d1a2d4dd1ae38db7ea346aa",
+        "fabric.mod.json": "13e2a7b0dcc7d0c0355c29952bc114a5dffd7171d4bb8389187279b04a81cbb1",
+        "icon.png": "913c53a04c05e10f17851816402ed4a1b2d2cf5e3dcdd523c820373720d37814",
+        "pack.mcmeta": "07a30770cdcf010340c99812cd57a647231aab34417e6d8c8b9c71d37805b4b7",
+        "readme.txt": "ffcf5c1b886ce8d654225f2fe328af8cbf2ebe8f13a21379a2abfffa4d91d04d",
+        "stone_from_stone.json": "2faa3ea6c795da439dba64f07fa29134f4801b16e0afc663283b297deaeff275",
+        "todo-after-fly-update.txt": "89eb940c3fa13bca500ed1962194cb1c3654423d26b4a1f2de90159cae5c00ce"
+      },
+      "crlf": [
+        "META-INF/mods.toml",
+        "data/create_nerfad/recipe/compacting/asurine_from_zinc_and_gravel.json",
+        "data/create_nerfad/recipe/compacting/cobble_from_cobble.json",
+        "data/create_nerfad/recipe/compacting/crimsite_from_iron.json",
+        "data/create_nerfad/recipe/compacting/diamond_from_coal_blocks.json",
+        "data/create_nerfad/recipe/compacting/gravel_from_gravel.json",
+        "data/create_nerfad/recipe/compacting/stone_from_stone.json",
+        "data/create_nerfad/recipe/compacting/veridium_from_copper_and_gravel.json",
+        "data/create_nerfad/recipe/crushing/cinder_flour_from_rf.json",
+        "data/create_nerfad/recipe/crushing/glowstone_from_soul_sand.json",
+        "data/create_nerfad/recipe/crushing/netherrack_from_blackstone.json",
+        "data/create_nerfad/recipe/haunting/coal_from_charcoal.json",
+        "data/create_nerfad/recipe/haunting/leather_from_rf.json",
+        "data/create_nerfad/recipe/mixing/obsidian_from_flint.json",
+        "data/create_nerfad/recipe/mixing/stone_from_stone.json",
+        "data/create_nerfad/recipe/mixing/tuff_from_cobble.json",
+        "data/create_nerfad/recipe/smoking/bonemeal_from_rf.json",
+        "fabric.mod.json",
+        "readme.txt",
+        "stone_from_stone.json",
+        "todo-after-fly-update.txt"
+      ],
+      "layout": [
+        [
+          "META-INF/",
+          [
+            2026,
+            8,
+            8,
+            10,
+            15,
+            52
+          ]
+        ],
+        [
+          "META-INF/MANIFEST.MF",
+          [
+            2026,
+            8,
+            8,
+            10,
+            15,
+            52
+          ]
+        ],
+        [
+          "META-INF/mods.toml",
+          [
+            2026,
+            1,
+            23,
+            18,
+            3,
+            54
+          ]
+        ],
+        [
+          "META-INF/neoforge.mods.toml",
+          [
+            2026,
+            8,
+            8,
+            10,
+            13,
+            10
+          ]
+        ],
+        [
+          "data/",
+          [
+            2026,
+            1,
+            23,
+            19,
+            9,
+            36
+          ]
+        ],
+        [
+          "data/create_nerfad/",
+          [
+            2026,
+            1,
+            23,
+            17,
+            47,
+            12
+          ]
+        ],
+        [
+          "data/create_nerfad/recipe/",
+          [
+            2026,
+            4,
+            3,
+            17,
+            42,
+            52
+          ]
+        ],
+        [
+          "data/create_nerfad/recipe/blasting/",
+          [
+            2026,
+            4,
+            3,
+            17,
+            56,
+            10
+          ]
+        ],
+        [
+          "data/create_nerfad/recipe/compacting/",
+          [
+            2026,
+            3,
+            8,
+            18,
+            51,
+            36
+          ]
+        ],
+        [
+          "data/create_nerfad/recipe/compacting/asurine_from_zinc_and_gravel.json",
+          [
+            2026,
+            8,
+            8,
+            10,
+            13,
+            34
+          ]
+        ],
+        [
+          "data/create_nerfad/recipe/compacting/cobble_from_cobble.json",
+          [
+            2026,
+            8,
+            8,
+            10,
+            13,
+            34
+          ]
+        ],
+        [
+          "data/create_nerfad/recipe/compacting/crimsite_from_iron.json",
+          [
+            2026,
+            8,
+            8,
+            10,
+            13,
+            34
+          ]
+        ],
+        [
+          "data/create_nerfad/recipe/compacting/diamond_from_coal_blocks.json",
+          [
+            2026,
+            8,
+            8,
+            10,
+            13,
+            34
+          ]
+        ],
+        [
+          "data/create_nerfad/recipe/compacting/gravel_from_gravel.json",
+          [
+            2026,
+            8,
+            8,
+            10,
+            13,
+            34
+          ]
+        ],
+        [
+          "data/create_nerfad/recipe/compacting/stone_from_stone.json",
+          [
+            2026,
+            8,
+            8,
+            10,
+            13,
+            34
+          ]
+        ],
+        [
+          "data/create_nerfad/recipe/compacting/veridium_from_copper_and_gravel.json",
+          [
+            2026,
+            8,
+            8,
+            10,
+            13,
+            34
+          ]
+        ],
+        [
+          "data/create_nerfad/recipe/crushing/",
+          [
+            2026,
+            4,
+            3,
+            17,
+            58,
+            48
+          ]
+        ],
+        [
+          "data/create_nerfad/recipe/crushing/cinder_flour_from_rf.json",
+          [
+            2026,
+            8,
+            8,
+            10,
+            13,
+            34
+          ]
+        ],
+        [
+          "data/create_nerfad/recipe/crushing/glowstone_from_soul_sand.json",
+          [
+            2026,
+            8,
+            8,
+            10,
+            13,
+            34
+          ]
+        ],
+        [
+          "data/create_nerfad/recipe/crushing/netherrack_from_blackstone.json",
+          [
+            2026,
+            8,
+            8,
+            10,
+            13,
+            34
+          ]
+        ],
+        [
+          "data/create_nerfad/recipe/haunting/",
+          [
+            2026,
+            4,
+            3,
+            17,
+            31,
+            58
+          ]
+        ],
+        [
+          "data/create_nerfad/recipe/haunting/coal_from_charcoal.json",
+          [
+            2026,
+            8,
+            8,
+            10,
+            13,
+            34
+          ]
+        ],
+        [
+          "data/create_nerfad/recipe/haunting/leather_from_rf.json",
+          [
+            2026,
+            8,
+            8,
+            10,
+            13,
+            34
+          ]
+        ],
+        [
+          "data/create_nerfad/recipe/mixing/",
+          [
+            2026,
+            2,
+            28,
+            2,
+            10,
+            48
+          ]
+        ],
+        [
+          "data/create_nerfad/recipe/mixing/obsidian_from_flint.json",
+          [
+            2026,
+            8,
+            8,
+            10,
+            13,
+            34
+          ]
+        ],
+        [
+          "data/create_nerfad/recipe/mixing/stone_from_stone.json",
+          [
+            2026,
+            8,
+            8,
+            10,
+            13,
+            34
+          ]
+        ],
+        [
+          "data/create_nerfad/recipe/mixing/tuff_from_cobble.json",
+          [
+            2026,
+            8,
+            8,
+            10,
+            13,
+            34
+          ]
+        ],
+        [
+          "data/create_nerfad/recipe/smoking/",
+          [
+            2026,
+            4,
+            3,
+            17,
+            38,
+            20
+          ]
+        ],
+        [
+          "data/create_nerfad/recipe/smoking/bonemeal_from_rf.json",
+          [
+            2026,
+            8,
+            8,
+            10,
+            13,
+            34
+          ]
+        ],
+        [
+          "fabric.mod.json",
+          [
+            2026,
+            2,
+            4,
+            17,
+            49,
+            40
+          ]
+        ],
+        [
+          "icon.png",
+          [
+            2026,
+            1,
+            23,
+            19,
+            2,
+            24
+          ]
+        ],
+        [
+          "pack.mcmeta",
+          [
+            2026,
+            8,
+            8,
+            10,
+            8,
+            32
+          ]
+        ],
+        [
+          "readme.txt",
+          [
+            2026,
+            4,
+            3,
+            18,
+            15,
+            52
+          ]
+        ],
+        [
+          "stone_from_stone.json",
+          [
+            2026,
+            3,
+            21,
+            15,
+            16,
+            0
+          ]
+        ],
+        [
+          "todo-after-fly-update.txt",
+          [
+            2026,
+            2,
+            5,
+            22,
+            32,
+            18
+          ]
+        ]
+      ]
+    },
+    "potted-farms": {
+      "artifact": "potted-farms-1.1.1-equivalence3.jar",
+      "sha256": "3e58a5c5cf33de59da08b175867c482cad6d0bebfaf5b07f6d5653646d74ba41",
+      "base": "potted-farms-1.21.1-equivalence-full/unpacked",
+      "sourceRoot": "",
+      "inputs": {
+        "META-INF/mods.toml": "f789cbf64f93cf16b11843984d6deadbaf3e79d2e2efd433e5e0f2f7853e5eda",
+        "META-INF/neoforge.mods.toml": "d48dabd4264ef5a128b9b285bd0ba55a6df511f62c361dd79d4124ec4b473cd5",
+        "data/minecraft/tags/function/load.json": "e7d60d7e3e758d439c64e8ce418679a807fb48efb19c5b79d2c7d3fc2d1f6843",
+        "data/potted_farms/function/check_diamond.mcfunction": "6d6fed96ea613aa4cd7daed141490863e67c1cd88771563e199ef07ae28ef1d6",
+        "data/potted_farms/function/check_gold.mcfunction": "7d3f6731c3e725d29f573f25639aa1658ca872b1c96adac43a55fbb7cdf60245",
+        "data/potted_farms/function/check_iron.mcfunction": "81a93c66f6c51d1d5b04883afc600b858835e709c223fa4d78e1679f103c0f53",
+        "data/potted_farms/function/check_netherite.mcfunction": "92823c1397a7dc43fb32534313be4842c287f7cf772d458b35e0e8591e23e828",
+        "data/potted_farms/function/check_stone.mcfunction": "bf86ed1840e19ff814d14b88643424b662caa12f78c87239149619dd5c3c2bb8",
+        "data/potted_farms/function/check_wood.mcfunction": "2792f8623b746060d7c5e8091b890a850dabffec16d71c81c0d784b2c460c65f",
+        "data/potted_farms/function/eject_item.mcfunction": "080d1107d88b65c9ccdd96537c52e46667eae4a0911dcdeb140db28635f28aba",
+        "data/potted_farms/function/init.mcfunction": "769d960046a55cf8dcf9c624340bc666bfba0bee4f0b04c148465139bcdf847a",
+        "data/potted_farms/function/insert/acacia.mcfunction": "29634c10c1e89696c264aec706c94032862615d2c44d48cf0ea3fc735452cd86",
+        "data/potted_farms/function/insert/azalea.mcfunction": "43253bfb722ac4596a03f2dd3e543e69160dd289c04a4e7c99eb8f7fbfdfc93f",
+        "data/potted_farms/function/insert/bamboo.mcfunction": "eb03078995047d5f45a904a85fdc5cee9c0dde4de9e08f3602df8d8430b73855",
+        "data/potted_farms/function/insert/birch.mcfunction": "3e2596e191f036ab349894583574ebc53734b4270839d432c3b6c77ed17aa1c0",
+        "data/potted_farms/function/insert/brown_mushroom.mcfunction": "f9e78ac4713a63eb1fd60998e7753a8e368185f6db430ab3aaa4a9c54096ef04",
+        "data/potted_farms/function/insert/cactus.mcfunction": "70b87795cee4683632e834404f5f11a2644f6ea6ab802390af8eca4356aadaae",
+        "data/potted_farms/function/insert/cherry.mcfunction": "03df4cc11f7041823845ab00bb30ad5b51826013ab7423b7691ab412ff406fc7",
+        "data/potted_farms/function/insert/crimson.mcfunction": "b15ad446f79951e1e0a8c8d6c2d209b391a61355051224a4d7fc49bcd63a783d",
+        "data/potted_farms/function/insert/dark_oak.mcfunction": "98ba821db19657a9ffb51f18b78d6c4f156bf007488b83152d9174d24ef7f72b",
+        "data/potted_farms/function/insert/dead_bush.mcfunction": "43fe8a675c30e1b8fb1d71be2fdc155a95108e9e89ea802da434450af01e0c25",
+        "data/potted_farms/function/insert/flowering_azalea.mcfunction": "6accd6646a6b4e48a59b01f34fa6aa4fc233b6145d94c44d4c90465408c95617",
+        "data/potted_farms/function/insert/jungle.mcfunction": "46e53b822dacfece97bd03861f92659052383554edece9909d6277c71b440c8d",
+        "data/potted_farms/function/insert/mangrove.mcfunction": "f1eccd83b6ea78d02ba1eb58c080eea8f810fbabba865fe4425b395a02cfca53",
+        "data/potted_farms/function/insert/oak.mcfunction": "d93f6baed54740be2d3a67cf8181edd35d405e95187f4d95d310904cdb457211",
+        "data/potted_farms/function/insert/pale_oak.mcfunction": "63f616ccb6a285a5ad911293139e3d85e628d5e930888d1de386d707c00c2407",
+        "data/potted_farms/function/insert/red_mushroom.mcfunction": "99155fa0177ee0b77d13fbd7f36a0e5b055e2a69ce3bfbc27c2cc47bd2837f3e",
+        "data/potted_farms/function/insert/spruce.mcfunction": "94722d8d7b68dada79532669314770aab0ea5f19fe165f65cdcca8badbcaabf3",
+        "data/potted_farms/function/insert/warped.mcfunction": "3825abf3c94ca072b7dab4f2e6fb406c3a99d652638efacfb48fc8c6534a69e3",
+        "data/potted_farms/function/loottest.mcfunction": "78f2614f3d0a6a741f2fb66747bbcad57f5e936636a77da70d384c71ecc6bdfc",
+        "data/potted_farms/function/pot_check.mcfunction": "d469dee8873fcbff4c5e6ffc4568a93b6c1496ee02d30f80c0df131454ba474f",
+        "data/potted_farms/function/pots/acacia.mcfunction": "69f00222455839a9a4dcbdbd10e3c54186fef522fadd5c53dbfa19f11f2e7783",
+        "data/potted_farms/function/pots/azalea.mcfunction": "fb812c7f084ee1863f9a994589ee2d7246842bef5e85aacaca0384668014ecea",
+        "data/potted_farms/function/pots/bamboo.mcfunction": "5b9c3e767dddc1b70257a75abede7505259fe8518cae3563c7d2a7e870be9973",
+        "data/potted_farms/function/pots/birch.mcfunction": "ce87b1e98b081e59aae3308a74b65620e3cecc9586e8b34a92aa220a3d24c6ef",
+        "data/potted_farms/function/pots/brown_mushroom.mcfunction": "e6d73a92fb5070840b98a6c65ff0a1e4dd97eba5bd3ab55a911b1f5894191db3",
+        "data/potted_farms/function/pots/cactus.mcfunction": "85c4fb6463d36d1520cd23738ca18d1d8240e92b4d2b45d9ee748b0c50d516fe",
+        "data/potted_farms/function/pots/cherry.mcfunction": "fc132beb897cd3b849981f8cf273484f4f8adc972155bfdb3bacd23f7410b512",
+        "data/potted_farms/function/pots/crimson.mcfunction": "f992e7008a7f476bc7722cc76d4c116ef76494b7945e7cfb944967261b7cf7e2",
+        "data/potted_farms/function/pots/dark_oak.mcfunction": "920eaf55bfd1b6a6c4c31a099142f53bdb888e6c0af83275a07e42b3fe82c9d6",
+        "data/potted_farms/function/pots/dead_bush.mcfunction": "0b09ac85d04d06fbabb92c32e6d93b4708136588b0bf01211766ef43644506ac",
+        "data/potted_farms/function/pots/flowering_azalea.mcfunction": "0dbe49282058bdaa73aa3af92ff4336cdb4f79c199a6ac34231dd5be88fc089e",
+        "data/potted_farms/function/pots/jungle.mcfunction": "53f711af5b524fdb0c7c6653180e07abb23fdb325b6f62741b6c6e651376a94b",
+        "data/potted_farms/function/pots/mangrove.mcfunction": "82eaec75aa4b737037f27d8418ea1eb043e0e9ef428bad548e28667c3dc2005e",
+        "data/potted_farms/function/pots/oak.mcfunction": "03bdaffc4de6e19fc32dac351caa26bf47f734d61311433c28e5a5a2e383226d",
+        "data/potted_farms/function/pots/pale_oak.mcfunction": "11a09d2b8db73292f58e371c7278df0a0ec371de7d4cbf4ec5e12cc4715940cd",
+        "data/potted_farms/function/pots/red_mushroom.mcfunction": "ec2f2b0120ae2a5d0396365099289ce06d81846fce56c02dac9bd664a2cf7829",
+        "data/potted_farms/function/pots/spruce.mcfunction": "bae5aa760068c124c3d850573fcde5e50234ffd501c44765c3da6bf0841f1f2e",
+        "data/potted_farms/function/pots/warped.mcfunction": "3966c812c44111beb90b2753337de3eae4dad4447592770003e3a035a1d532ae",
+        "data/potted_farms/function/take_unbreaking_damage.mcfunction": "0abcb4833d00066f393b302728406b6e64a0acf33622a6cf7d35604ee0a1fd8e",
+        "data/potted_farms/function/update_damage.mcfunction": "40e7e79ac751c59b799c5296f66229f72db1e32e05cbe8f688e2917ad15d0c45",
+        "data/potted_farms/loot_table/acacia.json": "e9e48bdda98851c4a8f8ecb00392564ef0a382f702f5fea393f9d8cb30d83231",
+        "data/potted_farms/loot_table/acacia_silk.json": "3ac4cb984a2cd656a4e6e7658bf55f477b561d1133cf4e0c174aa9036b6c13cc",
+        "data/potted_farms/loot_table/azalea.json": "752b962b79bd1ee00416393314c01d7aa181b97118f27db96f25f4b0b4367ca6",
+        "data/potted_farms/loot_table/azalea_silk.json": "47ffdee44f83f325d7222ba8eccd17d1c81ed3dd6345f1636d53779328d45647",
+        "data/potted_farms/loot_table/bamboo.json": "4ca12f970b51510375d39acd50b0659f445323646ae214a532ce63b200291ea6",
+        "data/potted_farms/loot_table/bamboo_silk.json": "4ca12f970b51510375d39acd50b0659f445323646ae214a532ce63b200291ea6",
+        "data/potted_farms/loot_table/birch.json": "34598e89a64f7f604be51c9b4d045cd5d4fe2464df30237cd0c6d1c37209dae9",
+        "data/potted_farms/loot_table/birch_silk.json": "0cef3851d96b24b24a23531d08283a6c54766eff754afa4c98039a2ce3272d5b",
+        "data/potted_farms/loot_table/brown_mushroom.json": "93f6e84a28cb33e7527d053add2fb437aa86a67f0c1146d2eabc4f6b84d18e6b",
+        "data/potted_farms/loot_table/brown_mushroom_silk.json": "2742b83af063841832ae9698600692d24e8284fe5c4ec7f86a69d596d3fc2a2c",
+        "data/potted_farms/loot_table/cactus.json": "d616883488c2adebca36d7fd96dd31ec219954a2ce35c7ce72251d0cb131fb84",
+        "data/potted_farms/loot_table/cactus_silk.json": "d616883488c2adebca36d7fd96dd31ec219954a2ce35c7ce72251d0cb131fb84",
+        "data/potted_farms/loot_table/cherry.json": "e23ef284f2bd785e050ac373a6c248004713b27a148ab470c8726b302f647adb",
+        "data/potted_farms/loot_table/cherry_silk.json": "a60d4f593731d9c3cc78b329f1c66bc06737d03b90ea98a40ea4ec847302f388",
+        "data/potted_farms/loot_table/crimson_fungus.json": "e0dc5833552aa66e808bbc054c9c358a3439c4a740a16a167c8e6fcf7ec069c5",
+        "data/potted_farms/loot_table/crimson_fungus_silk.json": "556ab9e8186e2a65aa031dab4cfaaf15456e3798087bc15f6d92d20cdf10e310",
+        "data/potted_farms/loot_table/dark_oak.json": "1abd225023ef3cf06ead9681ad4b2779eada6434def76a426263ac68ab389e63",
+        "data/potted_farms/loot_table/dark_oak_silk.json": "b398ff441d0df39cbdaa884baa3f5760f7e768f672551de8aa3542b05adb3a81",
+        "data/potted_farms/loot_table/dead_bush.json": "aed8a3f643b01b83e4f277f59aea966f67b3d37206e880fb439bdd7c6cbccbf2",
+        "data/potted_farms/loot_table/dead_bush_silk.json": "62f92d0cec3b6a37fbaa3d722f5234dd1bde591872f15638aa82a4bac305bfa3",
+        "data/potted_farms/loot_table/flowering_azalea.json": "0ff7ec6b20e9bf3509f4443617b856e2db4566195207be31aff324a89de4632d",
+        "data/potted_farms/loot_table/flowering_azalea_silk.json": "47ffdee44f83f325d7222ba8eccd17d1c81ed3dd6345f1636d53779328d45647",
+        "data/potted_farms/loot_table/jungle.json": "c6d48d8fc9ce5bfafad82a58e21ab6f7d3d27ab4f8c6731a60b0b52d7c814bb5",
+        "data/potted_farms/loot_table/jungle_silk.json": "75a8939f6a7a82b252a078ecb0ce64f4c9356510aa5e7bd11fb51fc2690d91fd",
+        "data/potted_farms/loot_table/mangrove.json": "645b11d922a5d0af7b6899c88cccb1a3b6fcf7d48bcad73eb3dfc6c9bc3cef31",
+        "data/potted_farms/loot_table/mangrove_silk.json": "cf9f9c4190e82fa4c1cc4931092dcedef48672b8535f8fc7a9d4d7012688a305",
+        "data/potted_farms/loot_table/oak.json": "9307de71b13c76d2f50c6e8ec09ca13c282cac3ac872b169fb8f33bf9d5c452f",
+        "data/potted_farms/loot_table/oak_silk.json": "834cd9922c4667220998c82bdc90d101f17e5a0e22d0ab7503174e7d5259da26",
+        "data/potted_farms/loot_table/pale_oak.json": "a7a5e1ac0742864d6f31ad5f875b3a6bb7025596437605b9b75be3d0cfeef181",
+        "data/potted_farms/loot_table/pale_oak_silk.json": "3773e91400983b66a438a68fd9d58d695a9cb07f636363f4fe6ea70b6fc8b81b",
+        "data/potted_farms/loot_table/red_mushroom.json": "68c90888a09a880f6e6e23e279084e91bc5d810fa31e320582126d809efa2eba",
+        "data/potted_farms/loot_table/red_mushroom_silk.json": "72ffacfb59697043869b7d598fbcb27ce57a72d2a04c48d36c5424685abb5151",
+        "data/potted_farms/loot_table/spruce.json": "5a494bebd5a821341987967b9c224f9596b356d98d0146369a8dfa1d1fdc182b",
+        "data/potted_farms/loot_table/spruce_silk.json": "dc72d3a161d7c86b38e8160c78535fd489dfa0b1cf008cd8155bdbd2c00a2408",
+        "data/potted_farms/loot_table/warped.json": "c110dc030389b7077e5af82d70d4202cf608d0ee14ff1ecf101e9fc14992af70",
+        "data/potted_farms/loot_table/warped_silk.json": "1f4c2bf12177178c655dce92770b657a03528d3e045440409591fedc490238c9",
+        "data/potted_farms/predicate/unbreaking_1.json": "16da502314d0c0aff03c78c17d02298e22187a291fd4f01d35708a56a0140e33",
+        "data/potted_farms/predicate/unbreaking_10.json": "f1b1950eec88a0c148f28318ddbe5eaff488485ec74cb7534eab088a2042b7ec",
+        "data/potted_farms/predicate/unbreaking_2.json": "402c4634a204b3e0c92d81f202ec1614ae3b7547bf5ed7e5dbd886d2a532b93f",
+        "data/potted_farms/predicate/unbreaking_3.json": "6f81135a5887b2a38049a39996bc88f452acc9419b224b9e54c11ec6960f535a",
+        "data/potted_farms/predicate/unbreaking_4.json": "b179778f1b31d24aa547fca857f89411eb7b184fc92149ac072923cc0f381287",
+        "data/potted_farms/predicate/unbreaking_5.json": "b996556c15893e0501d8a47d70958fef705e7e15c4de82fe0d4639e73d8a7518",
+        "data/potted_farms/predicate/unbreaking_6.json": "b67534bd1e1b20d4e24a2d53ecee2dca9b413b2f7dd98e1b1bea394c361fc7ee",
+        "data/potted_farms/predicate/unbreaking_7.json": "72ec4108378bafc24d06263263900e0463c98fe65a93021775ea79ab4d97dfad",
+        "data/potted_farms/predicate/unbreaking_8.json": "ff45232345c817c95ad5f0081f7672ca0b7ee5cc1257fae78e8c1c65bf9e93c7",
+        "data/potted_farms/predicate/unbreaking_9.json": "9176fad6263b23bb080e5ded9f306b3bf6376f95e69d7674770883aea9d9ac3f",
+        "fabric.mod.json": "d97b167bb4b82d318e272cea49672f1cfb0b67d58d4243f97356108feced666a",
+        "pack.mcmeta": "b7d308c0b112aff0e4986b68866d81585a2de2b585c8a7435003b160f0ce9455",
+        "pack.png": "defddd14fdb19fdc2862c6cb093d61b2a4c1b37d4dbe9ffced1199a772c2c3fe",
+        "potted-farms_pack.png": "defddd14fdb19fdc2862c6cb093d61b2a4c1b37d4dbe9ffced1199a772c2c3fe",
+        "quilt.mod.json": "2cebeabb0c7a8a6b23429ba5efc34e39c9aa55078443d87f7857625e9e33140a"
+      },
+      "crlf": [
+        "data/minecraft/tags/function/load.json",
+        "data/potted_farms/function/check_diamond.mcfunction",
+        "data/potted_farms/function/check_gold.mcfunction",
+        "data/potted_farms/function/check_iron.mcfunction",
+        "data/potted_farms/function/check_netherite.mcfunction",
+        "data/potted_farms/function/check_stone.mcfunction",
+        "data/potted_farms/function/check_wood.mcfunction",
+        "data/potted_farms/function/init.mcfunction",
+        "data/potted_farms/function/loottest.mcfunction",
+        "data/potted_farms/function/pot_check.mcfunction",
+        "data/potted_farms/function/pots/acacia.mcfunction",
+        "data/potted_farms/function/pots/azalea.mcfunction",
+        "data/potted_farms/function/pots/bamboo.mcfunction",
+        "data/potted_farms/function/pots/birch.mcfunction",
+        "data/potted_farms/function/pots/brown_mushroom.mcfunction",
+        "data/potted_farms/function/pots/cactus.mcfunction",
+        "data/potted_farms/function/pots/cherry.mcfunction",
+        "data/potted_farms/function/pots/crimson.mcfunction",
+        "data/potted_farms/function/pots/dark_oak.mcfunction",
+        "data/potted_farms/function/pots/dead_bush.mcfunction",
+        "data/potted_farms/function/pots/flowering_azalea.mcfunction",
+        "data/potted_farms/function/pots/jungle.mcfunction",
+        "data/potted_farms/function/pots/mangrove.mcfunction",
+        "data/potted_farms/function/pots/oak.mcfunction",
+        "data/potted_farms/function/pots/pale_oak.mcfunction",
+        "data/potted_farms/function/pots/red_mushroom.mcfunction",
+        "data/potted_farms/function/pots/spruce.mcfunction",
+        "data/potted_farms/function/pots/warped.mcfunction"
+      ],
+      "layout": [
+        [
+          "data/",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            0
+          ]
+        ],
+        [
+          "data/minecraft/",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            0
+          ]
+        ],
+        [
+          "data/minecraft/tags/",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            0
+          ]
+        ],
+        [
+          "data/minecraft/tags/function/",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            0
+          ]
+        ],
+        [
+          "data/minecraft/tags/function/load.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            0
+          ]
+        ],
+        [
+          "data/potted_farms/",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/check_diamond.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            0
+          ]
+        ],
+        [
+          "data/potted_farms/function/check_gold.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            0
+          ]
+        ],
+        [
+          "data/potted_farms/function/check_iron.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            0
+          ]
+        ],
+        [
+          "data/potted_farms/function/check_netherite.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            0
+          ]
+        ],
+        [
+          "data/potted_farms/function/check_stone.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            0
+          ]
+        ],
+        [
+          "data/potted_farms/function/check_wood.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            0
+          ]
+        ],
+        [
+          "data/potted_farms/function/eject_item.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            0
+          ]
+        ],
+        [
+          "data/potted_farms/function/init.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            0
+          ]
+        ],
+        [
+          "data/potted_farms/function/insert/",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/insert/acacia.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            0
+          ]
+        ],
+        [
+          "data/potted_farms/function/insert/azalea.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            0
+          ]
+        ],
+        [
+          "data/potted_farms/function/insert/bamboo.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            0
+          ]
+        ],
+        [
+          "data/potted_farms/function/insert/birch.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            0
+          ]
+        ],
+        [
+          "data/potted_farms/function/insert/brown_mushroom.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/insert/cactus.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/insert/cherry.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/insert/crimson.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/insert/dark_oak.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/insert/dead_bush.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/insert/flowering_azalea.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/insert/jungle.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/insert/mangrove.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/insert/oak.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/insert/pale_oak.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/insert/red_mushroom.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/insert/spruce.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/insert/warped.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/loottest.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            0
+          ]
+        ],
+        [
+          "data/potted_farms/function/pot_check.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            0
+          ]
+        ],
+        [
+          "data/potted_farms/function/pots/",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/pots/acacia.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/pots/azalea.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/pots/bamboo.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/pots/birch.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/pots/brown_mushroom.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/pots/cactus.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/pots/cherry.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/pots/crimson.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/pots/dark_oak.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/pots/dead_bush.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/pots/flowering_azalea.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/pots/jungle.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/pots/mangrove.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/pots/oak.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/pots/pale_oak.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/pots/red_mushroom.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/pots/spruce.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/pots/warped.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/function/update_damage.mcfunction",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            0
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/acacia.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/acacia_silk.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/azalea.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/azalea_silk.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/bamboo.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/bamboo_silk.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/birch.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/birch_silk.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/brown_mushroom.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/brown_mushroom_silk.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/cactus.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/cactus_silk.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/cherry.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/cherry_silk.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/crimson_fungus.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/crimson_fungus_silk.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/dark_oak.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/dark_oak_silk.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/dead_bush.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/dead_bush_silk.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/flowering_azalea.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/flowering_azalea_silk.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/jungle.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/jungle_silk.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/mangrove.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/mangrove_silk.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/oak.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/oak_silk.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/pale_oak.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/pale_oak_silk.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/red_mushroom.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/red_mushroom_silk.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/spruce.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/spruce_silk.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/warped.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/loot_table/warped_silk.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/predicate/",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            4
+          ]
+        ],
+        [
+          "data/potted_farms/predicate/unbreaking_1.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/predicate/unbreaking_10.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            2
+          ]
+        ],
+        [
+          "data/potted_farms/predicate/unbreaking_2.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            4
+          ]
+        ],
+        [
+          "data/potted_farms/predicate/unbreaking_3.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            4
+          ]
+        ],
+        [
+          "data/potted_farms/predicate/unbreaking_4.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            4
+          ]
+        ],
+        [
+          "data/potted_farms/predicate/unbreaking_5.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            4
+          ]
+        ],
+        [
+          "data/potted_farms/predicate/unbreaking_6.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            4
+          ]
+        ],
+        [
+          "data/potted_farms/predicate/unbreaking_7.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            4
+          ]
+        ],
+        [
+          "data/potted_farms/predicate/unbreaking_8.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            4
+          ]
+        ],
+        [
+          "data/potted_farms/predicate/unbreaking_9.json",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            4
+          ]
+        ],
+        [
+          "fabric.mod.json",
+          [
+            2025,
+            2,
+            8,
+            3,
+            19,
+            4
+          ]
+        ],
+        [
+          "META-INF/",
+          [
+            2025,
+            2,
+            8,
+            3,
+            19,
+            4
+          ]
+        ],
+        [
+          "META-INF/mods.toml",
+          [
+            2025,
+            2,
+            8,
+            3,
+            19,
+            4
+          ]
+        ],
+        [
+          "META-INF/neoforge.mods.toml",
+          [
+            2025,
+            2,
+            8,
+            3,
+            19,
+            4
+          ]
+        ],
+        [
+          "pack.mcmeta",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            4
+          ]
+        ],
+        [
+          "pack.png",
+          [
+            2025,
+            2,
+            7,
+            18,
+            27,
+            4
+          ]
+        ],
+        [
+          "potted-farms_pack.png",
+          [
+            2025,
+            2,
+            8,
+            3,
+            19,
+            4
+          ]
+        ],
+        [
+          "quilt.mod.json",
+          [
+            2025,
+            2,
+            8,
+            3,
+            19,
+            4
+          ]
+        ],
+        [
+          "data/potted_farms/function/take_unbreaking_damage.mcfunction",
+          [
+            2026,
+            8,
+            8,
+            21,
+            37,
+            16
+          ]
+        ]
+      ]
+    },
+    "happyghast": {
+      "artifact": "happyghast-equivalence-1.0.0-equivalence.2+mc1.21.1.jar",
+      "sha256": "36c1ce14ee18b81c04654f1a6956f2257b7deac07746e960475aaf5c6f25a579",
+      "base": "happy-ghast-1.21.1-equivalence",
+      "sourceRoot": "src/main/resources/",
+      "inputs": {
+        "gradle.properties": "ce1bba34e096db474dad19925c9c3ecf3844ae2631656d2b2855dfe579b7bedb",
+        "src/main/java/com/bmt/happyghast_equivalence/HappyGhastEquivalence.java": "91cdf0f143added51d7c1f6b437dad3a52361e4dc8d100da3db083d9af5cdb3d",
+        "src/main/java/com/bmt/happyghast_equivalence/HappyGhastEquivalenceUtil.java": "407be1348ad567c05dcd4574b784ec3fc92e335a5751d52c09a583a342ad03d7",
+        "src/main/java/com/bmt/happyghast_equivalence/MigratedRideStats.java": "c3f140c39d3201b07b52ccbac7592df25fc96b2599bdfc8839f90c6a6b1e4175",
+        "src/main/java/com/bmt/happyghast_equivalence/RideStatSemantics.java": "d188dd8d6274f0f7dc7265694879c08df9cc2989f26a633f86feb48d3c61dc70",
+        "src/main/java/com/bmt/happyghast_equivalence/client/HappyGhastClientEvents.java": "51a61da84e71687195a1016e8093b60d0ab401a757b5482f80a898a524996eeb",
+        "src/main/java/com/bmt/happyghast_equivalence/mixin/HappyGhastMixin.java": "c39daa7572eb9a85acc6913311356650b26b1d8be38e390b0ccb8106cf7c8b57",
+        "src/main/java/com/bmt/happyghast_equivalence/mixin/ServerPlayerMixin.java": "8f4a9cf8b0ebe754438aebd96c5072fa0e2f458f8109892b58f776aeb7594f26",
+        "src/main/java/com/bmt/happyghast_equivalence/mixin/TemptGoalMixin.java": "dda75f7cb9973e7dc369e022d5af72ec300f70d84e97d1411e96ccbf7c8e8ede",
+        "src/main/java/com/bmt/happyghast_equivalence/mixin/TemptingSensorMixin.java": "223c57f3a6724892a926407cbf940c81f0224e8fa97fee856b60a8753c4fc430",
+        "src/main/resources/META-INF/neoforge.mods.toml": "90f5ae391c50e6639dd99af580f70c276144bf1d4dd7968b009d8c81d3a18701",
+        "src/main/resources/assets/happyghast_equivalence/lang/en_us.json": "7e230af09524564580a64fece9b348de9281328710eb4c9ff32a8e6aa2975806",
+        "src/main/resources/assets/happyghast_equivalence/lang/zh_cn.json": "29755e75766749f6fd409112d402a66c1061d3eddd49e6c13bfbfe1c74331089",
+        "src/main/resources/happyghast_equivalence.mixins.json": "b50a08c42b081e6ea5fdce72fe3450f1c85d13782f39b704ebb902bc8091a83c"
+      },
+      "crlf": [],
+      "layout": [
+        [
+          "META-INF/",
+          [
+            1980,
+            2,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "META-INF/MANIFEST.MF",
+          [
+            1980,
+            2,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "com/",
+          [
+            1980,
+            2,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "com/bmt/",
+          [
+            1980,
+            2,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "com/bmt/happyghast_equivalence/",
+          [
+            1980,
+            2,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "com/bmt/happyghast_equivalence/HappyGhastEquivalence.class",
+          [
+            1980,
+            2,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "com/bmt/happyghast_equivalence/HappyGhastEquivalenceUtil.class",
+          [
+            1980,
+            2,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "com/bmt/happyghast_equivalence/MigratedRideStats.class",
+          [
+            1980,
+            2,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "com/bmt/happyghast_equivalence/RideStatSemantics.class",
+          [
+            1980,
+            2,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "com/bmt/happyghast_equivalence/client/",
+          [
+            1980,
+            2,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "com/bmt/happyghast_equivalence/client/HappyGhastClientEvents.class",
+          [
+            1980,
+            2,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "com/bmt/happyghast_equivalence/mixin/",
+          [
+            1980,
+            2,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "com/bmt/happyghast_equivalence/mixin/HappyGhastMixin.class",
+          [
+            1980,
+            2,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "com/bmt/happyghast_equivalence/mixin/ServerPlayerMixin.class",
+          [
+            1980,
+            2,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "com/bmt/happyghast_equivalence/mixin/TemptGoalMixin.class",
+          [
+            1980,
+            2,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "com/bmt/happyghast_equivalence/mixin/TemptingSensorMixin.class",
+          [
+            1980,
+            2,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "happyghast_equivalence.mixins.json",
+          [
+            1980,
+            2,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "META-INF/neoforge.mods.toml",
+          [
+            1980,
+            2,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "assets/",
+          [
+            1980,
+            2,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "assets/happyghast_equivalence/",
+          [
+            1980,
+            2,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "assets/happyghast_equivalence/lang/",
+          [
+            1980,
+            2,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "assets/happyghast_equivalence/lang/en_us.json",
+          [
+            1980,
+            2,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          "assets/happyghast_equivalence/lang/zh_cn.json",
+          [
+            1980,
+            2,
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    "kaleidoscope-nether": {
+      "artifact": "kaleidoscope-nether-equivalence-backport-1.1.9-equivalence.3+mc1.21.1.jar",
+      "sha256": "ad022124989ba50fb1b95d58ba7ad2f9fc525a356108307eace169f2850e2e34",
+      "base": "kaleidoscope-nether-1.21.1-equivalence",
+      "sourceRoot": "src/main/resources/",
+      "inputs": {
+        "gradle.properties": "81f317c8f1f97afe7fc913ccfa9f5b9e687ad643557c0998096a3699e07abfe8",
+        "src/main/java/com/bmt/kaleidoscope_nether/migration/KaleidoscopeNetherEquivalence.java": "ea69328c367ee96535c2a4ee8152756acb2de88876134e5fa9662a14d2dcaf85",
+        "src/main/java/com/bmt/kaleidoscope_nether/migration/NetherDollBlock.java": "ee5ec0aa5ead47c8c014ab2b8bc2541b2b090383b0f88fffb039a46955dbfcb9",
+        "src/main/java/com/bmt/kaleidoscope_nether/migration/NetherDollItem.java": "0359f5af265e8fb909f17e1ee711617703f1769fcadbce02b8e856a56b4b3234",
+        "src/main/java/com/bmt/kaleidoscope_nether/migration/NetherJuiceFluidType.java": "52b9fe89b4b9091ee3ad8e646b67dc2babb82957e489dc8f648f1786b9b28764",
+        "src/main/java/com/bmt/kaleidoscope_nether/migration/NetherJuiceFluids.java": "09b15fdb92f1d0734cbee77c9eb6391329d47eea3411033a2fc4f537ac1c37d6",
+        "src/main/java/com/bmt/kaleidoscope_nether/migration/RuntimeEquivalenceGuard.java": "ab2838834b98564ae1b408a60fa9f9eaa484fb6668ae7f1015bf2ea3359d0046",
+        "src/main/resources/META-INF/neoforge.mods.toml": "90b2018995976bb7659ddef2f3ef3eca24c0fc1131ae3c5845c0c831b39967b3",
+        "src/main/resources/assets/kaleidoscope_nether_equivalence/lang/en_us.json": "a6f29012db2b8d2da61c3420840f748dd193a94ce49e66f0c82ebacc62f7686f",
+        "src/main/resources/assets/kaleidoscope_nether_equivalence/lang/zh_cn.json": "ec954dedab1ca2dd934a30f10ddb3b389b84978ea545577b6c51fa3a1ae52ae7",
+        "src/main/resources/data/c/tags/item/foods/meat/cooked.json": "079e0b1e2b83cfcc961d7d2708e9a9abfde32ea5070861f706167ff4ef16badb",
+        "src/main/resources/data/c/tags/item/foods/meat/raw.json": "c0c0603d190a469ebf26e6997814b289575874d88e91742cc875936c09281826",
+        "src/main/resources/data/kaleidoscope_nether/loot_table/blocks/doll_10.json": "bc30b8ade7ec8ce7c34ef37c4a6a756af6b6b35bbb0764ab8f9f34319c7ed7c2",
+        "src/main/resources/data/kaleidoscope_nether/loot_table/blocks/doll_11.json": "ee838c1931cb78df75b9814b37a7d72a07949b39a7532a899df64949fb803049",
+        "src/main/resources/data/kaleidoscope_nether/loot_table/blocks/doll_12.json": "1da33796a85b409bb78ba43456576b98606e0d5850c13498fd76ae7449a4eb89",
+        "src/main/resources/data/kaleidoscope_nether/loot_table/blocks/doll_9.json": "18b21bc36320b7f00b59db146d1919d8802868be3f57b43c6aed411f44977437",
+        "src/main/resources/data/kaleidoscope_nether/recipe/giant_beast_croissant.json": "6711a47421ae531dd163e1f820376f069bb56ee56db99f809f55d700be535cab",
+        "src/main/resources/data/kaleidoscope_nether/recipe/pot/magma_sweet_and_sour_pork.json": "1172b1daf9a73f2b05bbdcff2eb5fd8625078fab2a6530e080ec7ec0d52778be",
+        "src/main/resources/data/kaleidoscope_nether/recipe/pressing_tub/crimson_bucket.json": "7c355d5463854a3f235abce0e9c834ff5df7157fa3dd1b324b021f9c5be85f34",
+        "src/main/resources/data/kaleidoscope_nether/recipe/stockpot/black_apple_salad.json": "25856d69df6ea118680d9087530937cf7e97ecf96cb5574d83d4c96a66f4aa30",
+        "src/main/resources/data/kaleidoscope_nether/recipe/stockpot/glowing_salad.json": "3578883a8a1f654b65cb731157c949131b359d40180af8d7e71e70ae8aa1e757",
+        "src/main/resources/data/kaleidoscope_nether/recipe/stockpot/glowing_soup.json": "c2464dcd467e20ae48e4112855df1625ffa67e7a79f419199b6c66f91b6a62d2",
+        "src/main/resources/data/kaleidoscope_nether/recipe/stockpot/nether_reed_stew.json": "4fb2aabea35c5d1dbab8f60056e5da648238aad19f7c1112128dd4483fed6db1",
+        "src/main/resources/data/kaleidoscope_nether/recipe/stockpot/ruby_steak.json": "95034214297d114321008f0c2229ae6d1244d7c91cfc5d611f8b48cae6771cca",
+        "src/main/resources/data/kaleidoscope_nether/tags/item/mod_items.json": "c8040722b7989b6417d6ffcef77d5f3a53c33870c32491e369fe1e833fe1966d"
+      },
+      "crlf": [],
+      "layout": [
+        [
+          "META-INF/",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            42
+          ]
+        ],
+        [
+          "META-INF/MANIFEST.MF",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            42
+          ]
+        ],
+        [
+          "com/",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "com/bmt/",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "com/bmt/kaleidoscope_nether/",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "com/bmt/kaleidoscope_nether/migration/",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "com/bmt/kaleidoscope_nether/migration/KaleidoscopeNetherEquivalence.class",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "com/bmt/kaleidoscope_nether/migration/NetherDollBlock.class",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "com/bmt/kaleidoscope_nether/migration/NetherDollItem.class",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "com/bmt/kaleidoscope_nether/migration/NetherJuiceFluids.class",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "com/bmt/kaleidoscope_nether/migration/NetherJuiceFluidType$1.class",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "com/bmt/kaleidoscope_nether/migration/NetherJuiceFluidType.class",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "com/bmt/kaleidoscope_nether/migration/RuntimeEquivalenceGuard.class",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "assets/",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "assets/kaleidoscope_nether_equivalence/",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "assets/kaleidoscope_nether_equivalence/lang/",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "assets/kaleidoscope_nether_equivalence/lang/en_us.json",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "assets/kaleidoscope_nether_equivalence/lang/zh_cn.json",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/c/",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/c/tags/",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/c/tags/item/",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/c/tags/item/foods/",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/c/tags/item/foods/meat/",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/c/tags/item/foods/meat/cooked.json",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/c/tags/item/foods/meat/raw.json",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/kaleidoscope_nether/",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/kaleidoscope_nether/loot_table/",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/kaleidoscope_nether/loot_table/blocks/",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/kaleidoscope_nether/loot_table/blocks/doll_10.json",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/kaleidoscope_nether/loot_table/blocks/doll_11.json",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/kaleidoscope_nether/loot_table/blocks/doll_12.json",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/kaleidoscope_nether/loot_table/blocks/doll_9.json",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/kaleidoscope_nether/recipe/",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/kaleidoscope_nether/recipe/giant_beast_croissant.json",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/kaleidoscope_nether/recipe/pot/",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/kaleidoscope_nether/recipe/pot/magma_sweet_and_sour_pork.json",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/kaleidoscope_nether/recipe/pressing_tub/",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/kaleidoscope_nether/recipe/pressing_tub/crimson_bucket.json",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/kaleidoscope_nether/recipe/stockpot/",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/kaleidoscope_nether/recipe/stockpot/black_apple_salad.json",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/kaleidoscope_nether/recipe/stockpot/glowing_salad.json",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/kaleidoscope_nether/recipe/stockpot/glowing_soup.json",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/kaleidoscope_nether/recipe/stockpot/nether_reed_stew.json",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/kaleidoscope_nether/recipe/stockpot/ruby_steak.json",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/kaleidoscope_nether/tags/",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/kaleidoscope_nether/tags/item/",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "data/kaleidoscope_nether/tags/item/mod_items.json",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            40
+          ]
+        ],
+        [
+          "META-INF/neoforge.mods.toml",
+          [
+            2026,
+            8,
+            7,
+            23,
+            22,
+            42
+          ]
+        ]
+      ]
+    }
+  },
+  "portSDK": {
+    "guard": {
+      "neoforge-21.1.241-client.jar": "8e3563a078289f0f07ee6f87f1c8651294387639c8355983ee207cb753f08b7f",
+      "neoforge-21.1.241-universal.jar": "4ceaf2c6a1bd9520bf77f227bde8e9eeb441764ecadd33ef1a4328dcbaff4d3f",
+      "annotations-24.1.0.jar": "27a770dc7ce50500918bb8c3c0660c98290630ec796b5e3cf6b90f403b3033c6",
+      "jsr305-3.0.2.jar": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+    },
+    "main": {
+      "asm-9.10.1.jar": "ed825d10ab1399c8c0cb669e688cf0c8c82629b4c8399b58352b68e92ca10fcb",
+      "brigadier-1.3.10.jar": "c8ee4136e474ac7723ca2b432ec8d1a2bc88ef7d1ec57c314ba9e33cdc83dd75",
+      "bus-8.0.5.jar": "705e24f37752809499a5cd0c7dd31eaabf3d933c5d3b2060168e94e9ef62593a",
+      "client-1.21.1-20240808.144430-srg.jar": "a649bd3ce77f122d0f83ae1b37b4b303e662470f928b9bee5fbc76580805ffd4",
+      "datafixerupper-8.0.16.jar": "ffc138bc2596c291781b0d5e211ccac51f0f2345f27fc2742f335cedf7e2870d",
+      "fastutil-8.5.12.jar": "b5543ee08d062d551cf0a5c9bc0fb70588b0382079029ba48941fa9c9be8a5d4",
+      "gson-2.10.1.jar": "4241c14a7727c34feea6507ec801318a3d4a90f070e4525681079fb94ee4c593",
+      "guava-32.1.2-jre.jar": "bc65dea7cfd9e4dacf8419d8af0e741655857d27885bb35d943d7187fc3a8fce",
+      "joml-1.10.5.jar": "cac9f22f83a7aa33eebda73c16ff5261e3cb4911b6bafcf4c79ea486099d0c9a",
+      "loader-4.0.43.jar": "ba406038d0ce8242391bb23b9974648748d217b67332c0db620fcabf50edbc37",
+      "logging-1.2.7.jar": "3dc3190204bac5f4184d8405bfe1f724f73a6a15a0d3f36ec7f69e6872c1a76c",
+      "mergetool-2.0.0-api.jar": "0260881294d8b218afe3d673f084d3745a55c28b35205d07d5e62d7f22202a00",
+      "slf4j-api-2.0.9.jar": "0818930dc8d7debb403204611691da58e49d42c50b6ffcfdce02dadb7c3c2b6c",
+      "sponge-mixin-0.15.2+mixin.0.8.7.jar": "1d45cfe3ae4a2eab38dc74276803748cf799088986260d6d912e50ddb35d15c5"
+    }
+  }
+}

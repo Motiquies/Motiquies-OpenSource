@@ -1,6 +1,6 @@
 # Motiquies Open Source
 
-[从上游重建 RC3](rebuild/from-upstream/) · [逐项核对复建缺口](docs/REPRODUCTION-GAPS.md) · [RC4 性能自选实验版与构建方法](modules/rc4/performance/)
+[从上游重建 RC3](rebuild/from-upstream/) · [逐项核对复建缺口](docs/REPRODUCTION-GAPS.md) · [RC4 经典机械源码](modules/rc4/dnd-legacy-core/) · [RC4 性能自选实验版与构建方法](modules/rc4/performance/)
 
 Motiquies 的定制修复、兼容层、数据迁移和构建工具。目标是让服务器的全部定制修改可以从公开源码和明确的上游依赖复现，并遵守每个组件的许可证。
 

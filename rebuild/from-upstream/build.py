@@ -480,6 +480,13 @@ def assemble(args, historical, templates):
         from painting import paintings
         for result in paintings(args, root, available, FILES, SOURCES['server']):
             available[digest(result)] = result
+    if args.migration_sources:
+        import migration_inputs
+        import migration_ports
+        result = migration_inputs.pitch(args, root, FILES, SOURCES['server'], digest)
+        available[digest(result)] = result
+        for result in migration_ports.build(args, root, FILES, SOURCES['server'], digest):
+            available[digest(result)] = result
     if args.guard_sdk:
         from guards import build_guards
         modules = ROOT / 'modules/server-guards'
@@ -507,6 +514,8 @@ def assemble(args, historical, templates):
         edits.update(animation_settings())
         from profile_templates import materialize
         edits.update(materialize(available, FILES))
+        if args.migration_sources:
+            edits.update(migration_inputs.client_templates(args.migration_sources, FILES))
         import menu_themes
         import storage_defaults
         edits.update(storage_defaults.generate(FILES))
@@ -639,6 +648,7 @@ if __name__ == '__main__':
     cli.add_argument('--book-sdk', type=Path, help='SDK root for both Patchouli integrations')
     cli.add_argument('--dummy-sdk', type=Path, help='Locked server dummy and Sponge Mixin directory')
     cli.add_argument('--guard-sdk', type=Path, help='Additional locked dependencies for five shared guards')
+    cli.add_argument('--migration-sources', type=Path, help='Optional pinned public migration-collab-repo checkout')
     cli.add_argument('--carrier-client', type=Path, help='Local Java 1.21.11 client JAR for the legacy carrier only')
     cli.add_argument('--painting-source', type=Path, help='Pinned Immersive Paintings source checkout')
     cli.add_argument('--painting-sdk', type=Path, help='Pinned painting compilation and ImageIO dependencies')

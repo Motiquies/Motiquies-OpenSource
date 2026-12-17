@@ -326,7 +326,7 @@ class TestDirect(unittest.TestCase):
     def test_locks(self):
         self.assertEqual(len(direct.FILES), 4874)
         self.assertEqual(len(direct.SOURCES['dependencies']), 199)
-        self.assertEqual(len(direct.SOURCES['modrinth']), 118)
+        self.assertEqual(len(direct.SOURCES['modrinth']), 119)
         dnd = direct.SOURCES['modrinth'][direct.SOURCES['server'][direct.DND]]
         self.assertEqual(dnd['version'], 'bqMxf6Ua')
         self.assertEqual(dnd['url'], 'https://cdn.modrinth.com/data/JmybsfWs/versions/bqMxf6Ua/' + direct.DND)
