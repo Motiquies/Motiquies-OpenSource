@@ -66,6 +66,17 @@ class PublicDefaults(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'unexpected theme dependency'):
                 menu_themes.export(path, Path(tmp), Path(tmp), Path(tmp), build.FILES)
 
+    def test_water_defaults_need_verified_chloride_and_nested_library(self):
+        self.assertIn(profiles.CONFIG + 'waterconfig.toml', build.FILES)
+        with self.assertRaisesRegex(ValueError, 'incorrect nested WaterConfig'):
+            profiles.water_defaults(b'not the bundled library')
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'wrong.jar'
+            path.write_bytes(b'wrong')
+            wanted = build.FILES['overrides/mods/' + profiles.CHLORIDE][0]
+            with self.assertRaisesRegex(ValueError, 'incorrect dependency'):
+                profiles.materialize({wanted: path}, build.FILES)
+
     def test_fragments(self):
         self.assertEqual(profiles.read_fragment([0, 1, 2], [b'abc']), 'bc')
         for triple in [[-1, 0, 1], [0, -1, 2], [0, 1, 5], [0, 0, 1]]:
