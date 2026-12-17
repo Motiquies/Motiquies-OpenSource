@@ -480,6 +480,10 @@ def assemble(args, historical, templates):
         from painting import paintings
         for result in paintings(args, root, available, FILES, SOURCES['server']):
             available[digest(result)] = result
+    if args.protocol_jdk:
+        import trueuuid_build
+        result = trueuuid_build.build(args, root, FILES, digest)
+        available[digest(result)] = result
     if args.migration_sources:
         import migration_inputs
         import migration_ports
@@ -517,8 +521,10 @@ def assemble(args, historical, templates):
         if args.migration_sources:
             edits.update(migration_inputs.client_templates(args.migration_sources, FILES))
         import menu_themes
+        import archived_menu
         import storage_defaults
         edits.update(storage_defaults.generate(FILES))
+        edits.update(archived_menu.export(args.theme_source, available, FILES))
         edits.update(menu_themes.export(args.theme_source, args.theme_sdk, args.java_home, root, FILES))
         notices = root / 'notices/toms_storage'
         notices.mkdir(parents=True, exist_ok=True)
@@ -649,6 +655,8 @@ if __name__ == '__main__':
     cli.add_argument('--dummy-sdk', type=Path, help='Locked server dummy and Sponge Mixin directory')
     cli.add_argument('--guard-sdk', type=Path, help='Additional locked dependencies for five shared guards')
     cli.add_argument('--migration-sources', type=Path, help='Optional pinned public migration-collab-repo checkout')
+    cli.add_argument('--protocol-jdk', type=Path, help='JDK 17 home to enable TrueUUID release reconstruction')
+    cli.add_argument('--uuid-sdk', type=Path, help='Additional locked TrueUUID compiler dependencies')
     cli.add_argument('--carrier-client', type=Path, help='Local Java 1.21.11 client JAR for the legacy carrier only')
     cli.add_argument('--painting-source', type=Path, help='Pinned Immersive Paintings source checkout')
     cli.add_argument('--painting-sdk', type=Path, help='Pinned painting compilation and ImageIO dependencies')

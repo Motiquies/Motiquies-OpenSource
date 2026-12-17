@@ -1,0 +1,272 @@
+{
+  "fancymenu": [
+    [
+      764,
+      [
+        ["I", 974, "-1"],
+        ["B", 1083, "false"],
+        ["B", 667, "true"]
+      ]
+    ],
+    [
+      1166,
+      [
+        ["B", 1292, "false"],
+        ["B", 1223, "false"],
+        ["B", 1133, "false"]
+      ]
+    ],
+    [
+      1371,
+      [
+        ["B", 1473, "true"],
+        ["S", 1701, "master"],
+        ["S", 1879, ""],
+        ["B", 1415, "true"],
+        ["S", 1334, ""],
+        ["F", 1596, "1.0"],
+        ["S", 1527, ""]
+      ]
+    ],
+    [
+      1960,
+      [
+        ["B", 1931, "false"],
+        ["S", 2121, ""],
+        ["S", 2063, ""],
+        ["S", 2185, ""],
+        ["S", 2005, ""]
+      ]
+    ],
+    [
+      2277,
+      [
+        ["B", 3710, "false"],
+        ["S", 4746, ""],
+        ["S", 2240, ""],
+        ["B", 3489, "true"],
+        ["S", 2421, ""],
+        ["B", 2591, "false"],
+        ["S", 3273, ""],
+        ["F", 4469, "1.0"],
+        ["S", 3198, ""],
+        ["S", 5498, ""],
+        ["S", 4317, ""],
+        ["B", 3108, "false"],
+        ["I", 2781, "5"],
+        ["I", 3795, "5"],
+        ["I", 4965, "5"],
+        ["I", 5163, "5"],
+        ["F", 3350, "1.0"],
+        ["S", 4535, ""],
+        ["S", 4814, ""],
+        ["B", 4608, "true"],
+        ["S", 3416, ""],
+        ["I", 5062, "5"],
+        ["S", 4392, ""],
+        ["I", 4009, "5"],
+        ["S", 5434, ""],
+        ["I", 4120, "5"],
+        ["S", 2345, ""],
+        ["I", 2676, "5"],
+        ["S", 3557, ""],
+        ["I", 2890, "5"],
+        ["B", 4227, "false"],
+        ["B", 4888, "false"],
+        ["I", 3001, "5"],
+        ["B", 2503, "false"],
+        ["B", 5640, "true"],
+        ["B", 3622, "false"],
+        ["S", 4676, ""],
+        ["I", 3900, "5"],
+        ["S", 5365, ""],
+        ["I", 5266, "5"],
+        ["S", 5564, ""]
+      ]
+    ],
+    [
+      5743,
+      [
+        ["B", 5701, "true"]
+      ]
+    ],
+    [
+      5854,
+      [
+        ["B", 5812, "true"]
+      ]
+    ],
+    [
+      5953,
+      [
+        ["B", 5924, "true"],
+        ["B", 7181, "true"],
+        ["D", 7018, "2.0"],
+        ["B", 6411, "true"],
+        ["B", 6224, "false"],
+        ["I", 6005, "10"],
+        ["S", 6841, ""],
+        ["B", 6067, "true"],
+        ["B", 6314, "true"],
+        ["S", 6758, ""],
+        ["F", 6584, "0.5"],
+        ["F", 6673, "0.7"],
+        ["S", 6928, "keybind"],
+        ["F", 6137, "1.0"],
+        ["B", 6514, "false"],
+        ["B", 7261, "true"]
+      ]
+    ],
+    [
+      7366,
+      [
+        ["B", 7799, "true"],
+        ["S", 7339, "auto"],
+        ["I", 7450, "1"],
+        ["S", 7523, "light"],
+        ["B", 7856, "true"],
+        ["B", 7567, "true"],
+        ["F", 7612, "3.0"],
+        ["B", 7668, "false"],
+        ["B", 7394, "true"],
+        ["B", 7721, "false"]
+      ]
+    ],
+    [
+      7933,
+      [
+        ["B", 7909, "false"],
+        ["B", 7981, "true"],
+        ["B", 8175, "true"],
+        ["B", 8264, "true"],
+        ["B", 8075, "true"]
+      ]
+    ],
+    [
+      8372,
+      [
+        ["B", 8347, "false"]
+      ]
+    ],
+    [
+      8445,
+      [
+        ["B", 8416, "false"]
+      ]
+    ],
+    [
+      8597,
+      [
+        ["L", 8499, "30"],
+        ["L", 8652, "0"]
+      ]
+    ],
+    [
+      8756,
+      [
+        ["B", 8933, "false"],
+        ["B", 8730, "false"],
+        ["B", 8799, "false"],
+        ["B", 8871, "false"],
+        ["I", 8986, "48561"]
+      ]
+    ]
+  ],
+  "drippyloadingscreen": [
+    [
+      794,
+      [
+        ["B", 1005, "false"],
+        ["B", 697, "false"],
+        ["B", 1138, "true"],
+        ["B", 1067, "true"]
+      ]
+    ],
+    [
+      1290,
+      [
+        ["I", 3804, "0"],
+        ["I", 4242, "0"],
+        ["I", 4367, "0"],
+        ["B", 5069, "false"],
+        ["I", 2287, "400"],
+        ["I", 2497, "50"],
+        ["I", 3582, "100"],
+        ["S", 4492, "/config/fancymenu/assets/some_image.png"],
+        ["I", 3683, "0"],
+        ["S", 2841, "/config/fancymenu/assets/some_image.png"],
+        ["I", 4708, "100"],
+        ["I", 2413, "0"],
+        ["I", 1660, "120"],
+        ["I", 3483, "100"],
+        ["I", 4942, "0"],
+        ["I", 2649, "-1"],
+        ["S", 2137, "/config/fancymenu/assets/some_bar_progress_image.png"],
+        ["I", 4815, "0"],
+        ["S", 1202, "/config/fancymenu/assets/some_image.png"],
+        ["B", 1355, "true"],
+        ["I", 2944, "100"],
+        ["B", 2719, "false"],
+        ["S", 1981, "/config/fancymenu/assets/some_bar_background_image.png"],
+        ["S", 1461, "/config/fancymenu/assets/some_image.png"],
+        ["S", 3925, "/config/fancymenu/assets/some_image.png"],
+        ["I", 3259, "0"],
+        ["I", 3140, "0"],
+        ["I", 1538, "480"],
+        ["S", 3378, "/config/fancymenu/assets/some_image.png"],
+        ["I", 4034, "100"],
+        ["I", 4603, "100"],
+        ["I", 4137, "100"],
+        ["I", 2349, "40"],
+        ["S", 1898, "Minecraft"],
+        ["I", 3041, "100"],
+        ["I", 2581, "-1"],
+        ["I", 1812, "-50"],
+        ["B", 2781, "false"],
+        ["I", 1726, "0"]
+      ]
+    ]
+  ],
+  "rinku": [
+    [3600, "true"],
+    [2144, "1"],
+    [2101, "1"],
+    [3555, "LOGSEVERITY_DISABLE"],
+    [3425, "true"],
+    [3455, "true"],
+    [3484, "LOGSEVERITY_DISABLE"],
+    [1665, "15000"],
+    [1795, "786432000"],
+    [1886, "65536"],
+    [1928, "2097152000"],
+    [1440, "https\\://github.com/Keksuccino/jcef-rinku/releases/download"],
+    [3226, "OFFICIAL_ONLY"],
+    [1747, "60000"],
+    [3294, "true"],
+    [3052, "false"],
+    [3410, "true"],
+    [3394, ""]
+  ],
+  "screens": [
+    "de.keksuccino.drippyloadingscreen.customization.DrippyOverlayScreen",
+    "TitleScreen",
+    "multiplayer.JoinMultiplayerScreen",
+    "options.OptionsScreen",
+    "worldselection.SelectWorldScreen",
+    "net.caffeinemc.mods.sodium.client.gui.VideoSettingsScreen",
+    "options.SkinCustomizationScreen",
+    "ReceivingLevelScreen",
+    "ConnectScreen",
+    "ProgressScreen",
+    "LevelLoadingScreen",
+    "GenericMessageScreen",
+    "DisconnectedScreen",
+    "packs.PackSelectionScreen",
+    "options.LanguageSelectScreen",
+    "options.AccessibilityOptionsScreen",
+    "CreditsAndAttributionScreen",
+    "options.SoundOptionsScreen",
+    "options.OnlineOptionsScreen",
+    "net.neoforged.neoforge.client.gui.ModListScreen"
+  ]
+}

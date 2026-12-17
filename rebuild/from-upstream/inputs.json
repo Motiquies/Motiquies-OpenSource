@@ -1910,6 +1910,18 @@
       "project": "9eGKb6K1",
       "version": "dbzBkplC",
       "sha512": "85b39efaab7f9b8aabd78d8a5eb80bd6964c4a3f737f6e1327d7864726e4ad1319ce51f121fb6fe2be5b3b761c51af2591b66348c4404610dc03fc458a8ea007"
+    },
+    "f1fcb6cf3cbc7a6055fed0912bf284a7c455a0830de42460943fc5e130072759": {
+      "url": "https://cdn.modrinth.com/data/v3CYg2V9/versions/MVgsDsSB/drippyloadingscreen_neoforge_3.1.5_MC_1.21.1.jar",
+      "project": "v3CYg2V9",
+      "version": "MVgsDsSB",
+      "sha512": "3ef65f88cfa42cca781a91a2490efc890fb1865502370f71d0871d5b33a70f53fc80af9ab99650a3b4a82e1c6a13aa62c1de3dd3b2f674ac18f0e9b9dd49f4d5"
+    },
+    "7612229393ee6a8efd26a4e29a04ce52d33cee81e664e8c98254002c0f994b94": {
+      "url": "https://cdn.modrinth.com/data/bQhBuv7x/versions/fl34WaN6/rinku_neoforge_3.0.1_MC_1.21.1.jar",
+      "project": "bQhBuv7x",
+      "version": "fl34WaN6",
+      "sha512": "ff176c6c496ba04036a1f3ce133d1fe69c721d3153ca8a64ddde94e326e7a96c2662202f409ae264fdb55a42d87854b92758be1fc62ee7eea8a8a9774e528bb3"
     }
   },
   "server": {
