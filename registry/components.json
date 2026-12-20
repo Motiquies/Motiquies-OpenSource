@@ -623,6 +623,18 @@
       "sourceStatus": "reviewed-source-export",
       "buildStatus": "recompiled-jar-comparison",
       "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/dnd-zh",
+      "role": "client-localization-source",
+      "license": "MIT",
+      "sourceStatus": "reviewed-source-export",
+      "buildStatus": "exact-stable-3.4.0-artifact",
+      "runtimeComparison": "built JAR SHA-256 82391c71c2941d0949ad842f0f2029e8a882e34132150607947484518171f245 matches stable client",
+      "knownGaps": [
+        "runtime behavior was not retested in this source export"
+      ],
+      "gameReleaseApproval": false
     }
   ],
   "upstreamPack": {
