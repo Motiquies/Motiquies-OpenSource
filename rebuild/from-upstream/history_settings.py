@@ -15,6 +15,7 @@ TEMPLATES = {CC, CONTROLS, RADAR, JEI_CONFIG, JEI_DEBUG}
 
 
 def reformat(name, data):
+    """Return a historical config template with only its original formatting or ordering differences."""
     if name == CONTROLS:
         old = b'config_button_main_menu_row = 2'
         if data.count(old) != 1:
@@ -44,16 +45,19 @@ def reformat(name, data):
 
 
 def jei(name, data, language):
+    """Rebuild a historical JEI client/debug INI using the pinned language map for option descriptions."""
     lines = data.decode().splitlines()
     prefixes = [v.split('：', 1)[0] + '：' for v in lines[1:5]]
 
     def option(path, value='true', choices='true, false'):
+        """Render localized JEI option lines matching the legacy template layout."""
         key = 'jei.config.' + path
         parts = (language[key], language[key + '.description'], '[' + choices + ']', value)
         return [a + b for a, b in zip(prefixes, parts, strict=True)] + [
             '\t' + path.split('.')[-1] + ' = ' + value]
 
     def layout(section):
+        """Render the layout and navigation option blocks for one JEI panel section."""
         prefix = 'client.' + section
         return option(prefix + '.layoutMode', 'RECTANGULAR', 'RECTANGULAR, MAXIMIZE_AVAILABLE_SPACE') + [
             ''] + option(prefix + '.navigationMode', 'PAGED', 'PAGED, SCROLLING, SMOOTH_SCROLLING')
@@ -75,6 +79,7 @@ def jei(name, data, language):
 
 
 def convert(templates, available, files):
+    """Convert all available templates, verify each digest, and return them keyed by pack path."""
     language = None
     result = {}
     for name, data in templates.items():

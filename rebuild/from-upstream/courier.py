@@ -12,12 +12,14 @@ BEFORE = 'a7f8baddb70e4e5fdac9887e1b537b02ad2e3fb9741604afc82994175c8d1619'
 
 
 def conditional(body):
+    """Prepend a mod_loaded condition for create_factory_logistics to a recipe body."""
     check(isinstance(body, dict) and 'neoforge:conditions' not in body, 'unexpected recipe condition')
     dependency = {'type': 'neoforge:mod_loaded', 'modid': 'create_factory_logistics'}
     return {'neoforge:conditions': [dependency], **body}
 
 
 def rebuild(original, root, files, server):
+    """Repackage the pinned courier mod with the guarded jar-plane recipe and return the new JAR."""
     expected = files['overrides/mods/' + FILE][0]
     check(expected == server[FILE] and expected != ORIGINAL, 'inconsistent courier targets')
     check(digest(original) == ORIGINAL, 'unexpected original courier mod')

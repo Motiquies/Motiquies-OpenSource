@@ -17,6 +17,7 @@ SLUGS = ('backport-cat-serializer', HOT, 'tracks-block-tag-fix', 'worldedit-dire
 
 
 def providers(files, server):
+    """Load and validate the four overlay producer specs, mapping input digests to module/spec pairs."""
     sources = {}
     for slug in SLUGS:
         module = BASE / slug
@@ -37,12 +38,14 @@ def providers(files, server):
 
 
 def hotbath_order(names, modified):
+    """Return sorted archive members with the modified compiled entry placed last."""
     unique = set(names)
     check(len(unique) == len(names) and modified in unique, 'invalid Hot Bath entry set')
     return sorted(unique - {modified}) + [modified]
 
 
 def repack_hotbath(artifact, spec, java_home):
+    """Reproduce the historical Hot Bath ZIP envelope from the verified standalone builder output."""
     # The standalone builder verifies all file contents. Its new container uses different
     # ZIP flags and ordering. Keep that signed-off stage and reproduce the old envelope separately.
     stage = artifact.parent / 'historical'
@@ -61,6 +64,7 @@ def repack_hotbath(artifact, spec, java_home):
 
 
 def build_shared(args, root, sources, available):
+    """Build each available shared overlay, verify its digest, copy notices, and yield final paths."""
     check(args.shared_sdk.is_dir() and args.java_home, 'need --shared-sdk directory and --java-home')
     for key, (module, spec) in sources.items():
         source = available.get(key)

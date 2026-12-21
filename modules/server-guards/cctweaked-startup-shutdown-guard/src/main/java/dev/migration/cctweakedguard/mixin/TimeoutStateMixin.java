@@ -19,3 +19,9 @@ abstract class TimeoutStateMixin {
         return CCTweakedStartupGuard.EXTENDED_STARTUP_TIMEOUT_SECONDS;
     }
 }
+
+/*
+ * Motiquies Open Source component source: modules/server-guards/cctweaked-startup-shutdown-guard
+ * Purpose, provenance and license terms: see modules/server-guards/cctweaked-startup-shutdown-guard/README.md, LICENSE and PROVENANCE.md (where present)
+ * Footer kept after the final class so existing source line numbers (and javac debug tables) remain unchanged.
+ */

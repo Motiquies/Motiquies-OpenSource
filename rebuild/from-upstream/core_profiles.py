@@ -16,6 +16,7 @@ OMIT = LANG | {'assets/minecraft/textures/gui/title/' + k + '.png'
 
 
 def select(config, disabled):
+    """Remove named mixins from every C6C mixin group and fail unless exactly the expected ones were present."""
     result = dict(config)
     found = []
     for group in ('mixins', 'client', 'server'):
@@ -27,6 +28,7 @@ def select(config, disabled):
 
 
 def build(root, files, sources, available):
+    """Yield verified server and client C6C JARs derived from the original archive, if available."""
     if ORIGINAL not in available:
         return
     src = available[ORIGINAL]
@@ -34,6 +36,7 @@ def build(root, files, sources, available):
     with zipfile.ZipFile(src) as original:
         keys = set(original.namelist())
         check(len(keys) == len(original.namelist()) and OMIT <= keys, 'wrong C6C layout')
+        # Reject signed inputs so signatures cannot become stale after rewriting mixin configs.
         check(not any(k.upper().endswith(('.RSA', '.SF', '.DSA', '.EC')) for k in keys), 'signed input')
         check(all(set(json.loads(original.read(k))) == {'menu.online'} for k in LANG), 'other menu translations')
         shared = select(json.loads(original.read(CONFIG)), REVIVAL)

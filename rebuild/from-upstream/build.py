@@ -28,6 +28,7 @@ DUMMY_MODULE = ROOT / 'modules/server-guards/dummy-damage-log-fix'
 
 
 def dummy_targets(lock):
+    """Return the locked dummy server JAR name and guard member after verifying both RC3 targets."""
     dep, = (x for x in lock['classpath'] if x['fileName'].startswith('powerful_dummy-'))
     name = dep['fileName']
     guard = PurePosixPath(lock['reference']['member']).name
@@ -40,6 +41,7 @@ def dummy_targets(lock):
 
 
 def build_dummy(args, root):
+    """Build the server dummy hotfix and yield its pinned input and generated JARs."""
     check(args.java_home, '--dummy-sdk needs --java-home')
     name, guard = dummy_targets(json.loads((DUMMY_MODULE / 'dependencies.lock.json').read_bytes()))
     work = root / 'dummy-damage-log-fix'
@@ -54,12 +56,14 @@ CONFIG = json.loads((HERE / 'configs.json').read_bytes())
 
 
 def book_metadata(raw):
+    """Raise the Patchouli version range in the mod metadata."""
     old = b'versionRange="[21.1.241]"'
     check(raw.count(old) == 1, 'unknown Patchouli integration metadata')
     return raw.replace(old, b'versionRange="[21.1.248]"')
 
 
 def build_books(args, root):
+    """Build both Patchouli integration JARs with deterministic archive ordering and emit them."""
     check(args.java_home is not None, '--book-sdk requires --java-home')
     for slug in ('patchouli-flagged-icons', 'patchouli-jei-keys'):
         work = root / slug
@@ -71,6 +75,7 @@ def build_books(args, root):
         with zipfile.ZipFile(work / name) as src, zipfile.ZipFile(buf, 'w') as dst:
             # Historical archive order is license, classes, resources (case insensitive).
             def order(key):
+                """Place LICENSE first, then classes, then remaining resources, each case-insensitively sorted."""
                 return (key != 'LICENSE' and not key.endswith('.class'), key.lower())
             for key in sorted(src.namelist(), key=order):
                 raw = src.read(key)
@@ -85,6 +90,7 @@ def build_books(args, root):
 
 
 def restore_config(raw, recipe):
+    """Rebuild a configuration file by mixing recipe literals and line references from a source archive."""
     lines = raw.decode('utf-8').splitlines()
     output = []
     for ref in recipe['index']:
@@ -99,6 +105,7 @@ def restore_config(raw, recipe):
 
 
 def child(root, name):
+    """Resolve a safe relative path under root, rejecting traversal and absolute or drive-like names."""
     path = PurePosixPath(name)
     check(path.parts and not path.is_absolute() and '..' not in path.parts
           and not any(c in name for c in '\\:\0'), 'invalid name')
@@ -108,6 +115,7 @@ def child(root, name):
 
 
 def component_resource(slug, name):
+    """Return a pinned non-class resource for an independently packaged module or map glyph."""
     check(slug in EXTRA, 'not an independently packaged module')
     module = child(COMPONENTS, slug)
     if name == 'LICENSE':
@@ -130,6 +138,7 @@ def component_resource(slug, name):
 
 
 def build_extra(slug, args, root):
+    """Build and verify an optional component JAR, or return None when SDK inputs are absent."""
     spec = json.loads((child(COMPONENTS, slug) / 'dependencies.lock.json').read_bytes())
     sdk = args.sdk.resolve()
     # An SDK for the original five modules is still usable.
@@ -155,6 +164,7 @@ def build_extra(slug, args, root):
 
 
 def emit(path, data, expected):
+    """Write bytes or a file only if its digest matches expected, refusing existing destinations."""
     check(digest(data) == expected, f'content mismatch for {path.name}')
     path.parent.mkdir(exist_ok=True, parents=True)
     if isinstance(data, Path):
@@ -166,6 +176,7 @@ def emit(path, data, expected):
 
 
 def manifest():
+    """Return the pinned CurseForge modpack manifest bytes."""
     release = dict(author='Motiquies', files=[dict(projectID=864781, fileID=8037481, required=True)],
                    manifestType='minecraftModpack', manifestVersion=1,
                    minecraft=dict(modLoaders=[dict(id='neoforge-21.1.248', primary=True)], version='1.21.1'),
@@ -174,6 +185,7 @@ def manifest():
 
 
 def server_edit(name, data):
+    """Apply the fixed gameplay server edits for overworld dimensions, logs, and tool tags."""
     obj = json.loads(data) if data is not None else dict(replace=False, values=[])
     if name.endswith('/dimension_type/overworld.json'):
         obj.update(height=544, logical_height=544)
@@ -198,12 +210,14 @@ SPEED = 'createspeedplus-0.1.0.jar'
 
 
 def speed_hash():
+    """Verify and return the shared SpeedPlus JAR digest used by client and server."""
     key = SOURCES['server'][SPEED]
     check(key == FILES['overrides/mods/' + SPEED][0], 'inconsistent SpeedPlus targets')
     return key
 
 
 def legacy_files(path):
+    """Validate the legacy archive digest and extract pinned files plus an optional C2ME fix."""
     if path is None:
         return {}
     result = {}
@@ -227,6 +241,7 @@ def legacy_files(path):
 
 
 def license_inputs(caches):
+    """Find expected third-party licence texts in cache folders, normalizing the LICENSE line endings."""
     result = {}
     base = 'overrides/licenses/'
     for folder in caches:
@@ -246,6 +261,7 @@ def license_inputs(caches):
 
 
 def player_defaults():
+    """Return initial configured-default options.txt keys without touching a player's live options."""
     # Initial defaults only. Never read from or write to an installed player's options.txt.
     controls = {
         'key_key.inventory': 'e',
@@ -260,6 +276,7 @@ def player_defaults():
 
 
 def local_metadata(available):
+    """Assemble local config, notices, and optional defaults derived from available upstream JARs."""
     config = {
         'drivebywire-common.toml': 'shouldConsumeWires = false\r\n',
         'libjf_config_core_v2.json5': '{\n    watchForChanges: true\n}',
@@ -290,6 +307,7 @@ def local_metadata(available):
 
 
 def mobile_inputs(lock):
+    """Split mobile-lite classpath entries and verify the menu, local Iris, and official DH pins."""
     sdk, dh, iris, menu = lock['classpath'][:-3], *lock['classpath'][-3:]
     menu_lock = json.loads((COMPONENTS / 'menus/dependencies.lock.json').read_bytes())
     check(menu['file'] == menu_lock['file'] and menu['sha256'] == menu_lock['sha256'],
@@ -340,6 +358,7 @@ def build_mobile(args, root, available):
 
 
 def overlay_specs(server):
+    """Load the three server-overlay producer specs and validate their artifact names and digests."""
     modules = ROOT / 'modules/server-overlays'
     selected = []
     for slug in ('create-dragons-plus-server-resources', 'kaleidoscope-nether-server-resources',
@@ -354,6 +373,7 @@ def overlay_specs(server):
 
 
 def build_server_resources(args, root, available):
+    """Build each pinned server resource overlay from an available upstream JAR and verify its digest."""
     check(args.java_home, '--server-resources needs --java-home')
     for module, spec in overlay_specs(SOURCES['server']):
         source = available.get(spec['inputSha256'])
@@ -370,6 +390,7 @@ def build_server_resources(args, root, available):
 
 
 def build(args):
+    """Validate top-level inputs and run assembly with a compiler SDK overlay for historical inputs."""
     check(not args.yuushya_winrar or args.server_resources, '--yuushya-winrar requires --server-resources')
     check(digest(args.upstream) == SOURCES['upstream'], 'incorrect Mechanomania ZIP')
     import history_inputs
@@ -380,6 +401,7 @@ def build(args):
 
 
 def assemble(args, historical, templates):
+    """Build every required artifact, emit the client and server trees, and write coverage.json."""
     if args.carrier_client:
         from guards import require_client
         check(args.guard_sdk, '--carrier-client needs --guard-sdk')
@@ -396,6 +418,7 @@ def assemble(args, historical, templates):
     for registry in ('modrinth', 'curseforge', 'ftb', 'veil', 'mineastr'):
         allowed.update(SOURCES[registry])
     allowed.add(speed_hash())
+    # Shared and codec modules contribute additional allowed input digests.
     check(not args.hotbath_source or args.shared_sdk, '--hotbath-source requires --shared-sdk')
     if args.shared_sdk:
         from shared_fixes import providers, build_shared
@@ -406,6 +429,7 @@ def assemble(args, historical, templates):
         codec_key = codec_rebuild.input_key(FILES, SOURCES['server'])
         allowed.add(codec_key)
     available = {}
+    # --- Optional component builders: map chain, dummy, books ---
     if any((args.map_sdk, args.map_source, args.map_base, args.migration_sdk)):
         from map_chain import map_chain
         for result in map_chain(args, root, FILES, SOURCES['server']):
@@ -416,6 +440,7 @@ def assemble(args, historical, templates):
     if args.book_sdk:
         for result in build_books(args, root):
             available[digest(result)] = result
+    # --- Cache discovery: accept only allowed JAR/ZIP digests from dedicated folders ---
     for folder in args.cache:
         check(folder.is_dir() and not root.is_relative_to(folder.resolve()), 'use a dedicated cache')
         for src in folder.rglob('*'):
@@ -423,6 +448,7 @@ def assemble(args, historical, templates):
                 key = digest(src)
                 if key in allowed:
                     available[key] = src
+    # --- Optional component builders: core profiles, cardboard, DH pass, courier, codec ---
     import core_profiles
     for result in core_profiles.build(root, FILES, SOURCES, available):
         available[digest(result)] = result
@@ -450,6 +476,7 @@ def assemble(args, historical, templates):
     if args.shared_sdk:
         for result in build_shared(args, root, shared, available):
             available[digest(result)] = result
+    # --- Optional component builders: search isolation, mobile, server components, extras ---
     if args.sdk:
         import search_isolation
         search = search_isolation.rebuild(args, root, FILES)
@@ -465,6 +492,7 @@ def assemble(args, historical, templates):
             result = build_extra(slug, args, root)
             if result:
                 available[digest(result)] = result
+    # --- Optional component builders: verified overlays, workpoint, menu art, paintings, TrueUUID, migration, guards ---
     import verified_overlays
     for result in verified_overlays.build(args, root, FILES, SOURCES['server'], available):
         available[digest(result)] = result
@@ -500,12 +528,14 @@ def assemble(args, historical, templates):
         crow = scarecrow.build(args, root, FILES, SOURCES, available)
         if crow:
             available[digest(crow)] = crow
+    # --- Client emission: build the edit map and emit verified client overrides ---
     gaps, counts = {}, Counter()
     client = root / 'client'
     with ExitStack() as stack:
         archive = stack.enter_context(zipfile.ZipFile(args.upstream))
         terrain = dict(make_frontier(archive, terrain_names(FILES)))
         terrain[DATA + 'minecraft/dimension/overworld.json'] = overworld()
+        # Edit map construction: collect every transformation keyed by relative path.
         from pack_settings import pack_settings
         edits = dict(extras(archive, FILES, available))
         edits.update(pack_settings(archive))
@@ -540,6 +570,7 @@ def assemble(args, historical, templates):
                 for path, (_, recipe) in FILES.items():
                     if not recipe and path.startswith((DATA + 'minecraft/worldgen/noise/', DATA + 'minecraft/worldgen/density_function/')):
                         terrain[path] = vanilla.read(path[len('overrides/kubejs/'):])
+        # Emit files by source priority: historical/legacy, config recipes, edits, terrain, archives, then deps.
         nested = {}
         for name, (expected, recipe) in FILES.items():
             method, *parts = recipe or ['dependency']
@@ -579,6 +610,7 @@ def assemble(args, historical, templates):
             emit(dst, data, expected)
             available[expected] = dst
             counts[method] += 1
+    # --- Server deltas: server resource overlays and optional townscape client patches ---
     if args.server_resources:
         # Apply server deltas only after the unmodified client inputs have been emitted.
         for result in build_server_resources(args, root, available):
@@ -592,12 +624,14 @@ def assemble(args, historical, templates):
                 emit(child(client, name), content, gaps[key])
                 del gaps[key]
                 counts['townscape'] += 1
+    # --- Server mods inventory ---
     for name, expected in SOURCES['server'].items():
         key = 'server/mods/' + name
         if expected in available:
             emit(child(root, key), available[expected], expected)
         else:
             gaps[key] = expected
+    # --- Gameplay inventory: emit server copies/edits and verify the aggregate digest ---
     lock = LOCK['gameplay']
     bases = {n[len(BASE):] for n in FILES if n.startswith(
         ('overrides/kubejs/', 'overrides/tlm_custom_pack/', 'overrides/configureddefaults/'))}

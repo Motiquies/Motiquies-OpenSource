@@ -12,6 +12,7 @@ LOCK = json.loads(Path(__file__).with_name('migration-inputs.json').read_bytes()
 
 
 def source(checkout, key, expected):
+    """Read a source file inside the pinned checkout, normalizing text line endings and verifying its digest."""
     root = (checkout / 'projects/ports').resolve(strict=True)
     path = (root / key).resolve(strict=True)
     if not path.is_relative_to(root):
@@ -46,6 +47,7 @@ def client_templates(checkout, client):
 
 
 def pitch(args, root, client, server, digest):
+    """Compile and package the respawn pitch compatibility JAR from verified public sources."""
     spec = LOCK['respawn']
     name = spec['artifact']
     if not args.java_home or not args.sdk:

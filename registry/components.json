@@ -669,9 +669,9 @@
         "Recompiled archive differs in SHA-256 from historical JAR",
         "Android runtime not retested in this source export",
         "external dependencies and packaging required",
-        "Human provenance/legal review pending for decompiled first-party source; original authoring source not found"
+        "Decompiled reconstruction is not the original authoring source and recompiled JAR is not byte-identical; see PROVENANCE.md"
       ],
-      "sourceStatus": "decompiled-first-party-jar-provenance-review-pending",
+      "sourceStatus": "decompiled-first-party-jar-provenance-reviewed-retained",
       "buildStatus": "compiles-with-jdk21-against-external-sdk",
       "gameReleaseApproval": false
     },
@@ -684,9 +684,9 @@
         "Native .so libraries are external locked inputs and are not committed",
         "Recompiled archive differs in SHA-256 from historical JAR",
         "Android runtime not retested in this source export",
-        "Human provenance/legal review pending for decompiled first-party source; original authoring source not found"
+        "Decompiled reconstruction is not the original authoring source and recompiled JAR is not byte-identical; see PROVENANCE.md"
       ],
-      "sourceStatus": "decompiled-first-party-jar-provenance-review-pending",
+      "sourceStatus": "decompiled-first-party-jar-provenance-reviewed-retained",
       "buildStatus": "compiles-with-jdk21-against-external-sdk",
       "gameReleaseApproval": false
     },
@@ -699,9 +699,9 @@
         "Native .so libraries are external locked inputs and are not committed",
         "Recompiled archive differs in SHA-256 from historical JAR",
         "QA artifact; Android runtime not retested in this source export",
-        "Human provenance/legal review pending for decompiled first-party source; original authoring source not found"
+        "Decompiled reconstruction is not the original authoring source and recompiled JAR is not byte-identical; see PROVENANCE.md"
       ],
-      "sourceStatus": "decompiled-first-party-jar-provenance-review-pending",
+      "sourceStatus": "decompiled-first-party-jar-provenance-reviewed-retained",
       "buildStatus": "compiles-with-jdk21-against-external-sdk",
       "gameReleaseApproval": false
     },

@@ -13,21 +13,30 @@ palettes = {
     'gold': '4c3024 91562d c4872d eeb746 ffdc68 fff3ae',
 }
 def png(pixels):
-    def u(n):return struct.pack('>I',n)
+    """Encode 16x16 pixel indices as an RGBA PNG with stored (level-0) deflate data."""
+    def u(n):
+        """Pack a 32-bit big-endian unsigned integer."""
+        return struct.pack('>I',n)
     def chunk(header,body):
+        """Wrap PNG chunk body with length and CRC32 checksum."""
         return u(len(body))+header+body+u(zlib.crc32(header+body))
+    # Each non-empty palette code becomes an opaque RGB color; empty codes are transparent.
     content=b''.join(b'\0'+b''.join(bytes.fromhex(c+'ff') if c else bytes(4) for c in row) for row in pixels)
     return (b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',u(16)+u(16)+bytes([8,6,0,0,0]))+
             chunk(b'IDAT',zlib.compress(content,0))+chunk(b'IEND',b''))
 
 def draw(k):
+    """Draw a named 16x16 item/block sprite and return its PNG bytes."""
     p=[['']*16 for _ in range(16)]
     def dot(x,y,shade,metal):
+        """Set one pixel to the given palette shade, or clear it when shade is 0."""
         p[y][x]=palettes[metal].split()[shade-1] if shade else ''
     def tile(x,y,shape,metal):
+        """Stamp a multi-row ASCII art shape whose digits select palette shades."""
         for b,row in enumerate(shape.split()):
             for a,ch in enumerate(row):
                 if ch!='.':dot(x+a,y+b,int(ch),metal)
+    # The item prefix selects the default metal palette for ingots and sheets.
     m=k.split('_')[0]
     if k.endswith('_ingot'):
         tile(1,3,'........11111. ......11565431 ....1156654431 ..115666544321 .1555544443221 1565433332211. 15443122211... 143321211..... .111111.......',m)
@@ -58,6 +67,7 @@ def draw(k):
         else:tile(6,6,'1551 5443 4332 1221','lapis')
         if incomplete:tile(8,1,'0000000 0000000 0000000 .000000 ..00000 ...0000 ....000','tin')
     elif k.endswith('ore'):
+        # Deterministic noise picks rock/deepslate shades, then tin flecks are stamped on top.
         for y in range(16):
             for x in range(16):
                 n=(x//3*79+y//2*211+x*y//8+7*y)%11
@@ -65,6 +75,7 @@ def draw(k):
         for x,y in [(1,2),(9,0),(6,6),(12,9),(2,11)]:
             tile(x,y,'.54. 5653 4432 .22.','tin')
     elif k.endswith('casing') or k.endswith('motor'):
+        # Casings/motors use a shaded metal border and a subtle two-tone checker interior.
         m={'kinetic':'tin','accelerator':'gold'}.get(m,m)
         for y in range(16):
             for x in range(16):

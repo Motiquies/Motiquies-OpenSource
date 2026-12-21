@@ -17,6 +17,7 @@ VOICE = '901c4917960ce975cecc9a39c15d32c22beabc23ed3c36f0ce75df5a6cdd9366'
 
 
 def read_fragment(piece, comments):
+    """Return a literal template string or a validated printable fragment from compiled class comments."""
     if isinstance(piece, str):
         return piece
     index, start, size = piece
@@ -43,6 +44,7 @@ def water_defaults(nested):
 
 
 def materialize(available, files):
+    """Assemble configuration templates from available pinned mod JARs and verify every output digest."""
     templates = json.loads(SPEC.read_bytes())
     outputs = {}
     dependencies = {jar: files['overrides/mods/' + jar][0]

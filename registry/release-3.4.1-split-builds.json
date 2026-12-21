@@ -1,0 +1,118 @@
+{
+  "version": "3.4.1",
+  "contentDigest": "SHA-256 of sorted non-directory UTF-8 member name, NUL, lowercase member SHA-256, LF",
+  "artifacts": [
+    {
+      "file": "CreateDragonsPlus-1.11.4.jar",
+      "serverRecipe": "modules/server-overlays/create-dragons-plus-server-resources",
+      "differentMembers": [
+        "data/create_dragons_plus/data_maps/block/air_current_block_interaction/blasting.json",
+        "data/create_dragons_plus/data_maps/block/air_current_block_interaction/freezing.json",
+        "data/create_dragons_plus/data_maps/block/air_current_block_interaction/smoking.json",
+        "data/create_dragons_plus/data_maps/block/air_current_block_interaction/splashing.json",
+        "data/create_dragons_plus/data_maps/block/fragile_fluid_tank/lava.json",
+        "data/create_dragons_plus/data_maps/block/fragile_fluid_tank/water.json"
+      ],
+      "checkScope": "whole ZIP",
+      "client": {
+        "sha256": "80687f22daa95fa6240631097688f1e0295a5d31473d9aa56a14d360d863e98b",
+        "contentSha256": "c53b3e61b2c59ce174a9a0d77171996b7547d6fb603ec77ccbc1b3882a783e26"
+      },
+      "server": {
+        "sha256": "123a7636377c64b9a92c3712d6572c6d69be69fd892feff44034ab5b738f972b",
+        "contentSha256": "a046cb65f5db1b52cc35166349094e2123e8c357dc2ae59b54758a916a086c22"
+      }
+    },
+    {
+      "file": "kaleidoscope_nether-1.1.2-neoforge+mc1.21.1.jar",
+      "serverRecipe": "modules/server-overlays/kaleidoscope-nether-server-resources",
+      "differentMembers": [
+        "data/neoforge/loot_modifiers/global_loot_modifiers.json"
+      ],
+      "checkScope": "whole ZIP",
+      "client": {
+        "sha256": "4698b09f9a3edd84ab37a9506c3b88c7b59e947b21ae894c477998421335ffb6",
+        "contentSha256": "da8941dd17c044128d01b61eb33a465e9babe145e6bad9569e5e2a99b2b4a7be"
+      },
+      "server": {
+        "sha256": "490d90ccaca95f97c469d55136ac0f231681bc9dc6c335a5b20baef704c191fe",
+        "contentSha256": "2affca1336a7dcf363debd17c1bfdf1d00fdef5d99aaea3a100c43df1d836356"
+      }
+    },
+    {
+      "file": "yuushya-1.21.0-neoforge-2.3.0-patchouli-safe.1.jar",
+      "serverRecipe": "modules/server-overlays/yuushya-patchouli-safe",
+      "differentMembers": [
+        "assets/yuushya/lang/en_us.json",
+        "assets/yuushya/lang/zh_cn.json"
+      ],
+      "checkScope": "whole ZIP",
+      "client": {
+        "sha256": "d941bd7ca6fe3af59f5982fa6d3452c633ae4ad0951fbfaf10164e1b11f093ab",
+        "contentSha256": "e886cf6d263d8cfb428a4476c6da978c738b7c611db0da9ec24afce490ad2718"
+      },
+      "server": {
+        "sha256": "31dffd39d1fed94f2088405af3b8dc862e363ba389015780355571ecca4a813d",
+        "contentSha256": "da304d63a3a45543e10564acda8ef75f3fcfa9cb9a020a6c6b161f21ff32e42f"
+      }
+    },
+    {
+      "file": "toms_storage-neoforge-1.21.1-2.4.1-perf5.2.jar",
+      "serverRecipe": "tools/releases/side-builds-3.4.1/build-tom-341-server.py",
+      "differentMembers": [
+        "com/tom/storagemod/inventory/PlatformInventoryAccess$BlockInventoryAccess$1.class",
+        "com/tom/storagemod/inventory/PlatformInventoryAccess$BlockInventoryAccess$BlockInventoryTopologyKey.class",
+        "com/tom/storagemod/inventory/PlatformInventoryAccess$BlockInventoryAccess$BlockInventoryTrackingKey.class",
+        "com/tom/storagemod/inventory/PlatformInventoryAccess$BlockInventoryAccess$CachedItemHandler.class",
+        "com/tom/storagemod/inventory/PlatformInventoryAccess$BlockInventoryAccess.class",
+        "com/tom/storagemod/inventory/PlatformInventoryAccess.class"
+      ],
+      "checkScope": "members",
+      "client": {
+        "sha256": "35851f83707f11afa52113f8424e3c99c1d67ebc1e2f76b8ea938dc7be6ab740",
+        "contentSha256": "dc8512b5f5385f8943eabb79885c804a738cae97586b489756506a69e3392563"
+      },
+      "server": {
+        "sha256": "111cb56252c72b18d948c24be0f710f2a86c5152a39d09e902593a4792ce7383",
+        "contentSha256": "a6dc84eb146a1e0b03d71506d387e6c32d0c2d570ead1eab5f3e6b08579359e8"
+      }
+    },
+    {
+      "file": "trueuuid-1.2.1-neoforge-1.21.1.jar",
+      "serverRecipe": "tools/releases/side-builds-3.4.1/build-trueuuid-341-server.py",
+      "differentMembers": [
+        "cn/alini/trueuuid/mixin/server/ServerLoginMixin$VerifiedLookup.class",
+        "cn/alini/trueuuid/mixin/server/ServerLoginMixin.class",
+        "cn/alini/trueuuid/server/LoginAttempt$1.class",
+        "cn/alini/trueuuid/server/LoginAttempt.class",
+        "cn/alini/trueuuid/server/PasswordFallback.class"
+      ],
+      "checkScope": "members",
+      "client": {
+        "sha256": "a3de790bafff4d96313c4db6b06fe87f1cd3fbd94f5cb79208ad104419852550",
+        "contentSha256": "4a7a63f8931b7c0ddbc6baf4510012265dc2b600b71ab8abee56928d1f58c485"
+      },
+      "server": {
+        "sha256": "dae6fd37d03a98c3fe3220cc5b1d0d2b7e7b6b7ac803648ee6b300933ce2b10b",
+        "contentSha256": "4a9af610d1a50b360c735a6393dc83ec3a4f66bda173b44fa176abf8eb5c0ca4"
+      }
+    },
+    {
+      "file": "xiyuslogin-1.4-migration6.jar",
+      "serverRecipe": "archive/rc4c-handoff/premium-reminder/build.py",
+      "differentMembers": [
+        "org/xiyu/yee/xiyuslogin/compat/PremiumPasswordReminder.class",
+        "org/xiyu/yee/xiyuslogin/manager/AuthManager.class"
+      ],
+      "checkScope": "members",
+      "client": {
+        "sha256": "46bbf450d6790b2e6f20c6b272096e6b410cde00dd9deb16e50bae3a037da795",
+        "contentSha256": "2cf7ec5ed725ce47f6f6ad74867a5ec7df0641026bd86960819a06604ecae096"
+      },
+      "server": {
+        "sha256": "1d0db16dad14c8fb98a46cef1f83df04dd5dbc50d74a4c692c53052ceedc26b1",
+        "contentSha256": "6f56c0f86e43052552bae237054f322516777e0bbcf75b8ae2fa1f6e4a0f40f3"
+      }
+    }
+  ]
+}

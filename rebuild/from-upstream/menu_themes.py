@@ -18,6 +18,7 @@ PREFIX = 'overrides/config/fancymenu/ui_themes/'
 
 
 def verified(path, expected):
+    """Verify a dependency file digest and return its resolved path string."""
     with path.open('rb') as source:
         if file_digest(source, 'sha256').hexdigest() != expected:
             raise ValueError('unexpected theme dependency: ' + path.name)
@@ -25,6 +26,7 @@ def verified(path, expected):
 
 
 def export(jar, sdk, java_home, root, files):
+    """Run the pinned FancyMenu theme exporter headlessly and return verified theme JSON files."""
     if not jar:
         return {}
     if not sdk or not java_home:

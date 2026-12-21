@@ -13,18 +13,22 @@ HOSTS={'libraries.minecraft.net','maven.neoforged.net','piston-data.mojang.com'}
 ORDER={'client':[3,4,5,6,8,9],'server':[1,2,3,4,5,7,8,9]}
 
 def require(condition,message):
+    """Raise ``ValueError(message)`` unless ``condition`` is truthy."""
     if not condition:raise ValueError(message)
 
 def sha256_file(path):
+    """Hash a file after rejecting symlink/reparse ancestors."""
     with plain_path(path).open('rb') as stream:return hashlib.file_digest(stream,'sha256').hexdigest()
 
 def safe_relative(value):
+    """Validate a portable slash-separated relative path with no escapes or reserved names."""
     require(isinstance(value,str) and value and not any(c in value for c in '\\:\x00\r\n'),'unsafe relative path')
     require(all(p and p not in ('.','..') and p.rstrip(' .')==p for p in value.split('/')),'unsafe path segments')
     require(all(p.split('.')[0].upper() not in {'CON','PRN','AUX','NUL',*[f'COM{i}' for i in range(1,10)],*[f'LPT{i}' for i in range(1,10)]} for p in value.split('/')),'reserved Windows path')
     return value
 
 def plain_path(value):
+    """Return an absolute path after rejecting parent segments and link ancestors."""
     # Inspect lexical ancestors first, including dangling links, before resolve.
     require('..' not in Path(value).parts,'parent path segments rejected')
     p=Path(os.path.abspath(os.fspath(value)))
@@ -35,6 +39,7 @@ def plain_path(value):
     return p
 
 def coordinate_path(coordinate):
+    """Map a locked Maven coordinate (``group:artifact:version[:classifier][@ext]``) to a relative path."""
     parts=coordinate.split('@');require(len(parts)<=2,'bad Maven extension')
     extension=parts[1] if len(parts)==2 else 'jar';pieces=parts[0].split(':')
     require(len(pieces) in (3,4),'bad Maven coordinate')
@@ -43,10 +48,12 @@ def coordinate_path(coordinate):
     return safe_relative(f'{group.replace(".","/")}/{artifact}/{version}/{artifact}-{version}{classifier}.{extension}')
 
 def child_environment(parent=None):
+    """Return a filtered copy of the environment without Java/build override variables."""
     allowed={'SYSTEMROOT','WINDIR','COMSPEC','PATH','TEMP','TMP','USERPROFILE','HOMEDRIVE','HOMEPATH','PATHEXT','NUMBER_OF_PROCESSORS','PROCESSOR_ARCHITECTURE','OS'}
     return {k:v for k,v in (os.environ if parent is None else parent).items() if k.upper() in allowed}
 
 def validate_url(url,jdk_url=None):
+    """Accept only canonical HTTPS URLs on the reviewed hosts (or the exact JDK URL)."""
     u=urlsplit(url)
     require(u.scheme=='https' and u.netloc==u.hostname and not u.username and not u.password and not u.query and not u.fragment,'canonical HTTPS URL required')
     require(u.hostname in HOSTS or url==jdk_url,'unknown download origin')
@@ -54,6 +61,7 @@ def validate_url(url,jdk_url=None):
     return url
 
 def check_file(path,pin):
+    """Verify a regular file against pinned byte size, SHA-256, and optional SHA-1."""
     p=plain_path(path);before=p.stat();require(p.is_file(),'regular file required')
     require(before.st_size==pin['bytes'],'file size changed')
     h=sha256_file(p);require(h==pin['sha256'],'file SHA256 changed')
@@ -63,6 +71,11 @@ def check_file(path,pin):
     return {'bytes':before.st_size,'sha256':h}
 
 def validate_recipe(recipe,execution=False):
+    """Validate recipe structure, locks, limits, and download identities.
+
+    With ``execution=True``, require measured vanilla hashes and complete input
+    coverage; otherwise report how many vanilla hashes are still pending.
+    """
     r=recipe;require(r['schema']==1 and r['scope']=='sdk-parent-derivation-only','unknown recipe scope')
     require(r['sideOrder']==ORDER and len(r['processors'])==10,'original processor side order changed')
     require(len(r['expectedOutputs'])==7 and len({x['path'] for x in r['expectedOutputs']})==7,'seven distinct outputs required')
@@ -87,6 +100,7 @@ def validate_recipe(recipe,execution=False):
     return {'pendingVanillaSha256':sorted(pending),'downloadCount':len(seen),'rawBytes':sum(x['bytes'] for x in r['downloads'])}
 
 def processor_commands(recipe,root,java):
+    """Expand the recipe into ordered per-side processor commands and argv lists."""
     commands=[];root=Path(root)
     for side in ('client','server'):
         side_root=root/side;libs=side_root/'libraries'
@@ -99,9 +113,11 @@ def processor_commands(recipe,root,java):
             elif raw.startswith("'") and raw.endswith("'"):data[key]=raw[1:-1]
             else:raise ValueError('unknown profile data encoding')
         def expand(arg):
+            """Resolve library placeholders and reject any unresolved template braces."""
             if arg.startswith('[') and arg.endswith(']'):return str(libs/coordinate_path(arg[1:-1]))
             value=re.sub(r'\{([^}]+)\}',lambda m:data.get(m[1],m[0]),arg)
             require('{' not in value and '}' not in value,'unresolved processor template')
+            # Reject unknown placeholders or malformed substitutions before execution.
             return value
         for index in recipe['sideOrder'][side]:
             p=recipe['processors'][index];require(side in p.get('sides',['client','server']),'wrong processor side')
@@ -112,10 +128,12 @@ def processor_commands(recipe,root,java):
     return commands
 
 def check_platform(recipe,facts):
+    """Require observed hosted-runner facts to exactly match the reviewed platform."""
     require(facts==recipe['platform'],'hosted platform differs from reviewed facts')
     return True
 
 def zip_metadata(path):
+    """Return sorted digest-only metadata for every file member of a ZIP/JAR."""
     entries=[];names=set()
     with zipfile.ZipFile(plain_path(path)) as z:
         for e in z.infolist():
@@ -133,6 +151,7 @@ def zip_metadata(path):
 
 EXPORT_KEYS={'logBytesTotal','sourceCommit','schema','passed','inputs','outputs','steps','bytes','sha256','sha1','entryCount','classCount','entries','name','crc32','classEntry','side','index','exitCode','stdoutBytes','stderrBytes','stdoutSha256','stderrSha256','elapsedSeconds','requestId','status','redirects','runId','runAttempt','job','recipeSha256','sourcePinsSha256','rawTargetsMatch','reproductionAccepted','networkIsolated','networkObservationComplete','observedUrlSha256','expectedRequestSha256','failure','kind','jdkTreeSha256','platform','imageOS','imageVersion','curlSha256','pythonVersion','pythonSha256','omittedAncillaryStep0','globalRuntimeValidated'}
 def validate_export(value):
+    """Allowlist-check metadata recursively so no paths, URLs, or vendor bodies leak."""
     if isinstance(value,dict):
         require(not set(value)-EXPORT_KEYS,'unapproved metadata export field')
         for v in value.values():validate_export(v)

@@ -41,3 +41,9 @@ public final class MixinContractTest {
         System.out.println("PASS: exact Mixin weaving; only original key handler changes; availability/subtypes/UID/eager warning unchanged; added unavailable cleanup hook");
     }
 }
+
+/*
+ * Motiquies Open Source component source: modules/neoforge-1.21.1/patchouli-jei-keys--main
+ * Purpose, provenance and license terms: see modules/neoforge-1.21.1/patchouli-jei-keys--main/README.md, LICENSE and PROVENANCE.md (where present)
+ * Footer kept after the final class so existing source line numbers (and javac debug tables) remain unchanged.
+ */

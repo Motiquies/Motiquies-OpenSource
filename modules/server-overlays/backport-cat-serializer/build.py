@@ -5,13 +5,16 @@ import argparse,hashlib,json,os,shutil,subprocess,tempfile,zipfile,copy
 ROOT=Path(__file__).resolve().parent
 SOURCE_ROOT=next((p for p in (ROOT,*ROOT.parents) if (p/'publication-manifest.json').is_file()),ROOT)
 def sha(path):
+    """Return the SHA-256 hex digest of a file."""
     with path.open('rb') as stream:return hashlib.file_digest(stream,'sha256').hexdigest()
 def invoke(command,log):
+    """Run a producer command, save its combined output and fail on a nonzero exit."""
     result=subprocess.run(command,capture_output=True,text=True,encoding='utf8',errors='replace')
     log.write_text(result.stdout+result.stderr,encoding='utf8')
     if result.returncode:raise SystemExit('Producer command failed; see '+log.name)
     return result.stdout+result.stderr
 def main():
+    """Verify pinned inputs, run the own delta producer and audit the resulting JAR."""
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--input-jar',type=Path,required=True)
     p.add_argument('--java-home',type=Path,required=True)
@@ -21,24 +24,30 @@ def main():
     a=p.parse_args();source=a.input_jar.resolve();deps=a.dependencies.resolve();output=a.output.resolve();jdk=a.java_home.resolve()
     config=json.loads((ROOT/'producer.json').read_text(encoding='utf8'))
     lock=json.loads((ROOT/'dependencies.lock.json').read_text(encoding='utf8'))
+    # Output must be new and outside the repository and external dependency directories.
     if any(output==root or root in output.parents for root in [SOURCE_ROOT,deps]):raise SystemExit('Output must be outside source repository and dependency directories')
     if output.exists():raise SystemExit('Refusing to overwrite existing output')
+    # Only the reviewed original JAR is accepted as input.
     if sha(source)!=config['input']['sha256']:raise SystemExit('Input SHA256 mismatch; only the reviewed original input is accepted')
     cp=[]
+    # Resolve each locked dependency by filename and require its pinned hash.
     for entry in lock['classpath']:
         candidates=sorted(f for f in deps.rglob(entry['fileName']) if f.is_file() and f.name==entry['fileName'])
         if not candidates:raise SystemExit('Missing dependency: '+entry['fileName'])
         valid=[f for f in candidates if sha(f)==entry['sha256']]
         if not valid:raise SystemExit('Dependency SHA256 mismatch: '+entry['fileName'])
         cp.append(valid[0])
+    # Producer sources are hash-locked so the delta logic cannot drift silently.
     for file,digest in config['ownSourceSha256'].items():
         if sha(ROOT/file)!=digest:raise SystemExit('Own producer source SHA256 mismatch: '+file)
     if config['mode']=='source-delta':
+        # Source-delta mode patches the exact pinned upstream Java source before compiling it.
         if a.upstream_source is None:raise SystemExit('--upstream-source is required for the exact original GPL HotBath Java source')
         upstream=a.upstream_source.resolve()
         if sha(upstream)!=config['upstreamSource']['sha256']:raise SystemExit('Upstream source SHA256 mismatch')
     suffix='.exe' if os.name=='nt' else ''
     javac=jdk/'bin'/('javac'+suffix);java=jdk/'bin'/('java'+suffix)
+    # Pin both the compiler and runtime versions used by the producer.
     version=subprocess.run([str(javac),'-version'],capture_output=True,text=True,check=True)
     compiler=(version.stdout+version.stderr).strip()
     if compiler!=lock['javacVersion']:raise SystemExit('Unsupported javac: '+compiler)
@@ -48,8 +57,10 @@ def main():
     with tempfile.TemporaryDirectory(prefix='producer-',dir=output) as temporary:
         temp=Path(temporary);classes=temp/'classes';classes.mkdir()
         if config['mode']=='asm':
+            # ASM mode compiles own producer sources and runs the producer/verifier on the input JAR.
             compileCp=cp;sources=[ROOT/f for f in config['ownSourceSha256'] if f.endswith('.java')]
         else:
+            # Source-delta mode applies each exact, single-match anchor edit to the pinned upstream source.
             text=upstream.read_bytes().decode('utf8')
             for edit in config['sourceEdits']:
                 if text.count(edit['before'])!=1:raise SystemExit('Upstream source edit anchor changed')
@@ -57,14 +68,17 @@ def main():
             generated=temp/'ExtraEventsRegister.java';generated.write_bytes(text.encode('utf8'))
             if sha(generated)!=config['patchedSourceSha256']:raise SystemExit('Patched source SHA256 mismatch')
             compileCp=apply_compile_access(config,[*cp,source],temp);sources=[generated]
+        # Quoted @argfile with forward slashes keeps paths portable and deterministic.
         options=['-g','--release','21','-encoding','UTF-8','-proc:none','-classpath',os.pathsep.join(map(str,compileCp)),'-d',str(classes),*map(str,sources)]
         argfile=temp/'javac.args';argfile.write_text('\n'.join('"'+s.replace('\\','/')+'"' for s in options),encoding='utf8')
         invoke([str(javac),'-J-Duser.language=en','-J-Dfile.encoding=UTF-8','@'+str(argfile)],output/'compile.log')
         if config['mode']=='asm':
+            # The producer logs its work; the verifier independently checks the emitted archive.
             runtimeCp=os.pathsep.join(map(str,[classes,*cp]))
             invoke([str(java),'-Duser.timezone=Asia/Shanghai','-cp',runtimeCp,config['mainClass'],str(source),str(artifact)],output/'producer.log')
             invoke([str(java),'-cp',runtimeCp,config['verifierClass'],str(source),str(artifact)],output/'verifier.log')
         else:
+            # Rebuild the archive from the original entries, replacing only the reviewed compiled class and metadata.
             entry=config['compiledEntry'];compiled=classes/entry
             if sha(compiled)!=config['expectedChangedEntries'][entry]:raise SystemExit('Compiled HotBath class differs from reviewed production target')
             replacements={entry:compiled.read_bytes()}
@@ -73,10 +87,12 @@ def main():
                     content=old.read(metadata)
                     if content.count(edit['before'].encode())!=1:raise SystemExit('Original metadata version contract changed: '+metadata)
                     replacements[metadata]=content.replace(edit['before'].encode(),edit['after'].encode(),1)
+                # Preserve original entry order/metadata, normalize timestamps to 1980 and recompress at level 9.
                 with zipfile.ZipFile(artifact,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as new:
                     for entryInfo in old.infolist():
                         info=copy.copy(entryInfo);info.date_time=(1980,1,1,0,0,0)
                         new.writestr(info,replacements.get(info.filename,old.read(info.filename)),compress_type=info.compress_type,compresslevel=9)
+    # Audit CRCs, duplicate names, entry set, changed set and changed-entry hashes against the reviewed target.
     differences=[];entryHashes={}
     with zipfile.ZipFile(source) as before,zipfile.ZipFile(artifact) as after:
         if before.testzip() is not None or after.testzip() is not None:raise SystemExit('Archive CRC failure')
@@ -88,6 +104,7 @@ def main():
             actual=hashlib.sha256(after.read(entry)).hexdigest()
             if actual!=expected:raise SystemExit('Modified entry SHA256 mismatch: '+entry)
             entryHashes[entry]=actual
+    # Inputs must still match their pins after production.
     if sha(source)!=config['input']['sha256']:raise SystemExit('Original input changed during production')
     for path,entry in zip(cp,lock['classpath']):
         if sha(path)!=entry['sha256']:raise SystemExit('Dependency changed during production')

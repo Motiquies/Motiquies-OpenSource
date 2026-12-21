@@ -8,7 +8,9 @@ from pathlib import Path
 from zipfile import ZipFile
 
 
-UPSTREAM = "mirrors/Motiquies-OpenSource/modules/"
+# Public repository relative path to component sources. The private mirror uses
+# an extra mirror prefix; the public checkout addresses modules/ directly.
+UPSTREAM = "modules/"
 REVIEWED = {
     "gammazone-1.0.0.jar": (
         "b60b7e8080774a524c3f64ec439783f5e4817a43cce25bfe553e928713a610c8",
@@ -47,16 +49,19 @@ REVIEWED = {
 
 
 def digest(data):
+    """Return the SHA-256 hex digest of in-memory archive bytes."""
     return hashlib.sha256(data).hexdigest()
 
 
 def comparison(client, server):
+    """Describe whether a JAR is shared unchanged, split, or present on one side."""
     if client and server:
         return "shared-identical" if client == server else "separate-builds"
     return "client-only" if client else "server-only"
 
 
 def main():
+    """Join client ZIP and server inventory JAR hashes into a CSV audit report."""
     parser = argparse.ArgumentParser(description=__doc__)
     for option in ("client", "server-inventory", "output"):
         parser.add_argument("--" + option, type=Path, required=True)
@@ -77,6 +82,7 @@ def main():
         for name in sorted(client.keys() | server.keys(), key=str.casefold):
             c, s = client.get(name, ""), server.get(name, "")
             checksum, status, source = REVIEWED.get(name, ("", "", ""))
+            # Review metadata is only reported when every present copy matches the reviewed hash.
             if {value for value in (c, s) if value} != {checksum}:
                 status, source = "", ""
             csv_writer.writerow([name, c, s, comparison(c, s), status, source])

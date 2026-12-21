@@ -35,3 +35,9 @@ public final class UpdatePreference {
         } finally {Files.deleteIfExists(tmp);}
     }
 }
+
+/*
+ * Motiquies Open Source component source: modules/rc3/updater
+ * Purpose, provenance and license terms: see modules/rc3/updater/README.md, LICENSE and PROVENANCE.md (where present)
+ * Footer kept after the final class so existing source line numbers (and javac debug tables) remain unchanged.
+ */

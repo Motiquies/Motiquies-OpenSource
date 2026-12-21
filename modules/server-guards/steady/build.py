@@ -36,11 +36,13 @@ TIMESTAMP = (2026, 12, 18, 21, 45, 24)
 
 
 def digest(path):
+    """Return the SHA-256 hex digest of a file."""
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def find_one(directory, patterns, expected, label):
+    """Locate exactly one matching input JAR and verify its pinned SHA-256."""
     found = []
     for pattern in patterns:
         found.extend(p for p in sorted(directory.glob(pattern)) if p.is_file() and p not in found)
@@ -50,11 +52,13 @@ def find_one(directory, patterns, expected, label):
 
 
 def package(classes):
+    """Package compiled classes and resources in fixed order with the historical ZIP metadata."""
     files = {p.relative_to(classes).as_posix(): p.read_bytes() for p in classes.rglob("*.class")}
     files["META-INF/neoforge.mods.toml"] = (ROOT / "src/main/resources/META-INF/neoforge.mods.toml").read_bytes()
     files["motiquies_steady.mixins.json"] = (ROOT / "src/main/resources/motiquies_steady.mixins.json").read_bytes()
     if set(files) != set(TARGET_ENTRIES):
         raise SystemExit(f"Unexpected compiled classes: {sorted(set(files) - set(TARGET_ENTRIES))}")
+    # TARGET_ENTRIES order, TIMESTAMP, host system and mode reproduce the released JAR.
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for name in TARGET_ENTRIES:
@@ -67,6 +71,7 @@ def package(classes):
 
 
 def main():
+    """Verify locked dependencies, compile the four sources and rebuild the pinned JAR."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sdk-root", required=True, type=Path,
                         help="External folder with NeoForge 21.1.248, Minecraft 1.21.1, JOML, Sable 1.2.2.1, Sponge Mixin and MixinExtras jars")
@@ -78,13 +83,16 @@ def main():
     sdk, mods = args.sdk_root.resolve(strict=True), args.mods_dir.resolve(strict=True)
     java_home = args.java_home.resolve(strict=True)
     output = args.output.resolve()
+    # Keep the new output outside the repository and all read-only inputs.
     if output == ROOT or output.is_relative_to(ROOT) or output in (sdk, mods, java_home):
         raise SystemExit("Output must be outside the repository and input directories")
     if output.exists():
         raise SystemExit("Refusing to overwrite an existing output directory")
     javac = java_home / "bin" / ("javac.exe" if os.name == "nt" else "javac")
+    # Both historical dependency JARs are hash-locked before compilation.
     simulated = find_one(mods, SIMULATED["patterns"], SIMULATED["sha256"], "Create Simulated")
     find_one(mods, OFFROAD, OFFROAD_SHA256, "Create Offroad")
+    # Compile the pinned sources only against SDK JARs and the verified Simulated JAR.
     with tempfile.TemporaryDirectory(prefix="motiquies-steady-") as temporary:
         classes = Path(temporary)
         classpath = [str(p) for p in sorted(sdk.glob("*.jar"))] + [str(simulated)]
@@ -92,6 +100,7 @@ def main():
                         "-cp", os.pathsep.join(classpath), "-d", str(classes),
                         *[str(ROOT / source) for source in SOURCES]], check=True)
         artifact = package(classes)
+    # The rebuilt archive must hash to the released artifact exactly.
     actual = hashlib.sha256(artifact).hexdigest()
     if actual != TARGET_SHA256:
         raise SystemExit(f"Rebuilt JAR differs from the pinned release: {actual}")

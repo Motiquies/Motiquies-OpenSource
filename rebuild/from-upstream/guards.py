@@ -23,11 +23,13 @@ RESOURCE_INPUTS = {
 
 
 def require_client(path, digest):
+    """Fail unless the supplied client JAR matches the pinned Java 1.21.11 digest."""
     if digest(path) != CLIENT_SHA:
         raise ValueError('Expected the unmodified Java Edition 1.21.11 client JAR')
 
 
 def local_entries(provenance):
+    """Map excluded asset resource paths to their expected digests and validate the expected set."""
     files = provenance['excludedAssets']
     keys = {v['path'].removeprefix('src/main/resources/'): v['sha256'] for v in files}
     if len(files) != len(RESOURCE_INPUTS) or keys.keys() != RESOURCE_INPUTS.keys():
@@ -36,6 +38,7 @@ def local_entries(provenance):
 
 
 def local_resources(jar, provenance, java, classes, digest):
+    """Generate the carrier's local-only PNGs from the verified client JAR using LocalPng."""
     require_client(jar, digest)
     results = {}
     with zipfile.ZipFile(jar) as archive:
@@ -51,6 +54,7 @@ def local_resources(jar, provenance, java, classes, digest):
 
 
 def target(spec, provenance, client, server):
+    """Verify that a guard's production artifact name and digest agree across metadata, client, and server."""
     name = provenance['productionArtifact']
     checksum = provenance['productionSha256']
     if (PurePosixPath(name).name != name or any(c in name for c in '\\:\0')
@@ -61,6 +65,7 @@ def target(spec, provenance, client, server):
 
 
 def layout(spec):
+    """Validate guard entry names and return the ordered member list with implicit directory entries."""
     files = [MANIFEST] + sorted(spec['classes']) + sorted(spec['resources'], key=lambda s: ('/' in s, s))
     result = {}
     for name in files + spec['packageNotices']:
@@ -79,18 +84,21 @@ def layout(spec):
 
 
 def audit_entries(entries, spec):
+    """Ensure a public guard archive contains exactly the expected entries plus packaged notices."""
     expected = [name for name in layout(spec) if not name.endswith('/')] + spec['packageNotices']
     if sorted(entries) != sorted(expected):
         raise ValueError('Unexpected contents or missing notices in public guard')
 
 
 def normalized(name, data):
+    """Normalize text line endings for deterministic guard archives, with a CRLF model override."""
     if name == 'assets/minecraft/models/item/netherite_horse_armor.json':
         return data.replace(b'\r\n', b'\n').replace(b'\n', b'\r\n')
     return data.replace(b'\r\n', b'\n') if name.endswith(('.json', '.toml')) else data
 
 
 def deflate(java, classes, contents):
+    """Deflate member contents with the JDK helper and verify each raw stream round-trips."""
     # Python distributions using zlib-ng produce different compressed byte sequences.
     request = struct.pack('>I', len(contents)) + b''.join(struct.pack('>I', len(data)) + data for data in contents)
     output = io.BytesIO(subprocess.check_output([java, '-cp', classes, 'GuardDeflate'], input=request))
@@ -131,6 +139,7 @@ def pack(names, contents, compressed, stamps=None):
 
 
 def build_guards(args, root, sources, client, server, available, digest):
+    """Build, normalize, and verify each shared guard archive, yielding final JAR paths."""
     if not args.java_home or not args.sdk or not args.guard_sdk.is_dir():
         raise ValueError('--guard-sdk requires a directory, --sdk and --java-home')
     work = root / 'guard-builds'

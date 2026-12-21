@@ -16,6 +16,7 @@ SLF = '0818930dc8d7debb403204611691da58e49d42c50b6ffcfdce02dadb7c3c2b6c'
 
 
 def checked(path, expected):
+    """Raise ValueError unless the file's SHA-256 matches expected, then return the path."""
     with path.open('rb') as f:
         if hashlib.file_digest(f, 'sha256').hexdigest() != expected:
             raise ValueError('incorrect map input or artifact: ' + path.name)
@@ -23,6 +24,7 @@ def checked(path, expected):
 
 
 def patch_source(raw):
+    """Apply the pinned HashUtils line-range edits and verify both input and result digests."""
     if hashlib.sha256(raw).hexdigest() != 'f488e090ebd62e8f042e157b4fc9dd301e9b76b12598524eabdf4aec8ba64792':
         raise ValueError('incorrect HashUtils source')
     lines = raw.decode('utf8').splitlines()
@@ -35,6 +37,7 @@ def patch_source(raw):
 
 
 def stage_sdk(records, sdk, target, client):
+    """Copy verified SDK records into a staging root, substituting the MapSyncer snapshot and rejecting traversal."""
     seen = set()
     for entry in records:
         key = entry['path']
@@ -58,6 +61,7 @@ def stage_sdk(records, sdk, target, client):
 
 
 def map_chain(args, root, files, server):
+    """Build MapSyncer server and client artifacts, test region ZIP I/O, and optionally build migration."""
     import os
     if not all((args.map_sdk, args.map_source, args.map_base, args.java_home, args.sdk)):
         raise ValueError('map rebuild requires --map-sdk, --map-source, --map-base, --java-home and --sdk')
@@ -72,6 +76,7 @@ def map_chain(args, root, files, server):
     work.mkdir()
 
     def run(*cmd):
+        """Run one build or test subprocess inside the map-chain work directory."""
         subprocess.run(cmd, cwd=work, check=True)
 
     common = ['--sdk-root', sdk, '--java-home', home, '--base', base]

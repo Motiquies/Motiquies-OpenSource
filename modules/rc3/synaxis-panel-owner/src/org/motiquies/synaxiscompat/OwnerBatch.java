@@ -202,3 +202,9 @@ final class OwnerBatch {
     private record Location(ResourceKey<Level> dimension, BlockPos position) {}
     private record Change(BlockEntity block, UUID owner, JsonObject row) {}
 }
+
+/*
+ * Motiquies Open Source component source: modules/rc3/synaxis-panel-owner
+ * Purpose, provenance and license terms: see modules/rc3/synaxis-panel-owner/README.md, LICENSE and PROVENANCE.md (where present)
+ * Footer kept after the final class so existing source line numbers (and javac debug tables) remain unchanged.
+ */

@@ -5,8 +5,10 @@ import argparse,hashlib,json,os,shutil,subprocess,tempfile,zipfile
 ROOT=Path(__file__).resolve().parent
 SOURCE_ROOT=next((p for p in (ROOT,*ROOT.parents) if (p/"publication-manifest.json").is_file()),ROOT)
 def sha(path):
+    """Return the SHA-256 hex digest of a file."""
     with path.open('rb') as stream:return hashlib.file_digest(stream,'sha256').hexdigest()
 def main():
+    """Verify pinned inputs/JDK, run the bytecode overlay producer and audit the resulting JAR."""
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--input-jar',type=Path,required=True,help='Legally obtained original unmodified DH3.2.0-b1.21.1 JAR')
     p.add_argument('--java-home',type=Path,required=True,help='JDK21 installation; javac and java are required')
@@ -15,8 +17,10 @@ def main():
     a=p.parse_args();source=a.input_jar.resolve();deps=a.dependencies.resolve();output=a.output.resolve();jdk=a.java_home.resolve()
     config=json.loads((ROOT/'producer.json').read_text(encoding='utf8'))
     lock=json.loads((ROOT/'dependencies.lock.json').read_text(encoding='utf8'))
+    # Output must be new and outside the repository and external dependency directories.
     if output.exists():raise SystemExit('Refusing to overwrite an existing output directory')
     if any(output==root or root in output.parents for root in [SOURCE_ROOT,deps]):raise SystemExit('Output must be outside source repository and dependency directories')
+    # Only the exact original DH JAR is accepted; dependencies are matched by filename and hash.
     if sha(source)!=config['input']['sha256']:raise SystemExit('Input SHA256 mismatch: only the exact original DH JAR is accepted')
     classpath=[]
     for entry in lock['classpath']:
@@ -25,12 +29,14 @@ def main():
         valid=[f for f in candidates if sha(f)==entry['sha256']]
         if not valid:raise SystemExit('Dependency SHA256 mismatch: '+entry['fileName'])
         classpath.append(valid[0])
+    # Pin the producer source, input archive CRC and upstream notice entries before compiling.
     sourceFile=ROOT/'PatchCacheOnly.java'
     if sha(sourceFile)!=config['producerSourceSha256']:raise SystemExit('Producer source SHA256 mismatch; review and update producer.json explicitly')
     with zipfile.ZipFile(source) as archive:
         if archive.testzip() is not None:raise SystemExit('Invalid input archive')
         for entry,digest in config['preservedUpstreamNotices'].items():
             if hashlib.sha256(archive.read(entry)).hexdigest()!=digest:raise SystemExit('Original upstream notice changed: '+entry)
+    # Pin both compiler and runtime versions used by the historical overlay producer.
     suffix='.exe' if os.name=='nt' else ''
     javac=jdk/'bin'/('javac'+suffix);java=jdk/'bin'/('java'+suffix)
     v=subprocess.run([str(javac),'-version'],capture_output=True,text=True,check=True)
@@ -41,6 +47,7 @@ def main():
     if '"21.0.10"' not in runtimeVersion:raise SystemExit('Unsupported Java runtime: '+runtimeVersion)
     output.mkdir(parents=True)
     artifact=output/config['artifact']
+    # Compile the producer, then run it to create the overlay JAR; logs stay in the output folder.
     with tempfile.TemporaryDirectory(prefix='producer-',dir=output) as temporary:
         classes=Path(temporary)/'classes';classes.mkdir()
         cp=os.pathsep.join(map(str,classpath))
@@ -51,6 +58,7 @@ def main():
         changed=subprocess.run([str(java),'-cp',os.pathsep.join([str(classes),cp]),'PatchCacheOnly',str(source),str(artifact)],capture_output=True,text=True,encoding='utf8',errors='replace')
         (output/'producer.log').write_text(changed.stdout+changed.stderr,encoding='utf8')
         if changed.returncode:raise SystemExit('Producer failed; see producer.log')
+    # Audit archive CRC, entry order/set, exact changed-entry set, class hashes and preserved notices.
     differences=[];classHashes={}
     with zipfile.ZipFile(source) as before,zipfile.ZipFile(artifact) as after:
         if after.testzip() is not None or before.namelist()!=after.namelist():raise SystemExit('Archive entry set/order or CRC changed unexpectedly')
@@ -64,6 +72,7 @@ def main():
             classHashes[entry]=actual
         for entry,digest in config['preservedUpstreamNotices'].items():
             if hashlib.sha256(after.read(entry)).hexdigest()!=digest:raise SystemExit('Upstream notice not preserved: '+entry)
+    # Re-hash the input and ASM dependencies after production to catch concurrent changes.
     if sha(source)!=config['input']['sha256']:raise SystemExit('Original DH input changed during build')
     for path,entry in zip(classpath,lock['classpath']):
         if sha(path)!=entry['sha256']:raise SystemExit('ASM dependency changed during build')

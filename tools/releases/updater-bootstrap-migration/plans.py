@@ -24,10 +24,16 @@ MANAGED_IDS = (
 
 
 def sha(data):
+    """Return the SHA-256 hex digest of bytes."""
     return hashlib.sha256(data).hexdigest()
 
 
 def inventory(archive, external_hash):
+    """Map managed override paths in a release archive to their SHA-256 digests.
+
+    Tracks mod JARs (except the updater), recent license files, and the external
+    mod JAR whose hash is supplied separately.
+    """
     result = {}
     for member in archive.namelist():
         if not member.startswith("overrides/"):
@@ -41,6 +47,7 @@ def inventory(archive, external_hash):
 
 
 def main():
+    """Generate the RC10 delta carrier ZIP and one signed-plan payload per RC3..RC9 base."""
     parser = argparse.ArgumentParser(description=__doc__)
     for option in ("stable", "external", "menu", "engine", "out"):
         parser.add_argument("--" + option, type=Path, required=True)
@@ -63,6 +70,7 @@ def main():
         for version, source in sources.items():
             with zipfile.ZipFile(source) as original:
                 before[version] = inventory(original, external_hash)
+        # Carrier includes every changed file for any supported base, written in sorted order.
         needed = {name for name in after if any(state.get(name) != after[name] for state in before.values())}
         destination = out / f"Motiquies-{CHANNEL}-CurseForge.zip"
         with zipfile.ZipFile(destination, "w", zipfile.ZIP_DEFLATED) as z:
@@ -76,6 +84,7 @@ def main():
         ready_size = destination.stat().st_size
         for source, base in sorted(before.items()):
             rows = []
+            # Each row records old/new hashes and the carrier byte range for the new file.
             for name in sorted(base.keys() | after.keys()):
                 old = base.get(name, "-")
                 new = after.get(name, "-")
@@ -84,12 +93,14 @@ def main():
                 if new == "-":
                     offset = compressed = size = total = 0
                 else:
+                    # Parse the local ZIP header to find where the file's compressed data begins.
                     info = z.getinfo("overrides/" + name)
                     raw.seek(info.header_offset + 26)
                     names, extras = struct.unpack("<HH", raw.read(4))
                     offset = info.header_offset + 30 + names + extras
                     compressed, size, total = info.compress_size, info.file_size, ready_size
                 rows.append(f"{name}\t{old}\t{new}\t{offset}\t{compressed}\t{size}\t{total}")
+            # Enforce the legacy updater's row, size, and manifest length limits.
             if not rows or len(rows) > 128 or sum(int(row.split("\t")[5]) for row in rows) > 180_000_000:
                 raise ValueError(f"{source} exceeds the legacy updater plan limits")
             index = [f"base\t{name}\t{digest}" for name, digest in sorted(base.items()) if name.startswith("mods/")]

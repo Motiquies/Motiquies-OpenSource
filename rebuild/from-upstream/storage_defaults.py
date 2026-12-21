@@ -16,6 +16,7 @@ def generate(files, source=SOURCE):
     """Read only the fixed Config.java grammar. No Java execution or arbitrary expressions."""
     text = re.sub(r'/\*.*?\*/', '', source.read_text('utf8'), flags=re.S)
     groups = {'common': [], 'server': []}
+    # Only three informational keys belong to the common TOML; all others are server-side.
     for comments, kind, key, args in DECLARATION.findall(text):
         target = 'common' if key in ('importantInfo', 'blockedMods', 'blockedBlocks') else 'server'
         lines = groups[target]

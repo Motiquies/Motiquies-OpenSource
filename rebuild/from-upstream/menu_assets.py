@@ -20,6 +20,7 @@ STAMPS = {
 
 
 def supplied(art):
+    """Load verified rights-holder menu PNGs, rejecting unsafe or symlinked paths."""
     textures = {}
     for name, key in LOCK.items():
         check(name.endswith('.png') and Path(name).name == name and not any(c in name for c in '\\:\0'),
@@ -32,6 +33,7 @@ def supplied(art):
 
 
 def build_menu(args, root, files):
+    """Compile the menu module, pack verified classes and textures with pinned timestamps, and copy notices."""
     check(args.sdk and args.menu_art.is_dir(), 'need --sdk and a directory of original brand textures')
     name = SPEC['file']
     check(files['overrides/mods/' + name][0] == SPEC['sha256'], 'changed menu target')

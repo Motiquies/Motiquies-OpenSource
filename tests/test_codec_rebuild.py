@@ -1,3 +1,4 @@
+"""Lock and source-alignment checks for the codec rebuild and narrow E31 metadata edits."""
 from pathlib import Path
 import sys
 import unittest
@@ -8,7 +9,10 @@ import codec_rebuild as codec
 
 
 class TestCodecSource(unittest.TestCase):
+    """Contract tests for codec rebuild pins and source metadata normalization."""
+
     def test_codec_and_compatibility_targets(self):
+        """Codec input and E31 compatibility pins match the server lock and reject tampering."""
         server = build.SOURCES['server']
         key = codec.input_key(build.FILES, server)
         self.assertEqual(codec.PIN['inputSha256'], key)
@@ -18,6 +22,7 @@ class TestCodecSource(unittest.TestCase):
             codec.input_key(build.FILES, {**server, codec.ARTIFACT: key})
 
     def test_preserve_license_and_java_statements(self):
+        """Source alignment keeps license and Java statements while changing line endings only."""
         raw = (codec.MODULE / codec.SOURCE).read_bytes()
         fixed = codec.align_source(raw)
         self.assertTrue(fixed.startswith(b'// SPDX-License-Identifier: MIT\n'))
@@ -29,6 +34,7 @@ class TestCodecSource(unittest.TestCase):
             codec.align_source(raw.split(b'\n', 1)[1])
 
     def test_local_e31_metadata_is_narrow(self):
+        """E31 descriptor rewriting changes exactly one version-range byte and rejects other inputs."""
         raw = (codec.COMMON / 'src/main/resources/META-INF/neoforge.mods.toml').read_bytes()
         result = codec.e31_descriptor(raw)
         self.assertIn(b'versionRange="[21.1.248]"', result)

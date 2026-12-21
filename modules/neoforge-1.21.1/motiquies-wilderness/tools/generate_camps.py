@@ -69,16 +69,19 @@ INK = ((135, 55, 24), (69, 60, 108), (27, 105, 97), (54, 56, 51),
 
 
 def save(path, document):
+    """Write pretty-printed UTF-8 JSON with a trailing newline."""
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(document, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
 def string(value):
+    """Encode a big-endian NBT string with a 16-bit unsigned length prefix."""
     encoded = value.encode('utf-8')
     return pack('>H', len(encoded)) + encoded
 
 
 def nbt_value(value):
+    """Encode ints, strings, homogeneous lists, and compounds as (NBT tag, payload) pairs."""
     if isinstance(value, int):
         return 3, pack('>i', value)
     if isinstance(value, str):
@@ -100,10 +103,13 @@ def nbt_value(value):
 
 
 def write_marker(path, pixels, color):
+    """Render a 16x16 RGBA map-marker PNG with a 3x3 pixel glyph scaled into the center."""
     def chunk(name, data):
+        """Wrap PNG chunk content with its length and CRC32 checksum."""
         return pack('>I', len(data)) + name + data + pack('>I', crc32(name + data))
 
     rows = bytearray()
+    # Marked glyph pixels (5..10 on both axes) map 3x3 characters into 2x2 pixel blocks.
     for y in range(16):
         rows.append(0)
         for x in range(16):
@@ -114,15 +120,18 @@ def write_marker(path, pixels, color):
                 rows.extend((0, 0, 0, 0))
     header = pack('>IIBBBBB', 16, 16, 8, 6, 0, 0, 0)
     path.parent.mkdir(parents=True, exist_ok=True)
+    # Level-9 deflate keeps generated PNG bytes deterministic.
     path.write_bytes(b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', header)
                      + chunk(b'IDAT', compress(rows, 9)) + chunk(b'IEND', b''))
 
 
 def camp_template(wood, fabric, stone, index):
+    """Build one abandoned-camp structure NBT with biome-specific wood, fabric, and stone."""
     palette = []
     blocks = {}
 
     def at(pos, name, props=None, loot=None):
+        """Place a block state in the palette and record it with optional chest loot NBT."""
         state = {'Name': name if ':' in name else f'minecraft:{name}'}
         if props:
             state['Properties'] = props
@@ -157,23 +166,28 @@ def camp_template(wood, fabric, stone, index):
     elif index % 3 == 2:
         at((6, 1, 4), stone)
         at((6, 2, 4), 'hay_block', {'axis': 'z'})
+    # Sort blocks by vertical layer then x/z to produce deterministic NBT ordering.
     model = {'DataVersion': 3955, 'size': [7, 6, 5], 'palette': palette,
              'blocks': sorted(blocks.values(), key=lambda data: (data['pos'][1], data['pos'][0], data['pos'][2])),
              'entities': []}
+    # Fixed gzip mtime makes the structure template bytes reproducible.
     return gzip.compress(b'\x0a\x00\x00' + nbt_value(model)[1], mtime=0)
 
 
 def structure_data(biome):
+    """Return the abandoned-camp structure JSON for a biome."""
     return {'type': f'{MOD}:abandoned_camp', 'biomes': f'#{MOD}:has_structure/abandoned_camp/{biome}',
             'step': 'surface_structures', 'start_pool': f'{MOD}:abandoned_camp/{biome}',
             'spawn_overrides': {}, 'terrain_adaptation': 'beard_thin'}
 
 
 def resource(name):
+    """Return a vanilla item resource entry."""
     return {'type': 'minecraft:item', 'name': f'minecraft:{name}'}
 
 
 def exploration(target, marker, kind):
+    """Build a map item whose loot function queues a custom explorer-map destination."""
     return {**resource('map'), 'functions': [
         {'function': f'{MOD}:queue_explorer_map', 'destination': f'{MOD}:map_target/{target}',
          'decoration': f'minecraft:{marker}', 'zoom': 2, 'search_radius': 12, 'item': f'{MOD}:{kind}_map'},
@@ -181,9 +195,11 @@ def exploration(target, marker, kind):
 
 
 def main():
+    """Generate camp structure templates, worldgen/tag/loot files, marker sprites, and labels."""
     structures = []
     for index, (biome, wood, fabric, stone) in enumerate(BIOMES):
         name = f'abandoned_camp_{biome}'
+        # The addon's dappled forest lives in the mod namespace; all other biomes are vanilla.
         biome_id = f'{MOD}:{biome}' if biome == 'dappled_forest' else f'minecraft:{biome}'
         save(DATA / f'tags/worldgen/biome/has_structure/abandoned_camp/{biome}.json',
              {'values': [{'id': biome_id, 'required': False}]})
@@ -207,6 +223,7 @@ def main():
     })
     for target, values in OTHER_MAPS.items():
         save(DATA / f'tags/worldgen/structure/map_target/{target}.json', {'values': values})
+    # Map marker decorations: most targets use a red X, with dedicated icons where available.
     markers = {'mansion': 'mansion', 'trial_chambers': 'trial_chambers', 'ancient_city': 'red_x',
                'ocean_ruin_warm': 'monument'}
     maps = [exploration(f'camp_{biome}', 'target_point', 'abandoned_camp') for biome in CAMP_MAPS]
@@ -221,6 +238,7 @@ def main():
     save(DATA / 'loot_table/chests/abandoned_camp_supplies.json', {
         'type': 'minecraft:chest', 'pools': [{'rolls': 3, 'entries': supplies}],
     })
+    # Emit English and Chinese localization from the parallel label tuples.
     for lang, index in (('en_us', 0), ('zh_cn', 1)):
         labels = {
             f'item.{MOD}.{key}_map': words[index] for key, words in MAP_KINDS.items()
@@ -228,6 +246,7 @@ def main():
         labels[f'item.{MOD}.explorer_map.searching'] = ('Finding destination…', '正在查找目的地…')[index]
         labels[f'item.{MOD}.explorer_map.no_destination'] = ('No destination found nearby', '附近未找到目的地')[index]
         save(ROOT / f'assets/{MOD}/lang/{lang}.json', labels)
+    # Each map kind gets a marker model and a matching 3x3 glyph PNG in its ink color.
     for key, mark, ink in zip(MAP_KINDS, MARKS, INK, strict=True):
         save(ROOT / f'assets/{MOD}/models/item/{key}_map.json', {
             'parent': f'{MOD}:item/explorer_map', 'textures': {'layer1': f'{MOD}:item/map_marker/{key}'},

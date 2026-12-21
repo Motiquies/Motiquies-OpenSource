@@ -18,10 +18,12 @@ NATIVE = {}
 
 
 def digest(data):
+    """Return the lowercase SHA-256 hex digest of bytes."""
     return hashlib.sha256(data).hexdigest()
 
 
 def main():
+    """Compile module sources and any locked native libraries into a deterministic maintenance JAR."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sdk-root", required=True, type=Path,
                         help="External folder with NeoForge, Minecraft, Mixin, ASM and module-specific compile JARs")
@@ -34,6 +36,7 @@ def main():
     args = parser.parse_args()
     sdk, java_home = args.sdk_root.resolve(strict=True), args.java_home.resolve(strict=True)
     output = args.output.resolve()
+    # Keep outputs outside the repository and input directories, and refuse to overwrite existing output.
     if output == ROOT or output.is_relative_to(ROOT) or output in (sdk, java_home):
         raise SystemExit("Output must be outside the repository and input directories")
     if output.exists():
@@ -44,6 +47,7 @@ def main():
     sources = sorted((ROOT / "src/main/java").rglob("*.java"))
     if not sources:
         raise SystemExit("No Java sources found")
+    # Compile with fixed JDK 21 flags without annotation processing.
     with tempfile.TemporaryDirectory(prefix="motiquies-rebuild-") as temporary:
         classes = Path(temporary)
         subprocess.run([str(javac), "--release", "21", "-encoding", "UTF-8", "-proc:none",
@@ -58,6 +62,7 @@ def main():
             raise SystemExit("This module needs --native-dir with the locked Android .so files")
         native_root = args.native_dir.resolve(strict=True)
         manifest_path = ROOT / "src/main/resources" / ""
+        # Locked .so digests are stored as key=sha256 lines in the resource manifest.
         expected = dict(line.split("=", 1) for line in manifest_path.read_text(encoding="utf-8").splitlines() if "=" in line)
         for key, jar_path in NATIVE.items():
             source_name, destination = jar_path
@@ -66,6 +71,7 @@ def main():
                 raise SystemExit(f"Missing or different locked native library: {source_name}")
             files[destination] = source.read_bytes()
     buffer = io.BytesIO()
+    # Deterministic ZIP metadata: fixed timestamp, DOS system, 0600 mode, deflate level 6, sorted entries.
     with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for name in sorted(files):
             info = zipfile.ZipInfo(name, TIMESTAMP)

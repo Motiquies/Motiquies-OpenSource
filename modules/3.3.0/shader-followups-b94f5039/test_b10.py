@@ -9,14 +9,19 @@ J=Path('C:/Program Files/Eclipse Adoptium/jdk-21.0.10.7-hotspot/bin')
 libs=list((R/'work/release-3.3.0/qa-server330/libraries').rglob('*.jar'))
 asm=[next(x for x in libs if x.name==n) for n in ('asm-9.8.jar','asm-tree-9.8.jar')]
 mixin=next(x for x in libs if x.name.startswith('sponge-mixin-'))
-def run(a):return subprocess.run(list(map(str,a)),capture_output=True,text=True,encoding='utf-8',errors='replace')
+def run(a):
+ """Run a subprocess and capture decoded output without checking the exit code."""
+ return subprocess.run(list(map(str,a)),capture_output=True,text=True,encoding='utf-8',errors='replace')
 def compile(src,dest,cp):
+ """Compile Java sources with JDK 21 and annotation processing disabled, asserting success."""
  dest.mkdir(exist_ok=True,parents=True);r=run([J/'javac.exe','--release','21','-proc:none','-cp',os.pathsep.join(map(str,cp)),'-d',dest,*src]);assert r.returncode==0,r.stdout+r.stderr
+# Extract the real DH pass-selection bytecode from the installed mod jar as the test oracle.
 compile([P/'ExtractPass.java'],B/'tools',asm)
 dh=next((R/'work/release-3.3.0/qa-client330/game/mods').glob('DistantHorizons*.jar'))
 raw=zipfile.ZipFile(dh).read('com/seibel/distanthorizons/core/api/internal/ClientApi.class');(B/'ClientApi.class').write_bytes(raw)
 H=B/'harness';H.mkdir(exist_ok=True)
 r=run([J/'java.exe','-cp',os.pathsep.join(map(str,[B/'tools',*asm])),'ExtractPass',B/'ClientApi.class',H/'NativePass.class']);assert r.returncode==0,r.stdout+r.stderr
+# Minimal Iris/DH boundary fixtures stand in for interfaces not present in the pinned jars.
 stubs={
 'com/seibel/distanthorizons/api/enums/rendering/EDhApiRenderPass.java':'package com.seibel.distanthorizons.api.enums.rendering; public enum EDhApiRenderPass {OPAQUE,TRANSPARENT,OPAQUE_AND_TRANSPARENT}',
 'com/seibel/distanthorizons/api/interfaces/render/IDhApiRenderProxy.java':'package com.seibel.distanthorizons.api.interfaces.render;public interface IDhApiRenderProxy {void setDeferTransparentRendering(boolean b);boolean getDeferTransparentRendering();}',
@@ -51,8 +56,10 @@ compile(sources,H,[H,mixin])
 mode=sys.argv[1]
 if mode=='green':compile(list((P/'src/org/motiquies/shadercompat/mixin').glob('*.java')),H,[H,mixin])
 if len(sys.argv)>2 and sys.argv[2]=='production':
+ # Overlay the production-compiled Mixin classes onto the harness for an end-to-end boundary check.
  for f in (B/'production-classes').rglob('*.class'):
   dest=H/f.relative_to(B/'production-classes');dest.parent.mkdir(exist_ok=True,parents=True);shutil.copyfile(f,dest)
 r=run([J/'java.exe','-Xverify:all','-cp',os.pathsep.join(map(str,[H,mixin])),'B10Harness',mode]);(B/f'b10-{mode}.log').write_text(r.stdout+r.stderr,encoding='utf-8');print(r.stdout+r.stderr)
+# Red expects the original behavior to fail with the stale-pass assertion; green must pass cleanly.
 if mode=='red':assert r.returncode!=0 and 'stale combined pass is B10' in r.stderr
 else:assert r.returncode==0

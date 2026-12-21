@@ -17,6 +17,7 @@ DOMAINS = ("motiquies.yuchan.moe", "mc.yzstu.top")
 
 
 def fetch(domain, filename, headers=None):
+    """Download up to 400001 bytes of a published file and return (status, body)."""
     request = Request(
         f"https://{domain}/downloads/{filename}",
         headers={"Cache-Control": "no-cache", **(headers or {})},
@@ -26,6 +27,7 @@ def fetch(domain, filename, headers=None):
 
 
 def main():
+    """Sign plans, upload the carrier, and optionally switch signed feeds with rollback."""
     parser = argparse.ArgumentParser(description=__doc__)
     for option in ("delta", "operations"):
         parser.add_argument("--" + option, type=Path, required=True)
@@ -39,6 +41,7 @@ def main():
     signed = {}
     signing_key = key()
     trusted = public(signing_key).encode("ascii")
+    # Every supported legacy updater must trust the signing key used for the new plans.
     for path in args.legacy_release:
         with zipfile.ZipFile(path) as pack, zipfile.ZipFile(io.BytesIO(pack.read("overrides/mods/motiquies-updater.jar"))) as jar:
             assert trusted in jar.read("org/motiquies/update/Boot.class"), f"Signing key is not trusted by {path.name}"
@@ -71,6 +74,7 @@ else:
     os.replace(stage, destination)
 print(json.dumps({'carrier_sha256': checksum}))
 '''))
+    # Both public mirrors must serve the exact carrier prefix before activation.
     for domain in DOMAINS:
         assert fetch(domain, carrier.name, {"Range": "bytes=0-4095"}) == (206, data[:4096])
         print(domain, "carrier verified", flush=True)
@@ -78,6 +82,7 @@ print(json.dumps({'carrier_sha256': checksum}))
         return
 
     terminal = f"Motiquies-{CHANNEL}-update.txt"
+    # Capture current feed hashes so the remote script can back them up for rollback.
     before = {}
     for name in signed:
         try:
@@ -143,6 +148,7 @@ for name in files:
     (root / ('.rc10-' + name)).unlink()
 print(json.dumps({'active_feeds': len(files)}))
 '''))
+    # Re-fetch every signed feed from both mirrors to confirm the switch propagated.
     for domain in DOMAINS:
         for name, data in signed.items():
             assert fetch(domain, name) == (200, data)

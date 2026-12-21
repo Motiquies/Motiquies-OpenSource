@@ -3,8 +3,10 @@ The diagnostic never changes output bytes; InnerClasses metadata is retained.
 """
 import struct
 def patch(raw,classname,class_names,field_rules):
+ """Patch documented JVM access flags, verify only those words changed, and return bytes plus changes."""
  b=bytearray(raw);u2=lambda p:struct.unpack_from('>H',b,p)[0];u4=lambda p:struct.unpack_from('>I',b,p)[0]
  count=u2(8);p=10;cp={};classes={};i=1;changes=[]
+ # Parse the constant pool so field, method, and InnerClasses names can be resolved.
  while i<count:
   tag=b[p];p+=1
   if tag==1:n=u2(p);p+=2;cp[i]=bytes(b[p:p+n]).decode('utf8','replace');p+=n
@@ -16,6 +18,8 @@ def patch(raw,classname,class_names,field_rules):
   else:raise ValueError('Unknown constant pool tag')
   i+=1
  def access(pos,label,remove_final=False):
+  """Rewrite one access-flags word and record the change when its bits differ."""
+  # Clear visibility bits and set public; optionally clear ACC_FINAL while preserving all other bits.
   before=u2(pos);after=(before&~7)|1
   if remove_final:after&=~16
   if before!=after:struct.pack_into('>H',b,pos,after);changes.append({'member':label,'offset':pos,'before':before,'after':after})
@@ -37,12 +41,14 @@ def patch(raw,classname,class_names,field_rules):
     if ix and cp[classes[ix]] in class_names:access(q+6,'InnerClasses:'+cp[classes[ix]])
   p=start+size
  assert p==len(b)
+ # Restoration witness: reverting all recorded changes must reproduce the original bytes exactly.
  restored=bytearray(b)
  for change in changes:struct.pack_into('>H',restored,change['offset'],change['before'])
  assert bytes(restored)==raw,'Only documented access flags may differ'
  return bytes(b),changes
 
 def without_debug(raw):
+ """Return a diagnostic-only class copy with line/local-variable/source debug attributes removed."""
  p=10;u2=lambda i:struct.unpack_from('>H',raw,i)[0];u4=lambda i:struct.unpack_from('>I',raw,i)[0];cp={};i=1
  while i<u2(8):
   tag=raw[p];p+=1
@@ -55,6 +61,7 @@ def without_debug(raw):
   i+=1
  head=raw[:p+6];p+=6;n=u2(p);head+=raw[p:p+2+2*n];p+=2+2*n
  def attrs(pos):
+  """Rebuild an attribute table without debug attributes, recursing into Code attributes."""
   n=u2(pos);pos+=2;out=[]
   for _ in range(n):
    idx=u2(pos);size=u4(pos+2);data=raw[pos+6:pos+6+size];start=pos+6;name=cp[idx];pos=start+size

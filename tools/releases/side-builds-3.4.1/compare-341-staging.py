@@ -11,11 +11,18 @@ from itertools import groupby
 
 
 def file_sha(path):
+    """Return the SHA-256 hex digest of a file using streaming reads."""
     with path.open("rb") as data:
         return hashlib.file_digest(data, "sha256").hexdigest()
 
 
 def reuse_shared_client_files(staging, client, server):
+    """Copy server files that are byte-identical in the released client into staging.
+
+    Only missing targets under ``config``, ``kubejs``, or ``mods`` are created,
+    and only when the client manifest, server inventory, and actual source bytes
+    all agree on the SHA-256. Returns nothing; prints per-section copy counts.
+    """
     staging = staging.resolve(strict=True)
     client_root = staging / "client" / "overrides"
     server_root = staging / "server"
@@ -46,6 +53,7 @@ def reuse_shared_client_files(staging, client, server):
 
 
 def section(side, relative):
+    """Group a staged path by its top-level section for the comparison report."""
     parts = relative.split("/")
     if side == "client" and parts[0] == "overrides":
         return parts[1] if len(parts) > 1 else parts[0]
@@ -53,6 +61,7 @@ def section(side, relative):
 
 
 def main():
+    """Compare a staged rebuild against client and server hashes and write a CSV report."""
     parser = argparse.ArgumentParser(description=__doc__)
     for option in ("staging", "server-inventory", "report"):
         parser.add_argument("--" + option, type=Path, required=True)

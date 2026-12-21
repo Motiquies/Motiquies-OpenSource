@@ -7,7 +7,9 @@ ORIGINAL_MODULES=('worldedit-direction','tracks-block-tag-fix')
 MODULES=ORIGINAL_MODULES+('yuushya-patchouli-safe', 'create-dragons-plus-server-resources', 'kaleidoscope-nether-server-resources','zstdnet-production-frame-fix','tom-storage-performance')
 
 class ToolchainOutputBoundary(unittest.TestCase):
+ """Contract tests for output paths overlapping the selected JDK."""
  def test_selected_jdk_output_is_refused_before_reading_inputs(self):
+  """Overlay builders reject output inside the selected JDK before touching inputs."""
   with tempfile.TemporaryDirectory() as temp:
    external=Path(temp);jdk=external/'jdk';jdk.mkdir();sdk=external/'sdk';sdk.mkdir();inputs=external/'inputs';inputs.mkdir()
    for name in MODULES:

@@ -18,6 +18,7 @@ SDK_JARS = ('neoforge-21.1.248-server.jar', 'neoforge-21.1.248-universal.jar',
 
 
 def classpath(server_sdk, client_sdk, terra_blender, content_backport, staging):
+    """Resolve pinned server/client SDK jars and stage MixinExtras for compilation."""
     libraries = sorted(server_sdk.rglob('*.jar'))
     patched = []
     for name in SDK_JARS:
@@ -39,6 +40,7 @@ def classpath(server_sdk, client_sdk, terra_blender, content_backport, staging):
 
 
 def compile_java(sources, classes, libraries, javac, staging):
+    """Compile all Java sources through a quoted argfile against the resolved classpath."""
     classes.mkdir()
     args = ['--release', '21', '-proc:none', '-encoding', 'UTF-8', '-classpath',
             os.pathsep.join(path.as_posix() for path in libraries), '-d', classes.as_posix()]
@@ -49,6 +51,7 @@ def compile_java(sources, classes, libraries, javac, staging):
 
 
 def generate(staging):
+    """Run each generator script in staging so generated assets stay out of the source tree."""
     tools = staging / 'tools'
     tools.mkdir()
     for generator in sorted((ROOT / 'tools').glob('generate_*.py')):
@@ -59,11 +62,13 @@ def generate(staging):
 
 
 def package(roots, destination):
+    """Merge resources, combine language fragments, and write a deterministic release JAR."""
     entries = {}
     language = {}
     for source in roots:
         for path in sorted(path for path in source.rglob('*') if path.is_file()):
             name = path.relative_to(source).as_posix()
+            # Language fragments from multiple generators are merged key-by-key.
             if name.startswith('assets/motiquies_wilderness/lang/') and name.endswith('.json'):
                 target = language.setdefault(name, {})
                 fragment = json.loads(path.read_text(encoding='utf-8'))
@@ -79,6 +84,7 @@ def package(roots, destination):
     entries['META-INF/MANIFEST.MF'] = b'Manifest-Version: 1.0\r\n\r\n'
     with ZipFile(destination, 'w') as archive:
         for name, content in sorted(entries.items()):
+            # Fixed timestamp and maximum deflate level keep the archive deterministic.
             info = ZipInfo(name, (2026, 12, 9, 0, 0, 0))
             archive.writestr(info, content, compress_type=ZIP_DEFLATED, compresslevel=9)
     with ZipFile(destination) as archive:
@@ -88,6 +94,7 @@ def package(roots, destination):
 
 
 def main():
+    """Generate sources, compile, and package the Wilderness JAR at an output outside the repository."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--server-sdk', type=Path, required=True)
     parser.add_argument('--client-sdk', type=Path, required=True)
@@ -98,9 +105,11 @@ def main():
     args = parser.parse_args()
     output = args.out.resolve()
     repo = next((parent for parent in ROOT.parents if (parent / '.git').exists()), ROOT)
+    # Outputs must stay outside the repository and use a .jar suffix.
     if output.suffix != '.jar' or output.is_relative_to(repo):
         parser.error('--out must name a JAR outside the source repository')
     output.parent.mkdir(parents=True, exist_ok=True)
+    # Stage next to the destination so the final package replace stays on the same filesystem.
     with tempfile.TemporaryDirectory(prefix='wilderness-build-', dir=output.parent) as temporary:
         staging = Path(temporary)
         generated = generate(staging)

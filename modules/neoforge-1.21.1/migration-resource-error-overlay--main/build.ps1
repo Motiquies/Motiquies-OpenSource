@@ -1,3 +1,6 @@
+# Build the resource-only migration overlay JAR with a fixed 2020-01-01 timestamp
+# so repeated builds on the same JDK `jar` tool produce identical bytes.
+# Inputs: files already staged under src/main/resources. Output: build/libs/.
 $ErrorActionPreference = "Stop"
 $projectRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 $resourceRoot = Join-Path $projectRoot "src\main\resources"

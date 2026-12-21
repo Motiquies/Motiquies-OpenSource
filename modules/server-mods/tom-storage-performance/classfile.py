@@ -3,7 +3,9 @@ The diagnostic never changes output bytes; InnerClasses metadata is retained.
 """
 import struct
 def patch(raw,classname,class_names,field_rules):
+ """Promote selected class/member access words to public and return the changed bytes plus a change list."""
  b=bytearray(raw);u2=lambda p:struct.unpack_from('>H',b,p)[0];u4=lambda p:struct.unpack_from('>I',b,p)[0]
+ # Parse the constant pool, retaining UTF-8 strings and Class entries for descriptor lookups.
  count=u2(8);p=10;cp={};classes={};i=1;changes=[]
  while i<count:
   tag=b[p];p+=1
@@ -16,11 +18,14 @@ def patch(raw,classname,class_names,field_rules):
   else:raise ValueError('Unknown constant pool tag')
   i+=1
  def access(pos,label,remove_final=False):
+  """Set ACC_PUBLIC, optionally clear ACC_FINAL, and record only actual access-word changes."""
   before=u2(pos);after=(before&~7)|1
   if remove_final:after&=~16
   if before!=after:struct.pack_into('>H',b,pos,after);changes.append({'member':label,'offset':pos,'before':before,'after':after})
  if classname in class_names:access(p,'class')
+ # Skip this/super indices and the interfaces table.
  p+=6;n=u2(p);p+=2+2*n
+ # Walk fields and methods by access/name/descriptor/attributes to locate target members.
  for kind in ['field','method']:
   n=u2(p);p+=2
   for _ in range(n):
@@ -28,6 +33,7 @@ def patch(raw,classname,class_names,field_rules):
    if kind=='field' and name in field_rules.get(classname,{}):access(p,name,field_rules[classname][name])
    p+=8
    for _ in range(attrs):size=u4(p+2);p+=6+size
+ # Inspect class attributes for InnerClasses entries naming patched classes.
  n=u2(p);p+=2
  for _ in range(n):
   attr=cp[u2(p)];size=u4(p+2);start=p+6
@@ -37,12 +43,14 @@ def patch(raw,classname,class_names,field_rules):
     if ix and cp[classes[ix]] in class_names:access(q+6,'InnerClasses:'+cp[classes[ix]])
   p=start+size
  assert p==len(b)
+ # Restoration witness: reverting only recorded changes must reproduce the input bytes exactly.
  restored=bytearray(b)
  for change in changes:struct.pack_into('>H',restored,change['offset'],change['before'])
  assert bytes(restored)==raw,'Only documented access flags may differ'
  return bytes(b),changes
 
 def without_debug(raw):
+ """Return a diagnostic copy of class bytes with debug attributes removed recursively."""
  p=10;u2=lambda i:struct.unpack_from('>H',raw,i)[0];u4=lambda i:struct.unpack_from('>I',raw,i)[0];cp={};i=1
  while i<u2(8):
   tag=raw[p];p+=1
@@ -55,11 +63,14 @@ def without_debug(raw):
   i+=1
  head=raw[:p+6];p+=6;n=u2(p);head+=raw[p:p+2+2*n];p+=2+2*n
  def attrs(pos):
+  """Rebuild an attribute table without debug tables, recursing into Code attributes."""
   n=u2(pos);pos+=2;out=[]
   for _ in range(n):
    idx=u2(pos);size=u4(pos+2);data=raw[pos+6:pos+6+size];start=pos+6;name=cp[idx];pos=start+size
+   # Drop only the four diagnostic attributes; other attributes stay byte-identical.
    if name in ['LineNumberTable','LocalVariableTable','LocalVariableTypeTable','SourceFile']:continue
    if name=='Code':
+    # Code layout: max_stack/max_locals, bytecode, exception table, then nested attributes.
     q=start+8+u4(start+4);q+=2+8*u2(q);nested,end=attrs(q);assert end==pos;data=raw[start:q]+nested
    out.append(struct.pack('>HI',idx,len(data))+data)
   return struct.pack('>H',len(out))+b''.join(out),pos

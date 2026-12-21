@@ -19,6 +19,7 @@ META = 'META-INF/neoforge.mods.toml'
 
 
 def maid_metadata(body):
+    """Replace Gradle placeholders in the restaurant mod metadata with historical literals."""
     check(digest(body) == '9b7751f174418e9f8d7f94693ed757efffbbb3b0f35fb576663b044c855ca906',
           'unexpected original restaurant metadata')
     for old, new in ((b'${loader_version_range}', b'[1,)'),
@@ -31,6 +32,7 @@ def maid_metadata(body):
 
 
 def transform(original, expected, path, count, key, patch):
+    """Copy a verified ZIP replacing one member with patched bytes, preserving entry metadata."""
     check(digest(original) == expected, 'unknown archive')
     with zipfile.ZipFile(original) as source:
         check(len(source.namelist()) == len(set(source.namelist())) == count
@@ -44,6 +46,7 @@ def transform(original, expected, path, count, key, patch):
 
 
 def build_one(original, spec, root, files, server, patch):
+    """Rebuild and verify one overlay target from an original archive and member patch."""
     key, filename, size, member = spec
     target = root / 'verified-overlays' / filename
     expected = files['overrides/mods/' + filename][0]
@@ -55,6 +58,7 @@ def build_one(original, spec, root, files, server, patch):
 
 
 def build(args, root, files, server, available):
+    """Yield the optional maid metadata and Construction Wand overlays when inputs are present."""
     if MAID_SHA in available:
         spec = (MAID_SHA, MAID_TARGET, 289, META)
         yield build_one(available[MAID_SHA], spec, root, files, server, maid_metadata)

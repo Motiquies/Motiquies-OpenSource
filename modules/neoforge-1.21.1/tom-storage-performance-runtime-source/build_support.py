@@ -4,15 +4,24 @@ import argparse,hashlib,json,os,subprocess,sys
 sys.dont_write_bytecode=True
 ROOT=Path(__file__).resolve().parent
 def sha(path):
+ """Return the SHA-256 hex digest of a file without loading it fully into memory."""
  with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
-def digest(data):return hashlib.sha256(data).hexdigest()
-def read_json(path):return json.loads(path.read_text(encoding='utf8'))
+def digest(data):
+ """Return the lowercase SHA-256 hex digest of bytes."""
+ return hashlib.sha256(data).hexdigest()
+def read_json(path):
+ """Read a UTF-8 JSON document from path."""
+ return json.loads(path.read_text(encoding='utf8'))
 def source_root():
+ """Locate the repository root marker above this module, or fall back to the module root."""
  for p in (ROOT,*ROOT.parents):
   if (p/'publication-manifest.json').is_file() or (p/'SOURCE_ROOT').is_file():return p.resolve()
  return ROOT.resolve()
-def within(path,root):return path==root or root in path.parents
+def within(path,root):
+ """Return whether path is root or lies beneath it."""
+ return path==root or root in path.parents
 def parse_cli(description):
+ """Parse shared build CLI options and enforce the new output-directory boundary."""
  p=argparse.ArgumentParser(description=description,allow_abbrev=False)
  p.add_argument('--output',type=Path);p.add_argument('--sdk-root','--sdk',dest='sdk',type=Path)
  p.add_argument('--api-input-root','--api-root','--api',dest='api',type=Path)
@@ -32,6 +41,7 @@ def parse_cli(description):
  elif not a.check_source:p.error('--output is required')
  return a
 def verify_source():
+ """Verify all tool, source-origin, regression, and historical-table hashes before building."""
  tools=read_json(ROOT/'TOOL-INPUTS.lock.json')
  for e in tools['files']:
   if sha(ROOT/e['path'])!=e['sha256']:raise ValueError('Tool/metadata SHA256 mismatch: '+e['path'])
@@ -45,6 +55,7 @@ def verify_source():
  if sha(ROOT/'HISTORICAL-515-ENTRY-HASHES.json')!='4dab36afb92edf6d92e7731179f5566963d8212a1fd2ee9038ae926785e87400':raise ValueError('Historical strict515 table changed')
  return origin
 def sdk_file(root,path,layout='library'):
+ """Resolve an SDK input beneath root using library or mods layouts, rejecting escapes."""
  if Path(path).is_absolute() or '..' in Path(path).parts:raise ValueError('Invalid relative SDK path')
  root=root.resolve();candidates=[root/path]
  if layout=='library':candidates += [root/'libraries'/path,root/'.minecraft/libraries'/path,root/'original/.minecraft/libraries'/path]
@@ -54,6 +65,7 @@ def sdk_file(root,path,layout='library'):
   if within(p,root) and p.is_file():return p
  raise ValueError('Missing external SDK input: '+path)
 def classpath(a):
+ """Resolve and hash the locked 143 external compiler inputs, forbidding old Tom/Guava shadows."""
  for name in ['sdk','api','compiler']:
   if getattr(a,name) is None:raise ValueError('Missing external input root: '+name)
  lock=read_json(ROOT/'dependencies.lock.json');paths=[]
@@ -70,6 +82,7 @@ def classpath(a):
   if sha(path)!=e['sha256']:raise ValueError('External input SHA256 mismatch: '+e['path'])
  return lock,paths
 def jdk_tools(a):
+ """Verify the locked JDK tree, javac digest, and javac version; return javac, java, and profile."""
  if a.jdk is None:raise ValueError('--java-home/--jdk is required')
  profile=read_json(ROOT/'toolchain.lock.json');root=a.jdk.resolve()
  entries=[]
@@ -82,14 +95,21 @@ def jdk_tools(a):
  if (version.stdout+version.stderr).decode('utf8').strip()!=profile['javacVersion']:raise ValueError('javac version mismatch')
  return javac,java,profile
 def assert_unchanged(lock,paths):
+ """Re-check external inputs and source origins after compilation to detect concurrent edits."""
  for e,p in zip(lock['classpath'],paths):
   if sha(p)!=e['sha256']:raise ValueError('External input changed during build')
  verify_source()
-def write_json(path,data):path.write_text(json.dumps(data,indent=2)+'\n',encoding='utf8')
+def write_json(path,data):
+ """Write deterministic pretty-printed JSON with LF line endings and a trailing newline."""
+ path.write_text(json.dumps(data,indent=2)+'\n',encoding='utf8')
 def compile_sources(javac,sources,cp,out,classes):
+ """Compile sources with fixed javac flags/locale/environment and log diagnostics to out."""
+ # -g keeps line/local-variable debug info so raw class bytes match the historical reference.
+ # An empty sourcepath plus -implicit:none prevents incidental compilation of unlisted files.
  options=['--release','21','-encoding','UTF-8','-proc:none','-g','-implicit:none','-sourcepath','','-Xmaxerrs','1000','-cp',os.pathsep.join(map(str,cp)),'-d',str(classes),*map(str,sources)]
  arg=out/'javac.args';arg.write_text('\n'.join('"'+v.replace('\\','/')+'"' for v in options),encoding='utf8')
  env=os.environ.copy()
+ # Strip ambient JVM option variables so they cannot alter compiler output.
  for name in ['JAVA_TOOL_OPTIONS','JDK_JAVA_OPTIONS','_JAVA_OPTIONS']:env.pop(name,None)
  run=subprocess.run([str(javac),'-J-Duser.language=en','-J-Duser.country=US','@'+str(arg)],cwd=out,env=env,capture_output=True)
  (out/'javac.log').write_bytes(run.stdout+run.stderr)

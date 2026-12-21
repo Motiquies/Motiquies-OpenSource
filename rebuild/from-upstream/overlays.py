@@ -23,6 +23,7 @@ def end_city(raw):
 
 
 def extras(archive, files, available):
+    """Yield Mechanomania-derived client edits for loot, worldgen, recipes, configs, and scripts."""
     connected = next(sha for name, (sha, _) in files.items()
                      if name.startswith('overrides/mods/') and 'create_connected-1.3.3' in name)
     for name, (_, recipe) in files.items():
@@ -54,6 +55,7 @@ def extras(archive, files, available):
                 yield name, encode(obj)
             elif name == DATA + 'tectonic/worldgen/density_function/lava_tunnel/ridges.json':
                 def unwrap(node):
+                    """Recursively remove cache_2d wrappers from a density function tree."""
                     if not isinstance(node, dict):
                         return node
                     if node.get('type') == 'minecraft:cache_2d':

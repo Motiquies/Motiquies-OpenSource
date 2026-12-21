@@ -3,11 +3,13 @@ import os,subprocess,sys
 sys.dont_write_bytecode=True
 from build_support import ROOT,parse_cli,verify_source,classpath,jdk_tools,compile_sources,assert_unchanged,read_json,sha,write_json
 def main():
+ """Compile and run the three original pure test classes against a verified class-only build."""
  a=parse_cli(__doc__);verify_source()
  if a.check_source:print('Original pure test sources verified');return
  if a.class_build is None:raise ValueError('--class-build must name a complete source-only build directory')
  lock,cp=classpath(a);javac,java,toolchain=jdk_tools(a)
  prior=read_json(a.class_build/'receipt.json');hashes=read_json(a.class_build/'class-hashes.json');classes=a.class_build/'classes'
+ # The supplied class build must be the complete 290-class build from the same source/tool context.
  if prior['sourceOriginsSha256']!=sha(ROOT/'SOURCE-ORIGINS.json') or prior['toolLockSha256']!=sha(ROOT/'TOOL-INPUTS.lock.json'):raise ValueError('Class build source/tool context mismatch')
  actual={p.relative_to(classes).as_posix() for p in classes.rglob('*') if p.is_file()}
  if len(hashes)!=290 or actual!=set(hashes):raise ValueError('Complete290 class build required')
@@ -17,6 +19,7 @@ def main():
  a.output.mkdir(parents=True);testclasses=a.output/'classes';testclasses.mkdir()
  compile_sources(javac,[ROOT/e['path'] for e in tests],[classes,*cp],a.output,testclasses)
  env=os.environ.copy()
+ # Strip ambient JVM options so each regression runs under a clean environment.
  for name in ['JAVA_TOOL_OPTIONS','JDK_JAVA_OPTIONS','_JAVA_OPTIONS']:env.pop(name,None)
  rows=[]
  for e in tests:
@@ -27,6 +30,7 @@ def main():
  assert_unchanged(lock,cp)
  receipt={'pureOriginalTests':rows,'allPassed':all(r['exitCode']==0 for r in rows),'sourceAndInputsVerified':True,'runtimeOutputClassesModified':False,'menuOrGameBootstrapRun':False,'gameplayAcceptance':'NOT RUN','fullModPackaged':False,'historical515RawExact':False,'scope':'Generic counted planner, inventory de-dup selector and null-Level worker/delegate test branches only'}
  write_json(a.output/'receipt.json',receipt)
+ # Report a failure after writing the receipt so the logs remain inspectable.
  if not receipt['allPassed']:raise ValueError('An original pure regression failed')
  print('PASS:3 original pure helper regressions; gameplay acceptance NOT RUN')
 if __name__=='__main__':

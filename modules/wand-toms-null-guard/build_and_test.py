@@ -43,25 +43,32 @@ public class WandHarnessTest {
 sources=[]
 for name,text in stubs.items():
  file=B/'harness-src'/name;file.parent.mkdir(parents=True,exist_ok=True);file.write_text(text,encoding='utf-8');sources.append(file)
+# Extract the pinned handler class and reject signed input archives.
 with zipfile.ZipFile(ORIGINAL) as z:
  assert not any(n.endswith(('.SF','.RSA','.DSA')) for n in z.namelist())
  raw=z.read(ENTRY);(B/'original-handler.class').write_bytes(raw)
 toolcp=os.pathsep.join([str(tools),cp]);red=B/'red-harness';green=B/'green-harness'
+# Red runs the original handler bytecode; green later runs the patched copy.
 subprocess.run([str(context.java),'-cp',toolcp,'WandTomsPatch','red',str(B/'original-handler.class'),str(red)],check=True)
 def compile_run(classes):
+ """Compile the isolated adapters/test into a harness folder and run the bytecode test."""
  subprocess.run([str(context.javac),'--release','21','-encoding','UTF-8','-cp',str(classes),'-d',str(classes),*map(str,sources)],check=True)
  return subprocess.run([str(context.java),'-Xverify:all','-cp',str(classes),'org.motiquies.qa.WandHarnessTest'],capture_output=True,text=True,encoding='utf-8',errors='replace')
+# The unpatched bytecode must reproduce the nullable-pull crash.
 r=compile_run(red);(B/'red-result.txt').write_text(r.stdout+r.stderr,encoding='utf-8');assert r.returncode!=0 and 'NullPointerException' in r.stderr,r.stdout+r.stderr
 print('RED original bytecode reproduces nullable pull crash',flush=True)
 subprocess.run([str(context.java),'-cp',toolcp,'WandTomsPatch','green',str(B/'original-handler.class'),str(B/'patched-handler.class'),str(green)],check=True)
 r=compile_run(green);(B/'green-result.txt').write_text(r.stdout+r.stderr,encoding='utf-8');assert r.returncode==0,r.stdout+r.stderr;print(r.stdout,flush=True)
+# Build the overlay from all original entries, replacing only the handler class and adding notices.
 artifact=B/'constructionwand-kots-1.21.1-2.16.9-toms-null-guard.1.jar';assert not artifact.exists()
 with zipfile.ZipFile(ORIGINAL) as z:
  entries={name:z.read(name) for name in z.namelist()}
 entries[ENTRY]=(B/'patched-handler.class').read_bytes()
 for name in ('LICENSE','LICENSE-UPSTREAM-ConstructionWand.txt','NOTICE.md'):
  entries['META-INF/motiquies/'+name]=(P/name).read_bytes()
+# deterministic_archive writes STORE entries with sorted names, fixed timestamp and normalized mode.
 deterministic_archive(artifact,entries)
+# Audit the overlay: CRC valid, no original entry removed, and exactly one entry changed.
 with zipfile.ZipFile(ORIGINAL) as z,zipfile.ZipFile(artifact) as w:
  assert w.testzip() is None and set(z.namelist())<=set(w.namelist())
  changed=[n for n in z.namelist() if z.read(n)!=w.read(n)];assert changed==[ENTRY]
@@ -69,5 +76,6 @@ with zipfile.ZipFile(ORIGINAL) as z,zipfile.ZipFile(artifact) as w:
 receipt={'original_sha256':PIN,'artifact':str(artifact),'sha256':hashlib.sha256(artifact.read_bytes()).hexdigest(),'bytes':artifact.stat().st_size,'changed_entries':changed,'other_entries_identical':original_entry_count-1,'unchanged_method_opcodes_audited':True,'actual_useItems_bytecode_red_green':True,'test_scope':'actual method bytecode; isolated terminal/world adapters; real game integration pending','production_modified':False}
 (B/'receipt.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2),encoding='utf-8');print(json.dumps(receipt,ensure_ascii=False),flush=True)
 
+# The original input must remain unchanged; overlay_receipt re-checks all locked inputs and writes receipts.
 assert hashlib.sha256(ORIGINAL.read_bytes()).hexdigest()==PIN
 overlay_receipt(context,artifact,receipt)

@@ -1,3 +1,7 @@
+/*
+ * First-party Motiquies Android DH compatibility wrapper (recovered from our
+ * own published QA JAR; see ../../../../../../PROVENANCE.md).
+ */
 package org.motiquies.androiddh.fade;
 
 import java.util.List;
@@ -6,41 +10,50 @@ import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
+/**
+ * Enables Krypton/GL4ES fade workarounds only on Android using
+ * {@code libng_gl4es.so}. Each of the three mixins has its own opt-out system
+ * property, defaulting to enabled.
+ */
 public final class KryptonFadeGate implements IMixinConfigPlugin {
-   static boolean enabled(String var0, String var1, boolean var2) {
-      return var2 && var0.startsWith("Android-") && var1 != null && (var1.equals("libng_gl4es.so") || var1.endsWith("/libng_gl4es.so"));
+   static boolean enabled(String osVersion, String glLibrary, boolean propertyEnabled) {
+      return propertyEnabled && osVersion.startsWith("Android-") && glLibrary != null
+            && (glLibrary.equals("libng_gl4es.so") || glLibrary.endsWith("/libng_gl4es.so"));
    }
 
-   public boolean shouldApplyMixin(String var1, String var2) {
-      String var3;
-      if (var2.endsWith("DhVanillaFadeMixin")) {
-         var3 = "motiquies.android.dhVanillaFadeWorkaround";
-      } else if (var2.endsWith("DhScreenQuadMixin")) {
-         var3 = "motiquies.android.dhQuadWorkaround";
+   public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+      String property;
+      if (mixinClassName.endsWith("DhVanillaFadeMixin")) {
+         property = "motiquies.android.dhVanillaFadeWorkaround";
+      } else if (mixinClassName.endsWith("DhScreenQuadMixin")) {
+         property = "motiquies.android.dhQuadWorkaround";
       } else {
-         var3 = "motiquies.android.kryptonSamplerWorkaround";
+         property = "motiquies.android.kryptonSamplerWorkaround";
       }
 
-      return enabled(System.getProperty("os.version", ""), System.getProperty("org.lwjgl.opengl.libname"), Boolean.parseBoolean(System.getProperty(var3, "true")));
+      return enabled(
+            System.getProperty("os.version", ""),
+            System.getProperty("org.lwjgl.opengl.libname"),
+            Boolean.parseBoolean(System.getProperty(property, "true")));
    }
 
-   public void onLoad(String var1) {
+   public void onLoad(String mixinPackage) {
    }
 
    public String getRefMapperConfig() {
       return null;
    }
 
-   public void acceptTargets(Set var1, Set var2) {
+   public void acceptTargets(Set<String> myTargets, Set<String> otherTargets) {
    }
 
-   public List getMixins() {
+   public List<String> getMixins() {
       return List.of();
    }
 
-   public void preApply(String var1, ClassNode var2, String var3, IMixinInfo var4) {
+   public void preApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
    }
 
-   public void postApply(String var1, ClassNode var2, String var3, IMixinInfo var4) {
+   public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {
    }
 }

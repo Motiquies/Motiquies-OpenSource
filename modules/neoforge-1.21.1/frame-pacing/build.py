@@ -13,15 +13,18 @@ ROOT = Path(__file__).resolve().parent
 
 
 def digest(data):
+    """Return the lowercase SHA-256 hex digest of bytes."""
     return hashlib.sha256(data).hexdigest()
 
 
 def build(args):
+    """Compile sources and rebuild the byte-exact locked release JAR without overwriting outputs."""
     lock = json.loads((ROOT / "artifact.lock.json").read_bytes())
     sdk = args.sdk.resolve(strict=True)
     jars = []
     for record in lock["classpath"]:
         path = sdk / record["file"]
+        # Reject paths outside the SDK root and any dependency whose bytes differ from the lock.
         if path.resolve().parent != sdk or digest(path.read_bytes()) != record["sha256"]:
             raise ValueError(f"Dependency mismatch: {path.name}")
         jars.append(path)
@@ -29,6 +32,7 @@ def build(args):
     with tempfile.TemporaryDirectory(prefix="motiquies-frame-pacing-") as stage:
         classes = Path(stage)
         sources = sorted((ROOT / "src").glob("*.java"))
+        # Deterministic javac flags (fixed locale, release, encoding, no annotation processing).
         subprocess.run([args.javac, "-J-Duser.language=en", "--release", "21",
                         "-encoding", "UTF-8", "-proc:none", "-cp",
                         os.pathsep.join(map(str, jars)), "-d", classes, *sources], check=True)
@@ -44,6 +48,7 @@ def build(args):
                 data = (folder / name).read_bytes()
                 if digest(data) != entry["sha256"]:
                     raise ValueError(f"Archive member differs from the release: {name}")
+                # Reuse the recorded timestamp, OS, and external attributes for exact ZIP bytes.
                 info = zipfile.ZipInfo(name, tuple(entry["time"]))
                 info.create_system = entry["system"]
                 info.external_attr = entry["externalAttributes"]
@@ -54,6 +59,7 @@ def build(args):
         raise ValueError("Archive digest differs from stable release")
     args.output.mkdir(parents=True, exist_ok=True)
     path = args.output / lock["artifact"]
+    # Exclusive create refuses to replace an existing stable artifact.
     with path.open("xb") as f:
         f.write(data)
     print(f"{path.name} {digest(data)}")

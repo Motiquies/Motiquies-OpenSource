@@ -16,14 +16,19 @@ libs=context.deps
 asm=[next(x for x in libs if x.name==n) for n in ('asm-9.8.jar','asm-tree-9.8.jar')]
 mixin=next(x for x in libs if x.name.startswith('sponge-mixin-'))
 
-def run(a):return subprocess.run(list(map(str,a)),capture_output=True,text=True,encoding='utf-8',errors='replace')
+def run(a):
+ """Run a subprocess with captured UTF-8 output."""
+ return subprocess.run(list(map(str,a)),capture_output=True,text=True,encoding='utf-8',errors='replace')
 def compile(src,dest,cp):
+ """Compile harness sources into dest against the given classpath and fail on errors."""
  dest.mkdir(exist_ok=True,parents=True);r=run([context.javac,'--release','21','-proc:none','-cp',os.pathsep.join(map(str,cp)),'-d',dest,*src]);assert r.returncode==0,r.stdout+r.stderr
+# Extract the real DH pass-selection bytecode from the pinned target JAR.
 compile([P/'ExtractPass.java'],B/'tools',asm)
 dh=context.sdk/context.lock['targets']['dh']
 raw=zipfile.ZipFile(dh).read('com/seibel/distanthorizons/core/api/internal/ClientApi.class');(B/'ClientApi.class').write_bytes(raw)
 H=B/'harness';H.mkdir(exist_ok=True)
 r=run([context.java,'-cp',os.pathsep.join(map(str,[B/'tools',*asm])),'ExtractPass',B/'ClientApi.class',H/'NativePass.class']);assert r.returncode==0,r.stdout+r.stderr
+# Minimal Iris/DH stubs provide only the API surface used by the harness.
 stubs={
 'com/seibel/distanthorizons/api/enums/rendering/EDhApiRenderPass.java':'package com.seibel.distanthorizons.api.enums.rendering; public enum EDhApiRenderPass {OPAQUE,TRANSPARENT,OPAQUE_AND_TRANSPARENT}',
 'com/seibel/distanthorizons/api/interfaces/render/IDhApiRenderProxy.java':'package com.seibel.distanthorizons.api.interfaces.render;public interface IDhApiRenderProxy {void setDeferTransparentRendering(boolean b);boolean getDeferTransparentRendering();}',
@@ -55,6 +60,7 @@ sources=[]
 for n,s in stubs.items():
  f=B/'harness-src'/n;f.parent.mkdir(exist_ok=True,parents=True);f.write_text(s,encoding='utf-8');sources.append(f)
 compile(sources,H,[H,mixin])
+# Red runs against original bytecode only; green also compiles and overlays the candidate mixin.
 mode=arguments.mode
 if mode=='green':compile(list((P/'src/org/motiquies/shadercompat/mixin').glob('*.java')),H,[H,mixin])
 if arguments.production_classes:
@@ -64,4 +70,5 @@ r=run([context.java,'-Xverify:all','-cp',os.pathsep.join(map(str,[H,mixin])),'B1
 if mode=='red':assert r.returncode!=0 and 'stale combined pass is B10' in r.stderr
 else:assert r.returncode==0
 
+# Ensure the pinned SDK inputs were not modified by the harness.
 context.check_inputs()

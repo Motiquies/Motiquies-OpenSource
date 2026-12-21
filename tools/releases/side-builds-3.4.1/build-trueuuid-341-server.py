@@ -25,11 +25,13 @@ CLASSES = {
 
 
 def check_digest(path, digest):
+    """Raise ``ValueError`` unless ``path`` hashes to ``digest``."""
     if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
         raise ValueError(f"Unexpected artifact SHA-256: {path.name}")
 
 
 def run():
+    """Verify locked inputs, compile the login patch, and package the server JAR."""
     parser = argparse.ArgumentParser(description=__doc__)
     for option in ("base", "login", "source", "patch", "sdk", "netty", "javac", "output"):
         parser.add_argument("--" + option, type=Path, required=True)
@@ -57,6 +59,7 @@ def run():
         )
         compiled = {p.relative_to(classes).as_posix(): p.read_bytes() for p in classes.rglob("*.class")}
         with ZipFile(args.base) as original:
+            # Exactly the pinned set of classes may change; everything else is copied verbatim.
             modified = {name for name, data in compiled.items()
                         if name not in original.namelist() or original.read(name) != data}
             if modified != CLASSES:

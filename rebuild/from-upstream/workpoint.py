@@ -19,6 +19,7 @@ ENTRY = PREFIX + 'RestaurantWorkpointMod.class'
 
 
 def checked(root, name, sha):
+    """Validate a safe relative path under root and verify its SHA-256 digest."""
     rel = PurePosixPath(name)
     check(rel.parts and rel.as_posix() == name and not rel.is_absolute() and '..' not in rel.parts
           and not any(c in name for c in '\\:\0'), 'invalid workpoint path')
@@ -29,6 +30,7 @@ def checked(root, name, sha):
 
 
 def resources():
+    """Return patched mod metadata and mixin config for the workpoint addon."""
     source = BASE / 'src/main/resources'
     text = (source / META).read_text(encoding='utf8')
     # Restore the historical manifest only. BSD-3-Clause and attribution must stay beside the result.
@@ -48,6 +50,7 @@ def resources():
 
 
 def package(path, classes):
+    """Pack verified classes and resources in historical order with fixed timestamps and check the digest."""
     check({p.relative_to(classes).as_posix() for p in classes.rglob('*.class')}
           == SPEC['classes'].keys() == {STOCK, POT, ENTRY}, 'unexpected workpoint classes')
     entries = {k: checked(classes, k, sha).read_bytes() for k, sha in SPEC['classes'].items()}
@@ -62,6 +65,7 @@ def package(path, classes):
 
 
 def build(args, root, files, server, available):
+    """Compile the workpoint addon against locked dependencies, package it, copy notices, or return None."""
     name = SPEC['artifact']
     check(PurePosixPath(name).name == name and name.endswith('.jar') and not any(c in name for c in '\\:\0')
           and files['overrides/mods/' + name][0] == server[name] == SPEC['sha256'],

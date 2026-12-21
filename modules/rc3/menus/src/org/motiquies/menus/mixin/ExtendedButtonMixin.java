@@ -15,3 +15,9 @@ abstract class ExtendedButtonMixin {
         if (MenuTheme.drawButton(graphics, (ExtendedButton) (Object) this, mouseX, mouseY)) info.cancel();
     }
 }
+
+/*
+ * Motiquies Open Source component source: modules/rc3/menus
+ * Purpose, provenance and license terms: see modules/rc3/menus/README.md, LICENSE and PROVENANCE.md (where present)
+ * Footer kept after the final class so existing source line numbers (and javac debug tables) remain unchanged.
+ */

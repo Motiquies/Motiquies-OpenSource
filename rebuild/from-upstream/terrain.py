@@ -7,14 +7,17 @@ FALLBACKS = {'dimension_type/overworld.json', 'worldgen/noise_settings/overworld
 
 
 def encode(obj):
+    """Serialize JSON with two-space indentation and a trailing newline as UTF-8 bytes."""
     return (json.dumps(obj, indent=2, ensure_ascii=False) + '\n').encode()
 
 
 def terrain_names(files):
+    """Return client file keys belonging to the mechanomania_frontier namespace."""
     return {key for key in files if key.startswith(PREFIX)}
 
 
 def make_frontier(archive, names):
+    """Yield converted terrain JSON mapping frontier resources into the local namespace."""
     mapping = {}
     locations = {}
     for key in names:
@@ -28,6 +31,8 @@ def make_frontier(archive, names):
                 'tectonic.json', 'overworld.json')
 
     def visit(node):
+        """Recursively rewrite namespace references and unwrap lava-tunnel cache_2d nodes."""
+        # Sorted iteration and fixed mappings keep generated archives deterministic.
         if isinstance(node, str):
             return mapping.get(node, node)
         if isinstance(node, list):
@@ -49,6 +54,7 @@ def make_frontier(archive, names):
 
 
 def overworld():
+    """Return a standard overworld dimension JSON used as a terrain fallback."""
     return encode(dict(type='minecraft:overworld', generator=dict(
         type='minecraft:noise', biome_source=dict(type='minecraft:multi_noise', preset='minecraft:overworld'),
         settings='minecraft:overworld')))

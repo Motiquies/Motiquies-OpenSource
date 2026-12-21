@@ -17,12 +17,14 @@ OFFICIAL_UPDATER = "4a6fabcbbc91c1292cfe5c42e63edb2028c222eaf78dd93a569bb8181d25
 
 
 def change_once(text, before, after):
+    """Replace exactly one occurrence of ``before``, failing if the anchor is ambiguous."""
     if text.count(before) != 1:
         raise ValueError(f"Cannot identify the expected source line: {before}")
     return text.replace(before, after, 1)
 
 
 def main():
+    """Compile the bootstrap migration and package the updated menu JAR."""
     parser = argparse.ArgumentParser(description=__doc__)
     for option in ("release", "menu-source", "confirmation-source", "sdk", "javac", "out"):
         parser.add_argument("--" + option, required=True, type=Path)
@@ -34,6 +36,7 @@ def main():
     with zipfile.ZipFile(args.release) as z:
         previous_menu = z.read("overrides/mods/" + MENU)
         official_updater = z.read("overrides/mods/" + UPDATER)
+    # The worker embeds the exact official 3.4.1 updater bytes.
     if hashlib.sha256(official_updater).hexdigest() != OFFICIAL_UPDATER:
         raise ValueError("Bootstrap does not match the official 3.4.1 updater")
     base = args.out / "menu-before.jar"
@@ -92,6 +95,7 @@ def main():
     with zipfile.ZipFile(worker, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr(CLASS, changed[CLASS])
         z.writestr("motiquies-bootstrap/updater.jar", official_updater)
+    # Splice the compiled migration class into the baseline menu JAR in original member order.
     with zipfile.ZipFile(base) as source, zipfile.ZipFile(args.out / MENU, "w", zipfile.ZIP_DEFLATED) as out:
         if set(changed) - set(source.namelist()) != {CLASS}:
             raise ValueError("Unexpected new class while compiling the migration")

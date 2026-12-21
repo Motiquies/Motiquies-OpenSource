@@ -6,4 +6,4 @@ RC3、RC4、RC4A、RC4B、RC4C 的隔离升降级测试已通过，包含写入�
 
 游戏窗口与升级提示的正式版源码见 src。3.4.0 只更新客户端展示版本和升级路径，当前生产服务端继续使用已部署的 RC4C 兼容构建。
 
-[正式版发布](https://github.com/Motiquies/Motiquies-web/releases/tag/v3.4.0) · [官网下载](https://motiquies.yuchan.moe/server-download.html) · [运维手册](../../../docs/TEAM-OPERATIONS.md)
+[正式版发布](https://github.com/Motiquies/Motiquies-web/releases/tag/v3.4.0) · [官网下载](https://motiquies.yuchan.moe/server-download.html) · [项目结构与维护说明](../../../docs/PROJECT-STRUCTURE.md)

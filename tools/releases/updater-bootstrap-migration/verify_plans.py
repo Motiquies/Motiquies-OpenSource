@@ -20,6 +20,7 @@ from verify_worker import HARNESS
 
 
 def main():
+    """Serve signed fixtures locally, run each historical plan, and verify results."""
     parser = argparse.ArgumentParser(description=__doc__)
     for option in ("delta", "boot", "engine-source", "engine", "external", "menu", "jdk"):
         parser.add_argument("--" + option, required=True, type=Path)
@@ -37,7 +38,9 @@ def main():
         downloads[f"Motiquies-{version}-update.txt"] = base64.b64encode(private.sign(body)) + b"\n" + body
 
     class Handler(http.server.BaseHTTPRequestHandler):
+        """In-memory HTTP handler serving signed plan and carrier fixtures."""
         def do_GET(self):
+            """Serve fixtures from memory, including single-range requests for deltas."""
             path = self.path.lstrip("/")
             if path not in downloads:
                 self.send_error(404)
@@ -60,6 +63,7 @@ def main():
             self.wfile.write(data)
 
         def log_message(self, *_):
+            """Silence per-request HTTP logging in test output."""
             pass
 
     with tempfile.TemporaryDirectory(dir=args.delta.parent, prefix="delta-qa-") as name:
@@ -69,6 +73,7 @@ def main():
         with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
             thread = threading.Thread(target=server.serve_forever, daemon=True)
             thread.start()
+            # Build a local updater variant whose trusted key and download hosts point at this server.
             for name in ("Boot", "UpdatePreference", "Guards", "Fetch", "Engine"):
                 origin = args.boot if name == "Boot" else args.engine_source / f"{name}.java"
                 text = origin.read_text(encoding="utf-8")
@@ -104,6 +109,7 @@ def main():
                         game = Path(game_path)
 
                         def put(relative, content):
+                            """Write a fixture file into a disposable game directory."""
                             path = game / relative
                             path.parent.mkdir(exist_ok=True, parents=True)
                             path.write_bytes(content)
@@ -141,10 +147,12 @@ def main():
                         put(".motiquies-update/current", (version + "\n").encode())
 
                         def launch():
+                            """Run the updater entry point against the fixture game directory."""
                             subprocess.run([java, "-cp", boot_classpath, "org.motiquies.update.Smoke", game],
                                            check=True, timeout=40)
 
                         launch()
+                        # The updater only stages a pending release; it must not replace itself yet.
                         assert (game / ".motiquies-update/pending").read_text().strip() == CHANNEL
                         assert (game / UPDATER).read_bytes() == pristine_updater
                         for row in (args.delta / f"{version}.plan").read_text(encoding="utf-8").splitlines()[1:]:

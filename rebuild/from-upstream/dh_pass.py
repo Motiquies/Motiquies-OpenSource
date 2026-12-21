@@ -21,6 +21,7 @@ ORDER = [PREFIX + 'mixin/DhPassSelectionMixin.class', PREFIX + 'MotiquiesShaderC
 
 
 def restore(member, raw):
+    """Restore historical B10 metadata version range and license text for one archive member."""
     if member == META:
         old = b'versionRange="[21.1.241]"'
         check(raw.count(old) == 1, 'incorrect B10 metadata')
@@ -34,6 +35,7 @@ def restore(member, raw):
 
 
 def repackage(candidate, target, expected):
+    """Repackage the B10 candidate in fixed member order with deterministic timestamps and verify it."""
     with zipfile.ZipFile(candidate) as archive:
         check(sorted(archive.namelist()) == sorted(ORDER), 'unexpected B10 files')
         with zipfile.ZipFile(target, 'x') as out:
@@ -46,6 +48,7 @@ def repackage(candidate, target, expected):
 
 
 def build(args, root, files, available, historical):
+    """Stage verified B10 dependencies, build the module, emit notices, and return the repackaged JAR."""
     check(args.java_home and args.pass_sdk.is_dir(), '--pass-sdk needs the library tree and --java-home')
     work = root / 'dh-pass-build'
     with TemporaryDirectory(prefix='dh-pass-') as temp:

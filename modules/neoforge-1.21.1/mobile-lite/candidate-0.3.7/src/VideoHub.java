@@ -16,3 +16,9 @@ public final class VideoHub implements ConfigEntryPoint {
     static boolean pending(){return ConfigManager.CONFIG==null||ConfigManager.CONFIG.anyOptionChanged();}
     static void reload(){ConfigManager.CONFIG.resetAllOptionsFromBindings();}
 }
+
+/*
+ * Motiquies Open Source component source: modules/neoforge-1.21.1/mobile-lite/candidate-0.3.7
+ * Purpose, provenance and license terms: see modules/neoforge-1.21.1/mobile-lite/candidate-0.3.7/README.md, LICENSE and PROVENANCE.md (where present)
+ * Footer kept after the final class so existing source line numbers (and javac debug tables) remain unchanged.
+ */

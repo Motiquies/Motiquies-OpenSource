@@ -20,11 +20,18 @@ REFERENCE_CLASSES = {
 
 
 def sha(path):
+    """Return the SHA-256 hex digest of a file using streaming reads."""
     with path.open("rb") as data:
         return hashlib.file_digest(data, "sha256").hexdigest()
 
 
 def patched(source):
+    """Apply the directory-scan replacement patch to the pinned Java source.
+
+    Replaces the three ``Files.walk`` scan sites with ``RegionFiles.scan`` and
+    treats cancelled/interrupted syncs for a non-current session as a debug
+    no-op. Raises if any expected anchor is missing or applied twice.
+    """
     for directory in ("dimDir", "dimCacheDir", "absCacheDir"):
         statement = f"try (Stream<Path> stream = Files.walk({directory})) {{"
         if source.count(statement) != 1:
@@ -63,6 +70,7 @@ def patched(source):
 
 
 def main():
+    """Verify pinned inputs, compile the scan patch, and emit a reproducible JAR."""
     parser = argparse.ArgumentParser(description=__doc__)
     for argument in ("base", "upstream", "sdk", "java-home", "output"):
         parser.add_argument("--" + argument, type=Path, required=True)
@@ -85,6 +93,7 @@ def main():
     bin_dir = args.java_home / "bin"
     own = Path(__file__).resolve().parent
     args.output.parent.mkdir(parents=True, exist_ok=True)
+    # Compile and self-check in a disposable directory next to the output.
     with tempfile.TemporaryDirectory(dir=args.output.parent) as tmp:
         work = Path(tmp).resolve()
         src = work / "ServerSyncHandlerLogic.java"
@@ -99,10 +108,12 @@ def main():
         replacements = {p.relative_to(work).as_posix(): p.read_bytes()
                         for p in work.rglob("*.class") if not p.name.startswith("ScanCheck")}
         with ZipFile(args.base) as base:
+            # Only the two expected classes may differ from the production baseline.
             modified = {name for name, data in replacements.items()
                         if name not in base.namelist() or data != base.read(name)}
             if modified != REFERENCE_CLASSES:
                 raise ValueError(f"Unexpected modified MapSyncer classes: {sorted(modified)}")
+            # Preserve baseline member order so archive output is deterministic.
             with ZipFile(args.output, "x", ZIP_DEFLATED) as artifact:
                 for name in base.namelist():
                     artifact.writestr(name, replacements.pop(name) if name in replacements else base.read(name))

@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent
 digest = lambda data: hashlib.sha256(data).hexdigest()
 
 def parser(description):
+    """Build the shared CLI parser for SDK root, Java home and external output directory."""
     result = argparse.ArgumentParser(description=description)
     result.add_argument('--sdk-root', required=True, type=Path,
                         help='Read-only SDK containing the paths in dependencies.lock.json')
@@ -19,13 +20,17 @@ def parser(description):
     return result
 
 def inside(child, parent):
+    """Return True when child is parent itself or nested beneath it."""
     return child == parent or parent in child.parents
 
 class Context:
+    """Validated external build context: output, pinned toolchain, lockfile and dependency paths."""
     def __init__(self, args, fresh=True):
+        """Validate root boundaries and toolchain versions, then verify and resolve locked dependencies."""
         self.sdk = args.sdk_root.resolve(strict=True)
         self.output = args.output.resolve()
         repository = ROOT.parents[1]
+        # Output must be outside the source repository and the read-only SDK.
         if inside(self.output, repository) or inside(self.output, self.sdk):
             raise ValueError('Output must be outside the source repository and read-only SDK')
         if fresh and self.output.exists() and any(self.output.iterdir()):
@@ -42,6 +47,7 @@ class Context:
         if not self.compiler_version.startswith('javac 21.'):
             raise ValueError('Java 21 compiler is required')
         self.lock = json.loads((ROOT / 'dependencies.lock.json').read_text(encoding='utf-8'))
+        # Resolve each locked dependency, verify its hash, and extract any pinned nested member.
         self.deps = []
         self.inputs = []
         for entry in self.lock['classpath']:
@@ -52,6 +58,7 @@ class Context:
                 raise ValueError('Dependency SHA-256 mismatch: ' + entry['path'])
             self.inputs.append((path, entry['sha256']))
             if 'member' in entry:
+                # Extract the pinned nested dependency into the external output for javac.
                 with zipfile.ZipFile(path) as archive:
                     data = archive.read(entry['member'])
                 if digest(data) != entry['memberSha256']:
@@ -65,6 +72,7 @@ class Context:
         self.cp = os.pathsep.join(map(str, self.deps))
 
     def run(self, command, name, expected_failure=None):
+        """Run a command in the output directory, save its log and optionally require a baseline failure."""
         env = os.environ.copy()
         env['PYTHONDONTWRITEBYTECODE'] = '1'
         # Direct any JVM crash file to the external build directory as well.
@@ -72,6 +80,7 @@ class Context:
                                 capture_output=True, text=True, encoding='utf-8', errors='replace')
         log = result.stdout + result.stderr
         (self.output / (name + '.log')).write_text(log, encoding='utf-8')
+        # Baseline mode succeeds only when the command fails with the expected diagnostic.
         if expected_failure is not None:
             if result.returncode == 0 or expected_failure not in log:
                 raise RuntimeError(name + ': expected baseline failure not reproduced\n' + log)
@@ -80,19 +89,23 @@ class Context:
         return log
 
     def compile(self, files, output, name, cp=None):
+        """Compile sorted Java sources with javac 21 via a quoted @argfile and no annotation processors."""
         output.mkdir(parents=True, exist_ok=True)
         options = ['--release', '21', '-proc:none', '-encoding', 'UTF-8', '-cp',
                    self.cp if cp is None else cp, '-d', str(output), *map(str, sorted(files))]
+        # Quoted forward-slash paths keep the argfile portable across platforms.
         argfile = self.output / (name + '.args')
         argfile.write_text('\n'.join('"' + value.replace('\\', '/') + '"' for value in options), encoding='utf-8')
         self.run([self.javac, '@' + str(argfile)], name)
 
     def check_inputs(self):
+        """Re-hash all verified inputs to detect changes during the build."""
         for path, expected in self.inputs:
             if digest(path.read_bytes()) != expected:
                 raise ValueError('Locked input changed: ' + path.name)
 
     def artifact(self, name, classes, resources, license_name='LICENSE'):
+        """Package own classes/resources into a deterministic STORE-only JAR and write a receipt."""
         destination = self.output / name
         entries = {license_name: (ROOT / license_name).read_bytes()}
         for base in (classes, resources):
@@ -102,6 +115,7 @@ class Context:
                     if entry in entries and entries[entry] != path.read_bytes():
                         raise ValueError('Duplicate archive entry: ' + entry)
                     entries[entry] = path.read_bytes()
+        # Keep the archive limited to own module classes, resources and the license.
         if any(name.endswith('.class') and not name.startswith('org/motiquies/') for name in entries):
             raise ValueError('Third-party/test class in artifact')
         if any(name.startswith(('test/', 'net/', 'vazkii/', 'com/seibel/', 'mezz/')) for name in entries):
@@ -116,6 +130,7 @@ class Context:
         with zipfile.ZipFile(destination) as archive:
             if archive.testzip() is not None:
                 raise ValueError('Corrupt artifact')
+        # Confirm inputs are unchanged and record hashes/flags for the new artifact.
         self.check_inputs()
         receipt = {
             'artifact': destination.name, 'sha256': digest(destination.read_bytes()),
@@ -132,8 +147,10 @@ class Context:
 
 
 def deterministic_archive(destination, entries):
+    """Create a byte-reproducible STORE archive with sorted entries and fixed timestamps/modes."""
     with zipfile.ZipFile(destination,'x',compression=zipfile.ZIP_STORED) as archive:
         for name,data in sorted(entries.items()):
+            # Fixed order, 1980 timestamp, DOS host system and Unix mode remove platform variance.
             info=zipfile.ZipInfo(name,(2026,11,16,0,0,0))
             info.create_system=3;info.external_attr=0o100644<<16
             archive.writestr(info,data)
@@ -141,6 +158,7 @@ def deterministic_archive(destination, entries):
         if archive.testzip() is not None:raise ValueError('Corrupt artifact')
 
 def overlay_receipt(context,artifact,extra=None):
+    """Re-verify inputs and write a receipt hashing the artifact and every archive entry."""
     context.check_inputs()
     with zipfile.ZipFile(artifact) as archive:
         entries={name:digest(archive.read(name)) for name in archive.namelist()}

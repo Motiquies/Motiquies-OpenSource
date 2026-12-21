@@ -12,11 +12,13 @@ KEYS = ('numberOfThreads', 'threadRunTimeRatio', 'threadPriority')
 
 
 def values(raw):
+    """Read the three Distant Horizons multithreading budget values from raw TOML bytes."""
     section = tomllib.loads(raw.decode('utf-8-sig'))['common']['multiThreading']
     return tuple(section[k] for k in KEYS)
 
 
 def transform(raw, old, new):
+    """Rewrite only the three budget keys in [common.multiThreading], validating the old and new values."""
     if values(raw) != old:
         raise ValueError('Unexpected values. Preserving the existing settings.')
     start = raw.index(b'[common.multiThreading]')
@@ -38,6 +40,7 @@ def transform(raw, old, new):
 
 
 def apply(path, undo=False):
+    """Modify a desktop DistantHorizons.toml in place with backup and concurrency protection."""
     if path.name != 'DistantHorizons.toml' or path.is_symlink() or not path.is_file():
         raise ValueError('Select an existing regular DistantHorizons.toml file')
     raw = path.read_bytes()

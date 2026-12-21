@@ -1,0 +1,35 @@
+# 发布与分端构建工具
+
+本目录保存 3.4.1 发布打包、双端分端构建、MapSyncer 目录扫描修复和更新器迁移
+相关脚本。它们都只读取仓库内锁与操作者在命令行提供的外部输入，产物写到仓库外。
+
+## 顶层脚本
+
+| 脚本 | 作用 |
+| --- | --- |
+| `build-motiquies-3.4.1.py` | 从锁定的 3.4.0 标准包与便携包构建 3.4.1 发布包：更新版本字段（`.motiquies-update/current`、客户端配置、说明/manifest 等）、用 `archive/rc4c-handoff/next54/src` 重编菜单 0.2.11、用 `modules/rc3/updater/src/.../Boot.java` 更新 updater 的 `Boot`/`Boot$Module`、加入 Karin Tea 与 Gamma Zone 及许可证，生成 `.sha256` |
+| `audit-motiquies-3.4.1-jars.py` | 对比正式客户端 ZIP 与服务端只读清单，输出每个模组的双端 SHA-256、关系分类及已知复核来源 |
+
+## `mapsync-server-directory-scan/`
+
+从锁定 MapSyncer 1.0.4beta2 基线源码应用目录扫描修复（跳过发布过程中消失的临时
+文件，保留根目录错误与权限错误），编译 `RegionFiles` 并核对输出类。输入基线
+JAR/SDK 由维护者在仓库外准备；GPL-3.0 许可与说明见该目录 README。
+
+## `side-builds-3.4.1/`
+
+| 文件 | 作用 |
+| --- | --- |
+| `compare-341-staging.py` | 将 staging 与 3.4.1 客户端/服务端清单或客户端 ZIP、服务端只读盘点逐文件对比，输出 CSV |
+| `verify-341-split-builds.py` | 校验六项双端分端 JAR 与 `registry/release-3.4.1-split-builds.json` 的成员/整包摘要 |
+| `build-tom-341-server.py` | 用 `tom-production-cache.patch` 重编 Tom Storage `PlatformInventoryAccess` 及内部类 |
+| `build-trueuuid-341-server.py` | 在锁定客户端基线源码上应用 `archive/rc4c-handoff/next52/auth.patch`，编译服务端登录兼容类 |
+| `tom-production-cache.patch` | Tom Storage 服务端缓存覆盖补丁 |
+
+## `updater-bootstrap-migration/`
+
+3.4.1 更新器启动组件从旧版迁移到 `3.4.0-RC10` 的构建、发布计划与验证工具；
+目录内 [README](updater-bootstrap-migration/README.md) 说明每个脚本。
+
+使用前先准备外部输入；每个脚本都支持 `--help`。修改脚本时遵循
+[Tools 说明](../README.md)和[项目结构](../../docs/PROJECT-STRUCTURE.md)的边界约定。

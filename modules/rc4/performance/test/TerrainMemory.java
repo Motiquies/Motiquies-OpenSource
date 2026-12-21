@@ -15,3 +15,9 @@ public final class TerrainMemory {
         return lowRemoteSession&&initial==193536?96768:initial;
     }
 }
+
+/*
+ * Motiquies Open Source component source: modules/rc4/performance
+ * Purpose, provenance and license terms: see modules/rc4/performance/README.md, LICENSE and PROVENANCE.md (where present)
+ * Footer kept after the final class so existing source line numbers (and javac debug tables) remain unchanged.
+ */

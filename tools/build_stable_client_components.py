@@ -19,11 +19,17 @@ EXTRAS = (
 
 
 def sha(path):
+    """Return the SHA-256 hex digest of a file without loading it into memory."""
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def build(args):
+    """Build the stable client extras and stage byte-verified JARs into ``args.staging``.
+
+    Each built JAR must match the pinned 3.4.0 client manifest in size and
+    SHA-256 before it is copied into the staged CurseForge build.
+    """
     sys.path.insert(0, str(PUBLIC / "rebuild/from-upstream"))
     from build import build_extra
 
@@ -35,6 +41,7 @@ def build(args):
         raise ValueError("Expected a staged CurseForge build")
     targets = json.loads(BASE.read_bytes())["overrides"]
 
+    # All compilation happens in a temporary work directory; the checkout stays untouched.
     with tempfile.TemporaryDirectory(prefix="motiquies-stable-mods-") as temp:
         work = Path(temp).resolve()
         options = SimpleNamespace(sdk=args.sdk, java_home=args.java_home)
@@ -78,6 +85,7 @@ def build(args):
         for jar in jars:
             relative = f"overrides/mods/{jar.name}"
             expected = targets[relative]
+            # Reject non-reproducible builds before staging anything.
             if jar.stat().st_size != expected["bytes"] or sha(jar) != expected["sha256"]:
                 raise ValueError(f"Built JAR differs from the stable release: {jar.name}")
             target = staging / relative
@@ -88,6 +96,7 @@ def build(args):
                     raise ValueError(f"Existing staged file differs: {relative}")
             else:
                 copies.append((jar, target))
+        # Copy only after every JAR has been verified against the manifest.
         for jar, target in copies:
             shutil.copyfile(jar, target)
     print(f"Verified {len(jars)} stable JARs. Staged {len(copies)} new files.")

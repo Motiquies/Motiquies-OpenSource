@@ -1,3 +1,5 @@
+# Archived copy of the resource overlay builder. It packs staged resources under
+# src/main/resources with a fixed timestamp so repeated builds are deterministic.
 $ErrorActionPreference = "Stop"
 $projectRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 $resourceRoot = Join-Path $projectRoot "src\main\resources"

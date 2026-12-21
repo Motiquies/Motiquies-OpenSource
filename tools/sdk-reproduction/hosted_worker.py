@@ -22,20 +22,24 @@ from hosted_sdk import (require,plain_path,safe_relative,sha256_file,check_file,
 JDK_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.10%2B7/OpenJDK21U-jdk_x64_windows_hotspot_21.0.10_7.zip'
 
 class ProcessFailure(ValueError):
+    """Failure carrying the bounded-process receipt (hashes and byte counts only)."""
     def __init__(self,kind,receipt):
         super().__init__(kind);self.receipt=receipt
 
 def create_fresh_root(value):
+    """Create a new empty directory without parents and fail if it already exists."""
     p=plain_path(value);require(not p.exists(),'fresh destination already exists')
     p.mkdir(parents=False,exist_ok=False);return p
 
 def require_hosted(env,approved_commit):
+    """Admit only a fresh GitHub-hosted Windows workflow_dispatch job without tokens."""
     require(os.name=='nt' and env.get('RUNNER_ENVIRONMENT')=='github-hosted' and env.get('RUNNER_OS')=='Windows','only a fresh hosted Windows runner is admitted')
     require(env.get('GITHUB_EVENT_NAME')=='workflow_dispatch' and re.fullmatch('[0-9a-f]{40}',approved_commit or '') and env.get('GITHUB_SHA')==approved_commit,'explicit approved workflow commit required')
     require(env.get('SDK_FRESH_JOB') in {'fresh-a','fresh-b'},'fresh job label required')
     require(not env.get('GH_TOKEN') and not env.get('GITHUB_TOKEN'),'no repository credentials may reach SDK worker')
 
 def deadline_fence(deadline):
+    """Abort when the monotonic global or terminal deadline has been reached."""
     require(time.monotonic()<deadline,'global or terminal deadline exhausted')
 
 def bounded_process(argv,cwd,seconds,cap,deadline,popen=None,capture=None,watch=None):
@@ -50,6 +54,7 @@ def bounded_process(argv,cwd,seconds,cap,deadline,popen=None,capture=None,watch=
     streams=[{'bytes':0,'hash':hashlib.sha256()},{'bytes':0,'hash':hashlib.sha256()}];errors=[];observed=set()
     log_budget={'bytes':0,'overflow':False};log_lock=threading.Lock()
     def drain(stream,i):
+        """Hash a pipe incrementally, enforcing log/capture caps and recording URLs."""
         tail=b''
         try:
             while True:
@@ -85,6 +90,7 @@ def bounded_process(argv,cwd,seconds,cap,deadline,popen=None,capture=None,watch=
             time.sleep(.02)
     except BaseException:failure='process-watch-failure'
     finally:
+        # Stop only the process handle we launched, escalating after a bounded wait.
         if failure and p.poll() is None:
             p.terminate()
             try:p.wait(timeout=5)
@@ -98,12 +104,14 @@ def bounded_process(argv,cwd,seconds,cap,deadline,popen=None,capture=None,watch=
     return receipt
 
 def jdk_redirect(location):
+    """Allow only the signed GitHub release-asset redirect shape for the pinned JDK."""
     u=urlsplit(location)
     require(u.scheme=='https' and u.netloc=='release-assets.githubusercontent.com' and not u.fragment and bool(u.query),'unapproved JDK redirect origin')
     require(re.fullmatch('/github-production-release-asset/602574963/[0-9a-f-]{36}',u.path) is not None and not any(c in location for c in '\\\r\n\x00'),'unapproved JDK redirect repository/path')
     return location
 
 def extract_checked(archive,destination):
+    """Extract a ZIP into a fresh directory after validating all names, links, and CRCs."""
     metadata=zip_metadata(archive) # Validate every name, duplicate, symlink and CRC before creating destination.
     out=create_fresh_root(destination)
     with zipfile.ZipFile(archive) as z:
@@ -114,6 +122,7 @@ def extract_checked(archive,destination):
     return out
 
 def manifest_main(path):
+    """Read the single ``Main-Class`` from a JAR manifest, honoring line continuations."""
     with zipfile.ZipFile(path) as z:
         body=z.read('META-INF/MANIFEST.MF')
     require(len(body)<=65536,'manifest cap exceeded')
@@ -124,6 +133,7 @@ def manifest_main(path):
     return values[0]
 
 def tree_hash(root):
+    """Return (aggregate SHA-256, file count) over a plain file tree's paths and hashes."""
     entries=[]
     for p in sorted(plain_path(root).rglob('*')):
         plain_path(p)
@@ -154,6 +164,7 @@ def bundle_expectations(server_jar):
     require('server' in result,'bundled server absent');return result
 
 def write_metadata_new(path,value):
+    """Create a new JSON metadata file exclusively; refuse to overwrite existing evidence."""
     validate_export(value)
     with plain_path(path).open('x',encoding='utf-8',newline='\n') as stream:json.dump(value,stream,sort_keys=True,indent=2);stream.write('\n')
 
@@ -188,6 +199,7 @@ def write_result(path,report,deadline,success):
     report.update({'passed':True,'rawTargetsMatch':True})
 
 def load_locked_recipe(here,recipe_sha,pins_sha):
+    """Load recipe.json only after verifying the source-pin lock and every reviewed file hash."""
     pins=here/'source-pins.json';require(sha256_file(pins)==pins_sha,'source lock changed')
     table=json.loads(pins.read_text('utf-8'))
     require(table['schema']==1 and set(table)=={'schema','files'},'source lock schema')
@@ -196,6 +208,7 @@ def load_locked_recipe(here,recipe_sha,pins_sha):
     r=json.loads(body.read_text('utf-8'));return r
 
 def resource_fence(root,reserve=2):
+    """Abort when free disk space falls below the required reserve in GiB."""
     require(shutil.disk_usage(root).free>=reserve*1024**3,'disk reserve exhausted')
 
 def fetch(row,target,curl,deadline,root,jdk=False):
@@ -211,12 +224,14 @@ def fetch(row,target,curl,deadline,root,jdk=False):
         capture={}
         args=[str(curl),'-q','--silent','--show-error','--noproxy','*','--proto','=https','--proto-redir','=https','--max-redirs','0','--connect-timeout','20','--max-time','180','--max-filesize',str(row['bytes']),'--dump-header',str(headers),'--output',str(body),'--write-out','%{http_code}',url]
         def watch():
+            """Poll transfer size and header caps while curl is running."""
             resource_fence(root)
             require(body.stat().st_size<=row['bytes'],'transfer size cap')
             if headers.exists():require(headers.stat().st_size<=65536,'header cap')
         receipt=bounded_process(args,root,190,65536,deadline,capture=capture,watch=watch)
         status=int(bytes(capture.get(0,b'')).decode('ascii'));receipt.update({'requestId':request_id,'status':status,'redirects':hop});receipts.append(receipt)
         raw=headers.read_bytes();locations=re.findall(rb'(?im)^location:\s*([^\r\n]+)',raw);require(len(locations)<=1,'ambiguous redirect')
+        # Only the pinned JDK URL may redirect, and only once.
         if status in (301,302,303,307,308):
             require(jdk and hop==0 and locations,'unexpected redirect');url=jdk_redirect(locations[0].decode('ascii'));continue
         require(status==200 and not locations,'unexpected HTTP status/location')
@@ -227,10 +242,12 @@ def fetch(row,target,curl,deadline,root,jdk=False):
     raise ValueError('redirect chain incomplete')
 
 def verify_static_libs(recipe,side_root):
+    """Re-check every pinned static library in a side's libraries directory."""
     for row in recipe['downloads']:
         if row.get('libraryPath'):check_file(side_root/'libraries'/row['libraryPath'],row)
 
 def verify_bundle_outputs(bundle,command):
+    """Validate bundled libraries and the extracted server JAR after key server steps."""
     if command['side']!='server':return
     if command['index']==1:
         for pin in bundle['libraries']:check_file(Path(command['cwd'])/'libraries'/pin['name'],pin)
@@ -238,6 +255,7 @@ def verify_bundle_outputs(bundle,command):
         args=command['programArgs'];check_file(Path(args[args.index('--output')+1]),bundle['server'])
 
 def prepare_inputs(recipe,root,curl,deadline,report):
+    """Download locked inputs, extract the official JDK, and stage both SDK derivations."""
     deadline_fence(deadline)
     raw=root/'raw';raw.mkdir();objects=root/'objects';objects.mkdir()
     for row in recipe['downloads']:
@@ -248,11 +266,13 @@ def prepare_inputs(recipe,root,curl,deadline,report):
     jdk_zip=objects/'jdk.zip';report['inputs'].extend(fetch(recipe['jdk'],jdk_zip,curl,deadline,root,jdk=True))
     for index,pin in enumerate(recipe['jdkSupport']):report['inputs'].extend(fetch(pin,objects/('jdk-support-'+str(index)),curl,deadline,root,jdk=True))
     deadline_fence(deadline);expanded=extract_checked(jdk_zip,root/'jdk-extracted');deadline_fence(deadline);jdk=expanded/recipe['jdk']['root']
+    # The freshly extracted JDK tree and its executables must match the reviewed hashes.
     h,count=tree_hash(jdk);deadline_fence(deadline);require(h==recipe['jdk']['treeSha256'] and count==recipe['jdk']['entryCount'],'fresh official JDK tree mismatch')
     java=jdk/'bin'/'java.exe';require(sha256_file(java)==recipe['jdk']['javaSha256'],'fresh Java executable mismatch')
     require(sha256_file(jdk/'bin'/'javac.exe')==recipe['jdk']['javacSha256'],'fresh javac executable mismatch');report['jdkTreeSha256']=h
     installer=raw/'installer.jar'
     with zipfile.ZipFile(installer) as z:
+        # Bind the embedded install profile and processor data to the reviewed recipe.
         for name,h in recipe['metadataSHA256'].items():require(hashlib.sha256(z.read(name)).hexdigest()==h,'official installer metadata mismatch')
         profile=json.loads(z.read('install_profile.json'))
         require(profile['processors']==recipe['processors'] and profile['data']==recipe['profileData'],'original recipe differs from fresh installer')
@@ -272,15 +292,18 @@ def prepare_inputs(recipe,root,curl,deadline,report):
     return java
 
 def verify_mapping(recipe,command):
+    """Confirm the mapping output written by step 4 matches its pinned vanilla download."""
     side=command['side'];pin=next(x for x in recipe['downloads'] if x.get('vanilla')==side+'_mappings')
     args=command['programArgs'];check_file(Path(args[args.index('--output')+1]),pin)
 
 def check_processor_urls(recipe,index,observed):
+    """Allow observed processor URLs only for step 4 mapping metadata origins."""
     urls=recipe['mappingMetadataOrigins']+[x['url'] for x in recipe['downloads'] if x.get('vanilla','').endswith('_mappings')]
     allowed={hashlib.sha256(u.encode()).hexdigest() for u in urls} if index==4 else set()
     require(set(observed)<=allowed,'unreviewed processor URL observation')
 
 def finalize_outputs(recipe,root,here,recipe_sha,pins_sha,deadline,report):
+    """Verify all seven outputs, downloaded objects, and locks before declaring success."""
     for pin in recipe['expectedOutputs']:
         deadline_fence(deadline);resource_fence(root)
         side='server' if '/server/' in pin['path'] or pin['path'].endswith('-server.jar') else 'client'
@@ -293,6 +316,7 @@ def finalize_outputs(recipe,root,here,recipe_sha,pins_sha,deadline,report):
     resource_fence(root);deadline_fence(deadline)
 
 def run(recipe,root,here,recipe_sha,pins_sha,approved_commit):
+    """Execute one hosted cold build, persist its metadata receipt, and return the report."""
     require_hosted(os.environ,approved_commit);validate_recipe(recipe,execution=True)
     facts={'imageOS':os.environ.get('ImageOS'),'imageVersion':os.environ.get('ImageVersion'),'curlSha256':sha256_file('C:/Windows/System32/curl.exe'),'pythonVersion':os.environ.get('SDK_PYTHON_VERSION'),'pythonSha256':sha256_file(os.sys.executable)}
     check_platform(recipe,facts)
@@ -324,6 +348,7 @@ def run(recipe,root,here,recipe_sha,pins_sha,approved_commit):
     return report
 
 def main():
+    """CLI entry point: print a source-only plan or execute an approved hosted run."""
     parser=argparse.ArgumentParser();parser.add_argument('mode',choices=['plan','run']);parser.add_argument('--recipe-sha',required=True);parser.add_argument('--pins-sha',required=True);parser.add_argument('--approved-commit');args=parser.parse_args()
     here=Path(__file__).resolve().parent
     try:

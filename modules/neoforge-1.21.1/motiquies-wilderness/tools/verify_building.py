@@ -13,16 +13,20 @@ JAR = Path(__file__).resolve().parents[1] / 'build/libs/motiquies_wilderness-0.1
 
 
 def verify(path):
+    """Assert the built JAR contains all colored shape resources, recipes, tags, and loot tables."""
     with ZipFile(path) as archive:
         assert archive.testzip() is None
 
         def read(path):
+            """Load a JSON entry from the archive."""
             return json.loads(archive.read(path))
 
         def recipe(name):
+            """Load one generated recipe JSON from the archive."""
             return read(f'data/{MOD}/recipe/{name}.json')
 
         vibration = set(read('data/minecraft/tags/block/dampens_vibrations.json')['values'])
+        # Every color has wool and concrete stairs/slabs with the expected crafting result and shape count.
         for color in COLORS:
             for material in ('wool', 'concrete'):
                 for shape, count in (('stairs', 4), ('slab', 6)):
@@ -33,6 +37,7 @@ def verify(path):
                     assert data['result'] == {'id': item_id, 'count': count}
                     assert data['key']['#']['item'] == input_id
                     assert len(''.join(data['pattern']).replace(' ', '')) == (6 if shape == 'stairs' else 3)
+                    # Only wool shapes dampen vibrations; concrete shapes use stonecutting.
                     assert (item_id in vibration) == (material == 'wool')
                     assert read(f'assets/{MOD}/blockstates/{name}.json')['variants']
                     assert read(f'assets/{MOD}/models/item/{name}.json')['parent'] == f'{MOD}:block/{name}'
@@ -46,6 +51,7 @@ def verify(path):
         assert recipe('poplar_stairs')['result']['count'] == 4
         assert recipe('poplar_slab')['result']['count'] == 6
         assert f'assets/{MOD}/textures/block/poplar_planks.png' in archive.namelist()
+        # Vanilla textures must be referenced, not bundled into the addon JAR.
         assert 'assets/minecraft/textures/block/red_wool.png' not in archive.namelist()
 
 

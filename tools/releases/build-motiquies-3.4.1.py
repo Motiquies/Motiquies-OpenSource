@@ -22,16 +22,23 @@ MODS = {
 
 
 def digest(path):
+    """Return the SHA-256 hex digest of a file using streaming reads."""
     with path.open("rb") as handle:
         return hashlib.file_digest(handle, "sha256").hexdigest()
 
 
 def ensure_hash(path, expected):
+    """Raise ``ValueError`` unless ``path`` hashes to ``expected``."""
     if digest(path) != expected:
         raise ValueError(f"Unexpected SHA-256 for {path.name}")
 
 
 def compile_menus(args, base):
+    """Compile the 3.4.1 menu source edits and splice only those classes into the baseline JAR.
+
+    Returns the rebuilt JAR bytes. Existing archive member order is preserved so
+    the candidate remains byte-stable apart from the changed classes.
+    """
     source = args.output / "src"
     classes = args.output / "classes"
     source.mkdir(exist_ok=True)
@@ -68,6 +75,7 @@ def compile_menus(args, base):
     )
     compiled = {p.relative_to(classes).as_posix(): p.read_bytes() for p in classes.rglob("*.class")}
     result = io.BytesIO()
+    # Rebuild deterministically: keep baseline entry order and only replace compiled classes.
     with zipfile.ZipFile(io.BytesIO(base)) as before, zipfile.ZipFile(result, "w", 8) as after:
         if not compiled or not compiled.keys() <= set(before.namelist()):
             raise ValueError("Compiled menu classes do not match baseline layout")
@@ -77,10 +85,16 @@ def compile_menus(args, base):
 
 
 def update_version(data):
+    """Rewrite plain 3.4.0 version strings to 3.4.1 without touching RC tags."""
     return re.sub(rb"3\.4\.0(?!-RC[0-9])", VERSION.encode("ascii"), data)
 
 
 def compile_updater(args, base):
+    """Rebuild the updater bootstrap with 3.4.1 version ranking and signing keys.
+
+    The baseline JAR must be unsigned and the source must already contain the
+    active signing public keys; only Boot classes are rewritten.
+    """
     directory = args.output / "updater"
     directory.mkdir()
     baseline = directory / "baseline.jar"
@@ -116,6 +130,7 @@ def compile_updater(args, base):
         for jar_path in directory.rglob("*.class")
     }
     result = io.BytesIO()
+    # Rebuild deterministically from the baseline order, rejecting signed inputs.
     with zipfile.ZipFile(io.BytesIO(base)) as before, zipfile.ZipFile(result, "w", 8) as after:
         if changed.keys() != {"org/motiquies/update/Boot.class", "org/motiquies/update/Boot$Module.class"}:
             raise ValueError("Unexpected updater class changes")
@@ -129,6 +144,7 @@ def compile_updater(args, base):
 
 
 def main():
+    """Build and verify standard and portable 3.4.1 archives from the 3.4.0 baseline."""
     parser = argparse.ArgumentParser(description=__doc__)
     for option in ("baseline", "menu-source", "updater-source", "sdk", "javac", "inputs", "output"):
         parser.add_argument("--" + option, type=Path, required=True)
@@ -137,6 +153,7 @@ def main():
     release.mkdir(parents=True, exist_ok=False)
     standard_old = args.baseline / "Motiquies-3.4.0-CurseForge.zip"
     portable_old = args.baseline / "Motiquies-3.4.0-PCL2-portable.zip"
+    # Verify every pinned baseline input before emitting any candidate archive.
     for original in (standard_old, portable_old):
         ensure_hash(original, original.with_suffix(".sha256").read_text(encoding="utf-8-sig").split()[0])
     for file, sha in MODS.items():
@@ -165,6 +182,7 @@ def main():
             license_name = path.stem + "-LICENSE.txt"
             after.write(args.inputs / license_name, "overrides/licenses/" + license_name)
     standard_sha = digest(standard)
+    # Verify archive CRCs and embedded version before embedding in the portable shell.
     with zipfile.ZipFile(standard) as archive:
         if archive.testzip() or json.loads(archive.read("manifest.json"))["version"] != VERSION:
             raise ValueError("Standard archive verification failed")
@@ -187,12 +205,14 @@ def main():
                 if old_sha not in data or before_size not in data:
                     raise ValueError("Portable recovery metadata does not match baseline")
                 data = update_version(data).replace(old_sha, standard_sha.encode("ascii")).replace(before_size, after_size)
+                # Compile-check the recovery helper so syntax errors fail the build.
                 compile(data, name, "exec")
             elif name == "patch/rc4b-sizes.json":
                 data = json.dumps(sizes).encode("utf-8")
             elif name in ("使用说明.txt", "patch/portable_start.py"):
                 data = update_version(data)
             after.writestr(name, data)
+    # Confirm the portable wrapper embeds the exact standard archive bytes.
     with zipfile.ZipFile(portable) as archive, archive.open("modpack.zip") as pack:
         if hashlib.file_digest(pack, "sha256").hexdigest() != standard_sha:
             raise ValueError("Portable archive embeds a different pack")

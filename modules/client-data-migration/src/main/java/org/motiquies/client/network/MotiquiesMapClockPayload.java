@@ -8,3 +8,9 @@ public record MotiquiesMapClockPayload(String epoch,String dimension,long tick,i
  public static final StreamCodec<RegistryFriendlyByteBuf,MotiquiesMapClockPayload> STREAM_CODEC=StreamCodec.composite(ByteBufCodecs.STRING_UTF8,MotiquiesMapClockPayload::epoch,ByteBufCodecs.STRING_UTF8,MotiquiesMapClockPayload::dimension,ByteBufCodecs.VAR_LONG,MotiquiesMapClockPayload::tick,ByteBufCodecs.VAR_INT,MotiquiesMapClockPayload::interval,MotiquiesMapClockPayload::new);
  @Override public Type<? extends CustomPacketPayload> type(){return TYPE;}
 }
+
+/*
+ * Motiquies Open Source component source: modules/client-data-migration
+ * Purpose, provenance and license terms: see modules/client-data-migration/README.md, LICENSE and PROVENANCE.md (where present)
+ * Footer kept after the final class so existing source line numbers (and javac debug tables) remain unchanged.
+ */

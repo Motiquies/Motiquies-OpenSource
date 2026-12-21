@@ -8,6 +8,11 @@ from zipfile import ZipFile
 
 
 def content_digest(path):
+    """Hash archive member names and contents in sorted order, ignoring ZIP metadata.
+
+    Refuses duplicate member names; used as the reproducible content lock for
+    side-specific JAR builds independent of timestamps and compression details.
+    """
     digest = hashlib.sha256()
     with ZipFile(path) as archive:
         entries = [item for item in archive.infolist() if not item.is_dir()]
@@ -23,6 +28,7 @@ def content_digest(path):
 
 
 def main():
+    """Verify split side-build JAR content and whole-ZIP hashes against the lock."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lock", required=True, type=Path)
     parser.add_argument("--client-mods", type=Path)
@@ -47,6 +53,7 @@ def main():
             with path.open("rb") as data:
                 archive_match = hashlib.file_digest(data, "sha256").hexdigest() == expected["sha256"]
             print(role, entry["file"], "members", member_match, "whole ZIP", archive_match)
+            # Member content is the reproducibility contract; ZIP hash drift is informational.
             unsuccessful |= not member_match
     raise SystemExit(int(unsuccessful))
 

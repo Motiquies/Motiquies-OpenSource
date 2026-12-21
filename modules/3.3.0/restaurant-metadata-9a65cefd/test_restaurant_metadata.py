@@ -17,12 +17,14 @@ METADATA = "META-INF/neoforge.mods.toml"
 
 class CandidateContract(unittest.TestCase):
     def test_original_matches_reviewed_official_release(self):
+        """Assert the local source JAR matches the reviewed official SHA-256."""
         self.assertEqual(
             hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
             "cc80278a000b3c7abb91ac923bfebacc60afc7cc7e605d0a63e6eb75373c98a0",
         )
 
     def test_candidate_expands_versions_and_labels_maintenance_build(self):
+        """Assert the candidate expands all placeholders and marks the maintenance version."""
         with zipfile.ZipFile(CANDIDATE) as archive:
             metadata = archive.read(METADATA).decode("utf-8")
             self.assertNotIn("${", metadata)
@@ -33,6 +35,7 @@ class CandidateContract(unittest.TestCase):
             self.assertIsNone(archive.testzip())
 
     def test_every_other_entry_is_unchanged(self):
+        """Assert entry order and all non-metadata payloads are byte-identical."""
         with zipfile.ZipFile(SOURCE) as original, zipfile.ZipFile(CANDIDATE) as candidate:
             self.assertEqual(original.namelist(), candidate.namelist())
             for name in original.namelist():
@@ -42,6 +45,7 @@ class CandidateContract(unittest.TestCase):
 
 class RejectionContract(unittest.TestCase):
     def test_unknown_metadata_variable_is_rejected(self):
+        """Assert an unreviewed metadata placeholder raises ValueError."""
         from build_restaurant_metadata import expand_metadata
 
         with zipfile.ZipFile(SOURCE) as archive:
@@ -50,6 +54,7 @@ class RejectionContract(unittest.TestCase):
             expand_metadata(metadata + '\nunknown="${unreviewed}"\n')
 
     def test_unreviewed_dependency_range_is_rejected(self):
+        """Assert a changed dependency version range raises ValueError."""
         from build_restaurant_metadata import expand_metadata
 
         with zipfile.ZipFile(SOURCE) as archive:
@@ -58,6 +63,7 @@ class RejectionContract(unittest.TestCase):
             expand_metadata(metadata.replace('[1.1.2,)', '[1.0,)'))
 
     def test_signed_archive_is_rejected(self):
+        """Assert archives containing signature entries are rejected."""
         from build_restaurant_metadata import validate_source
 
         data = io.BytesIO()
@@ -67,6 +73,7 @@ class RejectionContract(unittest.TestCase):
             validate_source(data.getvalue())
 
     def test_unreviewed_release_hash_is_rejected(self):
+        """Assert source bytes differing from the pinned release hash are rejected."""
         from build_restaurant_metadata import validate_source
 
         with self.assertRaisesRegex(ValueError, "SHA256"):

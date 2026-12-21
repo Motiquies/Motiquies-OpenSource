@@ -47,3 +47,9 @@ public final class ClientNeoForge {
         ((ReloadableResourceManager) Minecraft.getInstance().getResourceManager()).registerReloadListener(new FrameLoader());
     }
 }
+
+/*
+ * Motiquies Open Source component source: modules/rc3/painting-key
+ * Purpose, provenance and license terms: see modules/rc3/painting-key/README.md, LICENSE and PROVENANCE.md (where present)
+ * Footer kept after the final class so existing source line numbers (and javac debug tables) remain unchanged.
+ */

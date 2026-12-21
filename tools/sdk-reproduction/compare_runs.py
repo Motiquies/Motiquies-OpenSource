@@ -5,6 +5,7 @@ from pathlib import Path
 from hosted_sdk import require
 
 def compare(recipe,a,b):
+    """Require two distinct fresh jobs with identical bindings and all seven raw targets."""
     require({a['job'],b['job']}=={'fresh-a','fresh-b'},'two distinct fresh job labels required')
     for key in ('recipeSha256','sourcePinsSha256','sourceCommit','runId','runAttempt'):require(a[key]==b[key],'different source/workflow run identity')
     expected={(p['path'],p['bytes'],p['sha256']) for p in recipe['expectedOutputs']}
@@ -15,8 +16,10 @@ def compare(recipe,a,b):
     return {'schema':1,'rawTargetsMatch':True,'reproductionAccepted':False,'globalRuntimeValidated':False,'runId':a['runId'],'recipeSha256':a['recipeSha256'],'sourcePinsSha256':a['sourcePinsSha256']}
 
 def main():
+    """CLI: print the comparison JSON or exit nonzero with a rejection message."""
     p=argparse.ArgumentParser();p.add_argument('recipe');p.add_argument('fresh_a');p.add_argument('fresh_b');args=p.parse_args()
     try:print(json.dumps(compare(*(json.loads(Path(x).read_text('utf-8')) for x in (args.recipe,args.fresh_a,args.fresh_b))),sort_keys=True))
+    # Malformed or mismatched receipts are rejected without leaking their contents.
     except (ValueError,KeyError,OSError):raise SystemExit('digest comparison rejected')
 
 if __name__=='__main__':main()

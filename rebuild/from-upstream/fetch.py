@@ -18,6 +18,8 @@ MINEASTR_CDN = ('https://release-assets.githubusercontent.com/github-production-
 class MineAstrRedirect(HTTPRedirectHandler):
     """Allow one GitHub redirect to this release asset. Never keep its signed query."""
     def redirect_request(self, req, fp, code, msg, headers, newurl):
+        """Allow only a single 302 from the pinned MineAstr URL to its release-asset CDN path."""
+        # Reject other redirects and drop query fragments so signed URLs are never persisted.
         if (req.full_url != MINEASTR or req.get_method() != 'GET' or code != 302
                 or newurl.partition('?')[0] != MINEASTR_CDN or '#' in newurl):
             return None
@@ -25,6 +27,7 @@ class MineAstrRedirect(HTTPRedirectHandler):
 
 
 def veil_url(entry):
+    """Return the pinned BlameJared Maven URL for Veil 4.1.3 after checking coordinates."""
     path = 'foundry/veil/veil-neoforge-1.21.1/4.1.3/veil-neoforge-1.21.1-4.1.3.jar'
     if entry['url'] != 'https://maven.blamejared.com/' + path:
         raise ValueError('unexpected Veil location')
@@ -32,6 +35,7 @@ def veil_url(entry):
 
 
 def ftb_url(entry):
+    """Build the FTB Maven URL for a whitelisted FTB mod coordinate."""
     mod, version = entry['artifact'], entry['version']
     if (mod not in ('ftb-library-neoforge', 'ftb-ultimine-neoforge')
             or not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', version)):
@@ -40,6 +44,7 @@ def ftb_url(entry):
 
 
 def official_url(entry):
+    """Build the CurseForge CDN URL from validated file ID, filename, and page metadata."""
     fid, name = entry['fileID'], entry['file']
     ordinary = re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9._-]*\.jar', name)
     village = fid == 7996778 and name == 'Epic Villages 1.3.0 (1.21+).jar'
@@ -51,11 +56,14 @@ def official_url(entry):
 
 
 class NoRedirect(HTTPRedirectHandler):
+    """Redirect handler that refuses every redirect."""
     def redirect_request(self, *args):
+        """Return None so urllib does not follow any redirect."""
         return None
 
 
 def fetch(root, key):
+    """Download one locked artifact if absent, verify its SHA-256 and SHA-512, and cache it."""
     entry = LOCK[key]
     if not re.fullmatch('[0-9a-f]{64}', key):
         raise ValueError('unexpected digest')
@@ -83,6 +91,7 @@ def fetch(root, key):
         redirects = MineAstrRedirect if key in SOURCES['mineastr'] else NoRedirect
         with build_opener(redirects).open(request, timeout=55) as response:
             data = response.read(150 * 1024 * 1024)
+    # The cache filename is the SHA-256; both digests must match before writing.
     if hashlib.sha256(data).hexdigest() != key or hashlib.sha512(data).hexdigest() != entry['sha512']:
         raise ValueError('artifact verification failed')
     if not path.exists():
@@ -91,6 +100,7 @@ def fetch(root, key):
 
 
 def main(root):
+    """Fetch every locked artifact concurrently and return nonzero if any failed."""
     root.mkdir(parents=True, exist_ok=True)
     failed = 0
     with ThreadPoolExecutor(3) as workers:

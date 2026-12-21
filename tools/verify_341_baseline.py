@@ -86,11 +86,13 @@ TRANSIENT_PATHS = {"config/spark/tmp-client/spark-2d9d7e426bdb-profile-data.jfr.
 
 
 def digest(path: Path) -> str:
+    """Return the SHA-256 hex digest of a file using streaming reads."""
     with path.open("rb") as handle:
         return hashlib.file_digest(handle, "sha256").hexdigest()
 
 
 def classify(relative: str) -> str:
+    """Classify a captured path as pinned, mutable runtime, or transient runtime."""
     if relative in TRANSIENT_PATHS:
         return "transient-runtime"
     if relative in MUTABLE_PATHS or relative.startswith(MUTABLE_PREFIXES):
@@ -99,9 +101,15 @@ def classify(relative: str) -> str:
 
 
 def audit(root: Path):
+    """Hash every expected path under ``root`` without writing to the server tree.
+
+    Returns one result record per expected relative path. Missing files and
+    symlinks are reported as missing; hashes are compared to the pinned capture.
+    """
     results = []
     for relative, expected in sorted(EXPECTED.items()):
         path = root.joinpath(*relative.split("/"))
+        # Refuse symlinks so a read cannot leave the audited server directory.
         if not path.is_file() or path.is_symlink():
             status, actual, size = "missing", "", None
         else:
@@ -120,6 +128,11 @@ def audit(root: Path):
 
 
 def export_tar(root: Path, results, output: Path) -> int:
+    """Write only byte-identical files to a deterministic tar archive.
+
+    Members have normalized metadata (mtime 0, mode 0644) and are re-hashed
+    after reading so files that changed mid-export are not archived.
+    """
     count = 0
     with tarfile.open(output, "w") as archive:
         for item in results:
@@ -127,6 +140,7 @@ def export_tar(root: Path, results, output: Path) -> int:
                 continue
             relative = item["relativePath"]
             data = root.joinpath(*relative.split("/")).read_bytes()
+            # Close the race between the earlier audit hash and the exported bytes.
             if hashlib.sha256(data).hexdigest() != item["expectedSHA256"]:
                 raise RuntimeError(f"File changed during export: {relative}")
             info = tarfile.TarInfo(relative)
@@ -139,6 +153,7 @@ def export_tar(root: Path, results, output: Path) -> int:
 
 
 def main(argv=None):
+    """Run the audit, optionally print JSON or export a tar, and return an exit code."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=DEFAULT_ROOT,
                         help="Server data directory (default: %(default)s)")

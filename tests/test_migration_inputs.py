@@ -1,3 +1,4 @@
+"""Cross-check migration locks, normalized source/binary integrity, and Potted Farms revision guard."""
 import hashlib
 from pathlib import Path
 import sys
@@ -12,7 +13,10 @@ import migration_ports as ports
 
 
 class TestMigrationInputs(unittest.TestCase):
+    """Contract tests for migration input locks, source hashing, and revision guards."""
+
     def test_lock_cross_checks_both_sides(self):
+        """Respawn and port JARs agree across client/server locks and templates are pinned override files."""
         lock = migration.LOCK
         self.assertEqual(len(lock['ports']), 4)
         for spec in [lock['respawn'], *lock['ports'].values()]:
@@ -25,6 +29,7 @@ class TestMigrationInputs(unittest.TestCase):
             self.assertIn(name, build.FILES)
 
     def test_normalized_source_and_binary_integrity(self):
+        """Text sources normalize CRLF while binaries stay raw, and path escapes are rejected."""
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             base = root / 'projects/ports'
@@ -44,5 +49,6 @@ class TestMigrationInputs(unittest.TestCase):
                 migration.source(root, '../../outside', '')
 
     def test_wrong_potted_farms_revision_is_rejected(self):
+        """Unbreaking adjustment requires the pinned condition anchor in the source."""
         with self.assertRaisesRegex(ValueError, 'condition'):
             ports.adjust_unbreaking(b'return 1\n')

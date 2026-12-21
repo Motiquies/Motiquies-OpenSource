@@ -30,14 +30,17 @@ DEPENDENCIES = [
 
 
 def sha256(data: bytes) -> str:
+    """Return the lowercase SHA-256 hex digest of bytes."""
     return hashlib.sha256(data).hexdigest()
 
 
 def validate_source(data: bytes) -> None:
+    """Reject duplicate entries, signature files, CRC errors, or unreviewed release hashes."""
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         names = archive.namelist()
         if len(names) != len(set(names)):
             raise ValueError("Source contains duplicate ZIP entries")
+        # Signed archives embed signature entries that would not match the reviewed release.
         signatures = [
             name for name in names
             if name.upper().startswith("META-INF/")
@@ -53,6 +56,7 @@ def validate_source(data: bytes) -> None:
 
 
 def expand_metadata(metadata: str) -> str:
+    """Validate reviewed metadata identity and replace each placeholder exactly once."""
     variables = re.findall(r"\$\{[^}]+\}", metadata)
     if sorted(variables) != sorted(list(SUBSTITUTIONS)[:3]):
         raise ValueError("Source metadata contains unexpected or repeated variables")
@@ -74,6 +78,7 @@ def expand_metadata(metadata: str) -> str:
 
 
 def build(source: Path, output: Path, receipt: Path) -> dict:
+    """Rewrite only the mod metadata TOML in a verified JAR and write receipt plus diff files."""
     if source.resolve() == output.resolve():
         raise ValueError("Candidate must have a separate output path")
     source_data = source.read_bytes()
@@ -83,11 +88,13 @@ def build(source: Path, output: Path, receipt: Path) -> dict:
     with zipfile.ZipFile(io.BytesIO(source_data)) as original:
         before = original.read(METADATA).decode("utf-8")
         after = expand_metadata(before)
+        # Preserve every original ZipInfo (order, timestamps, compression) for non-metadata entries.
         with zipfile.ZipFile(temporary, "w") as candidate:
             candidate.comment = original.comment
             for entry in original.infolist():
                 content = after.encode("utf-8") if entry.filename == METADATA else original.read(entry)
                 candidate.writestr(copy.copy(entry), content)
+        # Reopen the candidate and prove only the metadata entry changed.
         with zipfile.ZipFile(temporary) as candidate:
             if candidate.testzip() is not None or candidate.namelist() != original.namelist():
                 raise ValueError("Candidate ZIP entries or CRC differ unexpectedly")

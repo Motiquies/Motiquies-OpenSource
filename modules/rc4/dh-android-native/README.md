@@ -17,7 +17,7 @@ This first-party source export is licensed under the included [MIT license](LICE
 the historical `META-INF/neoforge.mods.toml` is preserved verbatim so release
 identities remain traceable. Distant Horizons, Sponge Mixin, ASM, SLF4J and the zstd-jni-DH native binaries are external dependencies; no third-party binaries are stored in this repository.
 
-> **Decompiled-source provenance**: the Java files here were recovered by decompiling our own first-party Motiquies QA JAR, not a third-party closed-source project; no third-party classes or assets are included. See [`PROVENANCE.md`](PROVENANCE.md). Human provenance/legal review is still recommended before relicensing outside this repository; if the original source is found it should replace this reconstruction. The 3.4.1 rebuild does not depend on this reconstructed source because the published JAR is recovered from the official client package.
+> **Decompiled-source provenance**: the Java files here were recovered by decompiling our own first-party Motiquies QA JAR, not a third-party closed-source project; no third-party classes or assets are included. See [`PROVENANCE.md`](PROVENANCE.md). Maintainer provenance review on 2026-12-21 accepted retaining this first-party reconstructed source in the public repository (option A: keep with provenance note); human legal review is still advisable before relicensing it outside this project. If the original source is found it should replace this reconstruction. The 3.4.1 rebuild does not depend on this reconstructed source because the published JAR is recovered from the official client package.
 
 ## Build
 

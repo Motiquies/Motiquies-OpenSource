@@ -4,13 +4,16 @@ sys.dont_write_bytecode=True
 from build_support import ROOT,parse_cli,verify_source,read_json,sdk_file,sha,digest,write_json
 from classfile import patch
 def main():
+ """Derive locked compiler-only SDK children by patching documented access flags in archive copies."""
  a=parse_cli(__doc__);verify_source()
  if a.check_source:print('Source/tool pins verified');return
  if a.sdk is None:raise ValueError('--sdk/--sdk-root is required')
  p=read_json(ROOT/'compiler-profile/profile.json');official=sdk_file(a.sdk,p['officialAtOuterPath']);tom=ROOT/p['originalTomAtPath']
+ # Resolve and pin the official outer archive and original Tom access-rule source.
  if sha(official)!=p['officialAtOuterSha256'] or sha(tom)!=p['originalTomAtSha256']:raise ValueError('Official/original rule outer SHA256 mismatch')
  with zipfile.ZipFile(official) as z:rules=z.read(p['officialRuleEntry'])
  if digest(rules)!=p['officialRuleEntrySha256']:raise ValueError('Official rule entry SHA256 mismatch')
+ # Compare literal access-rule lines after stripping comments.
  literal={s.split('#')[0].strip() for s in rules.decode().splitlines()}
  if not all(s.split('#')[0].strip() in literal for s in p['exactOfficialRules']):raise ValueError('Exact official access rule missing')
  if tom.read_text(encoding='utf8').splitlines()!=p['exactOriginalTomRules']:raise ValueError('Original Tom access rules changed')
@@ -31,9 +34,11 @@ def main():
   child=a.output/e['childPath'];changes=[]
   with zipfile.ZipFile(parent) as src,zipfile.ZipFile(child,'w') as dst:
    for info in src.infolist():
+    # Only class entries are patched; every ZIP entry keeps its original metadata.
     raw=src.read(info);data,flags=patch(raw,info.filename[:-6],names,fields) if info.filename.endswith('.class') else (raw,[])
     if flags:changes.append({'entry':info.filename,'parentEntrySha256':digest(raw),'childEntrySha256':digest(data),'accessFlagChanges':flags})
     dst.writestr(copy.copy(info),data)
+  # Re-open the derived archive and prove no undocumented entry changed.
   with zipfile.ZipFile(parent) as src,zipfile.ZipFile(child) as dst:
    if dst.testzip() is not None or src.namelist()!=dst.namelist():raise ValueError('Derived archive integrity failure')
    if sorted(n for n in src.namelist() if src.read(n)!=dst.read(n))!=sorted(x['entry'] for x in changes):raise ValueError('Undocumented derived entry change')

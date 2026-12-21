@@ -13,12 +13,15 @@ import zipfile
 ROOT = Path(__file__).resolve().parent
 
 def digest(data):
+    """Return the SHA-256 hex digest of bytes."""
     return hashlib.sha256(data).hexdigest()
 
 def within(child, parent):
+    """Return True when child is parent itself or nested beneath it."""
     return child == parent or parent in child.parents
 
 def main():
+    """Verify locked inputs, compile the QA probe classes and package a deterministic JAR with receipt."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sdk-root', type=Path, required=True,
                         help='Read-only installed NeoForge server SDK matching dependencies.lock.json')
@@ -26,11 +29,13 @@ def main():
     parser.add_argument('--output', type=Path, required=True, help='New/empty external build directory')
     args = parser.parse_args()
     sdk, output = args.sdk_root.resolve(strict=True), args.output.resolve()
+    # Keep output outside the source repository and read-only SDK, and require a new/empty folder.
     if within(output, ROOT.parents[2]) or within(output, sdk):
         raise ValueError('Output must be outside the source repository and SDK')
     if output.exists() and (not output.is_dir() or any(output.iterdir())):
         raise ValueError('Output directory must be new or empty')
     lock = json.loads((ROOT / 'dependencies.lock.json').read_text(encoding='utf-8'))
+    # Resolve each locked SDK dependency inside the SDK root and verify its SHA-256.
     paths = []
     for entry in lock['classpath']:
         path = (sdk / entry['path']).resolve(strict=True)
@@ -39,6 +44,7 @@ def main():
         if digest(path.read_bytes()) != entry['sha256']:
             raise ValueError('Dependency SHA-256 mismatch: ' + entry['path'])
         paths.append(path)
+    # Own source/build inputs are hash-pinned so the QA probe matches its recorded baseline.
     for name, expected in lock['originalBuildInputs'].items():
         if digest((ROOT / name).read_bytes()) != expected:
             raise ValueError('Original source/build input SHA-256 mismatch: ' + name)
@@ -48,6 +54,7 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     commands = []
     def run(command, logname):
+        """Run a command in the output directory, retain its log and fail on a nonzero exit."""
         result = subprocess.run(list(map(str, command)), cwd=output, capture_output=True,
                                 text=True, encoding='utf-8', errors='replace')
         log = result.stdout + result.stderr
@@ -56,6 +63,7 @@ def main():
         if result.returncode:
             raise RuntimeError(logname + ' failed\n' + log)
         return log.strip()
+    # Require a Java 21 compiler before producing compiled probe classes.
     version = run([javac, '-version'], 'javac-version.log')
     if not version.startswith('javac 21.'):
         raise ValueError('A Java 21 compiler is required')
@@ -68,6 +76,7 @@ def main():
     argfile = output / 'javac.args'
     argfile.write_text('\n'.join('"' + value.replace('\\','/') + '"' for value in options), encoding='utf-8')
     run([javac, '@' + str(argfile)], 'javac.log')
+    # Load Gradle properties for ${placeholder} substitution in the mod metadata resource.
     properties = {}
     for line in (ROOT / 'gradle.properties').read_text(encoding='utf-8').splitlines():
         if '=' in line and not line.lstrip().startswith(('#','!')):
@@ -75,6 +84,7 @@ def main():
             properties[key.strip()] = value.strip()
     entries = {'META-INF/MANIFEST.MF':b'Manifest-Version: 1.0\r\n\r\n',
                'LICENSE':(ROOT / 'LICENSE').read_bytes()}
+    # Only own compiled probe classes may enter the archive.
     for path in sorted(classes.rglob('*.class')):
         name = path.relative_to(classes).as_posix()
         if not name.startswith('com/migration/'):
@@ -90,6 +100,7 @@ def main():
             if name in entries:
                 raise ValueError('Duplicate JAR entry: ' + name)
             entries[name] = content
+    # Fixed entry order, timestamp, host system and mode make the QA JAR byte-reproducible.
     artifact = output / (lock['artifactName'])
     with zipfile.ZipFile(artifact, 'w', compression=zipfile.ZIP_STORED) as z:
         for name, data in sorted(entries.items()):
@@ -100,6 +111,7 @@ def main():
     with zipfile.ZipFile(artifact) as z:
         if z.testzip() is not None:
             raise ValueError('JAR CRC verification failed')
+    # Re-hash SDK inputs after packaging and write a receipt with entry/input hashes.
     for entry, path in zip(lock['classpath'], paths):
         if digest(path.read_bytes()) != entry['sha256']:
             raise ValueError('SDK input changed during build: ' + entry['path'])

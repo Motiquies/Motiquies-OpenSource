@@ -11,16 +11,20 @@ from build import ABIS, LOCK, MODULE, REPOSITORY, executable
 
 
 def assemble(sdk, out, libraries=None, qa2=None):
+    """Assemble an aligned unsigned renderer plugin APK from verified QA2 or source-built libraries."""
     tools = sdk / "build-tools" / LOCK["toolchain"]["buildTools"]
     aapt2 = executable(tools, "aapt2")
     zipalign = executable(tools, "zipalign")
     android = sdk / "platforms/android-35/android.jar"
     if not android.is_file():
         raise FileNotFoundError(android)
+    # Output must be a new file outside the repository.
     if out.resolve().is_relative_to(REPOSITORY) or out.exists():
         raise ValueError("Choose a new output APK outside the repository")
     payloads = {}
     if qa2:
+        # QA2 mode requires the pinned APK hash, valid ZIP CRCs and exact native library hashes.
+
         if sha256(qa2.read_bytes()).hexdigest() != LOCK["testedQa2"]["apkSha256"]:
             raise ValueError("The QA2 APK differs from the verified input")
         with ZipFile(qa2) as archive:
@@ -31,6 +35,7 @@ def assemble(sdk, out, libraries=None, qa2=None):
             raise ValueError("QA2 native payload mismatch")
     else:
         payloads = {abi: (libraries / abi / "libng_gl4es.so").read_bytes() for abi in ABIS}
+    # Link the manifest into a staging APK, then append assets and libraries stored uncompressed.
     out.parent.mkdir(parents=True, exist_ok=True)
     staging = out.with_suffix(".unaligned.apk")
     if staging.exists():
@@ -48,11 +53,13 @@ def assemble(sdk, out, libraries=None, qa2=None):
         archive.writestr("assets/source/PROVENANCE.json", json.dumps(provenance, indent=2) + "\n")
         for abi, payload in payloads.items():
             archive.writestr(f"lib/{abi}/libng_gl4es.so", payload)
+    # 16 KiB page alignment for uncompressed native libraries, followed by an alignment check.
     subprocess.run([zipalign, "-P", "16", "-f", "4", staging, out], check=True)
     subprocess.run([zipalign, "-c", "-P", "16", "4", out], check=True)
 
 
 def main():
+    """Parse CLI arguments and assemble the unsigned aligned APK."""
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--sdk", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)

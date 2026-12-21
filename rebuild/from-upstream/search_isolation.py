@@ -19,6 +19,7 @@ ORDER = ('mixin/TomJeiRuntimeAccess', 'mixin/TomJeiRuntimeLifecycleMixin',
 
 
 def inputs(files):
+    """Return the pinned javac version and API records after validating the Tom runtime target."""
     manifest = json.loads((PROJECT / 'dependencies.lock.json').read_bytes())
     target, *api = manifest['classpath']
     # Tom is a string-valued mixin target, never a Java import. Verify its exact
@@ -29,6 +30,7 @@ def inputs(files):
 
 
 def rebuild(args, root, files):
+    """Compile and package the client search bridge, verifying its digest, or return None without SDK inputs."""
     version, records = inputs(files)
     sdk = args.sdk.resolve()
     if not all((sdk / item['file']).is_file() for item in records):

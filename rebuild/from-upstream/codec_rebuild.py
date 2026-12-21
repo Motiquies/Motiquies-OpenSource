@@ -27,6 +27,7 @@ NOTICE = (b'Private compatibility candidate, not an upstream release. Original l
 
 
 def input_key(files, server):
+    """Verify historical ZstdNet targets and return the original input digest to allow."""
     target = PIN['historicalProductionSha256']
     check(target == server[ARTIFACT] == files['overrides/mods/' + ARTIFACT][0],
           'unexpected ZstdNet historical targets')
@@ -35,6 +36,7 @@ def input_key(files, server):
 
 
 def align_source(raw):
+    """Remove the extra SPDX-induced blank line so public source matches the historical layout."""
     # The public file has an extra line for SPDX. Remove one blank line instead of the license.
     body = raw.replace(b'\r\n', b'\n')
     before = b';\n\nimport io.netty.buffer.ByteBuf;'
@@ -44,6 +46,7 @@ def align_source(raw):
 
 
 def historical_helper(stage, java_home, sdk):
+    """Compile the single frame-length helper with historical debug flags and return its class bytes."""
     cp = []
     for dep in PIN['classpath']:
         match = next((p for p in sdk.rglob(dep['fileName']) if p.is_file() and digest(p) == dep['sha256']), None)
@@ -63,6 +66,7 @@ def historical_helper(stage, java_home, sdk):
 
 
 def rebuild(args, root, original):
+    """Rebuild the historical ZstdNet JAR from the pinned source and copy its licence notices."""
     check(digest(original) == PIN['inputSha256'], 'ZstdNet source JAR mismatch')
     check(args.java_home and args.codec_sdk.is_dir(), 'need --codec-sdk and --java-home')
     stage = root / 'codec-build'
@@ -76,6 +80,7 @@ def rebuild(args, root, original):
         with zipfile.ZipFile(output, 'x') as dst:
             for item in base.infolist():
                 dst.writestr(copy.copy(item), changed.read(item.filename), compresslevel=6)
+            # Fixed timestamp and creator system keep the appended archive entries deterministic.
             for name, data in [(HELPER, helper), ('LOCAL-COMPATIBILITY-NOTICE.txt', NOTICE)]:
                 item = zipfile.ZipInfo(name, (2026, 11, 1, 2, 0, 8))
                 item.create_system = 0
@@ -94,6 +99,7 @@ E31 = 'motiquies-compat-e31-0.0.1.jar'
 
 
 def e31_descriptor(data):
+    """Update the E31 mod metadata version range to the RC3 NeoForge target."""
     # This field changed in the pack after the source snapshot. Keep the public build intact.
     old = b'versionRange="[21.1.241]"'
     check(data.count(old) == 1, 'unknown E31 descriptor')

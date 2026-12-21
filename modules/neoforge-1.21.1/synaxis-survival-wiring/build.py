@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent
 
 
 def build(sdk, javac, output):
+    """Compile against the pinned server SDK with extracted MixinExtras and write a deterministic JAR."""
     libraries = sorted((sdk / 'libraries').rglob('*.jar'))
     patched = sdk / 'libraries/net/neoforged/neoforge/21.1.248/neoforge-21.1.248-server.jar'
     dependencies = [sdk / 'mods' / name for name in ('synaxis-1.2.1.jar', 'create-1.21.1-6.0.10.jar', 'sable-neoforge-1.21.1-1.2.2.1.jar')]
@@ -21,6 +22,7 @@ def build(sdk, javac, output):
         temporary = Path(work)
         classes = temporary / 'classes'
         classes.mkdir()
+        # Extract nested jarjar mods and MixinExtras because javac cannot load them from nested jars.
         for path in dependencies[1:]:
             with ZipFile(path) as dependency:
                 for name in dependency.namelist():
@@ -35,6 +37,7 @@ def build(sdk, javac, output):
                                        '-d', f'"{classes.as_posix()}"', *(f'"{p.as_posix()}"' for p in sorted((ROOT / 'src').glob('*.java'))))), encoding='utf-8')
         subprocess.run([str(javac), '@' + str(argfile)], check=True)
         output.parent.mkdir(parents=True, exist_ok=True)
+        # Fixed 1980 timestamps keep the packaged archive reproducible.
         with ZipFile(output, 'w') as jar:
             license_entry = ZipInfo('LICENSE', date_time=(1980, 1, 1, 0, 0, 0))
             jar.writestr(license_entry, (ROOT / 'LICENSE').read_bytes(), compress_type=ZIP_DEFLATED)

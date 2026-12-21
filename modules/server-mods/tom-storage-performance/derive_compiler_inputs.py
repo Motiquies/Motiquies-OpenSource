@@ -4,11 +4,14 @@ sys.dont_write_bytecode=True
 from build_support import ROOT,parse_cli,verify_source,read_json,sdk_file,sha,digest,write_json
 from classfile import patch
 def main():
+ """Derive compiler-only SDK child JARs whose access flags match the official and original Tom rules."""
+ # Source/tool pins are verified before any external SDK or output is read.
  a=parse_cli(__doc__);verify_source()
  if a.check_source:print('Source/tool pins verified');return
  if a.sdk is None:raise ValueError('--sdk/--sdk-root is required')
  p=read_json(ROOT/'compiler-profile/profile.json');official=sdk_file(a.sdk,p['officialAtOuterPath']);tom=ROOT/p['originalTomAtPath']
  if sha(official)!=p['officialAtOuterSha256'] or sha(tom)!=p['originalTomAtSha256']:raise ValueError('Official/original rule outer SHA256 mismatch')
+ # Pin the official rule archive, the rule entry itself and the original Tom rule lines.
  with zipfile.ZipFile(official) as z:rules=z.read(p['officialRuleEntry'])
  if digest(rules)!=p['officialRuleEntrySha256']:raise ValueError('Official rule entry SHA256 mismatch')
  literal={s.split('#')[0].strip() for s in rules.decode().splitlines()}
@@ -29,11 +32,13 @@ def main():
  a.output.mkdir(parents=True);results=[]
  for e,parent in zip(p['parents'],parents):
   child=a.output/e['childPath'];changes=[]
+  # Copy every parent entry with its original ZIP metadata; patch only documented class access words.
   with zipfile.ZipFile(parent) as src,zipfile.ZipFile(child,'w') as dst:
    for info in src.infolist():
     raw=src.read(info);data,flags=patch(raw,info.filename[:-6],names,fields) if info.filename.endswith('.class') else (raw,[])
     if flags:changes.append({'entry':info.filename,'parentEntrySha256':digest(raw),'childEntrySha256':digest(data),'accessFlagChanges':flags})
     dst.writestr(copy.copy(info),data)
+  # Audit archive integrity, entry order and exact changed-entry set against the restoration witness.
   with zipfile.ZipFile(parent) as src,zipfile.ZipFile(child) as dst:
    if dst.testzip() is not None or src.namelist()!=dst.namelist():raise ValueError('Derived archive integrity failure')
    if sorted(n for n in src.namelist() if src.read(n)!=dst.read(n))!=sorted(x['entry'] for x in changes):raise ValueError('Undocumented derived entry change')

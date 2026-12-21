@@ -6,19 +6,24 @@ from pathlib import Path,PurePosixPath
 import hashlib,json,sys,zipfile,os,tempfile
 sha=lambda b:hashlib.sha256(b).hexdigest()
 def require(ok,reason):
+ """Raise ValueError with reason when a contract check fails."""
  if not ok:raise ValueError(reason)
 def safe(name):
+ """Reject absolute, parent-relative, backslash, or drive/colon-containing ZIP paths."""
  p=PurePosixPath(name)
  require(bool(name) and not p.is_absolute() and '..' not in p.parts and '\\' not in name and ':' not in name,'unsafe entry')
 def adapt(source,recipe,output):
+ """Apply a reviewed recipe's copy/literal operations to a local ZIP and write a new verified ZIP."""
  source=Path(source).resolve();recipe=Path(recipe).resolve();output=Path(output).resolve()
  require(source!=output and recipe!=output,'source/recipe output alias')
  require(not output.exists(),'output exists')
  r=json.loads(recipe.read_text(encoding='utf-8'));require(r['schema']==1,'unsupported schema')
+ # Lock the exact input archive bytes before reading any entries.
  require(sha(source.read_bytes())==r['input_sha256'],'input SHA256 mismatch')
  with zipfile.ZipFile(source) as z:
   names=z.namelist();require(len(set(names))==len(names),'duplicate input entry')
   for name in names:safe(name)
+  # Reject decompression bombs by bounding total uncompressed size.
   require(sum(i.file_size for i in z.infolist())<=100*1024*1024,'archive too large')
   contents={n:z.read(n) for n in names}
  original=contents.copy()
@@ -29,6 +34,7 @@ def adapt(source,recipe,output):
     require(len(op)==4 and op[1] in original,'unknown copy source')
     data=original[op[1]];a,n=op[2:]
     if op[0]=='copy_lf':data=data.replace(b'\r\n',b'\n')
+    # Copy ranges are validated against the source entry selected by the recipe.
     require(type(a) is int and type(n) is int and 0<=a<=len(data) and 0<=n<=len(data)-a,'copy range invalid')
     parts.append(data[a:a+n])
    elif op[0]=='literal':require(len(op)==2 and isinstance(op[1],str),'invalid literal');parts.append(op[1].encode('utf-8'))
@@ -41,6 +47,7 @@ def adapt(source,recipe,output):
  try:
   with zipfile.ZipFile(tmp,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
    for name in sorted(contents):
+    # Fixed timestamp and sorted entries keep the adapted archive deterministic.
     info=zipfile.ZipInfo(name,(2026,11,15,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;z.writestr(info,contents[name])
   with zipfile.ZipFile(tmp) as z:
    require(z.testzip() is None,'ZIP verification failed')

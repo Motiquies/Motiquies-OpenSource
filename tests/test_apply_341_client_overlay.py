@@ -1,3 +1,4 @@
+"""Tests for tools/apply_341_client_overlay.py: manifest hashes, archived and external staging, and refusal paths."""
 import hashlib
 import importlib.util
 import json
@@ -15,7 +16,10 @@ spec.loader.exec_module(overlay)
 
 
 class Apply341ClientOverlayTests(unittest.TestCase):
+    """Contract tests for the pinned 3.4.1 client overlay tool."""
+
     def test_manifest_hashes_match_archived_sources(self):
+        """Each archived overlay source matches the manifest size and SHA-256."""
         manifest = overlay.load_manifest(BASE)
         files = manifest["files"]
         self.assertEqual(len(files), 28)
@@ -29,6 +33,7 @@ class Apply341ClientOverlayTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(), entry["sha256"], release_path)
 
     def test_apply_writes_archived_files_and_reports_external(self):
+        """Archived entries are written once; pending external entries are reported and idempotent."""
         manifest = overlay.load_manifest(BASE)
         files = manifest["files"]
         with tempfile.TemporaryDirectory() as temp:
@@ -50,6 +55,7 @@ class Apply341ClientOverlayTests(unittest.TestCase):
             self.assertEqual((again["written"], again["unchanged"]), (0, 22))
 
     def test_external_cache_completes_all_files(self):
+        """A cache match by size and hash satisfies external entries, and missing ones fail when required."""
         manifest = overlay.load_manifest(BASE)
         files = manifest["files"]
         with tempfile.TemporaryDirectory() as temp:
@@ -82,6 +88,7 @@ class Apply341ClientOverlayTests(unittest.TestCase):
                 overlay.apply(staging, require_external=True, base=test_base)
 
     def test_apply_refuses_unexpected_existing_file(self):
+        """A differing staged target is refused unless explicit replacement is requested."""
         with tempfile.TemporaryDirectory() as temp:
             staging = Path(temp).resolve()
             (staging / "overrides").mkdir()
@@ -95,6 +102,7 @@ class Apply341ClientOverlayTests(unittest.TestCase):
             self.assertEqual(result["written"], 22)
 
     def test_check_only_does_not_write(self):
+        """Check-only mode reports pending writes without creating staged files."""
         with tempfile.TemporaryDirectory() as temp:
             staging = Path(temp).resolve()
             (staging / "overrides").mkdir()

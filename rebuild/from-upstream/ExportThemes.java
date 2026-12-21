@@ -12,3 +12,9 @@ public final class ExportThemes {
         }
     }
 }
+
+/*
+ * Motiquies Open Source component source: rebuild/from-upstream
+ * Purpose, provenance and license terms: see rebuild/from-upstream/README.md, LICENSE and PROVENANCE.md (where present)
+ * Footer kept after the final class so existing source line numbers (and javac debug tables) remain unchanged.
+ */

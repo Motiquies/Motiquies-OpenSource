@@ -6,21 +6,27 @@ from pathlib import Path,PurePosixPath
 import hashlib,json,sys,zipfile,os,tempfile
 sha=lambda b:hashlib.sha256(b).hexdigest()
 def require(ok,reason):
+ """Raise ValueError with reason when a boundary check fails."""
  if not ok:raise ValueError(reason)
 def safe(name):
+ """Accept only relative POSIX archive names without traversal, backslashes or drive prefixes."""
  p=PurePosixPath(name)
  require(bool(name) and not p.is_absolute() and '..' not in p.parts and '\\' not in name and ':' not in name,'unsafe entry')
 def adapt(source,recipe,output):
+ """Create a new adapted ZIP from a local source archive and a pinned recipe without touching inputs."""
  source=Path(source).resolve();recipe=Path(recipe).resolve();output=Path(output).resolve()
+ # Reject aliasing and existing outputs before reading or writing anything.
  require(source!=output and recipe!=output,'source/recipe output alias')
  require(not output.exists(),'output exists')
  r=json.loads(recipe.read_text(encoding='utf-8'));require(r['schema']==1,'unsupported schema')
  require(sha(source.read_bytes())==r['input_sha256'],'input SHA256 mismatch')
+ # Validate duplicates, path safety, total uncompressed size and the input SHA-256 pin.
  with zipfile.ZipFile(source) as z:
   names=z.namelist();require(len(set(names))==len(names),'duplicate input entry')
   for name in names:safe(name)
   require(sum(i.file_size for i in z.infolist())<=100*1024*1024,'archive too large')
   contents={n:z.read(n) for n in names}
+ # Apply copy/copy_lf/literal operations strictly to bytes from the local source archive.
  original=contents.copy()
  for name,spec in r['files'].items():
   safe(name);parts=[]
@@ -34,14 +40,17 @@ def adapt(source,recipe,output):
    elif op[0]=='literal':require(len(op)==2 and isinstance(op[1],str),'invalid literal');parts.append(op[1].encode('utf-8'))
    else:raise ValueError('unknown operation')
   data=b''.join(parts);require(sha(data)==spec['sha256'],'adapted file SHA256 mismatch');contents[name]=data
+ # Require the exact recipe entry set and verify every resulting file hash.
  require(set(contents)==set(r['entries']),'entry set mismatch')
  for name,data in contents.items():require(sha(data)==r['entries'][name],'entry SHA256 mismatch: '+name)
  output.parent.mkdir(parents=True,exist_ok=True)
  fd,tmp=tempfile.mkstemp(prefix='.local-adapter-',suffix='.tmp',dir=output.parent);os.close(fd)
  try:
+  # Sorted entries with fixed 1980 timestamps keep the adapted archive deterministic.
   with zipfile.ZipFile(tmp,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
    for name in sorted(contents):
     info=zipfile.ZipInfo(name,(2026,11,15,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;z.writestr(info,contents[name])
+  # Re-read the temporary archive to verify CRC and payload hashes before publishing it.
   with zipfile.ZipFile(tmp) as z:
    require(z.testzip() is None,'ZIP verification failed')
    for name in z.namelist():require(sha(z.read(name))==r['entries'][name],'written entry SHA256 mismatch')

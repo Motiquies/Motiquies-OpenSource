@@ -51,6 +51,11 @@ public class BootstrapSmoke {
 
 
 def check(jdk, menu, archives):
+    """Verify confirmation, pending, custom-bootstrap, shutdown, backup, and settings contracts.
+
+    Each release archive is replayed in a fresh temporary player instance; the
+    real menu harness runs ``confirm``, ``replace``, and ``schedule`` modes.
+    """
     java = jdk / "java.exe"
     javac = jdk / "javac.exe"
     with zipfile.ZipFile(menu) as jar:
@@ -66,6 +71,7 @@ def check(jdk, menu, archives):
         )
         run = [java, "-cp", str(home) + os.pathsep + str(menu), "org.motiquies.menus.BootstrapSmoke"]
         for index, pack in enumerate(archives):
+            # Seed each disposable instance with the legacy updater from this archive.
             with zipfile.ZipFile(pack) as z:
                 old = z.read("overrides/mods/motiquies-updater.jar")
             game = home / f"player instance {index}"

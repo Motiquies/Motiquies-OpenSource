@@ -148,3 +148,9 @@ public final class HeightmapArrayConverter {
         }
     }
 }
+
+/*
+ * Motiquies Open Source component source: modules/server-guards/heightmap-384-to-544-compat
+ * Purpose, provenance and license terms: see modules/server-guards/heightmap-384-to-544-compat/README.md, LICENSE and PROVENANCE.md (where present)
+ * Footer kept after the final class so existing source line numbers (and javac debug tables) remain unchanged.
+ */

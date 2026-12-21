@@ -24,6 +24,7 @@ def identifier(data, pos):
 
 
 def options(jar, mod):
+    """Reconstruct a menu mod's options.txt by reading option identifiers from its compiled Options class."""
     with zipfile.ZipFile(jar) as archive:
         data = archive.read(f'de/keksuccino/{mod}/Options.class')
     groups = []
@@ -36,10 +37,12 @@ def options(jar, mod):
 
 
 def properties(jar):
+    """Reconstruct rinku.properties from the nested Rinku JAR's compiled settings class."""
     with zipfile.ZipFile(jar) as outer:
         inner = outer.read('META-INF/jarjar/de.keksuccino.rinku-neoforge-3.0.1-1.21.1-mod.jar')
     with zipfile.ZipFile(io.BytesIO(inner)) as archive:
         data = archive.read('de/keksuccino/rinku/RinkuSettings.class')
+    # Preserve the historical properties-file timestamp header and CRLF line endings.
     lines = ['#Thu Aug 20 14:02:06 CST 2026']
     for ref, value in FORMAT['rinku']:
         lines.append(identifier(data, ref) + '=' + value)
@@ -47,6 +50,7 @@ def properties(jar):
 
 
 def export(fancy, available, files):
+    """Return optional historical FancyMenu, Drippy, and Rinku settings derived from verified inputs."""
     from menu_themes import verified, FANCY
     outputs = {}
     if fancy:
@@ -61,9 +65,11 @@ def export(fancy, available, files):
             text = 'type = customizablemenus\n\n' + ''.join(n + ' {\n}\n\n' for n in screens)
             outputs[BASE + 'fancymenu/customizablemenus.txt'] = text.encode()
     if RINKU in available:
+        # The archived browser must remain uninstalled for these settings to stay inert.
         if any(name.startswith('overrides/mods/') and 'rinku' in name.lower() for name in files):
             raise ValueError('the archived browser settings must stay inactive')
         outputs[BASE + 'rinku/rinku.properties'] = properties(verified(available[RINKU], RINKU))
+    # Every reconstructed file must match the pinned client lock before emission.
     for name, data in outputs.items():
         if sha256(data).hexdigest() != files[name][0]:
             raise ValueError('incorrect historical settings: ' + name)

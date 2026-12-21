@@ -27,6 +27,7 @@ BSD = 'licenses/TwelveMonkeys-BSD-3-Clause.txt'
 
 
 def safe(base, name):
+    """Resolve a safe relative path under base, rejecting traversal, symlinks, and escaping targets."""
     path = PurePosixPath(name)
     check(path.parts and not path.is_absolute() and '..' not in path.parts
           and name == path.as_posix() and not any(c in name for c in '\\:\0'), 'unsafe painting path')
@@ -36,6 +37,7 @@ def safe(base, name):
 
 
 def read_pinned(base, name, expected):
+    """Read a pinned source file, tolerating only a CRLF/LF conversion when the raw digest differs."""
     data = safe(base, name).read_bytes()
     if digest(data) != expected:
         lf = data.replace(b'\r\n', b'\n')
@@ -45,6 +47,7 @@ def read_pinned(base, name, expected):
 
 
 def put(base, name, data):
+    """Write bytes to a new safe path, creating parent directories and refusing overwrites."""
     target = safe(base, name)
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open('xb') as stream:
@@ -52,6 +55,7 @@ def put(base, name, data):
 
 
 def apply_changes(raw, rule):
+    """Apply line-range additions to a source file and verify the resulting digest."""
     lines = raw.decode('utf8').splitlines()
     cursor = 0
     output = []
@@ -66,6 +70,7 @@ def apply_changes(raw, rule):
 
 
 def jarjar():
+    """Return the nested JAR metadata for the TwelveMonkeys SDK libraries."""
     jars = []
     for name in SDK_JARS:
         group = 'com.twelvemonkeys.' + name.split('-')[0]
@@ -77,6 +82,7 @@ def jarjar():
 
 
 def tools(args, available):
+    """Verify compiler version and all development/SDK JAR digests, returning javac, java, and libraries."""
     check(args.java_home and args.sdk and args.painting_sdk and args.painting_source,
           'paintings require --java-home, --sdk, --painting-sdk and --painting-source')
     suffix = '.exe' if os.name == 'nt' else ''
@@ -97,6 +103,7 @@ def tools(args, available):
 
 
 def compile_sources(javac, dest, sources, libraries, options):
+    """Compile sorted sources via a quoted javac argfile and return the resulting class bytes by path."""
     dest.mkdir()
     arguments = [*options, '--release', '21', '-encoding', 'UTF-8', '-proc:none',
                  '-classpath', os.pathsep.join(map(str, libraries)), '-d', dest, *sorted(sources)]
@@ -108,12 +115,14 @@ def compile_sources(javac, dest, sources, libraries, options):
 
 
 def verify_classes(classes, expected):
+    """Check that compiled class names and SHA-256 digests match the pinned expectation exactly."""
     check(classes.keys() == expected.keys(), 'wrong painting class set')
     for name, data in classes.items():
         check(digest(data) == expected[name], 'wrong painting bytecode ' + name)
 
 
 def resources(source, libraries):
+    """Build server resource bytes, manifest, notices, and nested SDK JARs for the painting module."""
     props = dict(line.split('=', 1) for line in source['gradle.properties'].decode().splitlines()
                  if '=' in line and not line.lstrip().startswith('#'))
     props['version'] = '0.7.15'
@@ -144,6 +153,7 @@ def resources(source, libraries):
 
 
 def server_stamp(name):
+    """Return the fixed ZIP timestamp expected for a server painting archive member."""
     if name in (NOTICES, LICENSE, 'META-INF/' + BSD):
         return (2026, 8, 19, 13, 57, 42)
     if name == 'META-INF/licenses/':
@@ -154,6 +164,7 @@ def server_stamp(name):
 
 
 def server_jar(javac, java, work, entries):
+    """Pack the server painting JAR in pinned order with fixed timestamps and verify its digest."""
     subprocess.run([javac, '--release', '21', '-proc:none', '-d', work, HERE / 'GuardDeflate.java'], check=True)
     names = SPEC['serverOrder']
     check(len(set(names)) == len(names) and {x for x in names if not x.endswith('/')} == entries.keys(),
@@ -165,6 +176,7 @@ def server_jar(javac, java, work, entries):
 
 
 def assemble_client(source, server_files, classes, f7, rgb, work):
+    """Combine server, RGB, and F7 classes with translations to reconstruct the historical client JAR."""
     # The two unchanged nested classes retain their original Gradle build flags.
     classes = {**classes, **{name: rgb[name] for name in SPEC['rgbClasses']}, **f7}
     verify_classes(classes, SPEC['clientClasses'])
@@ -205,6 +217,7 @@ def assemble_client(source, server_files, classes, f7, rgb, work):
 
 
 def paintings(args, root, available, files, server):
+    """Compile and verify both painting JARs from pinned sources, yielding the server then client output."""
     javac, java, libs = tools(args, available)
     check(server[SPEC['server']] == SPEC['serverSha256'], 'unexpected server target')
     check(files['overrides/mods/' + CLIENT['file']][0] == CLIENT['sha256'], 'unexpected client target')

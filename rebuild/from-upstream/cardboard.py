@@ -19,6 +19,7 @@ LANG = ['assets/fluidlogistics/lang/' + code + '.json' for code in ('en_us', 'zh
 
 
 def legacy_block(old):
+    """Extract the legacy block assets and translations from verified Fluid Logistics 1.2.0."""
     check(digest(old) == OLD, 'need original Fluid Logistics 1.2.0 (8379522)')
     data = {}
     with zipfile.ZipFile(old) as archive:
@@ -40,6 +41,7 @@ def legacy_block(old):
 
 
 def rebuild(args, root, files, server, original):
+    """Recompile the compatibility module, repackage the legacy block JAR, and copy notices."""
     check(args.sdk, '--legacy-fluid requires --sdk')
     name = SPEC['file']
     check(files['overrides/mods/' + name][0] == SPEC['sha256'] == server[name],
@@ -63,6 +65,7 @@ def rebuild(args, root, files, server, original):
         b'license="Local compatibility trial. Legacy assets remain under their original licenses."')
     output = work / name
     with zipfile.ZipFile(output, 'x') as archive:
+        # Deterministic entries: zero timestamp and Unix-neutral creator system.
         for key, content in contents.items():
             entry = zipfile.ZipInfo(key)
             entry.create_system = 0

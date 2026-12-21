@@ -16,10 +16,12 @@ BASE = ROOT / "archive/rc4c-handoff/rebuild-baseline"
 
 
 def read_json(path):
+    """Read a UTF-8 JSON file from disk."""
     return json.loads(path.read_bytes())
 
 
 def checked_file(root, relative):
+    """Resolve a slash-separated staged path and reject escapes or symlinks."""
     path = root.joinpath(*relative.split("/"))
     if not path.is_relative_to(root) or path.resolve() != path:
         raise ValueError(f"Unexpected staged path: {relative}")
@@ -27,6 +29,7 @@ def checked_file(root, relative):
 
 
 def sha256_bytes(data):
+    """Return the lowercase SHA-256 hex digest of a byte string."""
     return hashlib.sha256(data).hexdigest()
 
 
@@ -40,6 +43,7 @@ def locate_upstream(caches, wanted):
     sizes = {size for size, _ in wanted.values()}
     for cache in caches:
         cache = cache.resolve(strict=True)
+        # Scan each user-supplied cache deterministically, files and archive members alike.
         for path in sorted(cache.rglob("*")):
             if not path.is_file() or path.is_symlink():
                 continue
@@ -48,6 +52,7 @@ def locate_upstream(caches, wanted):
             except OSError:
                 continue
             if path.suffix.lower() in (".zip", ".jar"):
+                # Inspect archive members whose uncompressed size could match a wanted file.
                 try:
                     with ZipFile(path) as archive:
                         for info in archive.infolist():
@@ -61,6 +66,7 @@ def locate_upstream(caches, wanted):
                 except (BadZipFile, OSError, RuntimeError):
                     pass
             elif size in sizes:
+                # Plain files are matched by size first, then by exact SHA-256.
                 try:
                     data = path.read_bytes()
                 except OSError:
@@ -78,6 +84,7 @@ def locate_upstream(caches, wanted):
 
 
 def run():
+    """Verify pinned text sources and stage/remove files in a client build."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("staging", type=Path, help="Client build output directory")
     parser.add_argument("--upstream-cache", type=Path, action="append", default=[],
@@ -89,6 +96,7 @@ def run():
     plan = read_json(BASE / "stable-client-text-plan.json")
     stable = read_json(BASE / "stable-3.4.0-client.json")["overrides"]
     old = read_json(ROOT / "rebuild/from-upstream/client.json")
+    # A staged file may already match the 3.4.0 rebuild or the reviewed 3.4.1 manifest.
     release_manifest = ROOT / "registry/release-3.4.1-client-manifest.json"
     allow_341 = {}
     if release_manifest.is_file():
@@ -102,6 +110,7 @@ def run():
     source_names = plan.get("sourceNames", {})
     if source_names.keys() - set(plan["write"]):
         raise ValueError("Source name override has no release destination")
+    # Archived defaults cover files that are tracked in this repository.
     sources = {
         name: checked_file(defaults, source_names.get(name, name.removeprefix("overrides/")))
         for name in plan["write"] if name not in tracked_names
@@ -119,6 +128,7 @@ def run():
         if name not in stable:
             raise ValueError(f"Tracked upstream file is not in the stable release manifest: {name}")
         wanted[name] = (stable[name]["bytes"], stable[name]["sha256"])
+    # Tracked upstream KubeJS files are not redistributed; locate them in user caches.
     needed = {name: spec for name, spec in wanted.items() if name not in sources}
     if needed:
         if not args.upstream_cache:
@@ -131,6 +141,7 @@ def run():
             dest = checked_file(root, name)
             if dest.exists():
                 current = sha256_bytes(dest.read_bytes())
+                # Refuse unexplained staged inputs while accepting known baseline bytes.
                 if current != digest and (name not in old or current != old[name][0]) and current != allow_341.get(name):
                     raise ValueError(f"Unexpected staged input: {name}")
             writes.append((dest, data))
@@ -149,6 +160,7 @@ def run():
     for name, digest in plan["remove"].items():
         path = checked_file(root, name)
         if path.exists():
+            # Only remove retired themes whose bytes still match the pinned plan.
             if sha256_bytes(path.read_bytes()) != digest:
                 raise ValueError(f"Unexpected retired theme input: {name}")
             removals.append(path)

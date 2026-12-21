@@ -7,7 +7,7 @@
 | `karintea-1.21.1-1.0.0.jar` | [Karin Tea v1.0.0 的发布附件](https://github.com/Karuha-4B6172/karintea/releases/tag/v1.0.0) | `388621308786eaaf9fa9e6236842224997cba668c10408fe0318577fd2b2759f` |
 | `gammazone-1.0.0.jar` | [Gamma Zone 固定提交的 dist 目录](https://github.com/zfwear/Gamma-Zone-Minecraft/tree/182a081f26fae080207b0aacf4fe6d0dc18c4ea56df2f998e7d04fb3e7321004/dist) | `b60b7e8080774a524c3f64ec439783f5e4817a43cce25bfe553e928713a610c8` |
 
-从两个来源获取许可证，在输入目录分别命名为 `karintea-1.21.1-1.0.0-LICENSE.txt` 和 `gammazone-1.0.0-LICENSE.txt`，与 JAR 同放。标准包和便携包以 3.4.0 现行双包及对应的 SHA-256 文件为基线。构建入口是 `tools/releases/build-motiquies-3.4.1.py`。用 `--help` 查看参数。主菜单源路径为 `archive/rc4c-handoff/next54/src`，更新器源路径为 `modules/rc3/updater/src/org/motiquies/update/Boot.java`。SDK 和 JDK 21 在仓库外按 [现行复建文档](STABLE-RECONSTRUCTION.md) 准备，发布输出同样放在仓库外。
+从两个来源获取许可证，在输入目录分别命名为 `karintea-1.21.1-1.0.0-LICENSE.txt` 和 `gammazone-1.0.0-LICENSE.txt`，与 JAR 同放。标准包和便携包以 3.4.0 现行双包及对应的 SHA-256 文件为基线。构建入口是 `tools/releases/build-motiquies-3.4.1.py`。用 `--help` 查看参数。主菜单源路径为 `archive/rc4c-handoff/next54/src`，更新器源路径为 `modules/rc3/updater/src/org/motiquies/update/Boot.java`。SDK 和 JDK 21 在仓库外按 [3.4.1 双端重建入口](../rebuild/stable-3.4.1/README.md) 准备，发布输出同样放在仓库外。
 
 玩家看到 3.4.1，旧更新器兼容通道使用 `3.4.0-RC9`。在新装包中，更新器启动组件接受 `3.4.x` 和同一维护线内的 `RC` 版本，沿用原签名公钥、文件白名单和回退事务。旧启动组件保护自己的文件，不通过旧增量事务替换。3.4.0 用户走增量可取得 3.4.1 游戏内容，取得新版启动组件需使用新版整合包或在退出游戏后由可信的安装器更新。
 

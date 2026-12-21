@@ -706,3 +706,9 @@ public final class MenuTheme {
         return widget.getMessage().getContents() instanceof TranslatableContents text ? text.getKey() : "";
     }
 }
+
+/*
+ * Motiquies Open Source component source: archive/rc4c-handoff/next54
+ * Purpose, provenance and license terms: see archive/rc4c-handoff/next54/README.md, LICENSE and PROVENANCE.md (where present)
+ * Footer kept after the final class so existing source line numbers (and javac debug tables) remain unchanged.
+ */

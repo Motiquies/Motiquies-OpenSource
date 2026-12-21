@@ -5,6 +5,7 @@ BASE = 'overrides/config/'
 
 
 def client_defaults():
+    """Return generated client mod configuration defaults keyed by pack-relative path."""
     values = {
         'barched': dict(camelHuskSpawnChance=10, zombifiedPiglinSpearSpawnChance=5,
                         piglinOverrideSpearSpawnChance=0, zombieOverrideSpearSpawnChance=0),
@@ -32,6 +33,7 @@ def client_defaults():
 
 
 def attribute(raw, low, high):
+    """Fill an AttributeFix template's min/max values and keep the Java-style exponent format."""
     data = json.loads(raw)
     if data['modify_range']['value'] is not False or data['modify_range']['//default'] is not False:
         raise ValueError('Unexpected AttributeFix template')
@@ -42,6 +44,7 @@ def attribute(raw, low, high):
 
 
 def pack_settings(upstream):
+    """Combine generated defaults with targeted edits read from the upstream archive."""
     result = client_defaults()
     prefix = BASE + 'attributefix/'
     template = upstream.read(prefix + 'apothic_attributes/armor_pierce.json')

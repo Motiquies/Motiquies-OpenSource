@@ -12,6 +12,7 @@ MODULE = Path(__file__).resolve().parent
 
 
 def build(sdk, javac, output):
+    """Compile against the pinned server SDK, extracting jarjar dependencies, and package the module."""
     mods = sdk / 'mods'
     libraries = sdk / 'libraries'
     dependencies = [mods / name for name in (
@@ -23,6 +24,7 @@ def build(sdk, javac, output):
         temporary = Path(directory)
         classes = temporary / 'classes'
         classes.mkdir()
+        # Extract nested jarjar libraries so their classes are available on javac's classpath.
         for dependency in dependencies[1:]:
             with ZipFile(dependency) as archive:
                 for name in archive.namelist():

@@ -1,3 +1,6 @@
+# Copy the reviewed pale-oak resources from an operator-supplied unpacked
+# Mishang Urban Construction archive into this module's source tree. The source
+# archive is not distributed in this repository; nothing is downloaded.
 param(
     [Parameter(Mandatory = $true)]
     [string]$SourceUnpacked,

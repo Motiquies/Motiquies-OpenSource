@@ -169,3 +169,9 @@ public final class WildernessJeiCompat implements IModPlugin {
 
     private record StewExample(ItemStack first, ItemStack second, ItemStack flower, ItemStack output) {}
 }
+
+/*
+ * Motiquies Open Source component source: modules/rc3/wilderness-dynamic-jei
+ * Purpose, provenance and license terms: see modules/rc3/wilderness-dynamic-jei/README.md, LICENSE and PROVENANCE.md (where present)
+ * Footer kept after the final class so existing source line numbers (and javac debug tables) remain unchanged.
+ */

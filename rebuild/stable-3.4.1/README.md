@@ -74,7 +74,7 @@ python -B tools/apply_341_client_overlay.py <stage>/client \
 - Tom Storage 服务端缓存补丁：`tools/releases/side-builds-3.4.1/build-tom-341-server.py`（应用 `tom-production-cache.patch`）
 - TrueUUID 服务端构建：`tools/releases/side-builds-3.4.1/build-trueuuid-341-server.py`（应用 `archive/rc4c-handoff/next52/auth.patch`）
 - XiyusLogin 服务端提醒：`archive/rc4c-handoff/premium-reminder/build.py`
-- 3.4.1 客户端标准包/便携包：`tools/releases/build-motiquies-3.4.1.py`（3.4.0 已发布双包 + `3.4.1-inputs` 中的 Karin Tea、Gamma Zone JAR/许可 + `--menu-source archive/rc4c-handoff/next54/src` + `--updater-source rebuild/from-upstream/updater/.../Boot.java`）
+- 3.4.1 客户端标准包/便携包：`tools/releases/build-motiquies-3.4.1.py`（3.4.0 已发布双包 + 操作者提供的 `3.4.1-inputs` 中 Karin Tea、Gamma Zone JAR/许可 + `--menu-source archive/rc4c-handoff/next54/src` + `--updater-source modules/rc3/updater/src/org/motiquies/update/Boot.java`）
 - 更新器迁移：`tools/releases/updater-bootstrap-migration/`
 
 `registry/release-3.4.1-mod-source-index.csv` 逐项登记全部 331 个模组文件名的来源类别、可编辑源码/补丁配方或上游锁。3.4.1 新增/私有 QA 模组若不能由上游构建器直接产出，可从正式 3.4.1 客户端包取得对应客户端 JAR，服务端从操作者自己的已核验部署快照取得，来源记录见该索引。Nostalgia 私有兼容源码不随公库分发。

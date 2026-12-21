@@ -17,10 +17,12 @@ ABIS = ("arm64-v8a", "x86_64")
 
 
 def git(source, *args):
+    """Run git in source and return stripped UTF-8 output."""
     return subprocess.check_output(["git", "-C", source, *args], text=True, encoding="utf-8").strip()
 
 
 def executable(folder, name):
+    """Return the platform-specific executable in folder, requiring the file to exist."""
     file = folder / (name + (".exe" if os.name == "nt" else ""))
     if not file.is_file():
         raise FileNotFoundError(file)
@@ -28,6 +30,8 @@ def executable(folder, name):
 
 
 def prepare_source(original, checkout):
+    """Validate pinned revisions, export clean source trees and apply the locked patch series."""
+    # The upstream checkout and every submodule must match their locked commit before export.
     if git(original, "rev-parse", "HEAD") != LOCK["upstream"]["revision"]:
         raise ValueError("Use the pinned NG-GL4ES revision")
     dependencies = LOCK["submodules"]
@@ -37,18 +41,21 @@ def prepare_source(original, checkout):
     export_revision(original, LOCK["upstream"]["revision"], checkout)
     for relative, expected in dependencies.items():
         export_revision(original / relative, expected["revision"], checkout / relative)
+    # Check the whole patch series first so no partial tree mutation occurs on conflict.
     patches = [MODULE / "patches" / name for name in LOCK["patchSeries"]]
     git(checkout, "apply", "--check", *patches)
     git(checkout, "apply", *patches)
 
 
 def export_revision(source, revision, destination):
+    """Export one git revision as a ZIP stream and extract it into destination."""
     data = subprocess.check_output(["git", "-C", source, "archive", "--format=zip", revision])
     with ZipFile(BytesIO(data)) as archive:
         archive.extractall(destination)
 
 
 def build(source, sdk, work, output, abis, jobs):
+    """Build libng_gl4es for each requested Android ABI with the pinned CMake/Ninja/NDK toolchain."""
     cmake_bin = sdk / "cmake" / LOCK["toolchain"]["cmake"] / "bin"
     cmake = executable(cmake_bin, "cmake")
     ninja = executable(cmake_bin, "ninja")
@@ -56,6 +63,7 @@ def build(source, sdk, work, output, abis, jobs):
     toolchain = ndk / "build/cmake/android.toolchain.cmake"
     if not toolchain.is_file():
         raise FileNotFoundError(toolchain)
+    # Keep generated sources and artifacts outside the repository and require a fresh checkout folder.
     if work.resolve().is_relative_to(REPOSITORY) or output.resolve().is_relative_to(REPOSITORY):
         raise ValueError("Put build and output folders outside the repository")
     work.mkdir(parents=True, exist_ok=True)
@@ -64,6 +72,7 @@ def build(source, sdk, work, output, abis, jobs):
     if checkout.exists():
         raise ValueError("Use a fresh work directory")
     prepare_source(source, checkout)
+    # Per-ABI builds use the static C++ STL, API 26 and bounded object paths for NDK compatibility.
     for abi in abis:
         obj = work / abi
         subprocess.run([cmake, "-S", checkout, "-B", obj, "-G", "Ninja", f"-DCMAKE_MAKE_PROGRAM={ninja.as_posix()}",
@@ -77,6 +86,7 @@ def build(source, sdk, work, output, abis, jobs):
 
 
 def main():
+    """Parse CLI arguments and run the pinned Android rendering library build."""
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--source", required=True, type=Path)
     parser.add_argument("--sdk", required=True, type=Path)

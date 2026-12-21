@@ -19,3 +19,9 @@ abstract class RadarShift {
   Frame.radar=()->{if(mc.level==w&&mc.player==pl&&mc.getCameraEntity()==camera)moe.motiquies.framepacing.RadarMemo.scan(u,w,camera,pl);};
  }
 }
+
+/*
+ * Motiquies Open Source component source: modules/neoforge-1.21.1/frame-pacing
+ * Purpose, provenance and license terms: see modules/neoforge-1.21.1/frame-pacing/README.md, LICENSE and PROVENANCE.md (where present)
+ * Footer kept after the final class so existing source line numbers (and javac debug tables) remain unchanged.
+ */

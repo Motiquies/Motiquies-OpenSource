@@ -1,0 +1,161 @@
+--- a/mixin/server/ServerLoginMixin.java
++++ b/mixin/server/ServerLoginMixin.java
+@@ -64,6 +64,10 @@
+             disconnect(Component.translatable("trueuuid.disconnect.migration_pending"));
+             return;
+         }
++        trueuuid$challenge(connection, profile);
++    }
++
++    @Unique private void trueuuid$challenge(Connection connection, GameProfile profile) {
+         trueuuid$transaction = trueuuid$newTransaction();
+         byte[] query = trueuuid$attempt.begin(trueuuid$transaction, UUID.randomUUID().toString().replace("-", ""),
+                 System.currentTimeMillis());
+@@ -87,7 +91,7 @@
+             } else if (TrueuuidConfig.allowOfflineOnTimeout() && authenticatedProfile != null) {
+                 // The offline policy still applies: a timeout must not hand a
+                 // previously verified name to a client that never answered.
+-                if (AdapterRuntime.canUseOfflineFallback(name)) {
++                if (!AdapterRuntime.isKnownPremiumName(name) && AdapterRuntime.canUseOfflineFallback(name)) {
+                     cn.alini.trueuuid.Trueuuid.LOGGER.warn(
+                             "TrueUUID authentication timed out; offline fallback accepted: player={}", name);
+                     AdapterRuntime.recordOfflineFallback(authenticatedProfile);
+@@ -130,6 +134,8 @@
+                             .thenApply(data -> new VerifiedLookup(outcome, data));
+                 })
+                 .whenComplete((lookup, failure) -> server.execute(() -> {
++                    // A result belonging to a cleared transaction cannot close or complete a newer one.
++                    if (packet.transactionId() != trueuuid$transaction) return;
+                     try {
+                         if (!connection.isConnected()) return;
+                         if (failure != null) {
+@@ -140,26 +146,38 @@
+                         }
+                         LoginAttempt.Outcome outcome = lookup.outcome();
+                         if (outcome.result() != LoginAttempt.Result.VERIFIED || outcome.profile().isEmpty()) {
+-                            // Match the Forge adapters: an unverified client may keep its
+-                            // offline UUID only when the configured policy allows it. One
+-                            // same-name, same-IP reconnect inside the grace window keeps
+-                            // the verified identity instead.
+-                            java.util.Optional<UUID> grace = AdapterRuntime.tryGraceLogin(name, ip);
+-                            if (grace.isPresent()) {
+-                                cn.alini.trueuuid.Trueuuid.LOGGER.info(
+-                                        "TrueUUID recent same-IP grace login: player={}, uuid={}", name, grace.get());
+-                                authenticatedProfile = new GameProfile(grace.get(), name);
+-                                AdapterRuntime.recordGraceLogin(authenticatedProfile);
+-                                trueuuid$finishLogin(authenticatedProfile);
+-                            } else if (!AdapterRuntime.canUseOfflineFallback(name)) {
+-                                cn.alini.trueuuid.Trueuuid.LOGGER.warn(
+-                                        "TrueUUID offline fallback denied for previously verified name: player={}", name);
+-                                cn.alini.trueuuid.Trueuuid.acceptance("result=known_deny player={}", name);
+-                                disconnect(Component.translatable("trueuuid.disconnect.bound_premium"));
+-                            } else {
+-                                cn.alini.trueuuid.Trueuuid.acceptance("result=offline_fallback player={}", name);
++                            if (trueuuid$attempt.reserveRetry(outcome, AdapterRuntime.isKnownPremiumName(name),
++                                    answer.message().missingSessionToken(), System.currentTimeMillis(), TrueuuidConfig.timeoutMs())) {
++                                // Keep the original transaction reserved until its replacement is allocated.
++                                trueuuid$attempt.disconnect();
++                                try {
++                                    trueuuid$challenge(connection, authenticatedProfile);
++                                } catch (RuntimeException failed) {
++                                    trueuuid$clear();
++                                    disconnect(Component.translatable("trueuuid.disconnect.auth_denied"));
++                                } finally {
++                                    AuthQueryTracker.clear(packet.transactionId());
++                                }
++                                return;
++                            }
++                            var known=AdapterRuntime.premiumUuidOf(name);
++                            if (known.isPresent()) {
++                                UUID id=known.get();
++                                if (outcome.result()!=LoginAttempt.Result.DENY ||
++                                    !cn.alini.trueuuid.server.PasswordFallback.mayChallenge(server,name,id,TrueuuidConfig.allowOfflineOnFailure())) {
++                                    cn.alini.trueuuid.Trueuuid.LOGGER.info("TrueUUID: fresh premium verification required");
++                                    disconnect(Component.literal("正版验证未通过，无法使用密码登录。请在启动器刷新正版登录后重试。\\nPremium verification required. Refresh your launcher session and reconnect."));
++                                    return;
++                                }
++                                // Retain the verified identity for data lookup, but issue no premium receipt.
++                                authenticatedProfile = new GameProfile(id, name);
+                                 AdapterRuntime.recordOfflineFallback(authenticatedProfile);
+                                 trueuuid$finishLogin(authenticatedProfile);
++                            } else if (AdapterRuntime.canUseOfflineFallback(name)) {
++                                AdapterRuntime.recordOfflineFallback(authenticatedProfile);
++                                trueuuid$finishLogin(authenticatedProfile);
++                            } else {
++                                disconnect(Component.translatable("trueuuid.disconnect.auth_denied"));
+                             }
+                             return;
+                         }
+@@ -175,7 +193,8 @@
+                         cn.alini.trueuuid.Trueuuid.acceptance("result=premium_ready player={} uuid={}", verified.name(), verified.uuid());
+                         trueuuid$finishLogin(authenticatedProfile);
+                     } finally {
+-                        if (trueuuid$attempt.phase() != LoginStateMachine.Phase.AWAITING_MIGRATION) trueuuid$clear();
++                        if (packet.transactionId() == trueuuid$transaction
++                                && trueuuid$attempt.phase() != LoginStateMachine.Phase.AWAITING_MIGRATION) trueuuid$clear();
+                     }
+                 }));
+     }
+--- a/server/LoginAttempt.java
++++ b/server/LoginAttempt.java
+@@ -21,10 +21,23 @@
+     private final LoginStateMachine state = new LoginStateMachine();
+     private CompletableFuture<Optional<VerifiedProfile>> work;
+     private String nonce;
++    private boolean retried;
++    private long firstQueryMillis;
++
++    /** Reissue only for a failed, previously verified login, within its original time budget. */
++    public boolean reserveRetry(Outcome outcome, boolean known, boolean absentToken, long now, long timeout) {
++        if (retried || !known || absentToken || outcome.result() != Result.DENY || outcome.profile().isPresent()
++                || timeout <= 0 || now < firstQueryMillis || now - firstQueryMillis >= timeout
++                || (phase() != LoginStateMachine.Phase.VERIFYING
++                    && phase() != LoginStateMachine.Phase.AWAITING_AUTH)) return false;
++        retried = true;
++        return true;
++    }
+ 
+     public byte[] begin(int transactionId, String nonce, long nowMillis) {
++        if (!retried) firstQueryMillis = nowMillis;
+         this.nonce = nonce;
+-        return AuthWireCodec.encodeQuery(state.beginAuthentication(transactionId, nonce, nowMillis));
++        return AuthWireCodec.encodeQuery(state.beginAuthentication(transactionId, nonce, firstQueryMillis));
+     }
+ 
+     public CompletableFuture<Outcome> answer(int transactionId, byte[] wire, String username, String clientIp,
+--- /dev/null
++++ b/server/PasswordFallback.java
+@@ -0,0 +1,33 @@
++package cn.alini.trueuuid.server;
++
++import java.util.UUID;
++import net.minecraft.server.MinecraftServer;
++import org.xiyu.yee.xiyuslogin.manager.AuthManager;
++import org.xiyu.yee.xiyuslogin.config.XiyusLoginConfig;
++
++/** Eligibility for the ordinary XiyusLogin password challenge, never an authentication result. */
++public final class PasswordFallback {
++    private PasswordFallback(){}
++    static boolean eligible(String name,UUID expected,String stored,UUID account,boolean password,
++                            boolean allowFailure,boolean ipSession,boolean protectedLogin,boolean online) {
++        return allowFailure && !ipSession && protectedLogin && !online && password && name!=null
++            && name.matches("[A-Za-z0-9_]{1,16}") && name.equals(stored)
++            && expected!=null && expected.equals(account);
++    }
++    public static boolean mayChallenge(MinecraftServer server,String name,UUID expected,boolean allowFailure) {
++        try {
++            if (!server.isDedicatedServer() || !server.isSameThread() || server.usesAuthentication()
++                    || expected==null || AdapterRuntime.isMigrationPending(name)) return false;
++            var auth=AuthManager.getInstance();
++            var db=auth.getPlayerDataManager();
++            if (db==null || !db.isPlayerRegistered(name)) return false;
++            var entry=db.getPlayerData(name);
++            return entry!=null && eligible(name,expected,entry.getUsername(),entry.getUuid(),entry.hasPassword(),
++                allowFailure, XiyusLoginConfig.ENABLE_IP_SESSION.get(),
++                XiyusLoginConfig.PROTECT_UNAUTHENTICATED_PLAYERS.get(),
++                server.getPlayerList().getPlayer(expected)!=null || server.getPlayerList().getPlayerByName(name)!=null);
++        } catch (LinkageError|RuntimeException unavailable) {
++            return false;
++        }
++    }
++}

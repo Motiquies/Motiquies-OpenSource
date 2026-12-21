@@ -15,6 +15,7 @@ BASE = 'trueuuid-login-proxy-fix/'
 
 
 def classpath(folders, digest):
+    """Locate and verify each locked TrueUUID compiler JAR across the supplied SDK folders."""
     result = {}
     for name, expected in LOCK['classpath'].items():
         if Path(name).name != name:
@@ -27,6 +28,7 @@ def classpath(folders, digest):
 
 
 def materialize(inputs):
+    """Build archive resources, expanding Gradle placeholders in mod metadata and normalizing JSON."""
     meta = 'META-INF/neoforge.mods.toml'
     contents = {'META-INF/MANIFEST.MF': b'Manifest-Version: 1.0\r\n\r\n'}
     settings = dict(line.split('=', 1) for line in inputs['gradle.properties'].decode().splitlines()
@@ -44,6 +46,7 @@ def materialize(inputs):
 
 
 def build(args, root, client, digest):
+    """Compile Java 17 protocol and Java 21 sources, pack the release JAR, and verify its digest."""
     if not args.migration_sources or not args.java_home:
         raise ValueError('TrueUUID needs migration sources and both JDKs')
     name = LOCK['artifact']

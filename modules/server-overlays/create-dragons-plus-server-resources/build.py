@@ -4,19 +4,24 @@ import argparse,collections,datetime,hashlib,json,os,re,shutil,subprocess,sys,te
 ROOT=Path(__file__).resolve().parent
 SOURCE_ROOT=next((p for p in (ROOT,*ROOT.parents) if (p/'publication-manifest.json').is_file() or (p/'CANDIDATE-ROOT').is_file()),ROOT)
 def sha(path):
+ """Return the SHA-256 hex digest of a file."""
  with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def tree_sha(root):
+ """Hash sorted relative paths and file digests to pin an entire directory tree."""
  entries=[p.relative_to(root).as_posix()+'\0'+sha(p)+'\n' for p in sorted(root.rglob('*'),key=lambda p:p.relative_to(root).as_posix()) if p.is_file()]
  return hashlib.sha256(''.join(entries).encode()).hexdigest()
 def main():
+ """Verify input and toolchain pins, transform the external JAR and audit every changed entry."""
  parser=argparse.ArgumentParser(description=__doc__)
  parser.add_argument('--input-jar',required=True,type=Path);parser.add_argument('--output',required=True,type=Path)
  parser.add_argument('--java-home',type=Path);parser.add_argument('--sdk','--dependencies',dest='sdk',type=Path)
  a=parser.parse_args();source=a.input_jar.resolve();output=a.output.resolve()
  cfg=json.loads((ROOT/'producer.json').read_text(encoding='utf8'));tools=json.loads((ROOT/'toolchain.lock.json').read_text(encoding='utf8'))
+ # Output must be new and outside the repository and any supplied read-only roots.
  for protected in [SOURCE_ROOT,*([a.sdk.resolve()] if a.sdk else []),*([a.java_home.resolve()] if a.java_home else [])]:
   if output==protected or protected in output.parents:raise SystemExit('Output must be outside source repository, SDK and JDK')
  if output.exists():raise SystemExit('Output directory already exists')
+ # Pin the input archive, own sources, Python/zlib runtime and (for Yuushya) the full JDK tree.
  if sha(source)!=cfg['inputSha256']:raise SystemExit('Input SHA256 mismatch')
  for name,digest in cfg['sourceSha256'].items():
   if sha(ROOT/name)!=digest:raise SystemExit('Source SHA256 mismatch: '+name)
@@ -33,12 +38,14 @@ def main():
   if original.testzip() or len(original.namelist())!=len(set(original.namelist())):raise SystemExit('Input archive CRC/duplicate error')
  output.mkdir(parents=True);artifact=output/cfg['artifact'];counts=collections.Counter()
  if cfg['kind']=='yuushya':
+  # Write only the patched guidebook entries, then let the pinned jar tool update the copied archive.
   with tempfile.TemporaryDirectory(dir=output) as work:
    patch=Path(work)/'patch';patch.mkdir()
    with zipfile.ZipFile(source) as original:
     for entry,formatting in cfg['formatting'].items():
      data=original.read(entry).decode('utf8')
      def replace(match):
+      """Map one icon/item value, preserving surrounding text and counting mapped keys."""
       key=match.group(2)
       if key not in cfg['mapping']:return match.group(0)
       counts[key]+=1
@@ -53,11 +60,13 @@ def main():
      dest=patch/entry;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(payload)
      timestamp=datetime.datetime(*formatting['zipTimestamp'],tzinfo=datetime.timezone.utc).timestamp();os.utime(dest,(timestamp,timestamp))
    if dict(counts)!=cfg['expectedFieldCounts']:raise SystemExit('Guidebook field-count mismatch')
+   # Fixed UTC timezone plus restored file mtimes keep updated entry timestamps historical.
    shutil.copyfile(source,artifact)
    command=[str(jar),'-J-Duser.timezone=UTC','--update','--file',str(artifact)]
    for entry in cfg['patchOrder']:command+=['-C',str(patch),entry]
    subprocess.run(command,check=True);subprocess.run([str(jar),'--validate','--file',str(artifact)],check=True)
  else:
+  # Entry-removal mode copies remaining entries with their original ZIP metadata unchanged.
   removed=[]
   with zipfile.ZipFile(source) as original,zipfile.ZipFile(artifact,'w') as target:
    for info in original.infolist():
@@ -70,6 +79,7 @@ def main():
      payload=(json.dumps(value,ensure_ascii=False,indent=2,sort_keys=True)+'\n').encode('utf8')
     target.writestr(info,payload)
   if sorted(removed)!=sorted(cfg['removedEntries']):raise SystemExit('Removed entry set mismatch')
+ # Audit archive integrity, exact entry set, class byte equality and per-entry SHA-256 values.
  with zipfile.ZipFile(source) as original,zipfile.ZipFile(artifact) as patched:
   if patched.testzip() or len(patched.namelist())!=len(set(patched.namelist())):raise SystemExit('Output CRC/duplicate error')
   if set(patched.namelist())!=set(original.namelist())-set(cfg['removedEntries']):raise SystemExit('Output entry set mismatch')
@@ -83,6 +93,7 @@ def main():
   if set(changed)!=set(cfg['changedEntries']):raise SystemExit('Changed entry set mismatch')
   for entry,digest in cfg['changedEntries'].items():
    if hashlib.sha256(patched.read(entry)).hexdigest()!=digest:raise SystemExit('Changed entry SHA256 mismatch')
+ # Whole-archive digest must match the recorded production target, and inputs must stay unchanged.
  if sha(artifact)!=cfg['outputSha256']:raise SystemExit('Whole output SHA256 mismatch')
  if sha(source)!=cfg['inputSha256']:raise SystemExit('Input changed during build')
  for name,digest in cfg['sourceSha256'].items():

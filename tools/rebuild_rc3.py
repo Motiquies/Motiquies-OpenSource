@@ -13,11 +13,17 @@ MODULES = ROOT / "modules/rc3"
 
 
 def digest(path):
+    """Return the SHA-256 hex digest of a file using streaming reads."""
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def verify_inputs(sdk, records):
+    """Resolve locked classpath entries in ``sdk`` and verify each JAR hash.
+
+    Input names must be plain ``.jar`` filenames whose resolved parent is the
+    flat SDK directory; missing files or digest mismatches raise ``ValueError``.
+    """
     paths = []
     for item in records:
         name = item["file"]
@@ -31,6 +37,7 @@ def verify_inputs(sdk, records):
 
 
 def output(path):
+    """Create and return a fresh output directory outside the repository checkout."""
     path = path.resolve()
     if path == ROOT or ROOT in path.parents or path.exists():
         raise ValueError("select a new directory outside this checkout")
@@ -39,6 +46,7 @@ def output(path):
 
 
 def main():
+    """Parse arguments, verify locked inputs, and compile the selected RC3 module."""
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("module", choices=sorted(p.name for p in MODULES.iterdir() if p.is_dir()))
     cli.add_argument("--sdk", type=Path, required=True)
@@ -52,6 +60,11 @@ def main():
 
 
 def compile_module(module, src, lock, deps, home, destination):
+    """Compile an RC3 module, verify class hashes against its lock, and run tests.
+
+    Writes classes and a ``comparison.json`` report into a new directory under
+    ``destination``; raises on JDK mismatch, class drift, or test failure.
+    """
     javac, java = [str(home / "bin" / (n + (".exe" if os.name == "nt" else "")))
                    if home else n for n in ("javac", "java")]
     version = subprocess.check_output([javac, "-version"], text=True).strip()
@@ -61,6 +74,7 @@ def compile_module(module, src, lock, deps, home, destination):
     classes = target / "classes"
 
     def compile_tree(folder, dest, jars):
+        """Compile every ``.java`` file under ``src/<folder>`` into ``dest``."""
         files = sorted((src / folder).rglob("*.java"))
         cmd = [javac, "-J-Xmx384m", "-J-XX:ActiveProcessorCount=2", "--release", "21",
                "-encoding", "UTF-8", "-proc:none", "-classpath", os.pathsep.join(map(str, jars)),
@@ -68,6 +82,7 @@ def compile_module(module, src, lock, deps, home, destination):
         subprocess.run(cmd, check=True)
 
     compile_tree("src", classes, deps)
+    # Deterministic build check: every emitted class must match the locked digest.
     built = {p.relative_to(classes).as_posix(): digest(p) for p in classes.rglob("*.class")}
     if not built or built != lock["classes"]:
         raise ValueError("class mismatch: " + str(sorted(k for k in built.keys() | lock["classes"].keys()
@@ -80,6 +95,7 @@ def compile_module(module, src, lock, deps, home, destination):
         for f in sorted((src / "tests").glob("*Test.java")):
             package = re.search(r"package\s+([\w.]+);", f.read_text("utf8"))[1]
             check = package + "." + f.stem
+            # Run each test class with assertions enabled in the output directory.
             subprocess.run([java, "-ea", "-Xmx128m", "-cp", os.pathsep.join(map(str, [classes, tests, *deps])), check],
                            cwd=target, check=True)
             checks.append(check)
@@ -87,6 +103,7 @@ def compile_module(module, src, lock, deps, home, destination):
         fixed = target / "next"
         compile_tree("next", fixed, [classes, *deps])
         check = "org.motiquies.menus.WebSignsTest"
+        # Exercise both classpath orders (published-first and corrected-first).
         for mode, paths in [("published",[classes,fixed]),("corrected",[fixed,classes])]:
             subprocess.run([java, "-ea", "-Xmx128m", "-cp", os.pathsep.join(map(str, [*paths, *deps])), check, mode],
                            cwd=target, check=True)

@@ -49,3 +49,9 @@ abstract class LoadBackoff {
    if(w!=null && w.getDhIdentifier()!=null)mq$retry.put(w.getDhIdentifier(),System.nanoTime()+60_000_000_000L);
  }
 }
+
+/*
+ * Motiquies Open Source component source: modules/neoforge-1.21.1/frame-pacing
+ * Purpose, provenance and license terms: see modules/neoforge-1.21.1/frame-pacing/README.md, LICENSE and PROVENANCE.md (where present)
+ * Footer kept after the final class so existing source line numbers (and javac debug tables) remain unchanged.
+ */

@@ -5,9 +5,11 @@ import argparse,hashlib,json,os,subprocess,tempfile,zipfile
 ROOT=Path(__file__).resolve().parent
 SOURCE_ROOT=next((p for p in (ROOT,*ROOT.parents) if (p/"publication-manifest.json").is_file()),ROOT)
 def digest(path):
+    """Return the SHA-256 hex digest of a file, streamed in chunks."""
     with path.open('rb') as stream:
         return hashlib.file_digest(stream,'sha256').hexdigest()
 def main():
+    """Verify pinned inputs, compile own sources, build the deterministic JAR and emit a receipt."""
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--sdk',type=Path,required=True,help='External legally obtained dependency JAR directory; searched recursively by locked filename and SHA256')
     p.add_argument('--dependency-dir',type=Path,action='append',default=[],help='Additional external dependency directory; repeatable')
@@ -16,12 +18,14 @@ def main():
     a=p.parse_args();sdk=a.sdk.resolve();output=a.output.resolve()
     config=json.loads((ROOT/'module.json').read_text(encoding='utf8'))
     lock=json.loads((ROOT/'dependencies.lock.json').read_text(encoding='utf8'))
+    # Output must be new and outside both the source repository and external inputs.
     if output==SOURCE_ROOT or SOURCE_ROOT in output.parents:
         raise SystemExit('Output must be outside the source repository')
     if any(output==root or root in output.parents for root in [sdk,*[p.resolve() for p in a.dependency_dir]]):
         raise SystemExit('Output must be outside the external SDK')
     if output.exists():raise SystemExit('Refusing to overwrite existing output directory')
     cp=[];verified=[];embedded={}
+    # Resolve each locked dependency by filename, check its hash, and extract nested members if pinned.
     for entry in lock['classpath']:
         matches=sorted({f for root in [sdk,*[p.resolve() for p in a.dependency_dir]] for f in root.rglob(entry['fileName'])})
         matches=[f for f in matches if f.is_file() and f.name==entry['fileName']]
@@ -37,6 +41,7 @@ def main():
         else:cp.append(valid[0])
         verified.append(entry)
     javac=a.jdk.resolve()/'bin'/('javac.exe' if os.name=='nt' else 'javac')
+    # The compiler version is pinned so compiled bytes stay reproducible.
     version=subprocess.run([str(javac),'-version'],capture_output=True,text=True,check=True)
     actual=(version.stdout+version.stderr).strip()
     if actual!=lock['javacVersion']:raise SystemExit('Unsupported compiler: '+actual+'; expected '+lock['javacVersion'])
@@ -46,8 +51,10 @@ def main():
         for index,content in embedded.items():
             file=temp/('dependency-'+str(index)+'.jar');file.write_bytes(content);cp[index]=file
         compileClasspath=apply_compile_access(config,cp,temp)
+        # Compile only the locked own sources against the verified classpath, with annotation processors off.
         args=['-g','-encoding','UTF-8','--release','21','-proc:none','-classpath',os.pathsep.join(map(str,compileClasspath)),'-d',str(classes)]
         args.extend(str(ROOT/path) for path in config['sources'])
+        # Forward slashes in the quoted @argfile avoid Windows escape handling.
         argfile=temp/'javac.args'
         argfile.write_text('\n'.join('"'+arg.replace('\\','/')+'"' for arg in args),encoding='utf8')
         result=subprocess.run([str(javac),'@'+str(argfile)],capture_output=True,text=True,encoding='utf8',errors='replace')
@@ -60,6 +67,7 @@ def main():
         entries.update({name:(ROOT/name).read_bytes() for name in config['packageNotices']})
         entries['META-INF/MANIFEST.MF']=b'Manifest-Version: 1.0\r\n\r\n'
         artifact=output/config['artifact']
+        # Fixed entry order, timestamp, host system and attributes make the JAR byte-reproducible.
         with zipfile.ZipFile(artifact,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
             for name,content in sorted(entries.items()):
                 info=zipfile.ZipInfo(name,(2026,11,16,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED
@@ -67,8 +75,10 @@ def main():
                 z.writestr(info,content,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
         with zipfile.ZipFile(artifact) as z:
             if z.testzip() is not None or sorted(z.namelist())!=sorted(entries):raise SystemExit('Archive integrity/entry audit failed')
+        # Re-hash dependencies after compilation to catch concurrent input changes.
         for path,entry in zip(cp,lock['classpath']):
             if digest(path)!=entry.get('embeddedSha256',entry['sha256']):raise SystemExit('Dependency changed during compilation: '+entry['fileName'])
+        # The receipt records artifact and entry hashes plus explicit pending acceptance flags.
         receipt={'module':config['id'],'artifact':artifact.name,'sha256':digest(artifact),'compiler':actual,
                  'dependencies':verified,'entries':{n:hashlib.sha256(b).hexdigest() for n,b in sorted(entries.items())},
                  'sources':{n:digest(ROOT/n) for n in config['sources']},'compileOnly':True,
@@ -81,11 +91,13 @@ def apply_compile_access(config, classpath, temporary):
     rules=config.get('compileAccess',[])
     if not rules:return classpath
     def methods_public(content, required):
+        """Return class bytes with the pinned methods made public and all other bytes intact."""
         data=bytearray(content)
         if data[:4]!=b'\xca\xfe\xba\xbe':raise SystemExit('Invalid external SDK class')
         u2=lambda offset:struct.unpack_from('>H',data,offset)[0]
         u4=lambda offset:struct.unpack_from('>I',data,offset)[0]
         count=u2(8);position=10;constants={};index=1
+        # Parse constant pool entries; tags 5 and 6 occupy two slots.
         sizes={3:4,4:4,5:8,6:8,7:2,8:2,9:4,10:4,11:4,12:4,15:3,16:2,17:4,18:4,19:2,20:2}
         while index<count:
             tag=data[position];position+=1
@@ -98,13 +110,15 @@ def apply_compile_access(config, classpath, temporary):
                 if tag in [5,6]:index+=1
             index+=1
         position+=6
-        position+=2+2*u2(position)
+        position+=2+2*u2(position)  # Skip access flags, this/super and interfaces.
         def skip_member(start):
+            """Return the offset after a field or method, including its attributes."""
             attributes=u2(start+6);start+=8
             for _ in range(attributes):start+=6+u4(start+2)
             return start
         fields=u2(position);position+=2
         for _ in range(fields):position=skip_member(position)
+        # Mask conflicting visibility bits (0x0006) and set ACC_PUBLIC (0x0001).
         methods=u2(position);position+=2;changed=set()
         for _ in range(methods):
             name=constants[u2(position+2)];descriptor=constants[u2(position+4)]
@@ -134,6 +148,7 @@ def apply_compile_access(config, classpath, temporary):
                 if entry in archive.namelist():original=archive.read(entry);break
         if original is None:raise SystemExit('Missing original SDK class for compile access')
         generated[entry]=methods_public(original,rule['methods'])
+    # Repackage only the transformed classes as a deterministic compiler-only JAR.
     transformed=temporary/'neoforge-compile-access.jar'
     with zipfile.ZipFile(transformed,'w') as archive:
         for entry,content in sorted(generated.items()):

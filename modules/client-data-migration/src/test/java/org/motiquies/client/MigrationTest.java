@@ -134,3 +134,9 @@ public final class MigrationTest {
         if (!value) throw new AssertionError(message);
     }
 }
+
+/*
+ * Motiquies Open Source component source: modules/client-data-migration
+ * Purpose, provenance and license terms: see modules/client-data-migration/README.md, LICENSE and PROVENANCE.md (where present)
+ * Footer kept after the final class so existing source line numbers (and javac debug tables) remain unchanged.
+ */

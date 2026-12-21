@@ -12,25 +12,30 @@ UPSTREAM_SHA256 = "7e96f19dc703fe1a8c22b7deea8144e2b69c3632b3afc591d2bb84024f8c1
 
 
 def read_java(source: Path, name: str) -> str:
+    """Read one UTF-8 upstream Java source file."""
     return (source / name).read_text(encoding="utf-8")
 
 
 def replace_once(source: str, old: str, new: str) -> str:
+    """Apply one anchored source replacement and fail if upstream layout drifted."""
     if source.count(old) != 1:
         raise ValueError("Unexpected upstream source layout: " + old.splitlines()[0])
     return source.replace(old, new, 1)
 
 
 def build_sources(upstream: Path, output_root: Path, *, legacy_snapshot: bool = False) -> list[Path]:
+    """Generate patched copies of upstream server sources and return all own/generated Java files."""
     src = output_root / "generated-sources"
     src.mkdir(parents=True, exist_ok=True)
     common = "libs/common/src/main/java/com/mapsyncer"
+    # Read the pinned upstream handlers before applying single-anchor compatibility edits.
     handlers = {
         "NeoForgeNetworkHandler": read_java(upstream, "mc-1.21.1/neoforge/src/main/java/com/mapsyncer/network/impl/NeoForgeNetworkHandler.java"),
         "XaeroMapIntegrator": read_java(upstream, common + "/client/XaeroMapIntegrator.java"),
         "ClientHashManager": read_java(upstream, common + "/client/ClientHashManager.java"),
         "XaeroMapDataHandler": read_java(upstream, common + "/client/XaeroMapDataHandler.java"),
     }
+    # Guard the optional server-installed notice by negotiated channel and log send failures.
     handlers["NeoForgeNetworkHandler"] = replace_once(
         handlers["NeoForgeNetworkHandler"],
         "        PacketDistributor.sendToPlayer(player,\n            new NeoForgePayloadAdapters.NeoForgeServerInstalledPayload(payload));",
@@ -43,6 +48,7 @@ def build_sources(upstream: Path, output_root: Path, *, legacy_snapshot: bool = 
                     .debug("Optional MapSyncer notice could not be sent", failure);
         }""",
     )
+    # Client-side edits below are dropped later by policy_patch for the server-only overlay.
     handlers["XaeroMapIntegrator"] = replace_once(
         handlers["XaeroMapIntegrator"],
         "    private static Path resolveWorldDirectory(Path worldMapDir, String serverIP) {\n",
@@ -81,6 +87,7 @@ def build_sources(upstream: Path, output_root: Path, *, legacy_snapshot: bool = 
             moveReplacing(tempFile, outputFile);
 """,
     )
+    # Load the remaining upstream server logic classes that receive policy edits.
     for name in ("RegionScanner", "GenerationCache", "PlayerJoinHandlerLogic",
                  "ServerSyncHandlerLogic", "CacheCommandHandler"):
         handlers[name] = read_java(upstream, common + "/server/" + name + ".java")
@@ -161,6 +168,7 @@ def build_sources(upstream: Path, output_root: Path, *, legacy_snapshot: bool = 
     handlers["ServerSyncHandlerLogic"] = replace_once(
         handlers["ServerSyncHandlerLogic"], "        if (genCache != null) genCache.save();",
         "        if (genCache != null && !published) genCache.save();")
+    # Legacy snapshot mode keeps only the two client-era policy classes; the server overlay also applies policy_patch.
     if legacy_snapshot:
         result = [ROOT / "patchsrc/com/mapsyncer" / name for name in (
             "client/MotiquiesRegionPolicy.java", "server/PublishedMapCache.java",
@@ -169,6 +177,7 @@ def build_sources(upstream: Path, output_root: Path, *, legacy_snapshot: bool = 
         from policy_patch import apply_policy
         apply_policy(handlers, upstream)
         result = [p for p in (ROOT / "patchsrc").rglob("*.java") if "client" not in p.parts]
+    # Always write generated Java with LF endings so later hashes are platform-independent.
     for name, data in handlers.items():
         path = src / (name + ".java")
         path.write_text(data, encoding="utf-8", newline="\n")
@@ -177,6 +186,7 @@ def build_sources(upstream: Path, output_root: Path, *, legacy_snapshot: bool = 
 
 
 def dependency_jars(game: Path) -> list[Path]:
+    """Return the pinned NeoForge/Minecraft compile JARs plus bundled Netty and Mixin JARs."""
     library = game / "libraries"
     paths = [
         library / "net/neoforged/neoforge/21.1.241/neoforge-21.1.241-client.jar",
@@ -191,6 +201,7 @@ def dependency_jars(game: Path) -> list[Path]:
         library / "com/google/code/gson/gson/2.10.1/gson-2.10.1.jar",
         library / "com/google/guava/guava/32.1.2-jre/guava-32.1.2-jre.jar",
     ]
+    # Netty and Sponge Mixin versions are resolved from the installed game's own library tree.
     paths.extend((library / "io/netty").rglob("*.jar"))
     paths.extend((library / "net/fabricmc/sponge-mixin").rglob("*.jar"))
     for path in paths:
@@ -200,6 +211,7 @@ def dependency_jars(game: Path) -> list[Path]:
 
 
 def main() -> None:
+    """Delegate to build.py so the historical entry point runs the full overlay build."""
     import runpy
     runpy.run_path(str(ROOT/'build.py'),run_name='__main__')
 

@@ -24,7 +24,7 @@ Motiquies 的定制修复、兼容层、数据迁移和构建工具。目标是�
 - [Android Low Memory](modules/rc4/android-lowmemory/)、[Android DH Native Zstd](modules/rc4/dh-android-native/) 与 [Sable Android QA](modules/rc4/sable-android-qa/)：客户端 Android 兼容模块的可编辑 Java/资源源码，由 3.4.1 发布 JAR 反编译恢复并修正到可由 JDK 21 编译；原生 `.so` 库作为外部锁定输入，不入库。
 - [JEI List Renderer Texture Fix](modules/rc3/jei-list-renderer-texture-fix/)：仅包含本项目的模组声明、构建脚本和纹理 SHA-256 锁；三条来自上游模组的 PNG 纹理未入库，由使用者从合法取得的模组文件提供，避免在授权未核实时再分发第三方素材。
 
-**关于反编译恢复的 3 个 Android 模块**（`android-lowmemory`、`dh-android-native`、`sable-android-qa`）：它们反编译的是 Motiquies 自己发布的 QA 包装 JAR（类包名均为 `org.motiquies.*`），不是其他闭源项目的 JAR；仓库不含任何第三方类文件、纹理或原生库。为避免误认，每个模块都附有 `PROVENANCE.md`，并在 `registry/components.json` 标记为“反编译一手 JAR，来源/法务复核待完成”。如果要求只收原始作者源码，可移除这 3 个模块而不影响 3.4.1 重建（其发布 JAR 从正式客户端包按清单哈希恢复）。
+**关于反编译恢复的 3 个 Android 模块**（`android-lowmemory`、`dh-android-native`、`sable-android-qa`）：它们反编译的是 Motiquies 自己发布的 QA 包装 JAR（类包名均为 `org.motiquies.*`），不是其他闭源项目的 JAR；仓库不含任何第三方类文件、纹理或原生库。为避免误认，每个模块都附有 `PROVENANCE.md`，并在 `registry/components.json` 标记为“反编译一手 JAR，维护者已复核并保留（A 方案）”。如后续找回原始作者源码，应优先替换反编译重建版本；这些恢复源码不参与 3.4.1 重建（其发布 JAR 从正式客户端包按清单哈希恢复）。
 
 Nostalgia 相关的私有兼容源码仍按授权边界留在库外；所有新增模块各自的许可证、上游署名和未验证范围见模块 README 与 `registry/components.json`。
 
@@ -37,6 +37,7 @@ Nostalgia 相关的私有兼容源码仍按授权边界留在库外；所有新�
 - `registry/release-3.4.1-mod-source-index.csv` 覆盖全部 331 个模组文件名，330 项可追溯到本仓库可编辑源码、补丁配方或锁定上游原件；`registry/release-3.4.1-gap-closure.csv` 逐项登记 890 项基线缺口的处置。
 - 仓库仍不存放第三方 JAR、ZIP、PNG、`.so`、世界、玩家数据或密钥；所有第三方/上游输入由使用者在仓库外按 README 和锁文件提供。Mechanomania KubeJS 文本不重新分发，由 `apply_stable_client_text.py --upstream-cache` 从合法上游包按 SHA-256 读取。
 - `rebuild/from-upstream/` 及其 `modules/rc3/` 源模块仍是 3.4.1 重建引擎的一部分，因此保留；已整理并移除不参与 3.4.1 重建的重复模块副本、旧 Tom 移植快照、RC3 审计快照和迁移归档里未引用的配置副本。
+- 逐文件说明与辅助模块地图见 [rebuild/from-upstream/MODULES.md](rebuild/from-upstream/MODULES.md)；服务端 TrueUUID 补丁归档在 `archive/rc4c-handoff/next52/auth.patch`，分端构建摘要见 `registry/release-3.4.1-split-builds.json`。
 
 ## 构建
 
@@ -50,13 +51,31 @@ python modules/<module>/build.py --sdk-root <existing-sdk> --java-home <jdk21> -
 
 具体模块可能还需要固定版本的原始模组或上游源码，必须按该模块 README 提供，不能用同名文件代替锁定的输入。构建脚本应在依赖不匹配时停止。当前 SDK 获取与历史组件覆盖仍有缺口，详见覆盖清单；这里没有承诺一个命令从空电脑重建整服。
 
-## 范围
+## 项目结构
+
+完整目录地图、3.4.1 数据流、模块分类、注释约定和修改清单见
+**[docs/PROJECT-STRUCTURE.md](docs/PROJECT-STRUCTURE.md)**。各目录入口：
+
+```text
+modules/    按组件拆分的可编辑源码、补丁、许可证、依赖锁与构建脚本（modules/README.md）
+rebuild/    双端重建引擎与步骤（rebuild/README.md）
+tools/      3.4.1 主流程脚本、发布工具、复核与检查（tools/README.md）
+registry/   组件登记、3.4.1 双端目标清单、缺口处置与来源索引（registry/README.md）
+archive/    冻结文本、基线清单、覆盖层与历史材料（archive/README.md）
+tests/      不启动游戏的公开测试（tests/README.md）
+docs/       复现标准、缺口、版本记录、项目结构与来源说明
+```
 
 - `modules/`：按组件分开的源码、配置、构建脚本、测试和原许可。
 - `modules/server-mods/`：运行源码重现；部分组件仅编译完整代码，素材与完整模组打包另列缺口。
 - `modules/legacy/`：历史诊断与迁移工具；其中一些会写 NBT、创建实体或执行其他测试操作，**不是生产默认安装项**。
 - `registry/`：公开来源、构建状态与未闭合项，区分当前生产、候选和历史工具。
 - `tools/publication_check.py`：逐文件指纹、未审文件、二进制及明显隐私内容检查。
+
+源码注释与文档约定：Python 文件顶部保留职责、输入、输出与边界说明，复杂步骤加行内
+注释；面向读者的说明以中文为主。与发布件逐字节对照的 Java 模块受 `javac` 调试行号
+表影响，说明写在模块 README 或文件末尾注释中，不在代码前部插行；反编译恢复的
+Android 模块不承诺整包字节一致，可正常补注释与排版说明。
 
 Nostalgia 修改版及其重建配方没有取得作者的分发授权，因此不在此仓库中；这部分仍是完整公开复现目标的授权缺口。其他组件保持自己的 MIT、BSD、GPL 等许可，不能以根目录的说明替代其条款。
 

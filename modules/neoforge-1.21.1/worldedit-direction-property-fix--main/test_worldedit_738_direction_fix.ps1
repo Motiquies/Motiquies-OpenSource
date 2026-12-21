@@ -1,3 +1,6 @@
+# Compile and run the DirectionPropertyCacheProbe regression against an original
+# and a fixed WorldEdit JAR. Runtime dependencies are read from the operator's
+# external Minecraft runtime; the probe run directory is created beside this script.
 [CmdletBinding()]
 param(
     [string]$OriginalJar = '<AUDIT_ROOT>\mechanomania-matched-runtime-attempt6-20260814\mods\worldedit-mod-7.3.8.jar',

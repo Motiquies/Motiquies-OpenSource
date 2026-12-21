@@ -3,6 +3,7 @@ import json
 
 
 def bindings():
+    """Return the merged animation selection assigning each item kind to the Punchy pack."""
     definitions = {
         'SPEAR': 'attack mining hand_in spear_charge',
         'FULL_BLOCK': 'attack mining_v2',
@@ -25,7 +26,9 @@ def bindings():
 
 
 def transforms(item):
+    """Return first-person right/left transforms for a held item or arm."""
     def pose(sign):
+        """Build one side's transform; item poses add rotation and pivot offsets while arms stay neutral."""
         mirror = sign if item else 1
         return dict(scale=1.0, offX=mirror * 0.0, offY=0.0, offZ=0.0,
                     rotX=12.256821 if item else 0.0, rotY=sign * (2.8015594 if item else 0.0),
@@ -35,6 +38,7 @@ def transforms(item):
 
 
 def settings():
+    """Return historical Punchy config profiles and animation selections keyed by pack path."""
     base = dict(renderArmorArmsFP=True, interactiveStuffCompat=False, bettercombatCompat=True,
                 swordBlockingCompat=True, animationSpeed=5.5, enableMod=True, enableTuning=True)
     for k in ('ResourcePackModelParts ArmPhysics NativeItemPhysics BoatMinecartRaftModels PistonModels '
@@ -48,6 +52,7 @@ def settings():
                 enableBlurGlowAtDark=False, firstPersonModelHideEnabled=True, firstPersonModelHidePitch=60.0,
                 itemBlacklist=[], blacklistApplyDualHanded={}, animationPackSelections={},
                 animationPackTypeSelections={}, mixSpecificForceOverride={})
+    # Only the active profile uses sorted keys and a trailing newline in the original files.
     active = dict(base, firstPersonModelHidePitch=64.0, itemBlacklist=['tacz:*'],
                   blacklistApplyDualHanded={'tacz:*': True},
                   animationPackSelections={'kind:axe': 'pack:punchy:punchy', 'kind:sword': 'pack:file/Polaris1.5.zip'})

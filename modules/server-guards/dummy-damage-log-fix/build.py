@@ -20,6 +20,7 @@ RESOURCES = ("META-INF/neoforge.mods.toml", "motiquies-dummy-quiet.mixins.json")
 
 
 def verify_file(path, expected, label):
+    """Require an existing file whose SHA-256 matches the pinned digest."""
     if not path.is_file():
         raise SystemExit(f"Missing {label}")
     with path.open("rb") as stream:
@@ -29,10 +30,12 @@ def verify_file(path, expected, label):
 
 
 def package(class_file):
+    """Build the JAR bytes with fixed per-entry timestamps, attributes and ordering."""
     entries = [(CLASS, class_file.read_bytes(), (2026, 11, 29, 21, 47, 32))]
     for name in RESOURCES:
         entries.append((name, (ROOT / "src/main/resources" / name).read_bytes(), (2026, 11, 29, 21, 45, 54)))
 
+    # Fixed timestamps, host system and Unix mode reproduce the Beta1 archive bytes.
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w") as archive:
         for name, content, timestamp in entries:
@@ -44,6 +47,7 @@ def package(class_file):
 
 
 def main():
+    """Verify locked toolchain inputs, compile the mixin class and repackage the pinned JAR."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sdk", required=True, type=Path, help="External folder with the two locked JARs")
     parser.add_argument("--jdk", required=True, type=Path, help="Locked Windows x64 Temurin JDK directory")
@@ -51,16 +55,19 @@ def main():
     args = parser.parse_args()
     sdk, jdk, output = (path.resolve() for path in (args.sdk, args.jdk, args.output))
     source_root = next((path for path in ROOT.parents if (path / "publication-manifest.json").is_file()), ROOT)
+    # Output must not overlap the repository, external SDK or pinned JDK.
     if any(output == path or output.is_relative_to(path) for path in (source_root, sdk, jdk)):
         raise SystemExit("Output must be outside the source repository, SDK and JDK")
     if output.exists():
         raise SystemExit("Refusing to overwrite an existing output directory")
 
     lock = json.loads((ROOT / "dependencies.lock.json").read_text(encoding="utf-8"))
+    # Pin the Python/zlib versions because deflate output feeds the historical SHA-256.
     if platform.python_implementation() != "CPython" or platform.python_version() != lock["python"]["version"]:
         raise SystemExit(f"Use CPython {lock['python']['version']}")
     if zlib.ZLIB_RUNTIME_VERSION != lock["python"]["zlib"]:
         raise SystemExit(f"Use the locked compression runtime {lock['python']['zlib']}")
+    # Verify every pinned JDK file and classpath JAR before compiling.
     for name, digest in lock["jdk"]["files"].items():
         verify_file(jdk / name, digest, f"JDK file {name}")
     classpath = []
@@ -69,6 +76,7 @@ def main():
         verify_file(jar, item["sha256"], item["fileName"])
         classpath.append(str(jar))
 
+    # Compile only the single mixin source; class-set validation rejects extra outputs.
     with tempfile.TemporaryDirectory(prefix="motiquies-dummy-") as temporary:
         classes = Path(temporary)
         subprocess.run(
@@ -84,6 +92,7 @@ def main():
             raise SystemExit(f"Unexpected compiled classes: {sorted(generated)}")
         artifact = package(classes / CLASS)
 
+    # Whole-JAR digest must match the extracted Beta1 member hash.
     reference = lock["reference"]
     digest = hashlib.sha256(artifact).hexdigest()
     if digest != reference["memberSha256"]:

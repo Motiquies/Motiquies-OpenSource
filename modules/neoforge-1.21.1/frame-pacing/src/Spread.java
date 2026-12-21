@@ -46,3 +46,9 @@ abstract class Spread {
  @Inject(method="runTick",at=@At(value="INVOKE",target="Lcom/mojang/blaze3d/platform/Window;updateDisplay()V",shift=At.Shift.AFTER),require=1)
  private void mq$spread(boolean render,CallbackInfo c){mq$finishTexture();mq$drain();Frame.ticked=false;}
 }
+
+/*
+ * Motiquies Open Source component source: modules/neoforge-1.21.1/frame-pacing
+ * Purpose, provenance and license terms: see modules/neoforge-1.21.1/frame-pacing/README.md, LICENSE and PROVENANCE.md (where present)
+ * Footer kept after the final class so existing source line numbers (and javac debug tables) remain unchanged.
+ */

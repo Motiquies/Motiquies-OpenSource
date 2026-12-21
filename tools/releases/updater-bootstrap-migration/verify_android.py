@@ -25,6 +25,7 @@ EXPECTED = {
 
 
 def main():
+    """Run the updater, confirmation, and shutdown replacement checks on an Android device."""
     parser = argparse.ArgumentParser(description=__doc__)
     for option in ("adb", "jdk", "pack", "menu"):
         parser.add_argument("--" + option, required=True, type=Path)
@@ -41,17 +42,21 @@ def main():
     runtime = shlex.quote(args.runtime)
 
     def adb(*parts):
+        """Run an adb command against the selected device and return trimmed output."""
         return subprocess.check_output([*command, *map(str, parts)], text=True, timeout=150).strip()
 
     def shell(text):
+        """Execute a device shell command without allocating a PTY."""
         return adb("shell", "-n", text)
 
     def java(path, cls, *parameters):
+        """Launch a device-side Java class with the MuMu runtime library paths."""
         tokens = [path, cls, *parameters]
         suffix = " ".join(shlex.quote(str(value)) for value in tokens)
         return shell(f'cd {runtime} && LD_LIBRARY_PATH="$PWD/lib:$PWD/lib/server" ./bin/java -cp {suffix}')
 
     def checksum(path):
+        """Return the device-side SHA-256 of an isolated fixture file."""
         return shell(f"sha256sum {shlex.quote(base + '/' + path)}").split()[0]
 
     with tempfile.TemporaryDirectory() as box:
@@ -85,6 +90,7 @@ def main():
         with ZipFile(work / "harness.jar", "w") as jar:
             for clazz in classes.rglob("*.class"):
                 jar.write(clazz, clazz.relative_to(classes).as_posix())
+        # Stage a disposable fixture on the device; never touch the user's real game files.
         shell(f"mkdir {shlex.quote(base)} {shlex.quote(transfer)}")
         for name in ("mods", ".motiquies-update", "options.txt", "config", "xaero", "saves", "harness.jar"):
             adb("push", work / name, transfer + "/")

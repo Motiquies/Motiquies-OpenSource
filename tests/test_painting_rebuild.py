@@ -14,7 +14,10 @@ import guards
 
 
 class PaintRebuildTests(unittest.TestCase):
+    """Contract tests for source-only painting rebuild inputs and archive stamps."""
+
     def test_gradle_dates(self):
+        """Guard packing stamps an explicit Gradle-compatible ZIP timestamp."""
         raw = [b'fixture']
         stamp = (2026, 8, 19, 14, 11, 6)
         data = guards.pack(['file'], raw, [zlib.compress(raw[0], wbits=-15)], stamps=[stamp])
@@ -23,6 +26,7 @@ class PaintRebuildTests(unittest.TestCase):
             self.assertEqual(archive.read('file'), raw[0])
 
     def test_source_edit_and_checks(self):
+        """Painting source edits normalize newlines, verify the result hash, and reject bad ranges."""
         import painting
         result = b'first\nnew\nthird\n'
         rule = dict(sha256=hashlib.sha256(result).hexdigest(), edits=[[1, 2, ['new']]])
@@ -34,6 +38,7 @@ class PaintRebuildTests(unittest.TestCase):
                 painting.apply_changes(result, dict(rule, edits=bad))
 
     def test_paint_targets(self):
+        """Painting locks cover expected class counts, unique order, SDK JARs, and client pins."""
         import painting
         spec = painting.SPEC
         self.assertEqual(len(spec['serverClasses']), 90)
@@ -50,6 +55,7 @@ class PaintRebuildTests(unittest.TestCase):
         self.assertEqual(painting.CLIENT['sha256'], build.FILES['overrides/mods/' + painting.CLIENT['file']][0])
 
     def test_legacy_image_and_corrected_source_differ(self):
+        """Pinned RGB sources stay under expected paths and reading rejects unpinned files."""
         import painting
         self.assertTrue(all('..' not in p and p.startswith('common/src/main/java/')
                             for p in painting.RGB['java']))

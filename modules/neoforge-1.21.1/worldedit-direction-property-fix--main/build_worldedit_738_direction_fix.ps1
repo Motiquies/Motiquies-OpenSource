@@ -1,3 +1,7 @@
+# Rebuild the patched NeoForgeTransmogrifier class from source/ against the
+# operator-supplied WorldEdit 7.3.8 JAR and Minecraft/Guava SDK, then replace
+# only that class in a copy of the original JAR. Defaults are placeholders used
+# by the original offline audit; pass explicit -OriginalJar/-OutputDirectory.
 [CmdletBinding()]
 param(
     [string]$OriginalJar = '<AUDIT_ROOT>\mechanomania-matched-runtime-attempt6-20260814\mods\worldedit-mod-7.3.8.jar',

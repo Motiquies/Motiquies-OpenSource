@@ -17,7 +17,10 @@ import townscape_client as town
 
 
 class HistoricalClient(unittest.TestCase):
+    """Contract tests for historical client profiles, settings, and guard overlays."""
+
     def test_core_selection(self):
+        """Core selection removes pinned entries once and rejects re-selecting absent entries."""
         source = {'mixins': sorted(core.REVIVAL) + ['keep'], 'client': sorted(core.MENU)}
         shared = core.select(source, core.REVIVAL)
         self.assertEqual(shared, {'mixins': ['keep'], 'client': sorted(core.MENU)})
@@ -29,6 +32,7 @@ class HistoricalClient(unittest.TestCase):
         self.assertEqual(pinned['sha256'], core.ORIGINAL)
 
     def test_settings(self):
+        """Generated animation settings match file locks and keep the pinned animation count."""
         settings = animation_settings.settings()
         self.assertEqual(len(settings), 5)
         for path, data in settings.items():
@@ -36,6 +40,7 @@ class HistoricalClient(unittest.TestCase):
         self.assertEqual(len(animation_settings.bindings()['selected_animations']), 14)
 
     def test_guard_targets(self):
+        """Scarecrow compatibility guard requires pinned runtime and Cookery API targets."""
         data = build.SOURCES
         self.assertEqual(len(scarecrow.inputs(build.FILES, data['server'], data['dependencies'])[1]), 7)
         with self.assertRaisesRegex(ValueError, 'runtime target'):
@@ -46,6 +51,7 @@ class HistoricalClient(unittest.TestCase):
             scarecrow.inputs(build.FILES, data['server'], [dict(x, sha256='0' * 64) for x in data['dependencies']])
 
     def test_notice_overrides(self):
+        """Townscape notice overrides are omitted from gameplay diffs, pinned, and keep warning flags."""
         self.assertEqual(len(town.messages()), 2)
         for path, data in town.messages().items():
             self.assertIn(path.removeprefix('overrides/'), build.LOCK['gameplay']['omit'])
@@ -53,6 +59,7 @@ class HistoricalClient(unittest.TestCase):
             self.assertTrue(json.loads(data)['declaration.warning'])
 
     def test_language_boundary(self):
+        """Language adaptation rewrites only notice keys, preserving formatting and unrelated keys."""
         notices = dict.fromkeys(['declaration.warning', 'declaration.suggestion_title'] +
                                 [f'declaration.test{i}' for i in range(8)], 'example')
         source = json.dumps(dict(notices, untouched='same'), indent=2).replace('\n', '\r\n').encode()
@@ -64,6 +71,7 @@ class HistoricalClient(unittest.TestCase):
             town.translations('en_us', b'{}')
 
     def test_archive_keeps_unrelated_members(self):
+        """Archive encoding rejects compression mismatches and retains unrelated members."""
         buffer = io.BytesIO()
         key = town.LANG + 'zh_cn.json'
         with zipfile.ZipFile(buffer, 'w', compression=zipfile.ZIP_DEFLATED) as z:

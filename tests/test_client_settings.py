@@ -1,3 +1,4 @@
+"""Verify seed client settings, legacy comment conversion, resource-pack defaults, and CDN path safety."""
 import json
 from pathlib import Path
 import sys
@@ -11,7 +12,10 @@ import fetch
 
 
 class ClientSettingsTest(unittest.TestCase):
+    """Contract tests for generated client settings and download URLs."""
+
     def test_seed_settings(self):
+        """Generated seed settings match their pinned hashes and key defaults."""
         raw = settings.settings()
         self.assertEqual(len(raw), 8)
         for key, value in raw.items():
@@ -22,6 +26,7 @@ class ClientSettingsTest(unittest.TestCase):
         self.assertTrue(tomllib.loads(raw['immersive_paintings/client_config.toml'])['showOtherPlayersPaintings'])
 
     def test_legacy_comments_only(self):
+        """Legacy C2ME conversion touches only known comment lines and rejects unexpected input."""
         values = [b'foo=10\r\n'] * 194
         for ix, number in [(24, 19), (151, 97), (192, 57)]:
             values[ix] = f'\t# (Default: {number}) label\r\n'.encode()
@@ -34,6 +39,7 @@ class ClientSettingsTest(unittest.TestCase):
                 settings.legacy_c2me(wrong)
 
     def test_resource_pack_defaults(self):
+        """Fabric default resource-pack data has the pinned header and compressed payload."""
         import gzip
         raw = settings.fabric_default()
         self.assertEqual(build.digest(raw), build.FILES['overrides/data/fabricDefaultResourcePacks.dat'][0])
@@ -41,6 +47,7 @@ class ClientSettingsTest(unittest.TestCase):
         self.assertTrue(gzip.decompress(raw).endswith(b'\x00\x15sodium_programmer_art\x00'))
 
     def test_do_not_use_unverified_script_text(self):
+        """Local metadata omits unverified KubeJS scripts and rejects altered generators."""
         import io
         import zipfile
         self.assertNotIn('overrides/kubejs/server_scripts/main.js', build.local_metadata({}))
@@ -51,6 +58,7 @@ class ClientSettingsTest(unittest.TestCase):
                 settings.script_example(buffer)
 
     def test_cdn_name_is_not_a_general_path(self):
+        """CurseForge CDN URLs encode known filenames and reject traversal or query-like names."""
         village = next(e for e in fetch.SOURCES['curseforge'].values() if e['fileID'] == 7996778)
         self.assertTrue(fetch.official_url(village).endswith('/7996/778/Epic%20Villages%201.3.0%20%281.21%2B%29.jar'))
         for name in ('different (1.21+).jar', 'x?file=1.jar', '../test.jar', 'x%2Fy.jar', 'name\\file.jar'):

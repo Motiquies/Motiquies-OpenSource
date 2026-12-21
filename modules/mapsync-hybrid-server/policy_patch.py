@@ -1,6 +1,7 @@
 """Pinned source transformations applied after the existing compatibility overlay."""
 from pathlib import Path
 
+# Injected metadata-only snapshot factory for saved-region success routing.
 SAVED_REGION_SNAPSHOT_FACTORY='''
     /** Successful-save routing uses metadata only, including dimensions without a region directory. */
     public static IncrementalScanSnapshot buildSavedRegionSnapshot(ServerLevel level) {
@@ -19,12 +20,15 @@ SAVED_REGION_SNAPSHOT_FACTORY='''
 '''
 
 def replace(source, old, new):
+    """Replace a unique source anchor; fail if the upstream layout changed."""
     if source.count(old) != 1:
         raise ValueError('Policy patch expected one anchor: '+old[:120])
     return source.replace(old,new,1)
 
 def function(source, signature, replacement):
+    """Replace a brace-delimited Java function body located by its exact signature."""
     start=source.index(signature)
+    # Scan braces to find the matching closing brace; Java strings/comments here contain no braces.
     brace=source.index('{',start); depth=1; end=brace+1
     while depth:
         if source[end]=='{': depth+=1
@@ -33,6 +37,7 @@ def function(source, signature, replacement):
     return source[:start]+replacement+source[end:]
 
 def apply_policy(handlers, upstream: Path):
+    """Apply all pinned server policy edits to handler sources and supporting upstream files."""
     # This is a server overlay; preserve upstream client bytecode in its original form.
     for name in ('XaeroMapIntegrator','ClientHashManager','XaeroMapDataHandler'):
         handlers.pop(name,None)
@@ -107,6 +112,7 @@ def apply_policy(handlers, upstream: Path):
         '            } catch (IOException | InterruptedException | RuntimeException e) {\n                if (e instanceof InterruptedException) Thread.currentThread().interrupt();\n                LOGGER.error("Unhandled error while processing sync for player {}", playerId, e);')
     src=replace(src,'                activeSyncCount.updateAndGet(value -> Math.max(0, value - 1));',
         '                download.close();\n                activeSyncCount.updateAndGet(value -> Math.max(0, value - 1));')
+    # Apply download-policy anchoring and timeout/coherence policy to ServerSyncHandlerLogic.
     # A timed-out converter must never be treated as an idle and coherent snapshot.
     src=replace(src,'''                    return true;
                 }
@@ -178,6 +184,7 @@ def apply_policy(handlers, upstream: Path):
         }
         if (interrupted) Thread.currentThread().interrupt();
     }''')
+    # Generate-only dirty-region path guarded by DownloadGenerationGate; writes paired CRC metadata even on partial writes.
     dirty_method='''
     public enum DirtyResult { COMPLETE, UNCHANGED, DEFERRED, FAILED }
 
@@ -232,6 +239,7 @@ def apply_policy(handlers, upstream: Path):
         } finally { isRunning.set(false);currentStatus="completed"; }
     }
 '''
+    # Inject both helpers before the final closing brace of ConversionOrchestrator.
     pos=src.rfind('}');src=src[:pos]+SAVED_REGION_SNAPSHOT_FACTORY+dirty_method+src[pos:]
     # Every eligible full/incremental conversion has a checked frozen input scope.
     src=src.replace("    private static void convertRegionMultiPasses(","    private static void convertRegionMultiPassesNative(",1)
@@ -250,6 +258,7 @@ def apply_policy(handlers, upstream: Path):
         '                SourceFreshness.remember(outputDir.resolve(coords.x()+"_"+coords.z()+".zip"));\n'+empty_purge)
     src=replace(src,'            mcaCache.updateTimestampValue(dimPath, coords.x(), coords.z(), sourceTimestamp);',
         '            // Source timestamp is acknowledged by the wrapper only after scope close validation.')
+    # Wrapper opens one SourceFreshness scope per region and reconciles metadata if conversion fails.
     wrapper='''
     private static void convertRegionMultiPasses(
             RegionCoords coords, Path regionDir, Path baseOutputDir, String xaeroDimName, String dimPath,
@@ -286,8 +295,10 @@ def apply_policy(handlers, upstream: Path):
         }catch(IOException|RuntimeException failure){LOGGER.error("Partial map publication metadata repair failed; region remains pending",failure);}
     }
 '''
+    # Append the wrapper and reconciliation helpers inside ConversionOrchestrator.
     pos=src.rfind('}');src=src[:pos]+wrapper+src[pos:]
     handlers['ConversionOrchestrator']=src
+    # Make region.xaero timestamps deterministic and record source-time provenance for shared publications.
     writer=(upstream/'libs/common/src/main/java/com/mapsyncer/server/XaeroWriter.java').read_text(encoding='utf-8')
     writer=replace(writer,'                ZipEntry entry = new ZipEntry("region.xaero");',
         '                ZipEntry entry = new ZipEntry("region.xaero");\n                entry.setTime(0L); // Content identity must not depend on conversion wall-clock time.')
@@ -298,10 +309,12 @@ def apply_policy(handlers, upstream: Path):
                     zos.putNextEntry(provenance);zos.write(source.encode());zos.closeEntry();
                 }''')
     handlers['XaeroWriter']=writer
+    # Skip the scheduled incremental path when the native dirty-update owner is active.
     src=(upstream/'libs/common/src/main/java/com/mapsyncer/server/IncrementalUpdateHandlerLogic.java').read_text(encoding='utf-8')
     src=replace(src,'        if (!running || server == null) return;',
         '        if (!running || server == null) return;\n        if (NativeDirtyMapUpdates.owns(server)) return;')
     handlers['IncrementalUpdateHandlerLogic']=src
+    # Server publication baselines keep all metadata; trimming is disabled rather than dropping entries.
     handlers['GenerationCache']=function(handlers['GenerationCache'],'    private void trimIfOverLimit()',
         '''    private void trimIfOverLimit() {
         // Server publication baselines exceed the upstream 50,000-entry client-oriented bound.

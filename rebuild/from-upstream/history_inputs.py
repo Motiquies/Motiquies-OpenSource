@@ -17,11 +17,13 @@ SABLE_PATH = 'overrides/mods/' + SABLE
 
 
 def require(value, message):
+    """Raise ValueError with message when value is falsy."""
     if not value:
         raise ValueError(message)
 
 
 def read_members(archive, names, files):
+    """Yield validated single-copy members from a history archive with pinned digests and allowed paths."""
     actual = Counter(archive.namelist())
     require(len(names) == len(set(names)), 'duplicate history rule')
     for key in names:
@@ -36,6 +38,7 @@ def read_members(archive, names, files):
 
 
 def load(paths, files):
+    """Load pinned history inputs and templates from supplied archives, rejecting unknown or conflicting ones."""
     entries = {}
     templates = {}
     seen = set()
@@ -59,6 +62,7 @@ def load(paths, files):
 
 
 def sdk_inputs(components, modules):
+    """Collect flat compiler SDK JAR names and digests from module locks, excluding mobile-lite's last three."""
     deps = {}
     for name in modules:
         spec = json.loads((components / name / 'dependencies.lock.json').read_bytes())

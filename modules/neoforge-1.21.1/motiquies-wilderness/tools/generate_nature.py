@@ -17,20 +17,24 @@ FOREST = f'{MOD}:dappled_forest'
 
 
 def write(path, document):
+    """Write pretty-printed UTF-8 JSON with a trailing newline under the generated root."""
     output = ROOT / path
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(document, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
 def png(name, sample, folder='block'):
+    """Write a deterministic 16x16 RGBA PNG using a name-seeded pixel sampler."""
     random = Random(name)
     lines = bytearray()
+    # Prefix each scanline with filter type 0 before sampling its 16 RGBA pixels.
     for y in range(16):
         lines.append(0)
         for x in range(16):
             lines.extend(sample(x, y, random))
 
     def chunk(kind, contents):
+        """Wrap PNG chunk content with its length and CRC32 checksum."""
         return (struct.pack('>I', len(contents)) + kind + contents
                 + struct.pack('>I', zlib.crc32(kind + contents)))
 
@@ -41,6 +45,7 @@ def png(name, sample, folder='block'):
 
 
 def shrub_pixel(x, y, random):
+    """Paint red shrub pixels: branching stems below rounded berry clusters."""
     middle = x == 7 or x == 8
     stems = (middle or x == 8 - (15 - y) // 3 or x == 7 + (15 - y) // 3) and y >= 8
     clusters = ((4, 8, 2), (8, 6, 3), (11, 9, 2), (6, 11, 2), (10, 12, 2))
@@ -52,6 +57,7 @@ def shrub_pixel(x, y, random):
 
 
 def mushroom_pixel(x, y, random):
+    """Paint shelf-mushroom pixels as concentric noisy color bands around the cap center."""
     ring = int(((x - 8) ** 2 + y * y * 0.42) ** 0.5)
     bands = ((208, 136, 72), (229, 159, 88), (174, 98, 65), (245, 182, 111))
     tone = bands[ring % len(bands)]
@@ -60,6 +66,7 @@ def mushroom_pixel(x, y, random):
 
 
 def fungus_item_pixel(x, y, random):
+    """Paint the mushroom item sprite with an elliptical cap and short stem."""
     if ((x - 7.5) / 6)**2 + ((y - 7) / 3.3)**2 <= 1:
         return mushroom_pixel(x, y, random)
     if 7 <= x <= 10 and 7 < y <= 12:
@@ -68,6 +75,7 @@ def fungus_item_pixel(x, y, random):
 
 
 def leaf_pixel(x, y, random, color, phase):
+    """Paint a pointed particle leaf silhouette with phase-dependent bend and stem."""
     # Small pointed leaf silhouettes corresponding to sprite phase and hue.
     bend = (phase - 1) * (y - 7) / 8
     middle = 7 + bend + (y - 7) * 0.23
@@ -82,6 +90,7 @@ def leaf_pixel(x, y, random, color, phase):
 
 
 def particles():
+    """Generate three leaf particle sprites per color and their particle definitions."""
     for name, color in {'red': (221, 58, 40), 'orange': (244, 132, 37), 'yellow': (236, 194, 54)}.items():
         textures = []
         for phase in range(3):
@@ -92,6 +101,7 @@ def particles():
 
 
 def plants():
+    """Generate shrub and shelf-mushroom textures, models, loot, labels, sounds, and compost data."""
     shrub_tex = f'{MOD}:block/red_shrub'
     fungus_tex = f'{MOD}:block/shelf_mushroom'
     png('red_shrub', shrub_pixel)
@@ -155,9 +165,11 @@ def plants():
 
 
 def stews():
+    """Generate custom mushroom-stew and rabbit-stew recipes plus recipe-unlock advancements."""
     write(f'{DATA}/recipe/suspicious_stew.json', {'type': f'{MOD}:two_mushroom_suspicious_stew', 'category': 'misc'})
     mushrooms = ('minecraft:brown_mushroom', 'minecraft:red_mushroom', f'{MOD}:shelf_mushroom')
     for index, pair in enumerate(combinations_with_replacement(mushrooms, 2)):
+        # Skip brown+red because vanilla already defines that pair.
         if pair == mushrooms[:2]:
             continue  # Vanilla already defines this pair.
         name = f'mushroom_stew_{index + 1}'
@@ -195,6 +207,7 @@ def stews():
 
 
 def placement(name, feature, count, height='OCEAN_FLOOR_WG', *, dry=True):
+    """Write a placed_feature with count, in-square, heightmap, optional dry filter, and biome gates."""
     modifiers = [{'type': 'minecraft:count', 'count': count}, {'type': 'minecraft:in_square'},
                  {'type': 'minecraft:heightmap', 'heightmap': height}]
     if dry:
@@ -204,10 +217,12 @@ def placement(name, feature, count, height='OCEAN_FLOOR_WG', *, dry=True):
 
 
 def configured(name, kind, config):
+    """Write a configured_feature JSON document."""
     write(f'{DATA}/worldgen/configured_feature/{name}.json', {'type': kind, 'config': config})
 
 
 def world_features():
+    """Generate poplar feature selectors, forest-floor details, and red-shrub patches."""
     for color in ('red', 'orange', 'yellow'):
         name = f'{color}_poplar'
         write(f'{DATA}/worldgen/placed_feature/{name}.json', {'feature': f'{MOD}:{name}', 'placement': []})
@@ -235,11 +250,13 @@ def world_features():
 
 
 def spawns(entries):
+    """Convert (entity, weight, min, max) tuples into Minecraft spawner entries."""
     return [{'type': f'minecraft:{entity}', 'weight': weight, 'minCount': minimum, 'maxCount': maximum}
             for entity, weight, minimum, maximum in entries]
 
 
 def biome():
+    """Write the dappled forest biome JSON and its vanilla/common biome tags."""
     ore_features = (
         'ore_dirt ore_gravel ore_granite_upper ore_granite_lower ore_diorite_upper ore_diorite_lower '
         'ore_andesite_upper ore_andesite_lower ore_tuff ore_coal_upper ore_coal_lower ore_iron_upper '
@@ -253,6 +270,7 @@ def biome():
         'glow_lichen patch_grass_forest brown_mushroom_taiga', 'freeze_top_layer',
     )
     features = [[f'minecraft:{feature}' for feature in stage.split()] for stage in vanilla_stages]
+    # Stage 9 is the vegetation/decoration stage; add the addon's custom biome features there.
     features[9] += [f'{MOD}:{name}' for name in ('poplar_stand', 'forest_floor_details', 'red_shrub_patch')]
     write(f'{DATA}/worldgen/biome/dappled_forest.json', {
         'has_precipitation': True, 'temperature': 0.60, 'downfall': 0.60,
@@ -274,6 +292,7 @@ def biome():
             'underground_water_creature': spawns((('glow_squid', 10, 4, 6),)),
         },
     })
+    # Register the biome in vanilla and common biome tag namespaces without replacing existing values.
     for tag in ('is_forest', 'is_overworld', 'spawns_snow_foxes', 'spawns_white_rabbits',
                 'spawns_cold_variant_farm_animals'):
         write(f'{VANILLA}/tags/worldgen/biome/{tag}.json', {'replace': False, 'values': [FOREST]})

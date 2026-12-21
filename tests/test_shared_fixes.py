@@ -1,3 +1,4 @@
+"""Verify shared-fix pins require rebuilt targets, HotBath ordering, and verified original inputs."""
 from pathlib import Path
 import sys
 import tempfile
@@ -11,7 +12,10 @@ import shared_fixes as shared
 
 
 class SharedFixesTest(unittest.TestCase):
+    """Contract tests for shared-fix pins and verified source handling."""
+
     def test_pins_are_shared_only_after_rebuild(self):
+        """Shared providers must use distinct rebuilt target hashes, not original inputs."""
         inputs = shared.providers(direct.FILES, direct.SOURCES['server'])
         self.assertEqual(len(inputs), 4)
         targets = {spec['productionSha256'] for _, spec in inputs.values()}
@@ -25,6 +29,7 @@ class SharedFixesTest(unittest.TestCase):
             shared.providers(names, direct.SOURCES['server'])
 
     def test_hotbath_container_order(self):
+        """HotBath ordering requires a unique anchor and rejects duplicates or missing anchors."""
         self.assertEqual(shared.hotbath_order(['x', 'y', 'a'], 'x'), ['a', 'y', 'x'])
         for names in (['x', 'x'], ['z']):
             with self.assertRaises(ValueError):
@@ -32,6 +37,7 @@ class SharedFixesTest(unittest.TestCase):
 
     @patch('shared_fixes.subprocess.run')
     def test_no_implicit_download_and_wrong_original_refused(self, run):
+        """Shared builds skip missing inputs, refuse wrong originals, and never invoke unverified producers."""
         sources = shared.providers(direct.FILES, direct.SOURCES['server'])
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

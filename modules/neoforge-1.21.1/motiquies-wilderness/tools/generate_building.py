@@ -26,28 +26,34 @@ TAGS = defaultdict(set)
 
 
 def write(path, data):
+    """Write pretty-printed UTF-8 JSON with a trailing newline under the generated root."""
     output = ROOT / path
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
 def own(name):
+    """Prefix a resource path with the addon namespace."""
     return f'{MOD}:{name}'
 
 
 def tex(name):
+    """Return the namespaced block texture reference for a block name."""
     return own(f'block/{name}')
 
 
 def tag(registry, name, *values):
+    """Collect addon block/item IDs for a tag that is flushed by main."""
     TAGS[(registry, name)].update(map(own, values))
 
 
 def model(name, parent, **textures):
+    """Write a block model JSON with the given parent and texture variables."""
     write(f'{ASSETS}/models/block/{name}.json', {'parent': parent, 'textures': textures})
 
 
 def look(name, rot_x=0, rot_y=0, uvlock=False):
+    """Return a blockstate variant entry pointing at the named block model."""
     val = {'model': tex(name)}
     if rot_x:
         val['x'] = rot_x % 360
@@ -59,31 +65,37 @@ def look(name, rot_x=0, rot_y=0, uvlock=False):
 
 
 def states(name, variants):
+    """Write a blockstate JSON from the given variant mapping."""
     write(f'{ASSETS}/blockstates/{name}.json', {'variants': variants})
 
 
 def labels(name, zh, item=False):
+    """Record the English title-case and Chinese labels for a block or item."""
     key = f'{"item" if item else "block"}.{MOD}.{name}'
     EN[key] = name.replace('_', ' ').title()
     ZH[key] = zh
 
 
 def item_model(name, block_model=None, texture=None):
+    """Write an item model generated from a sprite texture or a parent block model."""
     data = {'parent': 'minecraft:item/generated', 'textures': {'layer0': texture}} if texture else {
         'parent': tex(block_model or name)}
     write(f'{ASSETS}/models/item/{name}.json', data)
 
 
 def ingredient(item):
+    """Return a tag ingredient for '#' references or a plain item ingredient otherwise."""
     return {'tag': item[1:]} if item.startswith('#') else {'item': item}
 
 
 def recipe(name, kind, item, count, **fields):
+    """Write a recipe whose result is the namespaced addon item."""
     key = f'{DATA}/recipe/{name}.json'
     write(key, {'type': f'minecraft:{kind}', **fields, 'result': {'id': own(item), 'count': count}})
 
 
 def unlock(name, trigger):
+    """Write the recipe-unlock advancement for a recipe."""
     write(f'{DATA}/advancement/recipes/{name}.json', {
         'parent': 'minecraft:recipes/root',
         'criteria': {'has_ingredient': {'trigger': 'minecraft:inventory_changed',
@@ -96,12 +108,14 @@ def unlock(name, trigger):
 
 
 def shaped(name, inputs, pattern, count, group, category='building'):
+    """Write a shaped crafting recipe and its unlock advancement."""
     recipe(name, 'crafting_shaped', name, count, category=category, group=group,
            key={key: ingredient(value) for key, value in inputs.items()}, pattern=pattern)
     unlock(name, next(iter(inputs.values())))
 
 
 def loot(name, slab=False, lower_door=False, drops=None):
+    """Write block loot with optional double-slab count or lower-door-only drops."""
     block_id = own(name)
     entry = {'type': 'minecraft:item', 'name': drops or block_id}
     pool = {'rolls': 1, 'entries': [entry]}
@@ -121,9 +135,11 @@ def loot(name, slab=False, lower_door=False, drops=None):
 
 
 def shapes(material, texture, ingredient_id, zh_base, cut=False, wool=False):
+    """Generate stairs/slab models, blockstates, recipes, loot, labels, and tags for a material."""
     stairs = f'{material}_stairs'
     slab = f'{material}_slab'
     stair_variants = {}
+    # Emit every facing/half/shape combination, rotating the matching vanilla-template model.
     for (facing, facing_rotation), half, shape in product(HORIZONTALS.items(), ('bottom', 'top'),
             ('straight', 'inner_left', 'inner_right', 'outer_left', 'outer_right')):
         variant = stairs if shape == 'straight' else f'{stairs}_{shape.split("_")[0]}'
@@ -151,6 +167,7 @@ def shapes(material, texture, ingredient_id, zh_base, cut=False, wool=False):
         tag('block', variant, name)
         tag('item', variant, name)
         if cut:
+            # Concrete shapes add stonecutting recipes and concrete-specific tags.
             cut_name = f'{name}_stonecutting'
             recipe(cut_name, 'stonecutting', name, 2 if is_slab else 1, ingredient=ingredient(ingredient_id))
             unlock(cut_name, ingredient_id)
@@ -158,6 +175,7 @@ def shapes(material, texture, ingredient_id, zh_base, cut=False, wool=False):
                 tag(registry, 'concrete_' + variant, name)
             tag('block', 'mineable/pickaxe', name)
         elif wool:
+            # Wool shapes carry wool, vibration-damping, and custom wool_shapes tags.
             for registry in ('block', 'item'):
                 tag(registry, 'wool_' + variant, name)
             tag('block', 'wool', name)
@@ -171,6 +189,7 @@ def shapes(material, texture, ingredient_id, zh_base, cut=False, wool=False):
 
 
 def dyed_shapes():
+    """Generate all 16 colored wool/concrete shapes and dye recipes for wool stairs/slabs."""
     for en, zh in COLORS.items():
         for kind, material in (('wool', '羊毛'), ('concrete', '混凝土')):
             name = f'{en}_{kind}'
@@ -186,6 +205,7 @@ def dyed_shapes():
 
 
 def cushions():
+    """Generate the shared cushion item model and one dyed cushion recipe per color."""
     faces = ('down', 'up', 'north', 'south', 'west', 'east')
     write(f'{ASSETS}/models/item/cushion_base.json', {
         'parent': 'minecraft:block/block',
@@ -206,6 +226,7 @@ def cushions():
 
 
 def boats():
+    """Generate poplar boat and chest-boat recipes, item models, labels, and tags."""
     planks = own('poplar_planks')
     shaped('poplar_boat', {'#': planks}, ('# #', '###'), 1, 'boat', 'misc')
     recipe('poplar_chest_boat', 'crafting_shapeless', 'poplar_chest_boat', 1, category='misc', group='chest_boat',
@@ -220,6 +241,7 @@ def boats():
 
 
 def signs():
+    """Generate poplar sign/hanging-sign blocks, items, tags, and their original sprites."""
     shaped('poplar_sign', {'#': own('poplar_planks'), 'S': 'minecraft:stick'}, ('###', '###', ' S '), 3, 'sign', 'misc')
     shaped('poplar_hanging_sign', {'#': own('stripped_poplar_log'), 'C': 'minecraft:chain'},
            ('C C', '###', '###'), 6, 'hanging_sign', 'misc')
@@ -246,6 +268,7 @@ def signs():
 
 
 def axis_block(name, side, end):
+    """Generate a pillar block with vertical/horizontal models and all three axis states."""
     model(name, 'minecraft:block/cube_column', side=side, end=end)
     model(name + '_horizontal', 'minecraft:block/cube_column_horizontal', side=side, end=end)
     states(name, {'axis=x': look(name + '_horizontal', 90, 90),
@@ -254,6 +277,7 @@ def axis_block(name, side, end):
 
 
 def fence():
+    """Generate poplar fence block/item models and a multipart blockstate."""
     name = 'poplar_fence'
     wood = tex('poplar_planks')
     for suffix in ('post', 'side', 'inventory'):
@@ -266,6 +290,7 @@ def fence():
 
 
 def gate():
+    """Generate poplar fence-gate models, item model, and wall/open variants."""
     name = 'poplar_fence_gate'
     variants = {}
     for wall, open_gate in product((False, True), repeat=2):
@@ -279,6 +304,7 @@ def gate():
 
 
 def door():
+    """Generate poplar door top/bottom models and facing/half/hinge/open variants."""
     name = 'poplar_door'
     variants = {}
     for half, hinge, opened in product(('lower', 'upper'), ('left', 'right'), (False, True)):
@@ -294,6 +320,7 @@ def door():
 
 
 def trapdoor():
+    """Generate poplar trapdoor models and facing/half/open blockstate variants."""
     name = 'poplar_trapdoor'
     variants = {}
     for suffix in ('top', 'bottom', 'open'):
@@ -308,6 +335,7 @@ def trapdoor():
 
 
 def button():
+    """Generate poplar button models and facing/face/powered variants."""
     name = 'poplar_button'
     for suffix in ('', '_pressed', '_inventory'):
         model(name + suffix, f'minecraft:block/button{suffix}', texture=tex('poplar_planks'))
@@ -323,6 +351,7 @@ def button():
 
 
 def plate():
+    """Generate poplar pressure-plate up/down models and powered states."""
     name = 'poplar_pressure_plate'
     for pa in ('up', 'down'):
         model(f'{name}_{pa}', f'minecraft:block/pressure_plate_{pa}', texture=tex('poplar_planks'))
@@ -331,6 +360,7 @@ def plate():
 
 
 def timber():
+    """Generate poplar logs/planks and wooden fence, gate, door, trapdoor, button, and plate."""
     for name in LOGS:
         side = 'stripped_poplar_log' if name.startswith('stripped') else 'poplar_log'
         end = side if name.endswith('_wood') else side + '_top'
@@ -378,6 +408,7 @@ def timber():
 
 
 def state_provider(name, **properties):
+    """Build a Minecraft simple_state_provider entry for a block state."""
     state = {'Name': name}
     if properties:
         state['Properties'] = properties
@@ -385,17 +416,20 @@ def state_provider(name, **properties):
 
 
 def poplar_tree(color, height):
+    """Generate one poplar leaf/tree variant with cutout model, loot table, and configured feature."""
     name = f'{color}_poplar'
     leaves = f'{name}_leaves'
     tag('block', 'leaves', leaves)
     tag('item', 'leaves', leaves)
     tag('block', 'mineable/hoe', leaves)
+    # Add cutout_mipped rendering for the leaf model before publishing variants and loot.
     model(leaves, 'minecraft:block/cube_all', all=tex(leaves))
     write(f'{ASSETS}/models/block/{leaves}.json', {'parent': 'minecraft:block/cube_all',
           'render_type': 'minecraft:cutout_mipped', 'textures': {'all': tex(leaves)}})
     states(leaves, {'': look(leaves)})
     item_model(leaves)
     labels(leaves, COLORS[color] + '杨树树叶')
+    # Shears or silk touch drop leaves directly; otherwise a fortune-scaled chance drops a sapling.
     leaf_tools = {'condition': 'minecraft:match_tool', 'predicate': {'items': 'minecraft:shears'}}
     silk = {'condition': 'minecraft:match_tool', 'predicate': {'predicates': {
             'minecraft:enchantments': [{'enchantments': 'minecraft:silk_touch', 'levels': {'min': 1}}]}}}
@@ -408,6 +442,7 @@ def poplar_tree(color, height):
                 {'condition': 'minecraft:table_bonus', 'enchantment': 'minecraft:fortune',
                  'chances': [0.05, 0.0625, 0.083333336, 0.1]}]},
         ]}]}]})
+    # Configure the straight-trunk poplar feature with a blob-shaped leaf canopy.
     write(f'{DATA}/worldgen/configured_feature/{name}.json', {'type': own('poplar_tree'), 'config': {
         'decorators': [], 'dirt_provider': state_provider('minecraft:dirt'), 'force_dirt': False, 'ignore_vines': True,
         'trunk_provider': state_provider(own('poplar_log'), axis='y'),
@@ -420,6 +455,7 @@ def poplar_tree(color, height):
 
 
 def poplar_growth():
+    """Generate poplar sapling resources, three tree features, and the mixed selector."""
     name = 'poplar_sapling'
     for registry in ('block', 'item'):
         tag(registry, 'saplings', name)
@@ -432,6 +468,7 @@ def poplar_growth():
     labels(name, '杨树树苗')
     for color, h in zip(LEAVES, (6, 7, 8), strict=True):
         poplar_tree(color, h)
+    # The mixed selector uses orange poplar half the time and yellow poplar otherwise.
     write(f'{DATA}/worldgen/configured_feature/mixed_poplar.json', {'type': 'minecraft:random_selector', 'config': {
         'features': [{'chance': 0.5, 'feature': {'feature': own('orange_poplar'), 'placement': []}}],
         'default': {'feature': own('yellow_poplar'), 'placement': []},
@@ -439,11 +476,14 @@ def poplar_growth():
 
 
 def png(name, paint, size=(16, 16), folder='block'):
+    """Write a deterministic RGBA PNG whose pixels come from the paint callback."""
     rng = random.Random(name)
     width, height = size
+    # Prefix each scanline with filter type 0 and paint row by row using the name-seeded RNG.
     raw = b''.join(b'\x00' + b''.join(bytes(paint(rng, x, y)) for x in range(width)) for y in range(height))
 
     def chunk(kind, data):
+        """Wrap PNG chunk content with its length and CRC32 checksum."""
         return struct.pack('!I', len(data)) + kind + data + struct.pack('!I', zlib.crc32(kind + data))
 
     output = ROOT / ASSETS / f'textures/{folder}/{name}.png'
@@ -453,10 +493,12 @@ def png(name, paint, size=(16, 16), folder='block'):
 
 
 def tone(rgb, delta, alpha=255):
+    """Shift an RGB color by delta with clamping and append the alpha value."""
     return *(max(0, min(255, channel + delta)) for channel in rgb), alpha
 
 
 def poplar_textures():
+    """Draw all original poplar block, item, and entity textures as deterministic pixel art."""
     # Warm gray structural wood and silvery bark drawn from simple original pixel patterns.
     planks = (164, 150, 134)
     bark = (109, 101, 94)
@@ -484,6 +526,7 @@ def poplar_textures():
         255 if (7 <= x <= 8 and y >= 3) or (y < 11 and abs(x - 7) < 5 and r.random() < .7) else 0))
 
     def boat_icon(rng, x, y, chest=False):
+        """Paint one pixel of the poplar boat or chest-boat item sprite."""
         if chest and 6 <= x <= 10 and 5 <= y <= 10:
             return tone((129, 91, 54), 28 if (x, y) == (8, 7) else rng.randrange(-6, 7))
         width = {8: 7, 9: 6, 10: 6, 11: 5, 12: 4}.get(y, 0)
@@ -502,6 +545,7 @@ def poplar_textures():
 
 
 def main():
+    """Generate all building resources and flush collected tags and language files."""
     dyed_shapes()
     cushions()
     boats()
@@ -509,6 +553,7 @@ def main():
     timber()
     poplar_growth()
     poplar_textures()
+    # Tags without an explicit namespace target the vanilla minecraft namespace.
     for (registry, name), values in TAGS.items():
         namespace, path = name.split(':', 1) if ':' in name else ('minecraft', name)
         write(f'data/{namespace}/tags/{registry}/{path}.json', {'replace': False, 'values': sorted(values)})

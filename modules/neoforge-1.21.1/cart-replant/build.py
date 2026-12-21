@@ -1,12 +1,16 @@
+"""Compile the cart-replant Mixin and package it with deterministic ZIP metadata."""
 from pathlib import Path
 import zipfile,hashlib,subprocess,json,sys
 d=Path(__file__).resolve().parent
 out=d/'classes'
+# Server SDK classpath is supplied by the caller; optional third argument overrides javac.
 cp=sys.argv[1]
 subprocess.run([sys.argv[2] if len(sys.argv)>2 else 'javac','-J-Xmx256m','--release','21','-encoding','UTF-8','-proc:none','-cp',cp,'-d',out,d/'ReplantMixin.java'],check=True,timeout=60)
 jar=d/'motiquies-cart-replant-0.1.0.jar'
 with zipfile.ZipFile(jar,'w',compression=8)as z:
+ # Fixed timestamp and deflate compression keep the JAR digest reproducible.
  def add(k,b):
+  """Write one archive entry with a fixed timestamp and deflate compression."""
   z.writestr(zipfile.ZipInfo(k,(2026,12,16,0,0,0)),b,compress_type=8)
  add('META-INF/neoforge.mods.toml','''modLoader="javafml"
 loaderVersion="[4,)"

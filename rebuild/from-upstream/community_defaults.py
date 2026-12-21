@@ -4,6 +4,7 @@ from pathlib import Path
 
 
 def cobalt():
+    """Return the cobalt dust stonecutting recipe guarded by a non-empty tag condition."""
     # A missing tag must leave the compatibility recipe inactive.
     tag = 'c:ingots/cobalt'
     guard = [{'type': 'neoforge:not', 'value': {'type': 'neoforge:tag_empty', 'tag': tag}}]
@@ -15,6 +16,7 @@ def cobalt():
 
 
 def vitality():
+    """Return the shaped recipe for the Blade of Vitality."""
     materials = dict(E='l2complements:eternium_ingot', M='l2hostility:miracle_ingot',
                      C='bhc:soul_heart_crystal', B='bhc:blue_heart_canister')
     keys = ',\n'.join('    ' + json.dumps(k) + ': ' + json.dumps(dict(item=v))
@@ -26,6 +28,7 @@ def vitality():
 
 
 def generated():
+    """Return all generated config, recipe, and release-text overrides keyed by pack-relative path."""
     tt = ('enabled block-entity-acceleration block-breaking-acceleration potion-effect-acceleration '
           'fluid-acceleration pickup-acceleration eating-acceleration portal-acceleration '
           'sleeping-acceleration server-watchdog time-acceleration bow-acceleration '

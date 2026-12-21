@@ -47,6 +47,7 @@ def streamed(names, contents, blocks, stamps, nerfad):
 
 
 def adjust_unbreaking(data):
+    """Rewrite the Potted Farms unbreaking predicate to use the modern data-component check."""
     lines = data.decode().splitlines(keepends=True)
     original = lines[-1]
     condition = 'if data entity @s Item.components."minecraft:enchantments".levels."minecraft:unbreaking"'
@@ -57,6 +58,7 @@ def adjust_unbreaking(data):
 
 
 def build(args, root, client, server, digest):
+    """Yield each verified migration port JAR, compiling sources or repacking fixed layouts as needed."""
     work = root / 'migration-ports'
     work.mkdir()
     javac, java = [args.java_home / 'bin' / (name + ('.exe' if os.name == 'nt' else ''))

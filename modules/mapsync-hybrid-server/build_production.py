@@ -24,6 +24,7 @@ NOTICES = {'LICENSE-GPL-3.0.txt', 'LICENSE-UPSTREAM-QOS.txt', 'NOTICE.md'}
 SOURCES = ROOT / 'production-src'
 TESTS = ROOT / 'production-tests'
 
+# Each profile maps to (system properties, expected player KiB, expected total KiB) after clamping.
 RATE_PROFILES = {
     'default': ({}, 256, 512),
     'raised': ({'downloadPlayerKiB': '1024'}, 1024, 1024),
@@ -34,16 +35,19 @@ RATE_PROFILES = {
 
 
 def class_entries(classes):
+    """Map POSIX class paths to compiled class bytes."""
     return {path.relative_to(classes).as_posix(): path.read_bytes() for path in classes.rglob('*.class')}
 
 
 def compile_overlay(context, sources, base, name):
+    """Compile overlay sources against a base JAR and return the resulting class entries."""
     classes = context.output / name
     context.compile(sources, classes, name, os.pathsep.join((str(base), context.cp)))
     return class_entries(classes)
 
 
 def verified_archive(path, expected):
+    """Require a file's SHA-256 to match the expected digest and return the actual digest."""
     actual = digest(path.read_bytes())
     if actual != expected:
         raise ValueError(f'{path.name} SHA-256 mismatch: expected {expected}, got {actual}')
@@ -51,6 +55,7 @@ def verified_archive(path, expected):
 
 
 def historical_entry(name, timestamp, mode):
+    """Create a deflated ZIP entry with historical timestamp, DOS host system and Unix mode."""
     entry = ZipInfo(name, timestamp)
     entry.create_system = 0
     entry.external_attr = mode << 16
@@ -59,11 +64,13 @@ def historical_entry(name, timestamp, mode):
 
 
 def stage6i_entries(stage6i):
+    """Read unique stage6i entries without notices and verify their sorted hash manifest."""
     with ZipFile(stage6i) as archive:
         names = archive.namelist()
         if len(names) != len(set(names)):
             raise ValueError('Duplicate entry in stage6i')
         entries = {name: archive.read(name) for name in set(names) - NOTICES}
+    # Sorted manifest over entry paths and contents pins the exact historical payload set.
     manifest = ''.join(f'{digest(entries[name])}  {name}\n' for name in sorted(entries))
     if digest(manifest.encode('ascii')) != STAGE6I_ENTRIES_SHA:
         raise ValueError('Stage6i contents differ from the historical reference')
@@ -71,12 +78,14 @@ def stage6i_entries(stage6i):
 
 
 def pack_snapshot(destination, official, entries):
+    """Repack stage6i entries in historical order: original ZIP entries first, then added class groups."""
     # stage6i copied the upstream ZIP entries, then appended the new class/package groups.
     timestamp = (2026, 11, 15, 18, 8, 34)
     with ZipFile(official) as base, ZipFile(destination, 'x', ZIP_DEFLATED) as output:
         output.comment = base.comment
         for entry in base.infolist():
             output.writestr(copy(entry), entries.pop(entry.filename))
+        # Added classes are grouped by package prefix in shallow-first name order; the mixin config follows.
         for prefix in ('org/motiquies/map/', 'com/mapsyncer/server/', 'com/mapsyncer/network/payload/'):
             names = (name for name in entries if name.startswith(prefix))
             for name in sorted(names, key=lambda name: (name.count('/'), name.casefold())):
@@ -88,6 +97,7 @@ def pack_snapshot(destination, official, entries):
 
 
 def pack_overlay(destination, base, classes, expected_changes, added_timestamp=None):
+    """Replace or append compiled classes in a base archive and enforce the exact changed-class set."""
     with ZipFile(base) as original, ZipFile(destination, 'x', ZIP_DEFLATED) as output:
         output.comment = original.comment
         changed = set()
@@ -101,12 +111,14 @@ def pack_overlay(destination, base, classes, expected_changes, added_timestamp=N
             raise ValueError(f'Unexpected new classes: {sorted(classes)}')
         for name, data in sorted(classes.items()):
             output.writestr(historical_entry(name, added_timestamp, 0o600), data)
+        # Existing entries keep their original metadata; only genuinely different bytes count as changes.
         changed.update(classes)
         if changed != expected_changes:
             raise ValueError(f'Unexpected class changes: {sorted(changed)}')
 
 
 def snapshot_source(output):
+    """Write the pinned SavedRegionSnapshot source with the empty-region sector fix applied."""
     original = ROOT / 'patchsrc/com/mapsyncer/server/SavedRegionSnapshot.java'
     source = replace_once(
         original.read_text(encoding='utf-8'),
@@ -126,6 +138,7 @@ def snapshot_source(output):
 
 
 def test_server(context, artifact):
+    """Run snapshot, metadata assembly and download-rate profile probes against the production JAR."""
     classpath = os.pathsep.join((str(artifact), context.cp))
     tests = context.output / 'tests'
     context.compile(TESTS.glob('*.java'), tests, 'production-tests', classpath)
@@ -134,6 +147,7 @@ def test_server(context, artifact):
                  'com.mapsyncer.server.SavedRegionSnapshotTest', context.output / 'snapshot-fixture'], 'snapshot-test')
     context.run([context.java, '-cp', classpath,
                  'com.mapsyncer.server.NativeMetadataAssemblyProbe'], 'metadata-assembly-test')
+    # Exercise default, raised, bounded, clamped and invalid rate limits.
     for name, (properties, player, total) in RATE_PROFILES.items():
         flags = [f'-Dmotiquies.mapsync.{key}={value}' for key, value in properties.items()]
         context.run([context.java, *flags, '-cp', classpath, 'com.mapsyncer.server.DownloadRateProfileTest',
@@ -141,6 +155,7 @@ def test_server(context, artifact):
 
 
 def build_client(context, official, upstream, lock):
+    """Reproduce the legacy client snapshot and the resumed client archive from pinned upstream sources."""
     inputs = []
     for entry in lock['sourceInputs']:
         path = (upstream / entry['path']).resolve(strict=True)
@@ -149,6 +164,7 @@ def build_client(context, official, upstream, lock):
         verified_archive(path, entry['sha256'])
         inputs.append((path, entry['sha256']))
 
+    # Stage 1: compile only the legacy policy classes onto the original client JAR.
     snapshot = context.output / 'mapsyncer-legacy-client-snapshot.jar'
     sources = build_sources(upstream, context.output, legacy_snapshot=True)
     patch = compile_overlay(context, sources, official, 'legacy-client-classes')
@@ -164,6 +180,7 @@ def build_client(context, official, upstream, lock):
             raise ValueError(f'Unexpected legacy snapshot classes: {sorted(patch)}')
     verified_archive(snapshot, CLIENT_BASE_SHA)
 
+    # Stage 2: overlay the resume payload and command logic, then run client probes and verify inputs.
     client = context.output / 'mapsyncer-motiquies-snapshot-neoforge-1.21.1.jar'
     patch = compile_overlay(context, [SOURCES / 'SyncRequestPayload.java', SOURCES / 'MapSyncerCommandLogic.java'],
                             snapshot, 'client-resume-classes')
@@ -189,7 +206,9 @@ def build_client(context, official, upstream, lock):
 
 
 def build_server(context, official, stage6i):
+    """Reproduce stage6i snapshot, resume and bandwidth-production server JARs with hash checks."""
     entries = stage6i_entries(stage6i)
+    # Stage 1: patch only SavedRegionSnapshot for empty-region sector initialization.
     snapshot = context.output / 'mapsyncer-stage6i-empty-snapshot-fix.jar'
     patch = compile_overlay(context, [snapshot_source(context.output)], stage6i, 'snapshot-classes')
     changes = {name for name, data in patch.items() if entries.get(name) != data}
@@ -199,6 +218,7 @@ def build_server(context, official, stage6i):
     pack_snapshot(snapshot, official, entries)
     verified_archive(snapshot, SNAPSHOT_SHA)
 
+    # Stage 2: add resume-scale payload/metadata handling; new class entries get the historical timestamp.
     resume = context.output / 'mapsyncer-resume-scale-server.jar'
     patch = compile_overlay(context, [SOURCES / name for name in (
         'SyncRequestPayload.java', 'SyncMetadataParts.java', 'ServerSyncHandlerLogic.java',
@@ -210,6 +230,7 @@ def build_server(context, official, stage6i):
     }, added_timestamp=(2026, 11, 19, 23, 2, 26))
     verified_archive(resume, RESUME_SHA)
 
+    # Stage 3: overlay the download controller, verify against the production hash, then run tests.
     production = context.output / 'mapsyncer-motiquies-bandwidth-server-neoforge-1.21.1.jar'
     patch = compile_overlay(context, [SOURCES / 'DownloadController.java'], resume, 'rate-classes')
     pack_overlay(production, resume, patch, {
@@ -229,6 +250,7 @@ def build_server(context, official, stage6i):
 
 
 def main():
+    """Select the server (stage6i) or client (upstream root) production rebuild from CLI flags."""
     command = parser(__doc__)
     command.add_argument('--base', required=True, type=Path, help='Locked original beta2 JAR')
     side = command.add_mutually_exclusive_group(required=True)

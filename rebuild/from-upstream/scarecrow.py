@@ -19,6 +19,7 @@ UPSTREAM = 'ff86a0651cad2061b2580ae978d18ad2900d5373c75d0318e00ac6dac98b6465'
 
 
 def inputs(client, server, dependencies):
+    """Validate the Cookery API and runtime pins and return the required javac version and libraries."""
     pinned, = [d for d in dependencies if d['projectID'] == 1309203 and d['fileID'] == 8945532]
     check(pinned['sha256'] == UPSTREAM, 'unexpected Cookery API')
     lock = json.loads((MODULE / 'dependencies.lock.json').read_bytes())
@@ -31,6 +32,7 @@ def inputs(client, server, dependencies):
 
 
 def build(args, root, files, sources, available):
+    """Compile, pack, and verify the scarecrow guard, copy notices, and return its path or None."""
     if UPSTREAM not in available:
         return None
     api = available[UPSTREAM]

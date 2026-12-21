@@ -1,3 +1,6 @@
+"""Broad coverage of rebuild/from-upstream locks and helpers: server/client overlay targets,
+generated settings, guard layout and deterministic archives, downloads, restaurant workpoint
+inputs, and CurseForge cache routing."""
 import hashlib
 import json
 from pathlib import Path
@@ -13,7 +16,10 @@ import fetch as downloader
 
 
 class TestDirect(unittest.TestCase):
+    """Contract tests for the rebuild/from-upstream lock and build helpers."""
+
     def test_server_overlay_targets_are_distinct_from_clients(self):
+        """Server-only overlay specs resolve allowed inputs and differ from client targets."""
         selected = direct.overlay_specs(direct.SOURCES['server'])
         self.assertEqual(len(selected), 3)
         allowed = set(direct.SOURCES['modrinth']) | {v['sha256'] for v in direct.SOURCES['dependencies']}
@@ -26,6 +32,7 @@ class TestDirect(unittest.TestCase):
             direct.overlay_specs({})
 
     def test_generated_settings_and_attribute_limits(self):
+        """Generated settings match file locks and attribute range edits stay narrow."""
         import pack_settings as settings
         for name, data in settings.client_defaults().items():
             self.assertEqual(hashlib.sha256(data).hexdigest(), direct.FILES[name][0])
@@ -39,6 +46,7 @@ class TestDirect(unittest.TestCase):
             settings.attribute(json.dumps(template).encode(), 0.0, 100.0)
 
     def test_guard_inputs_and_layout(self):
+        """Guard modules pin exact inputs and derive a duplicate-free deterministic archive layout."""
         import guards
         self.assertEqual(len(guards.MODULES), 5)
         for slug in guards.MODULES:
@@ -61,6 +69,7 @@ class TestDirect(unittest.TestCase):
                 guards.layout(dict(spec, classes=spec['classes'] * 2))
 
     def test_local_resources_are_pinned_and_optional(self):
+        """Optional carrier resources are pinned separately from guard module layouts."""
         import guards
         self.assertNotIn(guards.CARRIER, guards.MODULES)
         path = 'assets/minecraft/models/item/netherite_horse_armor.json'
@@ -80,6 +89,7 @@ class TestDirect(unittest.TestCase):
             guards.require_client(Path('unused'), lambda path: 'incorrect')
 
     def test_guard_archive_reader(self):
+        """Guard packing preserves member order, payloads, directory flags, and fixed timestamps."""
         import guards
         import io
         import zipfile
@@ -97,6 +107,7 @@ class TestDirect(unittest.TestCase):
             guards.pack(names, payloads, compressed[:-1])
 
     def test_guard_normalization_and_license_retention(self):
+        """Text resources normalize line endings while class/manifest bytes and notices are preserved."""
         import guards
         self.assertEqual(guards.normalized('mod.json', b'a\r\nb'), b'a\nb')
         self.assertEqual(guards.normalized('A.class', b'\r\n'), b'\r\n')
@@ -110,6 +121,7 @@ class TestDirect(unittest.TestCase):
         guards.audit_entries(files + spec['packageNotices'], spec)
 
     def test_maps_require_original_source(self):
+        """Map chain requires the pinned source and stages SDK files without altering originals."""
         from map_chain import patch_source, stage_sdk
         with self.assertRaisesRegex(ValueError, 'HashUtils'):
             patch_source(b'wrong version')
@@ -129,6 +141,7 @@ class TestDirect(unittest.TestCase):
                 stage_sdk([dict(record, path='../bad')], root, root / 'other', fresh)
 
     def test_mobile_source_inputs(self):
+        """Mobile-lite inputs separate SDK, DH, and Iris pins and require the full classpath."""
         lock = json.loads((direct.COMPONENTS / 'mobile-lite/dependencies.lock.json').read_bytes())
         sdk, dh, iris = direct.mobile_inputs(lock)
         self.assertEqual(len(sdk), 8)
@@ -141,11 +154,13 @@ class TestDirect(unittest.TestCase):
             direct.mobile_inputs(lock)
 
     def test_availability_of_exact_loot_input(self):
+        """End City overlay refuses to patch an unrecognized source version."""
         from overlays import end_city
         with self.assertRaisesRegex(ValueError, 'End City'):
             end_city(b'wrong version')
 
     def test_supplemental_sources(self):
+        """Legacy archives and license inputs remain optional and hash-verified."""
         self.assertEqual(direct.legacy_files(None), {})
         self.assertEqual(len(direct.LEGACY_PATHS), 3)
         self.assertEqual(direct.speed_hash(), direct.FILES['overrides/mods/' + direct.SPEED][0])
@@ -160,6 +175,7 @@ class TestDirect(unittest.TestCase):
             self.assertEqual(direct.license_inputs([Path(tmp)]), {})
 
     def test_legacy_whitelist(self):
+        """Legacy extraction accepts only whitelisted members whose bytes match pins."""
         import zipfile
         from unittest.mock import patch
         with tempfile.TemporaryDirectory() as tmp:
@@ -177,6 +193,7 @@ class TestDirect(unittest.TestCase):
                     self.assertEqual(direct.legacy_files(path), members)
 
     def test_local_metadata(self):
+        """Synthesized local metadata matches file locks and omits excluded licenses."""
         files = direct.local_metadata({})
         self.assertGreaterEqual(len(files), 11)
         for name, raw in files.items():
@@ -184,6 +201,7 @@ class TestDirect(unittest.TestCase):
         self.assertNotIn('overrides/licenses/Create-Factory-Controller/LICENSE.txt', files)
 
     def test_ftb_author_maven(self):
+        """FTB Maven entries stay pinned across client/server locks and reject unsafe coordinates."""
         for sha, entry in direct.SOURCES['ftb'].items():
             mod, version = entry['artifact'], entry['version']
             name = f'{mod}-{version}.jar'
@@ -197,6 +215,7 @@ class TestDirect(unittest.TestCase):
                     downloader.ftb_url(invalid)
 
     def test_veil_pinned_maven(self):
+        """Veil Maven URLs are derived from locked entries and reject drift or query strings."""
         name = 'veil-neoforge-1.21.1-4.1.3.jar'
         key = direct.FILES['overrides/mods/' + name][0]
         self.assertEqual(key, direct.SOURCES['server'][name])
@@ -210,6 +229,7 @@ class TestDirect(unittest.TestCase):
                 downloader.veil_url(dict(entry, url=url))
 
     def test_mineastr_github_asset(self):
+        """MineAstr CDN redirects are accepted only for the exact pinned release URL."""
         name = 'mineastr-neoforge-1.21.1-0.8.jar'
         key = direct.FILES['overrides/mods/' + name][0]
         self.assertNotIn(name, direct.SOURCES['server'])
@@ -218,6 +238,7 @@ class TestDirect(unittest.TestCase):
         first = downloader.Request(downloader.MINEASTR)
         handler = downloader.MineAstrRedirect()
         def redirect(request, destination, status=302):
+            """Invoke the redirect handler with a fixed response fixture."""
             return handler.redirect_request(request, None, status, '', {}, destination)
         second = redirect(first, allowed)
         self.assertEqual(second.full_url, allowed)
@@ -233,6 +254,7 @@ class TestDirect(unittest.TestCase):
                 downloader.fetch(Path(path), key)
 
     def test_restaurant_workpoint_inputs(self):
+        """Restaurant workpoint spec pins source inputs and builds only from verified classpath JARs."""
         import workpoint
         from types import SimpleNamespace
         spec = workpoint.SPEC
@@ -257,6 +279,7 @@ class TestDirect(unittest.TestCase):
             self.assertFalse(list(Path(path).iterdir()))
 
     def test_restaurant_workpoint_resource_layout(self):
+        """Generated workpoint metadata, config, and mixin list match their pinned hashes."""
         import workpoint
         data = workpoint.resources()
         self.assertIn(b'version="1.1.0"\r\n', data[workpoint.META])
@@ -269,6 +292,7 @@ class TestDirect(unittest.TestCase):
                          '1570a7a547400b403494c0d2113f5a56dc4ae4363d480b1ae2fcc4069a8942f7')
 
     def test_official_curseforge_cache(self):
+        """CurseForge cache routing selects the correct original/client/server artifacts and CDN URLs."""
         import cardboard
         import courier
         files = direct.SOURCES['curseforge']
@@ -315,6 +339,7 @@ class TestDirect(unittest.TestCase):
                     downloader.fetch(Path(tmp), sha)
 
     def test_dummy_source_matches_server_lock(self):
+        """Dummy mod targets derive from its lock and reject a corrupted reference digest."""
         lock = json.loads((direct.DUMMY_MODULE / 'dependencies.lock.json').read_bytes())
         dummy, guard = direct.dummy_targets(lock)
         self.assertEqual(dummy, 'powerful_dummy-21-0.0.9-hotfix.jar')
@@ -324,6 +349,7 @@ class TestDirect(unittest.TestCase):
             direct.dummy_targets(lock)
 
     def test_locks(self):
+        """Overall lock counts, sample server digest, manifest digest, and path hygiene are stable."""
         self.assertEqual(len(direct.FILES), 4874)
         self.assertEqual(len(direct.SOURCES['dependencies']), 199)
         self.assertEqual(len(direct.SOURCES['modrinth']), 121)
@@ -340,6 +366,7 @@ class TestDirect(unittest.TestCase):
             self.assertFalse(key.startswith('/'))
 
     def test_rejects_paths_and_corruption(self):
+        """Child paths reject absolute/traversal inputs and emit verifies bytes before writing."""
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             for name in ('/test', '../test', 'D:/test', 'dir\\test'):
@@ -350,6 +377,7 @@ class TestDirect(unittest.TestCase):
             self.assertFalse((root / 'bad').exists())
 
     def test_tuning(self):
+        """DH budget tuning edits only the common section and can restore the untouched original."""
         raw = (b'[common.multiThreading]\r\nnumberOfThreads = 4 # personal comment\r\n'
                b'threadRunTimeRatio = "1.0"\r\nthreadPriority = 5\r\n[other]\r\nnumberOfThreads = 4\r\n')
         with tempfile.TemporaryDirectory() as tmp:

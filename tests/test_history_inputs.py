@@ -1,3 +1,4 @@
+"""Verify history archive pins, member path safety, authenticated settings templates, temporary SDK handling, and DH pass inputs."""
 import hashlib
 import io
 from pathlib import Path
@@ -15,17 +16,22 @@ import history_inputs as history
 
 
 def sha(data):
+    """Return the SHA-256 hex digest of bytes."""
     return hashlib.sha256(data).hexdigest()
 
 
 def fixture(path, name, body):
+    """Create a one-member ZIP fixture and return its whole-file SHA-256."""
     with zipfile.ZipFile(path, 'x') as output:
         output.writestr(name, body)
     return sha(path.read_bytes())
 
 
 class TestHistoryInputs(unittest.TestCase):
+    """Contract tests for archive-pinned history inputs and settings conversion."""
+
     def test_known_targets(self):
+        """History entries pin distinct override members and load as a no-op without archives."""
         selected = set()
         self.assertEqual(sorted(len(item['members']) for item in history.HISTORY.values()), [4, 37, 45])
         for key, entry in history.HISTORY.items():
@@ -43,6 +49,7 @@ class TestHistoryInputs(unittest.TestCase):
         self.assertEqual(history.load([], build.FILES), ({}, {}))
 
     def test_pin_archive_and_content_and_allow_overlap(self):
+        """History archives must match archive pin and member hash; overlapping sources are allowed."""
         name = 'overrides/config/example.toml'
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'one.zip'
@@ -67,6 +74,7 @@ class TestHistoryInputs(unittest.TestCase):
                 self.assertEqual(history.load([path, second], files), ({name: b'a=1'}, {}))
 
     def test_unsafe_or_repeated_member(self):
+        """Archive member names must be safe overrides paths, unique, and hash-matched."""
         for name in ('/outside', 'overrides/../escape', 'overrides//file', 'overrides/foo:bar',
                      'overrides/x\\y', 'not-overrides/file'):
             with self.subTest(name=name), zipfile.ZipFile(io.BytesIO(), 'w') as output:
@@ -80,6 +88,7 @@ class TestHistoryInputs(unittest.TestCase):
                 list(history.read_members(output, [name], {name: ['unused', None]}))
 
     def test_history_settings_are_separate_and_authenticated(self):
+        """History settings templates are distinct from archive members and require pinned archives."""
         import history_settings as settings
         declared = {}
         for entry in history.HISTORY.values():
@@ -100,6 +109,7 @@ class TestHistoryInputs(unittest.TestCase):
                 settings.convert({settings.JEI_DEBUG: b''}, {settings.JEI: src}, build.FILES)
 
     def test_reordering_preserves_values(self):
+        """Settings reformatting preserves every value line while applying fixed key order."""
         import history_settings as settings
         lines = [f'k{n} = {n}\r\n'.encode() for n in range(250)]
         result = settings.reformat(settings.CC, b''.join(lines))
@@ -118,6 +128,7 @@ class TestHistoryInputs(unittest.TestCase):
             settings.convert({settings.CONTROLS: b'config_button_main_menu_row = 2'}, {}, build.FILES)
 
     def test_jei_uses_supplied_localization(self):
+        """JEI config generation fills localization from supplied strings and fails on missing keys."""
         import history_settings as settings
         prefix = 'jei.config.debug.debug.debugIngredientsEnabled'
         template = ('[debug]\r\n' + '\t# p：placeholder\r\n' * 43).encode()
@@ -130,6 +141,7 @@ class TestHistoryInputs(unittest.TestCase):
             settings.jei(settings.JEI_DEBUG, template, {})
 
     def test_sable_locks(self):
+        """The Sable SDK input resolves to the same pinned hash in client and server locks."""
         modules = ['updater', 'menus', 'mobile-lite', *build.LOCK['serverComponents'], *build.EXTRA]
         deps = history.sdk_inputs(build.COMPONENTS, modules)
         self.assertEqual(len(deps), 39)
@@ -137,6 +149,7 @@ class TestHistoryInputs(unittest.TestCase):
         self.assertEqual(deps[history.SABLE], build.SOURCES['server'][history.SABLE])
 
     def test_temporary_sdk_never_replaces_existing_file(self):
+        """Compiler SDK generation copies into a temporary directory and never overwrites SDK files."""
         entry = {history.SABLE_PATH: b'fixture'}
         with tempfile.TemporaryDirectory() as tmp:
             sdk = Path(tmp)
@@ -162,6 +175,7 @@ class TestHistoryInputs(unittest.TestCase):
                     self.assertEqual(found, sdk)
 
     def test_dh_pass_frozen_inputs(self):
+        """DH pass locks, license/meta restoration, and repackaging failures are deterministic."""
         entries = dh_pass.DEPS['classpath']
         self.assertEqual(len(entries), 129)
         self.assertIn(entries[0]['sha256'], build.SOURCES['modrinth'])

@@ -35,3 +35,9 @@ public final class OnlineCountTextTest {
         System.out.println("PASS: localized counts, subtitle width, live roster and server scores");
     }
 }
+
+/*
+ * Motiquies Open Source component source: modules/rc3/gd656-online-roster
+ * Purpose, provenance and license terms: see modules/rc3/gd656-online-roster/README.md, LICENSE and PROVENANCE.md (where present)
+ * Footer kept after the final class so existing source line numbers (and javac debug tables) remain unchanged.
+ */

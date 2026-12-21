@@ -1,8 +1,10 @@
+"""Generate Immersive Paintings frame block textures, GUI icons, and frame definitions."""
 import cv2
 import numpy as np
 import os
 
 files = []
+# Wood materials are rotated 90 degrees; mineral and stone materials keep their orientation.
 for flip, group in enumerate(
     (
         (
@@ -39,11 +41,13 @@ for flip, group in enumerate(
         ),
     )
 ):
+    # Emit identical frame definitions into the main resources and the faithful addon datapack.
     for directory in [
         ("textures", "../common/src/main/resources"),
         ("faithful", "../datapack/faithfulAddon"),
     ]:
         for material in group:
+            # Each material gets simple, thin, and vintage frame variants with per-row shading specs.
             files.append(
                 {
                     "frame": "simple",
@@ -93,6 +97,7 @@ for flip, group in enumerate(
 
 
 def main():
+    """Render each configured frame texture, GUI icon, and frame JSON definition."""
     for f in files:
         im = cv2.imread(f["texture"])
         res = im.shape[0]
@@ -118,7 +123,7 @@ def main():
 
         im = cv2.cvtColor(im, cv2.COLOR_BGR2HSV)
 
-        # per line brightness
+        # Per-row brightness; rows past the configured list are fully transparent.
         for y in range(res):
             c = (
                 0
@@ -158,10 +163,10 @@ def main():
             (res, res, 4)
         )
 
-        # duplicate
+        # Duplicate into four columns: two for the GUI preview and two for the mirrored frame.
         im = np.concatenate((im, im, im, im), axis=1)
 
-        # mirroring required parts
+        # Clear alpha in configured mirrored regions so each frame direction renders independently.
         for y, fx, tx in f["mirroring"]:
             for x in range(fx * factor, (tx + 1) * factor):
                 for yy in range(y * factor, (y + 1) * factor):
@@ -180,7 +185,7 @@ def main():
             im,
         )
 
-        # icon
+        # Build the inventory/GUI icon from the same source texture with a fixed vertical offset.
         im = cv2.imread(f["texture"])
 
         im = im[:res, :res, :]
@@ -229,6 +234,7 @@ def main():
         mask = np.ones((res * 2, res * 4))
 
         def gen(yy):
+            """Apply highlight/shadow edge shading to one half of the duplicated icon sheet."""
             mask[yy + 1, : res * 4 - 2] = 1.25
             mask[yy + height - 3, 1:] = 0.5
             mask[yy + height - 2, 1:] = 0.5
@@ -236,6 +242,7 @@ def main():
             mask[yy : height - 3, 1] = 1.25
             mask[yy + 2 :, res * 4 - 2] = 0.5
 
+            # The lower half inverts the mask and darkens it to read as a recessed frame.
             if yy > 0:
                 mask[yy:] = 2 - mask[yy:]
                 mask[yy:] *= 0.4
@@ -266,7 +273,7 @@ def main():
             exist_ok=True,
         )
 
-        # files
+        # Write the frame definition that maps the model and block texture paths.
         with open(
             f"{f['dir']}/assets/immersive_paintings/frames/{f['frame']}/{f['material']}.json",
             "w",

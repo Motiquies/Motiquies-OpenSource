@@ -1,3 +1,4 @@
+"""Overlay transformation preserves unrelated entries and fails on missing originals or bad metadata."""
 from pathlib import Path
 import sys
 import tempfile
@@ -11,7 +12,10 @@ import verified_overlays as overlays
 
 
 class OverlayTests(unittest.TestCase):
+    """Contract tests for verified JAR overlay transforms and metadata checks."""
+
     def test_only_selected_entry_changes(self):
+        """Overlay rewrite keeps member order and other entries, leaving the original untouched."""
         with tempfile.TemporaryDirectory() as folder:
             origin = Path(folder) / 'original.jar'
             target = Path(folder) / 'out.jar'
@@ -34,6 +38,7 @@ class OverlayTests(unittest.TestCase):
                 self.assertFalse(output.exists())
 
     def test_missing_original_or_wrong_metadata_is_fatal(self):
+        """Wrong metadata is rejected and unavailable overlay SDKs yield no outputs."""
         with self.assertRaisesRegex(ValueError, 'unexpected original restaurant'):
             overlays.maid_metadata(b'other')
         with tempfile.TemporaryDirectory() as folder:

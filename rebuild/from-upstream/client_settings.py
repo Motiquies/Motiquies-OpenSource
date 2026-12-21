@@ -9,6 +9,7 @@ C2ME = 'overrides/config/c2me.toml'
 
 
 def legacy_c2me(contents):
+    """Rewrite three profile annotations in a legacy c2me.toml while preserving all other bytes."""
     # Only three numeric annotations depend on the profile used for that release.
     # Actual settings and the comment text come from the caller's old upstream ZIP.
     lines = contents.splitlines(keepends=True)
@@ -21,6 +22,7 @@ def legacy_c2me(contents):
 
 
 def fabric_default():
+    """Return a deterministic gzip-compressed NBT list selecting the Sodium programmer-art pack."""
     # NBT root compound with one string in a list named "values".
     name = b'sodium_programmer_art'
     payload = b'\x0a\x00\x00\x09\x00\x06values\x08\x00\x00\x00\x01'
@@ -29,6 +31,7 @@ def fabric_default():
 
 
 def script_example(jar):
+    """Extract and verify the KubeJS script template bytes used for the server_scripts example."""
     # Extract the initializer only from KubeJS 2101.7.2-build.368, not from a game folder.
     origin = 'dev/latvian/mods/kubejs/script/ScriptManager.class'
     with zipfile.ZipFile(jar) as src:
@@ -48,11 +51,13 @@ def script_example(jar):
 
 
 def painting_values(**values):
+    """Serialize Immersive Paintings TOML with its fixed version header."""
     head = "# Don't change this! Version used to track needed updates."
     return '\n'.join([head, 'version = 0'] + [f'{k} = {json.dumps(v)}' for k, v in values.items()])
 
 
 def settings():
+    """Return generated client configuration defaults keyed by path relative to overrides/config."""
     imblocker = dict(
         basicSettings=dict(screenWhitelist=[], enableScreenRecovering=False, recoveredScreens=[],
                            englishStateImpl='CONVERSION_STATUS', primaryEnglishState='CJK'),

@@ -27,6 +27,7 @@ OUTPUT.mkdir(parents=True, exist_ok=True)
 BUILD = Path(tempfile.mkdtemp(prefix="run-", dir=OUTPUT))
 JAVA_HOME = Path(os.environ.get("TOM_JEI_JAVA_HOME", "C:/Program Files/Eclipse Adoptium/jdk-21.0.10.7-hotspot"))
 EXPECTED = "35851f83707f11afa52113f8424e3c99c1d67ebc1e2f76b8ea938dc7be6ab740"
+# Lock the reviewed Tom, JEI, and legacy-shim artifacts before compiling against them.
 assert hashlib.sha256(TOM.read_bytes()).hexdigest() == EXPECTED, "Unrecognized modified Tom JAR"
 JEI_EXPECTED = "31890ccbaf93cf90e2816b8f7cfb5a1340fe20bd8a1680a84e0050f7e07769bd"
 assert hashlib.sha256(JEI.read_bytes()).hexdigest() == JEI_EXPECTED, "Unrecognized JEI JAR"
@@ -36,6 +37,7 @@ assert hashlib.sha256(LEGACY.read_bytes()).hexdigest() == LEGACY_SHA, "Unrecogni
 
 
 def run(args, log):
+    """Run a subprocess, save combined output to the build log, and return its exit code."""
     result = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
     (BUILD / log).write_text(result.stdout + result.stderr, encoding="utf-8")
     print(result.stdout + result.stderr, end="")
@@ -43,6 +45,7 @@ def run(args, log):
 
 
 def compile_sources(sources, output, cp, name):
+    """Compile Java sources via a quoted argfile and write a log, exiting on failure."""
     output.mkdir(exist_ok=True)
     args = ["-encoding", "UTF-8", "--release", "21", "-proc:none", "-classpath", cp, "-d", str(output)]
     args.extend(str(source) for source in sources)
@@ -53,6 +56,7 @@ def compile_sources(sources, output, cp, name):
 
 
 mode = options.mode
+# Exclude bundled ASM 9.3 so the newer SDK ASM/Mixin classes are used.
 libraries = sorted(path for path in LIBS.rglob("*.jar") if not
                    ("/org/ow2/asm/" in path.as_posix() and "/9.3/" in path.as_posix()))
 cp = os.pathsep.join(str(path) for path in [TOM, JEI, *libraries])
@@ -63,8 +67,10 @@ if mode != "baseline":
     compile_sources(sorted((ROOT / "src/main/java").rglob("*.java")), classes, cp, "main")
 if mode != "baseline":
     artifact = OUTPUT / "motiquies-tom-jei-isolation-1.0.3-production.jar"
+    # Refuse to overwrite a previously generated production candidate.
     assert not artifact.exists(), "Refusing to overwrite a frozen candidate"
     with zipfile.ZipFile(artifact, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        # Fixed timestamps keep the candidate archive reproducible.
         archive.writestr(zipfile.ZipInfo("META-INF/MANIFEST.MF", (2026, 11, 16, 0, 0, 0)), "Manifest-Version: 1.0\r\n\r\n")
         for base in [classes, ROOT / "src/main/resources"]:
             for path in sorted(base.rglob("*")):
@@ -73,11 +79,13 @@ if mode != "baseline":
                     archive.writestr(info, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
     with zipfile.ZipFile(artifact) as check:
         assert check.testzip() is None
+        # Only this module's own classes may be bundled.
         assert all(not name.endswith(".class") or name.startswith("org/motiquies/tomjei/") for name in check.namelist()), "Third-party classes bundled"
 
 test_cp = os.pathsep.join([str(tests), str(artifact) if mode != "baseline" else str(classes), cp])
 java = [str(JAVA_HOME / "bin/java.exe"), "-Dfile.encoding=UTF-8"]
 if mode != "baseline":
+    # Register offline Mixin services for deterministic bytecode transforms without a game process.
     services = tests / "META-INF/services"
     services.mkdir(parents=True, exist_ok=True)
     (services / "org.spongepowered.asm.service.IMixinService").write_text("org.motiquies.tomjei.OfflineMixinService\n")
@@ -93,14 +101,17 @@ status = run(java + ["-Dtom.transformed.dir=" + str(BUILD / "transformed"), "-cp
                     "org.motiquies.tomjei.SearchIsolationContractTest", mode], mode + "-contracts.log")
 if status:
     raise SystemExit(status)
+# A baseline run must observe the original failure; only a candidate run may pass.
 if mode == "baseline":
     raise SystemExit("Baseline unexpectedly passed")
+# Run the focused event-chain regression and verify the production archive contents.
 focus = subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "build_focus.py"), "--qa-root", str(RELEASE / "qa-client330"),
                         "--output", str(BUILD / "focus"), "--transformed", str(BUILD / "transformed"), "--classes", str(artifact)])
 if focus.returncode: raise SystemExit(focus.returncode)
 verify_production_artifact(artifact)
 status = run(java + ["-cp", test_cp, "org.motiquies.tomjei.ProductionBehaviorParityTest", str(LEGACY), str(artifact)], "production-parity.log")
 if status: raise SystemExit(status)
+# Re-check read-only inputs after all tests to prove the QA instance was untouched.
 assert hashlib.sha256(TOM.read_bytes()).hexdigest() == EXPECTED
 assert hashlib.sha256(JEI.read_bytes()).hexdigest() == JEI_EXPECTED
 assert hashlib.sha256(LEGACY.read_bytes()).hexdigest() == LEGACY_SHA

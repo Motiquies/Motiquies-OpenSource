@@ -6,7 +6,9 @@ ROOT=Path(__file__).resolve().parents[1]
 MODULES=['server-mods/tom-storage-performance','common-compat','tom-jei-isolation','restaurant-workpoint']+['server-guards/'+x for x in ('cctweaked-startup-shutdown-guard','create-carriage-orientation-guard','create-chute-unload-guard','deferred-content-protection','heightmap-384-to-544-compat','kaleidoscope-cookery-scarecrow-compat','waypoint-fire-equivalence')]+['legacy/dh-cache-only','server-overlays/backport-cat-serializer','server-overlays/hotbath-registry-fix','server-overlays/worldedit-direction','server-overlays/tracks-block-tag-fix','server-overlays/yuushya-patchouli-safe','server-overlays/create-dragons-plus-server-resources','server-overlays/kaleidoscope-nether-server-resources','server-overlays/zstdnet-production-frame-fix']
 
 class RepositoryOutputBoundary(unittest.TestCase):
+ """Contract tests for repository-sibling output rejection."""
  def test_all_affected_builders_refuse_repository_sibling_output(self):
+  """Each affected builder rejects a repository-sibling output path before creating it."""
   with tempfile.TemporaryDirectory() as tmp:
    external=Path(tmp);sdk=external/'sdk';sdk.mkdir();jdk=external/'jdk'
    for name in MODULES:

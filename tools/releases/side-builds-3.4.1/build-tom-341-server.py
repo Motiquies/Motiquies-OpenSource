@@ -18,11 +18,13 @@ NEW_CLASS = PREFIX + "$BlockInventoryAccess$CachedItemHandler.class"
 
 
 def sha(path):
+    """Return the SHA-256 hex digest of a file using streaming reads."""
     with path.open("rb") as data:
         return hashlib.file_digest(data, "sha256").hexdigest()
 
 
 def main():
+    """Patch, compile, verify, and package the Tom Storage overlay JAR."""
     parser = argparse.ArgumentParser(description=__doc__)
     for option in ("base", "source", "patch", "sdk", "javac", "output"):
         parser.add_argument("--" + option, required=True, type=Path)
@@ -41,6 +43,7 @@ def main():
         subprocess.run(["git", "apply", "--check", *options], cwd=work, check=True)
         subprocess.run(["git", "apply", *options], cwd=work, check=True)
         src.write_bytes(src.read_bytes().replace(b"\r\n", b"\n"))
+        # Normalize line endings, then require the exact archived source bytes.
         if sha(src) != TARGET_SHA:
             raise ValueError("Tom Storage overlay source does not match the archived production source")
         classes = work / "classes"
@@ -56,6 +59,7 @@ def main():
         with ZipFile(args.base) as before:
             if compiled.keys() - set(before.namelist()) != {NEW_CLASS}:
                 raise ValueError("Unexpected Tom Storage archive layout")
+            # Copy baseline members in order and append the single new class.
             with ZipFile(args.output, "x", ZIP_DEFLATED) as jar:
                 for name in before.namelist():
                     jar.writestr(name, compiled[name] if name in compiled else before.read(name))

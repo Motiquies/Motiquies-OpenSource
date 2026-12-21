@@ -25,17 +25,20 @@ CLASSES = ("PressCycle", "BasinCommit", "MatchStone")
 
 
 def digest(path):
+    """Return the SHA-256 hex digest of a file."""
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def make_jar(destination, files):
+    """Write sorted entries with default 1980 timestamps and uncompressed STORE entries."""
     with zipfile.ZipFile(destination, "w") as archive:
         for name, data in sorted(files.items()):
             archive.writestr(zipfile.ZipInfo(name), data)
 
 
 def main():
+    """Compile the three pinned classes, package the historical JAR and copy KubeJS overrides."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sdk-root", required=True, type=Path,
                         help="External folder with NeoForge, Minecraft, Mixin and remaining compile JARs")
@@ -48,10 +51,12 @@ def main():
     output = args.output.resolve()
     java_home = args.java_home.resolve(strict=True)
     javac = java_home / "bin" / ("javac.exe" if os.name == "nt" else "javac")
+    # Keep the new output outside the repository and all read-only inputs.
     if output == ROOT or output.is_relative_to(ROOT) or output == sdk or output == mods or output == java_home:
         raise SystemExit("Output must be outside the repository and input directories")
     if output.exists():
         raise SystemExit("Refusing to overwrite an existing output directory")
+    # Locate each locked mod JAR exactly once and verify its pinned SHA-256.
     classpath = []
     for pattern, expected in DEPENDENCIES.items():
         matches = [p for p in sorted(mods.glob(pattern)) if p.is_file()]
@@ -59,18 +64,21 @@ def main():
             raise SystemExit(f"Missing or different locked dependency: {pattern}")
         classpath.append(str(matches[0]))
     source_root = ROOT / "src/main/java/moe/yuchan/motiquies/dnd"
+    # The historical build used javac 21 with -g:none; compile into a temporary directory.
     with tempfile.TemporaryDirectory(prefix="motiquies-dnd-basin-") as temporary:
         classes = Path(temporary)
         subprocess.run([str(javac), "--release", "21", "-proc:none", "-g:none", "-encoding", "UTF-8",
                         "-cp", os.pathsep.join(classpath + [str(sdk / "*")]), "-d", str(classes),
                         *[str(source_root / (name + ".java")) for name in CLASSES]], check=True)
         files = {p.relative_to(classes).as_posix(): p.read_bytes() for p in classes.rglob("*.class")}
+    # Add the pinned metadata/resources and license before deterministic packaging.
     for name in ("META-INF/neoforge.mods.toml", "motiquies_dnd_basin.mixins.json"):
         files[name] = (ROOT / "src/main/resources" / name).read_bytes()
     files["LICENSE"] = (ROOT / "LICENSE").read_bytes()
     output.mkdir(parents=True)
     artifact = output / TARGET
     make_jar(artifact, files)
+    # Whole-JAR SHA-256 must match the released artifact exactly.
     actual = digest(artifact)
     if actual != TARGET_SHA256:
         raise SystemExit(f"Rebuilt JAR differs from the pinned release: {actual}")

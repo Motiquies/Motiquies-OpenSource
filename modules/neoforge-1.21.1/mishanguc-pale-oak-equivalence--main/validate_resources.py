@@ -1,3 +1,4 @@
+"""Validate pale-oak blockstates, models, recipes, and tag projections for 1.21.1."""
 import argparse
 import json
 import zipfile
@@ -5,12 +6,14 @@ from pathlib import Path
 
 
 def resource_parts(value: str, default_namespace: str) -> tuple[str, str]:
+    """Split a namespaced resource reference, falling back to the default namespace."""
     if ":" in value:
         return tuple(value.split(":", 1))
     return default_namespace, value
 
 
 def walk_models(value):
+    """Yield every string ``model`` reference nested in a JSON document."""
     if isinstance(value, dict):
         for key, child in value.items():
             if key == "model" and isinstance(child, str):
@@ -23,6 +26,7 @@ def walk_models(value):
 
 
 def main() -> None:
+    """Check generated resources against unpacked sources and the content backport archive."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--resources", required=True, type=Path)
     parser.add_argument("--target-unpacked", required=True, type=Path)
@@ -30,11 +34,13 @@ def main() -> None:
     parser.add_argument("--content-backport", required=True, type=Path)
     args = parser.parse_args()
 
+    # References may resolve to either unpacked resource tree or to the content backport archive.
     mishang_roots = [args.resources, args.target_unpacked]
     with zipfile.ZipFile(args.content_backport) as archive:
         backport_entries = set(archive.namelist())
 
     def model_exists(reference: str, default_namespace: str = "minecraft") -> bool:
+        """Return whether a referenced model exists in a source tree or the backport archive."""
         namespace, path = resource_parts(reference, default_namespace)
         relative = Path("assets") / namespace / "models" / f"{path}.json"
         if any((root / relative).is_file() for root in mishang_roots):
@@ -42,6 +48,7 @@ def main() -> None:
         return relative.as_posix() in backport_entries
 
     def texture_exists(reference: str) -> bool:
+        """Return whether a referenced texture exists in a source tree or the backport archive."""
         namespace, path = resource_parts(reference, "minecraft")
         relative = Path("assets") / namespace / "textures" / f"{path}.png"
         if any((root / relative).is_file() for root in mishang_roots):
@@ -60,6 +67,7 @@ def main() -> None:
     }
     generated_states = {path.name for path in blockstates}
     failures = []
+    # The reviewed 1.21.11 pale-oak set contains 37 blockstates, 17 item models, and 16 recipes.
     if len(blockstates) != 37 or generated_states != source_states:
         failures.append(
             f"blockstates mismatch: generated={len(blockstates)} source={len(source_states)} "
@@ -93,6 +101,7 @@ def main() -> None:
                     if not texture_exists(reference):
                         failures.append(f"missing texture {reference} referenced by {model_path.name}")
 
+    # 1.21.1 recipes require object ingredients, so bare 1.21.11 strings are rejected.
     for recipe_path in recipes:
         document = json.loads(recipe_path.read_text(encoding="utf-8"))
         ingredient = document.get("ingredient")
@@ -122,6 +131,7 @@ def main() -> None:
         for path in (args.resources / "data").rglob("*.json")
         if "tags" in path.parts
     }
+    # Generated tags must project only the pale-oak source entries, preserving exact values.
     if set(generated_tags) != set(expected_tags):
         failures.append(
             "tag file mismatch: "

@@ -1,3 +1,4 @@
+"""Menu asset locks, supplied texture validation, and abort-on-target-change contracts."""
 import hashlib
 from pathlib import Path
 import sys
@@ -12,7 +13,10 @@ import menu_assets as menu
 
 
 class MenuAssetsTest(unittest.TestCase):
+    """Contract tests for menu resource inputs and target pins."""
+
     def test_known_target_and_no_public_art(self):
+        """Menu inputs are pinned hashes and no supplied art is redistributed in the module."""
         self.assertEqual(len(menu.LOCK), 12)
         self.assertEqual(len(menu.SPEC['classes']), 53)
         for name, key in menu.LOCK.items():
@@ -22,6 +26,7 @@ class MenuAssetsTest(unittest.TestCase):
         self.assertEqual(build.FILES['overrides/mods/' + menu.SPEC['file']][0], menu.SPEC['sha256'])
 
     def test_reject_missing_wrong_or_outside_textures(self):
+        """Supplied textures must exist, match their pin, and use simple PNG names."""
         data = b'fixture'
         sha = hashlib.sha256(data).hexdigest()
         with tempfile.TemporaryDirectory() as directory:
@@ -40,6 +45,7 @@ class MenuAssetsTest(unittest.TestCase):
                         menu.supplied(folder)
 
     def test_changed_client_target_aborts_before_compile(self):
+        """A drifted client JAR target stops the menu build before any file is created."""
         with tempfile.TemporaryDirectory() as directory:
             folder = Path(directory)
             args = SimpleNamespace(sdk=folder, menu_art=folder)
