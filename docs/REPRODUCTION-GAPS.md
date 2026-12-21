@@ -73,6 +73,7 @@
 | Tom 运行源码 | 182 个 Java 文件可独立编译，290 个类的非调试内容与参考相符。223 个资源的复现、3 张 PNG 的权利、完整 JAR 和真实菜单验收仍未闭合。纵向保险库[源码补丁和隔离证据](../modules/server-mods/tom-storage-performance/patches/ITEM-SILO-CANDIDATE.md)单独维护 |
 | Zstd 生产帧修复 | 独立工具重现当前运行class差异；旧producer/notice/整包未精确复原，4API主站字节复核与嵌套native/完整binary发布仍有缺口 |
 | Nostalgia | 未取得修改版分发授权，修改版、派生代码和重建配方未公开；授权缺口仍保留 |
+| 反编译恢复的 3 个 Android QA 模块 | 源码由 IntelliJ Fernflower 从 Motiquies 自研发布 JAR 恢复，并补齐 `(Object)` 转换以便 `javac` 编译；未反编译或复制 Distant Horizons、WorldEdit、Sable 等第三方类。已附各模块 `PROVENANCE.md` 并标记来源/法务人工复核待完成；移除这些恢复源码不影响 3.4.1 重建（JAR 由正式客户端包按哈希恢复）。 |
 | 数据与运行环境 | 不公开世界、玩家数据、备份、账号、密钥或完整生产清单；使用者提供自己的运行数据与操作员配置 |
 
 优先核对当前运行版本的源码差异，并补无私密值的配置模板、合法输入链接和指纹。KubeJS、配方、数据包、枪包和女仆资源按实际作者及许可核实；可独立公开的自有差异和资源转换工具按组件提供。用新环境的安装与游戏行为验收验证公开材料的整合效果。

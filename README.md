@@ -24,6 +24,8 @@ Motiquies 的定制修复、兼容层、数据迁移和构建工具。目标是�
 - [Android Low Memory](modules/rc4/android-lowmemory/)、[Android DH Native Zstd](modules/rc4/dh-android-native/) 与 [Sable Android QA](modules/rc4/sable-android-qa/)：客户端 Android 兼容模块的可编辑 Java/资源源码，由 3.4.1 发布 JAR 反编译恢复并修正到可由 JDK 21 编译；原生 `.so` 库作为外部锁定输入，不入库。
 - [JEI List Renderer Texture Fix](modules/rc3/jei-list-renderer-texture-fix/)：仅包含本项目的模组声明、构建脚本和纹理 SHA-256 锁；三条来自上游模组的 PNG 纹理未入库，由使用者从合法取得的模组文件提供，避免在授权未核实时再分发第三方素材。
 
+**关于反编译恢复的 3 个 Android 模块**（`android-lowmemory`、`dh-android-native`、`sable-android-qa`）：它们反编译的是 Motiquies 自己发布的 QA 包装 JAR（类包名均为 `org.motiquies.*`），不是其他闭源项目的 JAR；仓库不含任何第三方类文件、纹理或原生库。为避免误认，每个模块都附有 `PROVENANCE.md`，并在 `registry/components.json` 标记为“反编译一手 JAR，来源/法务复核待完成”。如果要求只收原始作者源码，可移除这 3 个模块而不影响 3.4.1 重建（其发布 JAR 从正式客户端包按清单哈希恢复）。
+
 Nostalgia 相关的私有兼容源码仍按授权边界留在库外；所有新增模块各自的许可证、上游署名和未验证范围见模块 README 与 `registry/components.json`。
 
 ## 3.4.1 双端完整重建
