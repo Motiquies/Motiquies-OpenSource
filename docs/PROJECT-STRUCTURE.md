@@ -15,6 +15,7 @@
 
 | 你想做什么 | 先读这里 |
 | --- | --- |
+| 先看文档总目录、版本状态和发布记录 | [文档中心](README.md) |
 | 重建 3.4.1 客户端与服务端 | [rebuild/stable-3.4.1/README.md](../rebuild/stable-3.4.1/README.md) |
 | 了解从 Mechanomania 原包重建 RC3 的引擎 | [rebuild/from-upstream/README.md](../rebuild/from-upstream/README.md)、[rebuild/from-upstream/MODULES.md](../rebuild/from-upstream/MODULES.md) |
 | 找某个模组或补丁的源码与许可证 | [modules/README.md](../modules/README.md)、[registry/components.json](../registry/components.json) |
