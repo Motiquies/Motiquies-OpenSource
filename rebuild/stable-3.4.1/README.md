@@ -96,6 +96,10 @@ python -B tools/releases/side-builds-3.4.1/compare-341-staging.py \
 - 目标：客户端 `4,870 / 4,870`；服务端 `3,897 / 3,902`。剩余 5 项是 2026-12-20T23:20:20Z 盘点之后推进的 4 份运行态文件（`config/trueuuid-registry.json`、`config/zstdnet/stats/daily/2026-12-20.json`、`config/zstdnet/stats/series/2026-12-20.json`、`config/zstdnet/stats/state-v1.json`）和 1 份已从线上移除的 spark 临时文件（`config/spark/tmp-client/spark-2d9d7e426bdb-profile-data.jfr.tmp`），不是源码或部署配置缺口。
 - 也可用 `python -B tools/verify_341_baseline.py --root <server-data-dir>` 只读核对这 54 项缺口清单；`--tar` 可导出与基线一致的文件。
 
+## 本公开入口实测
+
+在公开仓库提交 `b3531c7dd8f63b84e7b37a093e3f598c4881220d` 的干净检出上，使用外部锁定输入实际执行了完整源码构建与覆盖流程：上游构建器报告 `client=4826`、`serverMods=243`、`gameplay=3746`、`missingUpstreamIds=[]`；应用公开的文本覆盖、稳定组件构建、3.4.1 客户端覆盖和正式客户端包/已核验服务端快照补齐后，对公开清单得到客户端 **4,870 / 4,870**、服务端 **3,897 / 3,902**（仅余 5 项运行态）。复现命令和输入见上文。
+
 ## 验证范围
 
 公开仓库测试和 `publication_check.py` 只验证文本源码、来源登记、指纹和清单；CI 不下载第三方 JAR、不启动游戏、不访问生产。游戏内行为、存档迁移和生产部署验收需在隔离环境另行执行。

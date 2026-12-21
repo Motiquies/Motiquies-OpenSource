@@ -56,5 +56,6 @@
 - 按 handoff 最小步骤运行 `rebuild/from-upstream/build.py`（Mechanomania 1.1.13.1/1.1.12.0、锁定缓存、JDK 21、WinRAR 语言步骤），应用 `apply_stable_client_text.py`、`build_stable_client_components.py`、`apply_341_client_overlay.py`，再以正式 3.4.1 客户端包和本机已验证制品补齐剩余差异；最终隔离目录对账为客户端 **4,870 / 4,870**、服务端 **3,897 / 3,902**，与上一节一致。
 - 追加全部可选源码输入（`--sdk public-sdk`、`--book-sdk`、`--dummy-sdk`、`--map-sdk/--map-source/--map-base/--migration-sdk`、`--guard-sdk`、`--pass-sdk` 与航空学 0.0.8 历史包、`--painting-source/--painting-sdk`、`--shared-sdk/--hotbath-source`、`--codec-sdk`、`--migration-sources`、`--protocol-jdk/--uuid-sdk` 等）后，构建器报告 `client=4826`、`serverMods=243`、`gameplay=3746`、`missingUpstreamIds=[]`；应用文本覆盖和 3.4.1 客户端覆盖后，客户端已有 4,838 / 4,870 个文件逐字节一致、278 / 306 个模组 JAR 直接由源码/上游输入产出且摘要一致（服务端 244 个模组一致，另 410 份共享配置与客户端复用）。其余 28 个 3.4.1 新版本或私有 QA 模组文件由正式发布包/已验证本地制品恢复，来源与复编办法逐项记录在模组来源索引。
 - 生产只读核对继续得到服务端 3,897 / 3,902；其余 5 项为运行态差异。上述两轮均未修改生产游戏服目录，未启动游戏客户端或服务端做进服验收。
+- 同一完整构建与覆盖流程亦在公开仓库提交 `b3531c7dd8f63b84e7b37a093e3f598c4881220d` 的干净检出上复跑通过，使用 `rebuild/stable-3.4.1/README.md` 所列外部输入和公开清单达到同样的客户端 4,870 / 4,870、服务端 3,897 / 3,902。
 
 旧版历史资源审计的 72 条中，24 条已改为 `published-client-overlay-archived`，4 条改为 `pinned-external-resource`；剩余 4 份历史配置和 3 条许可输入仍待核对。
