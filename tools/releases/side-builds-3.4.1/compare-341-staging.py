@@ -5,6 +5,7 @@ import collections
 import csv
 import hashlib
 import json
+import re
 from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
 from itertools import groupby
@@ -69,6 +70,10 @@ def main():
     parser.add_argument("--client-manifest", type=Path, help="Public client manifest JSON (overrides mapping)")
     parser.add_argument("--reuse-shared-client-files", action="store_true",
                         help="copy missing server files only when all three SHA-256 values agree")
+    parser.add_argument("--client-external-jar", nargs=2, action="append", default=[],
+                        metavar=("FILENAME", "SHA256"), help="include a locked launcher dependency")
+    parser.add_argument("--strict-jar-set", action="store_true",
+                        help="fail if an expected JAR is missing, changed or unexpected")
     args = parser.parse_args()
     if bool(args.client_archive) == bool(args.client_manifest):
         parser.error("Provide exactly one of --client-archive or --client-manifest")
@@ -81,11 +86,19 @@ def main():
                 name: hashlib.sha256(archive.read(name)).hexdigest()
                 for name in archive.namelist() if name.startswith("overrides/") and not name.endswith("/")
             }
+    for name, digest in args.client_external_jar:
+        if not re.fullmatch(r"[a-zA-Z0-9_.+ -]+\.jar", name) or not re.fullmatch(r"[a-f0-9]{64}", digest):
+            parser.error("Invalid external client JAR filename or SHA-256")
+        relative = "overrides/mods/" + name
+        if relative in client:
+            parser.error("External client JAR duplicates a release path")
+        client[relative] = digest
     recording = json.loads(args.server_inventory.read_text(encoding="utf-8-sig"))
     server = {name: item["sha256"] for name, item in recording["files"].items()}
     if args.reuse_shared_client_files:
         reuse_shared_client_files(args.staging, client, server)
     counts = collections.Counter()
+    mismatched_jars = 0
     with args.report.open("w", encoding="utf-8", newline="") as output:
         writer = csv.writer(output, lineterminator="\n")
         writer.writerow(["side", "group", "relativePath", "outcome", "expectedSHA256", "actualSHA256"])
@@ -97,9 +110,22 @@ def main():
                 outcome = "identical" if actual == expected else ("different" if actual else "missing")
                 group = section(side, name)
                 counts[(side, group, outcome)] += 1
+                if group == "mods" and name.lower().endswith(".jar") and outcome != "identical":
+                    mismatched_jars += 1
                 writer.writerow([side, group, name, outcome, expected, actual])
+            mods_dir = root / "overrides" / "mods" if side == "client" else root / "mods"
+            for jar in sorted(mods_dir.iterdir()) if mods_dir.is_dir() else ():
+                if not jar.is_file() or jar.suffix.lower() != ".jar":
+                    continue
+                name = jar.relative_to(root).as_posix()
+                if name not in baseline:
+                    mismatched_jars += 1
+                    counts[(side, "mods", "unexpected")] += 1
+                    writer.writerow([side, "mods", name, "unexpected", "", file_sha(jar)])
     for group, rows in groupby(sorted(counts), key=lambda item: item[:2]):
         print(*group, {row[2]: counts[row] for row in rows})
+    if args.strict_jar_set and mismatched_jars:
+        raise SystemExit(2)
 
 
 if __name__ == "__main__":

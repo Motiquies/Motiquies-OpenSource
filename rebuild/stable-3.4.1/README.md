@@ -106,6 +106,7 @@ python -B tools/releases/side-builds-3.4.1/compare-341-staging.py \
 ```
 
 - `--client-archive <官方 3.4.1 CurseForge.zip>` 可直接按 ZIP 对账；`--client-manifest` 使用公开清单。
+- 启动前加 `--strict-jar-set` 检查缺失、变化和多余的 JAR。使用启动器清单外部依赖时，以 `--client-external-jar <文件名> <锁定 SHA-256>` 将其加入同一次核验。
 - `--reuse-shared-client-files` 只在客户端发布哈希、客户端重建哈希、服务端清单哈希三方一致时复用共享文件。
 - 目标：客户端 `4,870 / 4,870`；服务端 `3,897 / 3,902`。剩余 5 项是 2026-12-20T23:20:20Z 盘点之后推进的 4 份运行态文件（`config/trueuuid-registry.json`、`config/zstdnet/stats/daily/2026-12-20.json`、`config/zstdnet/stats/series/2026-12-20.json`、`config/zstdnet/stats/state-v1.json`）和 1 份已从线上移除的 spark 临时文件（`config/spark/tmp-client/spark-2d9d7e426bdb-profile-data.jfr.tmp`），不是源码或部署配置缺口。
 - 也可用 `python -B tools/verify_341_baseline.py --root <server-data-dir>` 只读核对这 54 项缺口清单；`--tar` 可导出与基线一致的文件。
