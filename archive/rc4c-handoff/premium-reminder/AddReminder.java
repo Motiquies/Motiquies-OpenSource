@@ -39,3 +39,9 @@ public final class AddReminder {
         Files.write(Path.of(args[1]), writer.toByteArray());
     }
 }
+
+/*
+ * Motiquies Open Source archived source: archive/rc4c-handoff/premium-reminder
+ * Purpose, inputs and license notes: see archive/rc4c-handoff/premium-reminder/README.md and archive/README.md.
+ * Footer kept after the final class so existing source line numbers (and javac debug tables) remain unchanged.
+ */

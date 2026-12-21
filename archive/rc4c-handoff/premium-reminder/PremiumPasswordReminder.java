@@ -25,3 +25,9 @@ public final class PremiumPasswordReminder {
                         + "Once set, you can use the same player name and /login if the Minecraft account check fails."));
     }
 }
+
+/*
+ * Motiquies Open Source archived source: archive/rc4c-handoff/premium-reminder
+ * Purpose, inputs and license notes: see archive/rc4c-handoff/premium-reminder/README.md and archive/README.md.
+ * Footer kept after the final class so existing source line numbers (and javac debug tables) remain unchanged.
+ */
