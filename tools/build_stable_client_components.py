@@ -46,13 +46,13 @@ def build(args):
         subprocess.run([sys.executable, "-B", pattern, "pattern", java, args.sdk,
                         pattern_output], check=True)
         jars.append(pattern_output / "motiquies-pattern-schematics-disconnect-fix-0.0.1.jar")
-        dnd = ROOT / "modules/neoforge-1.21.1/dnd-legacy-core/build.py"
+        dnd = ROOT / "modules/rc4/dnd-legacy-core/build.py"
         dnd_jar = work / "motiquies-dnd-legacy-0.1.1.jar"
         subprocess.run([sys.executable, "-B", dnd, java, args.sdk, args.flywheel.resolve(strict=True),
                         dnd_jar], check=True)
         jars.append(dnd_jar)
         if args.dnd_original:
-            translation = ROOT / "modules/neoforge-1.21.1/dnd-zh/build.py"
+            translation = ROOT / "modules/dnd-zh/build.py"
             subprocess.run([sys.executable, "-B", translation, java, args.sdk,
                             args.dnd_original.resolve(strict=True), work], check=True)
             jars.append(work / "motiquies-dnd-zh-1.0.0.jar")

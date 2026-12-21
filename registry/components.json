@@ -782,32 +782,6 @@
       "gameReleaseApproval": false
     },
     {
-      "path": "modules/neoforge-1.21.1/dnd-legacy-core",
-      "role": "mirrored-private-source-module",
-      "license": "MIT for original module; dependencies excluded",
-      "runtimeComparison": "not-deployed; private registry artifact SHA-256 28497d829c4b109707fe153bce76eddc548c8c56b21fe7749d58a129363bfed0",
-      "knownGaps": [
-        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
-        "External dependencies and third-party inputs are supplied by the operator"
-      ],
-      "sourceStatus": "private-canonical-source-mirror",
-      "buildStatus": "passed",
-      "gameReleaseApproval": false
-    },
-    {
-      "path": "modules/neoforge-1.21.1/dnd-zh",
-      "role": "mirrored-private-source-module",
-      "license": "MIT for original translation and compatibility source; upstream inputs excluded",
-      "runtimeComparison": "not-verified; private registry artifact SHA-256 82391c71c2941d0949ad842f0f2029e8a882e34132150607947484518171f245",
-      "knownGaps": [
-        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
-        "External dependencies and third-party inputs are supplied by the operator"
-      ],
-      "sourceStatus": "private-canonical-source-mirror",
-      "buildStatus": "passed",
-      "gameReleaseApproval": false
-    },
-    {
       "path": "modules/neoforge-1.21.1/frame-meter",
       "role": "mirrored-private-source-module",
       "license": "Historical mod metadata declares MIT; separate attribution review pending",
@@ -1052,19 +1026,6 @@
       ],
       "sourceStatus": "private-canonical-source-mirror",
       "buildStatus": "not-rebuilt-in-private-canonical; public snapshot has two complete compile-only builds",
-      "gameReleaseApproval": false
-    },
-    {
-      "path": "modules/neoforge-1.21.1/toms-storage--port_neoforge-1.21.1",
-      "role": "mirrored-private-source-module",
-      "license": "original files retained; exact obligations require review",
-      "runtimeComparison": "not-verified",
-      "knownGaps": [
-        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
-        "External dependencies and third-party inputs are supplied by the operator"
-      ],
-      "sourceStatus": "private-canonical-source-mirror",
-      "buildStatus": "not-rebuilt-in-monorepo",
       "gameReleaseApproval": false
     },
     {

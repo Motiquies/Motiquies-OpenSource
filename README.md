@@ -34,6 +34,7 @@ Nostalgia 相关的私有兼容源码仍按授权边界留在库外；所有新�
 - 服务端目标 `registry/release-3.4.1-server-manifest.json`：**3,897 / 3,902** 逐字节一致；余下 5 项为盘点后推进的运行态数据或临时文件，非源码/部署配置缺口。
 - `registry/release-3.4.1-mod-source-index.csv` 覆盖全部 331 个模组文件名，330 项可追溯到本仓库可编辑源码、补丁配方或锁定上游原件；`registry/release-3.4.1-gap-closure.csv` 逐项登记 890 项基线缺口的处置。
 - 仓库仍不存放第三方 JAR、ZIP、PNG、`.so`、世界、玩家数据或密钥；所有第三方/上游输入由使用者在仓库外按 README 和锁文件提供。Mechanomania KubeJS 文本不重新分发，由 `apply_stable_client_text.py --upstream-cache` 从合法上游包按 SHA-256 读取。
+- `rebuild/from-upstream/` 及其 `modules/rc3/` 源模块仍是 3.4.1 重建引擎的一部分，因此保留；已整理并移除不参与 3.4.1 重建的重复模块副本、旧 Tom 移植快照、RC3 审计快照和迁移归档里未引用的配置副本。
 
 ## 构建
 
