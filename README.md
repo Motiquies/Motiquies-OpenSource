@@ -18,6 +18,14 @@ Motiquies 的定制修复、兼容层、数据迁移和构建工具。目标是�
 
 [Motiquies Krypton Android](modules/krypton-android/) 提供 Zalith 渲染器插件的补丁、依赖锁和构建指引。签名 APK 在 [渲染器发布页](https://github.com/YU322142/Motiquies-OpenSource/releases/tag/krypton-android-v1.0.0) 提供。
 
+## 2026-12-21 新增源码模块
+
+- [Hydraulic Basin Fix](modules/server-guards/dnd-basin-fix/) 与 [motiquies_steady](modules/server-guards/steady/)：3.4.1 服务端发布 JAR 的可编辑源码、依赖锁和构建入口；已用 JDK 21 复编并核对整包 SHA-256 与发布件一致。上游 Create、DnDesires、Create Connected、Sable、Simulated 和 Offroad 的 JAR 不入库，由使用者按锁文件提供。
+- [Android Low Memory](modules/rc4/android-lowmemory/)、[Android DH Native Zstd](modules/rc4/dh-android-native/) 与 [Sable Android QA](modules/rc4/sable-android-qa/)：客户端 Android 兼容模块的可编辑 Java/资源源码，由 3.4.1 发布 JAR 反编译恢复并修正到可由 JDK 21 编译；原生 `.so` 库作为外部锁定输入，不入库。
+- [JEI List Renderer Texture Fix](modules/rc3/jei-list-renderer-texture-fix/)：仅包含本项目的模组声明、构建脚本和纹理 SHA-256 锁；三条来自上游模组的 PNG 纹理未入库，由使用者从合法取得的模组文件提供，避免在授权未核实时再分发第三方素材。
+
+Nostalgia 相关的私有兼容源码仍按授权边界留在库外；所有新增模块各自的许可证、上游署名和未验证范围见模块 README 与 `registry/components.json`。
+
 ## 构建
 
 每个模块有自己的 README、许可证、依赖锁与构建入口。原始 Minecraft、NeoForge 和第三方模组由使用者从合法来源获得；本仓库不托管游戏、整合包、第三方 JAR、世界或玩家数据。

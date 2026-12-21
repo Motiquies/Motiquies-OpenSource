@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "artifact": {
+    "file": "motiquies-dh-android-native-0.1.3.jar",
+    "sha256": "17ff7d7eac7f94546c839cf1478ec83752c53fb498d0f6485a34f6f2c9a675c8",
+    "bytes": 560408
+  },
+  "sourceStatus": "recovered-by-fernflower-decompilation",
+  "nativeInputs": {
+    "arm64-v8a": {
+      "path": "arm64-v8a/libzstd-jni_dh-1.5.7-6.so",
+      "sha256": "fe405cd3d6f36a8b828d3b8c35a328f2f5ef70f0e057af8beada5195f371a6e8"
+    },
+    "x86_64": {
+      "path": "x86_64/libzstd-jni_dh-1.5.7-6.so",
+      "sha256": "531af8125ebe6c7cc26d33aa155ec07fafc62f48b499a63a071b95baa431c63d"
+    },
+    "upstream": "https://github.com/FCL-Team/zstd-jni-DH/tree/6df41c14bd57294f1a88708f1aed94f47fa159f2"
+  },
+  "compileInputs": [
+    "NeoForge 21.1.248 / Minecraft 1.21.1 mapped client / Sponge Mixin / ASM / SLF4J from external SDK root",
+    "DistantHorizons 3.2.0-b-1.21.1 (com.seibel.distanthorizons) supplied as an external compile JAR"
+  ],
+  "knownGaps": [
+    "Native .so libraries are external locked inputs and are not committed",
+    "Recompiled archive is not byte-identical to the historical JAR"
+  ]
+}

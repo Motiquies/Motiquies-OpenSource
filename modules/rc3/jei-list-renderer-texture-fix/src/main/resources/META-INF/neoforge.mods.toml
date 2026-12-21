@@ -1,0 +1,18 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+showAsResourcePack=false
+
+[[mods]]
+modId="jei_list_renderer_fix"
+version="1.0.0"
+displayName="JEI List Renderer Texture Fix"
+displayTest="IGNORE_ALL_VERSION"
+description='''Client-only texture aliases for missing list-renderer sprites.'''
+
+[[dependencies.jei_list_renderer_fix]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="NONE"
+side="CLIENT"

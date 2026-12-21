@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "org.motiquies.androiddh.embedded.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "org.motiquies.androiddh.embedded.PlatformGate",
+  "client": ["DhZstdLoaderMixin"],
+  "injectors": {"defaultRequire": 1}
+}

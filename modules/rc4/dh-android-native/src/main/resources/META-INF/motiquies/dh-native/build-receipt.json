@@ -1,0 +1,52 @@
+{
+  "source": "https://github.com/FCL-Team/zstd-jni-DH/tree/6df41c14bd57294f1a88708f1aed94f47fa159f2",
+  "source_commit": "6df41c14bd57294f1a88708f1aed94f47fa159f2",
+  "source_archive_sha256": "7f3e59903a54b446a355125d4493eaedfcc9d1a944f49486f461b55494a4a9eb",
+  "build": {
+    "ndk": "28.2.13676358",
+    "clang": "19.0.1",
+    "cmake": "3.22.1",
+    "api": 26,
+    "generator": "Ninja",
+    "config": "Release",
+    "stl": "c++_shared",
+    "relocation": "pinned upstream replace.py",
+    "strip": "llvm-strip --strip-unneeded"
+  },
+  "binaries": {
+    "arm64-v8a": {
+      "sha256": "fe405cd3d6f36a8b828d3b8c35a328f2f5ef70f0e057af8beada5195f371a6e8",
+      "bytes": 571184,
+      "needed": [
+        "libm.so",
+        "libdl.so",
+        "libc.so"
+      ],
+      "jni_exports": 148,
+      "dynamic_alignment": [
+        "0x4000",
+        "0x4000",
+        "0x4000",
+        "0x4000"
+      ],
+      "cflags": ""
+    },
+    "x86_64": {
+      "sha256": "531af8125ebe6c7cc26d33aa155ec07fafc62f48b499a63a071b95baa431c63d",
+      "bytes": 642440,
+      "needed": [
+        "libm.so",
+        "libdl.so",
+        "libc.so"
+      ],
+      "jni_exports": 148,
+      "dynamic_alignment": [
+        "0x4000",
+        "0x4000",
+        "0x4000",
+        "0x4000"
+      ],
+      "cflags": "-DZSTD_DISABLE_ASM"
+    }
+  }
+}

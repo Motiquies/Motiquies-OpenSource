@@ -1,0 +1,46 @@
+{
+  "sableCommit": "d79f48fc6c49ee78755f1b89ece09c61fea0a31f",
+  "rapierDependency": "38e92f117590862481a53df6fc69a5d893e29186",
+  "stockNativeArchiveSha256": "350b893635c4a32b14ef4eab708236097ce3f21b8a9e398eed9437b7c12a20e7",
+  "patchSha256": "a581b1bcdc3b89ae14dc8c29360c1814a950a000daafb3cada6f777c64e71a21",
+  "smokeJarSha256": "02eede31a02fb19459ce7c1c25f1b4b6ad297381607699e0969621b67fa2112c",
+  "smokeDescriptorsMatched": 7,
+  "builds": {
+    "x86_64-linux-android": {
+      "path": "target/x86_64-linux-android/release/libsable_rapier.so",
+      "sha256": "8aaa88897a47a119816d7c56f59cb85a50d013f76ca4e7e638504f194e123993",
+      "bytes": 2278800,
+      "needed": [
+        "libdl.so",
+        "libm.so",
+        "libc.so"
+      ],
+      "loadAlign": [
+        16384,
+        16384,
+        16384,
+        16384
+      ],
+      "androidApi": 26,
+      "jniExportsMatched": 51
+    },
+    "aarch64-linux-android": {
+      "path": "target/aarch64-linux-android/release/libsable_rapier.so",
+      "sha256": "6d7e0fcda318582e7d885a6e74ca0350acbb374c541bc9733711db4cbfaa3dca",
+      "bytes": 2183056,
+      "needed": [
+        "libdl.so",
+        "libm.so",
+        "libc.so"
+      ],
+      "loadAlign": [
+        16384,
+        16384,
+        16384,
+        16384
+      ],
+      "androidApi": 26,
+      "jniExportsMatched": 51
+    }
+  }
+}

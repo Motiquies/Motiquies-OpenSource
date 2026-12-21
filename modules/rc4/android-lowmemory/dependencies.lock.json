@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "artifact": {
+    "file": "motiquies-android-lowmemory-0.1.0.jar",
+    "sha256": "dd7651ca2a108474ef8802570ae8094012b5ea8b0b726f68f466a9923bf19830",
+    "bytes": 4423
+  },
+  "sourceStatus": "recovered-by-fernflower-decompilation-and-javac-cast-fix",
+  "compileInputs": [
+    "NeoForge 21.1.248 / Minecraft 1.21.1 mapped client / Sponge Mixin / ASM from external SDK root",
+    "DistantHorizons 3.2.0-b-1.21.1 (com.seibel.distanthorizons)",
+    "WorldEdit 7.3.8 (com.sk89q.worldedit) supplied through --extra-jars"
+  ],
+  "knownGaps": [
+    "Recompiled archive is not byte-identical to the historical JAR",
+    "Android device runtime was not retested by this source export"
+  ]
+}

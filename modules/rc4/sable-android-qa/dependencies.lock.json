@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "artifact": {
+    "file": "motiquies-sable-android-qa-0.0.1.jar",
+    "sha256": "0a854ddfcc7c7ea692ffa6a9ec0f228a413e9142ede343dea4484e8a4ad5e43a",
+    "bytes": 1906963
+  },
+  "sourceStatus": "recovered-by-fernflower-decompilation",
+  "nativeInputs": {
+    "x86_64": {
+      "path": "x86_64/libsable_rapier.so",
+      "sha256": "8aaa88897a47a119816d7c56f59cb85a50d013f76ca4e7e638504f194e123993"
+    },
+    "arm64-v8a": {
+      "path": "arm64-v8a/libsable_rapier.so",
+      "sha256": "6d7e0fcda318582e7d885a6e74ca0350acbb374c541bc9733711db4cbfaa3dca"
+    },
+    "sableCommit": "d79f48fc6c49ee78755f1b89ece09c61fea0a31f",
+    "rapierDependency": "38e92f117590862481a53df6fc69a5d893e29186"
+  },
+  "compileInputs": [
+    "NeoForge 21.1.248 / Minecraft 1.21.1 mapped client / Sponge Mixin / ASM from external SDK root"
+  ],
+  "knownGaps": [
+    "Native .so libraries are external locked inputs and are not committed",
+    "Recompiled archive is not byte-identical to the historical JAR",
+    "QA artifact; not a production runtime component"
+  ]
+}

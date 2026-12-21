@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "org.motiquies.sable.androidqa.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "org.motiquies.sable.androidqa.PlatformGate",
+  "client": ["RapierLoaderMixin"],
+  "injectors": {"defaultRequire": 1}
+}

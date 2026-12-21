@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_21",
+  "package": "org.motiquies.android.lowmemory.mixin",
+  "plugin": "org.motiquies.android.lowmemory.LowMemoryGate",
+  "client": ["WorldEditTransitionMixin", "LocalDhGenerationMixin"],
+  "injectors": {"defaultRequire": 1}
+}

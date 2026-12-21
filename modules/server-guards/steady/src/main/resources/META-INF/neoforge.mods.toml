@@ -1,0 +1,22 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="motiquies_steady"
+version="0.3.4"
+displayName="motiquies_steady"
+[[dependencies.motiquies_steady]]
+modId="sable"
+type="required"
+versionRange="[1.2.2,1.2.3)"
+ordering="AFTER"
+side="SERVER"
+
+[[dependencies.motiquies_steady]]
+modId="offroad"
+type="required"
+versionRange="[1.2.1,1.2.2)"
+ordering="AFTER"
+side="SERVER"
+[[mixins]]
+config="motiquies_steady.mixins.json"

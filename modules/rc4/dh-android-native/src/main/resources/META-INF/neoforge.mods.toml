@@ -1,0 +1,25 @@
+modLoader = "lowcodefml"
+loaderVersion = "[2,)"
+license = "See META-INF/motiquies/dh-native/licenses"
+
+[[mods]]
+modId = "motiquies_dh_android"
+version = "0.1.3"
+displayName = "Motiquies Android DH Zstd"
+description = "Loads the Android-native Zstd 1.5.7-6 library for Distant Horizons 3.2.0-b."
+
+[[mixins]]
+config = "motiquies_dh_android.mixins.json"
+
+[[dependencies.motiquies_dh_android]]
+modId = "distanthorizons"
+type = "required"
+versionRange = "[3.2.0-b]"
+ordering = "NONE"
+side = "CLIENT"
+
+[[mixins]]
+config = "motiquies_dh_android_fade.mixins.json"
+
+[[mixins]]
+config = "motiquies_dh_android_quad.mixins.json"

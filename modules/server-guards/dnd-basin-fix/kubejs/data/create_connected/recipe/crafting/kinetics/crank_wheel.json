@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HG"
+  ],
+  "key": {
+    "H": {
+      "item": "create:hand_crank"
+    },
+    "G": {
+      "item": "create:cogwheel"
+    }
+  },
+  "result": {
+    "id": "create_connected:crank_wheel",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "create_connected:feature_enabled",
+      "tag": "create_connected:crank_wheel"
+    }
+  ]
+}

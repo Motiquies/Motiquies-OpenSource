@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "org.motiquies.androiddh.fade.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "org.motiquies.androiddh.fade.KryptonFadeGate",
+  "client": ["DhVanillaFadeMixin"],
+  "injectors": {"defaultRequire": 1}
+}

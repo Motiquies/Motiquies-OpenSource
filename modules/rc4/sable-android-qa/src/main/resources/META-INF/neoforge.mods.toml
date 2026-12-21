@@ -1,0 +1,19 @@
+modLoader = "lowcodefml"
+loaderVersion = "[2,)"
+license = "Private QA artifact; see upstream Sable licensing"
+
+[[mods]]
+modId = "motiquies_sable_android_qa"
+version = "0.0.1"
+displayName = "Motiquies Sable Android QA"
+description = "Isolated compatibility test for the fixed Sable Android Rapier build"
+
+[[mixins]]
+config = "motiquies_sable_android_qa.mixins.json"
+
+[[dependencies.motiquies_sable_android_qa]]
+modId = "sable"
+type = "required"
+versionRange = "[1.2.2]"
+ordering = "NONE"
+side = "CLIENT"

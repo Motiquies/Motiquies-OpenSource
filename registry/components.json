@@ -635,6 +635,86 @@
         "runtime behavior was not retested in this source export"
       ],
       "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/server-guards/dnd-basin-fix",
+      "role": "released-server-source",
+      "license": "MIT for first-party Mixin, build script and KubeJS recipe JSON; upstream dependencies separate",
+      "runtimeComparison": "Rebuilt JAR SHA-256 3467130c93e39e0e1dd0e2770e2e5f090ec5491367ddc18fd581179598bee476 equals the archived Motiquies 3.4.1 production server JAR; 3/3 classes and metadata reproduced byte-for-byte",
+      "knownGaps": [
+        "No fresh in-game acceptance in this source export"
+      ],
+      "sourceStatus": "reviewed-source-export",
+      "buildStatus": "rebuilt-jar-sha256-matches-release",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/server-guards/steady",
+      "role": "released-server-source",
+      "license": "MIT for first-party source export; historical JAR metadata says All Rights Reserved; upstream dependencies separate",
+      "runtimeComparison": "Rebuilt JAR SHA-256 a1cac9405574b92530524c3bf8af0fc5fe428c2afe000a810796099ddefb8da4 equals the archived Motiquies 3.4.1 production server JAR; 4/4 classes and metadata reproduced byte-for-byte",
+      "knownGaps": [
+        "No fresh in-game acceptance in this source export"
+      ],
+      "sourceStatus": "reviewed-source-export",
+      "buildStatus": "rebuilt-jar-sha256-matches-release",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/rc4/android-lowmemory",
+      "role": "runtime-source",
+      "license": "MIT for first-party recovered source; historical metadata says Private QA artifact; external dependencies separate",
+      "runtimeComparison": "Historical 3.4.1 client JAR SHA-256 dd7651ca2a108474ef8802570ae8094012b5ea8b0b726f68f466a9923bf19830; decompiled sources compile with JDK 21 but recompiled archive is not byte-identical",
+      "knownGaps": [
+        "Recompiled archive differs in SHA-256 from historical JAR",
+        "Android runtime not retested in this source export",
+        "external dependencies and packaging required"
+      ],
+      "sourceStatus": "decompiled-source-export",
+      "buildStatus": "compiles-with-jdk21-against-external-sdk",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/rc4/dh-android-native",
+      "role": "runtime-source",
+      "license": "MIT for first-party recovered Java source; embedded third-party licenses retained; external dependencies separate",
+      "runtimeComparison": "Historical 3.4.1 client JAR SHA-256 17ff7d7eac7f94546c839cf1478ec83752c53fb498d0f6485a34f6f2c9a675c8; decompiled sources compile with JDK 21 but recompiled archive is not byte-identical",
+      "knownGaps": [
+        "Native .so libraries are external locked inputs and are not committed",
+        "Recompiled archive differs in SHA-256 from historical JAR",
+        "Android runtime not retested in this source export"
+      ],
+      "sourceStatus": "decompiled-source-export",
+      "buildStatus": "compiles-with-jdk21-against-external-sdk",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/rc4/sable-android-qa",
+      "role": "candidate-source",
+      "license": "MIT for first-party recovered Java source; historical metadata says Private QA artifact; Sable/Rapier upstream terms separate",
+      "runtimeComparison": "Historical 3.4.1 client JAR SHA-256 0a854ddfcc7c7ea692ffa6a9ec0f228a413e9142ede343dea4484e8a4ad5e43a; decompiled sources compile with JDK 21 but recompiled archive is not byte-identical",
+      "knownGaps": [
+        "Native .so libraries are external locked inputs and are not committed",
+        "Recompiled archive differs in SHA-256 from historical JAR",
+        "QA artifact; Android runtime not retested in this source export"
+      ],
+      "sourceStatus": "decompiled-source-export",
+      "buildStatus": "compiles-with-jdk21-against-external-sdk",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/rc3/jei-list-renderer-texture-fix",
+      "role": "runtime-source",
+      "license": "MIT for metadata and build script; three upstream PNG textures supplied externally under their own mod terms",
+      "runtimeComparison": "Historical 3.4.1 client JAR SHA-256 d499ae4ce586c474ffb3edc4010695c6f72aa8b8a93e184c8f85a020094f534e; deterministic source build compiles with user-supplied textures but archive SHA-256 differs",
+      "knownGaps": [
+        "Three upstream PNG textures are not committed and require user-supplied licensed inputs",
+        "Deterministic archive differs in SHA-256 from historical Windows ZIP",
+        "Runtime not retested in this source export"
+      ],
+      "sourceStatus": "reviewed-source-export",
+      "buildStatus": "deterministic-resource-build",
+      "gameReleaseApproval": false
     }
   ],
   "upstreamPack": {

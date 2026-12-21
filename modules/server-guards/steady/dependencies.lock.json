@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "target": {
+    "file": "motiquies_steady-0.3.4.jar",
+    "sha256": "a1cac9405574b92530524c3bf8af0fc5fe428c2afe000a810796099ddefb8da4",
+    "bytes": 9569
+  },
+  "runtimeDependencies": [
+    {
+      "modId": "sable",
+      "versionRange": "[1.2.2,1.2.3)",
+      "note": "compiled against Sable 1.2.2.1; external jar not committed"
+    },
+    {
+      "modId": "offroad",
+      "versionRange": "[1.2.1,1.2.2)",
+      "sha256": "4a9bae2b94bd006c13be8536f0769f9d61e16195b70f728a10c6d8818f9114dc"
+    }
+  ],
+  "compileInputs": [
+    {
+      "fileName": "Create Simulated 1.2.1 JAR",
+      "sha256": "4c614f44a2357ee51778d134825d8d6daf401daecadad36fe993a9fbe75716c4"
+    },
+    {
+      "note": "NeoForge 21.1.248 client/universal, Minecraft 1.21.1 mapped client, JOML 1.10.5, Sable 1.2.2.1, Sponge Mixin 0.15.2+mixin.0.8.7 and MixinExtras 0.5.3 from the external SDK root."
+    }
+  ]
+}

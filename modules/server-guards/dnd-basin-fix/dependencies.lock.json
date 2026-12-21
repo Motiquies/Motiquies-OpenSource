@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "target": {
+    "file": "motiquies-dnd-basin-1.0.0.jar",
+    "sha256": "3467130c93e39e0e1dd0e2770e2e5f090ec5491367ddc18fd581179598bee476",
+    "bytes": 8297
+  },
+  "classpath": [
+    {
+      "fileName": "create-1.21.1-6.0.10.jar",
+      "sha256": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a"
+    },
+    {
+      "fileName": "DnDesires-1.21.1-2.3a-BETA.jar",
+      "sha256": "d3f7f2384e8327c81671f2d48df15a0bba98ef04b727a430079cfc9145a7a379"
+    },
+    {
+      "fileName": "create_connected-1.3.3-mc1.21.1.jar",
+      "sha256": "0c5eb9ffb5c8d71e6e2a39023feb85c51adfb10d38949bc47c4abbd53b351a4f"
+    }
+  ],
+  "sdkNote": "NeoForge 21.1.248 client/universal, Minecraft 1.21.1 mapped client, Sponge Mixin, MixinExtras, Create 6.0.10 and transitives from the external SDK root."
+}

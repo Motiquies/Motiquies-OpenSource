@@ -1,0 +1,26 @@
+modLoader = "lowcodefml"
+loaderVersion = "[2,)"
+license = "Private QA artifact"
+
+[[mods]]
+modId = "motiquies_android_lowmemory"
+version = "0.1.0"
+displayName = "Motiquies Android Low Memory"
+description = "Low-heap Android compatibility for WorldEdit transitions and singleplayer Distant Horizons generation."
+
+[[mixins]]
+config = "motiquies_android_lowmemory.mixins.json"
+
+[[dependencies.motiquies_android_lowmemory]]
+modId = "worldedit"
+type = "required"
+versionRange = "[7.3.8,7.3.9)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.motiquies_android_lowmemory]]
+modId = "distanthorizons"
+type = "required"
+versionRange = "[3.2.0-b]"
+ordering = "NONE"
+side = "CLIENT"

@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "moe.yuchan.motiquies.dnd",
+  "compatibilityLevel": "JAVA_21",
+  "server": [
+    "PressCycle",
+    "BasinCommit",
+    "MatchStone"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
