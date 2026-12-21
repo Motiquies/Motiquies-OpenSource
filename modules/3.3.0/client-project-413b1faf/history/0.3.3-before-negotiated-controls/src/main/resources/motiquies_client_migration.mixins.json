@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "org.motiquies.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "JeiSharedPathMixin",
+    "RejectServerPackMixin",
+    "MapSyncerReloadMixin",
+    "MapSyncerWriteMixin",
+    "FTBQuestsJeiGuardMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

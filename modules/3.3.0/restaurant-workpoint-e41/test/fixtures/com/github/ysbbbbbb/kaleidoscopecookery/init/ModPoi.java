@@ -1,0 +1,1 @@
+package com.github.ysbbbbbb.kaleidoscopecookery.init;import net.neoforged.neoforge.registries.*;import net.minecraft.world.entity.ai.village.poi.*;public class ModPoi{public static final DeferredHolder<Object,PoiType> STOCKPOT=new DeferredHolder<>(new PoiType());}

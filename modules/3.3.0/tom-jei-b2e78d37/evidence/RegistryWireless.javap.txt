@@ -1,0 +1,749 @@
+Compiled from "Content.java"
+public class com.tom.storagemod.Content {
+  public static final com.tom.storagemod.platform.GameObject<com.tom.storagemod.block.InventoryConnectorBlock> connector;
+
+  public static final com.tom.storagemod.platform.GameObject<com.tom.storagemod.block.StorageTerminalBlock> terminal;
+
+  public static final com.tom.storagemod.platform.GameObject<com.tom.storagemod.block.CraftingTerminalBlock> craftingTerminal;
+
+  public static final com.tom.storagemod.platform.GameObject<com.tom.storagemod.block.OpenCrateBlock> openCrate;
+
+  public static final com.tom.storagemod.platform.GameObject<com.tom.storagemod.block.TrimBlock> inventoryTrim;
+
+  public static final com.tom.storagemod.platform.GameObject<com.tom.storagemod.block.PaintedTrimBlock> paintedTrim;
+
+  public static final com.tom.storagemod.platform.GameObject<com.tom.storagemod.block.LevelEmitterBlock> levelEmitter;
+
+  public static final com.tom.storagemod.platform.GameObject<com.tom.storagemod.block.InventoryCableBlock> invCable;
+
+  public static final com.tom.storagemod.platform.GameObject<com.tom.storagemod.block.FramedInventoryCableBlock> invCableFramed;
+
+  public static final com.tom.storagemod.platform.GameObject<com.tom.storagemod.block.BasicInventoryHopperBlock> basicInvHopper;
+
+  public static final com.tom.storagemod.platform.GameObject<com.tom.storagemod.block.InventoryInterfaceBlock> invInterface;
+
+  public static final com.tom.storagemod.platform.GameObject<com.tom.storagemod.block.FilingCabinetBlock> filingCabinet;
+
+  public static final com.tom.storagemod.platform.GameObject<com.tom.storagemod.block.InventoryCableConnectorBlock> invCableConnector;
+
+  public static final com.tom.storagemod.platform.GameObject<com.tom.storagemod.block.FramedInventoryCableConnectorBlock> invCableConnectorFramed;
+
+  public static final com.tom.storagemod.platform.GameObject<com.tom.storagemod.block.InventoryProxyBlock> invProxy;
+
+  public static final com.tom.storagemod.platform.GameObject<com.tom.storagemod.item.PaintKitItem> paintingKit;
+
+  public static final com.tom.storagemod.platform.GameObject<com.tom.storagemod.item.WirelessTerminalItem> wirelessTerminal;
+
+  public static final com.tom.storagemod.platform.GameObject<com.tom.storagemod.item.AdvWirelessTerminalItem> advWirelessTerminal;
+
+  public static final com.tom.storagemod.platform.GameObject<com.tom.storagemod.item.FilterItem> itemFilter;
+
+  public static final com.tom.storagemod.platform.GameObject<com.tom.storagemod.item.PolyFilterItem> polyItemFilter;
+
+  public static final com.tom.storagemod.platform.GameObject<com.tom.storagemod.item.TagFilterItem> tagItemFilter;
+
+  public static final com.tom.storagemod.platform.GameObject<com.tom.storagemod.item.InventoryConfiguratorItem> invConfig;
+
+  public static final com.tom.storagemod.platform.GameObject$GameObjectBlockEntity<com.tom.storagemod.block.entity.InventoryConnectorBlockEntity> connectorBE;
+
+  public static final com.tom.storagemod.platform.GameObject$GameObjectBlockEntity<com.tom.storagemod.block.entity.OpenCrateBlockEntity> openCrateBE;
+
+  public static final com.tom.storagemod.platform.GameObject$GameObjectBlockEntity<com.tom.storagemod.block.entity.PaintedBlockEntity> paintedBE;
+
+  public static final com.tom.storagemod.platform.GameObject$GameObjectBlockEntity<com.tom.storagemod.block.entity.StorageTerminalBlockEntity> terminalBE;
+
+  public static final com.tom.storagemod.platform.GameObject$GameObjectBlockEntity<com.tom.storagemod.block.entity.CraftingTerminalBlockEntity> craftingTerminalBE;
+
+  public static final com.tom.storagemod.platform.GameObject$GameObjectBlockEntity<com.tom.storagemod.block.entity.LevelEmitterBlockEntity> levelEmitterBE;
+
+  public static final com.tom.storagemod.platform.GameObject$GameObjectBlockEntity<com.tom.storagemod.block.entity.BasicInventoryHopperBlockEntity> basicInvHopperBE;
+
+  public static final com.tom.storagemod.platform.GameObject$GameObjectBlockEntity<com.tom.storagemod.block.entity.InventoryInterfaceBlockEntity> invInterfaceBE;
+
+  public static final com.tom.storagemod.platform.GameObject$GameObjectBlockEntity<com.tom.storagemod.block.entity.FilingCabinetBlockEntity> filingCabinetBE;
+
+  public static final com.tom.storagemod.platform.GameObject$GameObjectBlockEntity<com.tom.storagemod.block.entity.InventoryCableConnectorBlockEntity> cableConnectorBE;
+
+  public static final com.tom.storagemod.platform.GameObject$GameObjectBlockEntity<com.tom.storagemod.block.entity.InventoryProxyBlockEntity> invProxyBE;
+
+  public static final com.tom.storagemod.platform.GameObject<net.minecraft.world.inventory.MenuType<com.tom.storagemod.menu.StorageTerminalMenu>> storageTerminalMenu;
+
+  public static final com.tom.storagemod.platform.GameObject<net.minecraft.world.inventory.MenuType<com.tom.storagemod.menu.CraftingTerminalMenu>> craftingTerminalMenu;
+
+  public static final com.tom.storagemod.platform.GameObject<net.minecraft.world.inventory.MenuType<com.tom.storagemod.menu.LevelEmitterMenu>> levelEmitterMenu;
+
+  public static final com.tom.storagemod.platform.GameObject<net.minecraft.world.inventory.MenuType<com.tom.storagemod.menu.InventoryLinkMenu>> inventoryLink;
+
+  public static final com.tom.storagemod.platform.GameObject<net.minecraft.world.inventory.MenuType<com.tom.storagemod.menu.ItemFilterMenu>> itemFilterMenu;
+
+  public static final com.tom.storagemod.platform.GameObject<net.minecraft.world.inventory.MenuType<com.tom.storagemod.menu.TagItemFilterMenu>> tagItemFilterMenu;
+
+  public static final com.tom.storagemod.platform.GameObject<net.minecraft.world.inventory.MenuType<com.tom.storagemod.menu.InventoryConfiguratorMenu>> invConfigMenu;
+
+  public static final com.tom.storagemod.platform.GameObject<net.minecraft.world.inventory.MenuType<com.tom.storagemod.menu.FilingCabinetMenu>> filingCabinetMenu;
+
+  public static final com.tom.storagemod.platform.GameObject<net.minecraft.core.component.DataComponentType<net.minecraft.world.level.block.state.BlockState>> paintComponent;
+
+  public static final com.tom.storagemod.platform.GameObject<net.minecraft.core.component.DataComponentType<com.tom.storagemod.components.WorldPos>> boundPosComponent;
+
+  public static final com.tom.storagemod.platform.GameObject<net.minecraft.core.component.DataComponentType<com.tom.storagemod.components.SimpleItemFilterComponent>> simpleItemFilterComponent;
+
+  public static final com.tom.storagemod.platform.GameObject<net.minecraft.core.component.DataComponentType<com.tom.storagemod.components.TagFilterComponent>> tagFilterComponent;
+
+  public static final com.tom.storagemod.platform.GameObject<net.minecraft.core.component.DataComponentType<com.tom.storagemod.components.ConfiguratorComponent>> configuratorComponent;
+
+  public com.tom.storagemod.Content();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  private static <B extends net.minecraft.world.level.block.Block> com.tom.storagemod.platform.GameObject<B> blockWithItem(java.lang.String, java.util.function.Supplier<B>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokedynamic #7,  0              // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+       7: invokestatic  #11                 // Method blockWithItem:(Ljava/lang/String;Ljava/util/function/Supplier;Ljava/util/function/Function;)Lcom/tom/storagemod/platform/GameObject;
+      10: areturn
+
+  private static <B extends net.minecraft.world.level.block.Block, I extends net.minecraft.world.item.Item> com.tom.storagemod.platform.GameObject<B> blockWithItem(java.lang.String, java.util.function.Supplier<B>, java.util.function.Function<net.minecraft.world.level.block.Block, I>);
+    Code:
+       0: getstatic     #17                 // Field com/tom/storagemod/platform/Platform.BLOCKS:Lcom/tom/storagemod/platform/GameObject$GameRegistry;
+       3: aload_0
+       4: aload_1
+       5: invokevirtual #23                 // Method com/tom/storagemod/platform/GameObject$GameRegistry.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+       8: astore_3
+       9: aload_0
+      10: aload_2
+      11: aload_3
+      12: invokedynamic #29,  0             // InvokeDynamic #1:get:(Ljava/util/function/Function;Lcom/tom/storagemod/platform/GameObject;)Ljava/util/function/Supplier;
+      17: invokestatic  #33                 // Method item:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+      20: pop
+      21: aload_3
+      22: areturn
+
+  private static <B extends net.minecraft.world.level.block.Block, I extends net.minecraft.world.item.Item> com.tom.storagemod.platform.GameObject<B> blockWithItemNoTab(java.lang.String, java.util.function.Supplier<B>, java.util.function.Function<net.minecraft.world.level.block.Block, I>);
+    Code:
+       0: getstatic     #17                 // Field com/tom/storagemod/platform/Platform.BLOCKS:Lcom/tom/storagemod/platform/GameObject$GameRegistry;
+       3: aload_0
+       4: aload_1
+       5: invokevirtual #23                 // Method com/tom/storagemod/platform/GameObject$GameRegistry.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+       8: astore_3
+       9: aload_0
+      10: aload_2
+      11: aload_3
+      12: invokedynamic #36,  0             // InvokeDynamic #2:get:(Ljava/util/function/Function;Lcom/tom/storagemod/platform/GameObject;)Ljava/util/function/Supplier;
+      17: invokestatic  #37                 // Method itemNoTab:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+      20: pop
+      21: aload_3
+      22: areturn
+
+  private static <I extends net.minecraft.world.item.Item> com.tom.storagemod.platform.GameObject<I> item(java.lang.String, java.util.function.Supplier<I>);
+    Code:
+       0: getstatic     #40                 // Field com/tom/storagemod/platform/Platform.ITEMS:Lcom/tom/storagemod/platform/GameObject$GameRegistry;
+       3: aload_0
+       4: aload_1
+       5: invokedynamic #43,  0             // InvokeDynamic #3:get:(Ljava/util/function/Supplier;)Ljava/util/function/Supplier;
+      10: invokevirtual #23                 // Method com/tom/storagemod/platform/GameObject$GameRegistry.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+      13: areturn
+
+  private static <I extends net.minecraft.world.item.Item> com.tom.storagemod.platform.GameObject<I> itemNoTab(java.lang.String, java.util.function.Supplier<I>);
+    Code:
+       0: getstatic     #40                 // Field com/tom/storagemod/platform/Platform.ITEMS:Lcom/tom/storagemod/platform/GameObject$GameRegistry;
+       3: aload_0
+       4: aload_1
+       5: invokevirtual #23                 // Method com/tom/storagemod/platform/GameObject$GameRegistry.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+       8: areturn
+
+  private static <BE extends net.minecraft.world.level.block.entity.BlockEntity> com.tom.storagemod.platform.GameObject$GameObjectBlockEntity<BE> blockEntity(java.lang.String, net.minecraft.world.level.block.entity.BlockEntityType$BlockEntitySupplier<? extends BE>, com.tom.storagemod.platform.GameObject<? extends net.minecraft.world.level.block.Block>...);
+    Code:
+       0: getstatic     #46                 // Field com/tom/storagemod/platform/Platform.BLOCK_ENTITY:Lcom/tom/storagemod/platform/GameObject$GameRegistryBE;
+       3: aload_0
+       4: aload_1
+       5: aload_2
+       6: invokevirtual #50                 // Method com/tom/storagemod/platform/GameObject$GameRegistryBE.registerBE:(Ljava/lang/String;Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;[Lcom/tom/storagemod/platform/GameObject;)Lcom/tom/storagemod/platform/GameObject$GameObjectBlockEntity;
+       9: areturn
+
+  private static <M extends net.minecraft.world.inventory.AbstractContainerMenu> com.tom.storagemod.platform.GameObject<net.minecraft.world.inventory.MenuType<M>> menu(java.lang.String, net.minecraft.world.inventory.MenuType$MenuSupplier<M>);
+    Code:
+       0: getstatic     #56                 // Field com/tom/storagemod/platform/Platform.MENU_TYPE:Lcom/tom/storagemod/platform/GameObject$GameRegistry;
+       3: aload_0
+       4: aload_1
+       5: invokedynamic #59,  0             // InvokeDynamic #4:get:(Lnet/minecraft/world/inventory/MenuType$MenuSupplier;)Ljava/util/function/Supplier;
+      10: invokevirtual #23                 // Method com/tom/storagemod/platform/GameObject$GameRegistry.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+      13: areturn
+
+  public static void init();
+    Code:
+       0: return
+
+  private static net.minecraft.world.inventory.MenuType lambda$menu$9(net.minecraft.world.inventory.MenuType$MenuSupplier);
+    Code:
+       0: new           #62                 // class net/minecraft/world/inventory/MenuType
+       3: dup
+       4: aload_0
+       5: getstatic     #64                 // Field net/minecraft/world/flag/FeatureFlags.VANILLA_SET:Lnet/minecraft/world/flag/FeatureFlagSet;
+       8: invokespecial #70                 // Method net/minecraft/world/inventory/MenuType."<init>":(Lnet/minecraft/world/inventory/MenuType$MenuSupplier;Lnet/minecraft/world/flag/FeatureFlagSet;)V
+      11: areturn
+
+  private static net.minecraft.world.item.Item lambda$item$8(java.util.function.Supplier);
+    Code:
+       0: aload_0
+       1: invokeinterface #73,  1           // InterfaceMethod java/util/function/Supplier.get:()Ljava/lang/Object;
+       6: checkcast     #78                 // class net/minecraft/world/item/Item
+       9: invokestatic  #80                 // Method com/tom/storagemod/platform/Platform.addItemToTab:(Lnet/minecraft/world/item/Item;)Lnet/minecraft/world/item/Item;
+      12: areturn
+
+  private static net.minecraft.world.item.Item lambda$blockWithItemNoTab$7(java.util.function.Function, com.tom.storagemod.platform.GameObject);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #84                 // Method com/tom/storagemod/platform/GameObject.get:()Ljava/lang/Object;
+       5: checkcast     #87                 // class net/minecraft/world/level/block/Block
+       8: invokeinterface #89,  2           // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+      13: checkcast     #78                 // class net/minecraft/world/item/Item
+      16: areturn
+
+  private static net.minecraft.world.item.Item lambda$blockWithItem$6(java.util.function.Function, com.tom.storagemod.platform.GameObject);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #84                 // Method com/tom/storagemod/platform/GameObject.get:()Ljava/lang/Object;
+       5: checkcast     #87                 // class net/minecraft/world/level/block/Block
+       8: invokeinterface #89,  2           // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+      13: checkcast     #78                 // class net/minecraft/world/item/Item
+      16: areturn
+
+  private static net.minecraft.world.item.BlockItem lambda$blockWithItem$5(net.minecraft.world.level.block.Block);
+    Code:
+       0: new           #94                 // class net/minecraft/world/item/BlockItem
+       3: dup
+       4: aload_0
+       5: new           #96                 // class net/minecraft/world/item/Item$Properties
+       8: dup
+       9: invokespecial #98                 // Method net/minecraft/world/item/Item$Properties."<init>":()V
+      12: invokespecial #99                 // Method net/minecraft/world/item/BlockItem."<init>":(Lnet/minecraft/world/level/block/Block;Lnet/minecraft/world/item/Item$Properties;)V
+      15: areturn
+
+  private static net.minecraft.core.component.DataComponentType lambda$static$4();
+    Code:
+       0: invokestatic  #102                // InterfaceMethod net/minecraft/core/component/DataComponentType.builder:()Lnet/minecraft/core/component/DataComponentType$Builder;
+       3: getstatic     #108                // Field com/tom/storagemod/components/ConfiguratorComponent.CODEC:Lcom/mojang/serialization/Codec;
+       6: invokevirtual #114                // Method net/minecraft/core/component/DataComponentType$Builder.persistent:(Lcom/mojang/serialization/Codec;)Lnet/minecraft/core/component/DataComponentType$Builder;
+       9: invokevirtual #120                // Method net/minecraft/core/component/DataComponentType$Builder.build:()Lnet/minecraft/core/component/DataComponentType;
+      12: areturn
+
+  private static net.minecraft.core.component.DataComponentType lambda$static$3();
+    Code:
+       0: invokestatic  #102                // InterfaceMethod net/minecraft/core/component/DataComponentType.builder:()Lnet/minecraft/core/component/DataComponentType$Builder;
+       3: getstatic     #124                // Field com/tom/storagemod/components/TagFilterComponent.CODEC:Lcom/mojang/serialization/Codec;
+       6: invokevirtual #114                // Method net/minecraft/core/component/DataComponentType$Builder.persistent:(Lcom/mojang/serialization/Codec;)Lnet/minecraft/core/component/DataComponentType$Builder;
+       9: invokevirtual #120                // Method net/minecraft/core/component/DataComponentType$Builder.build:()Lnet/minecraft/core/component/DataComponentType;
+      12: areturn
+
+  private static net.minecraft.core.component.DataComponentType lambda$static$2();
+    Code:
+       0: invokestatic  #102                // InterfaceMethod net/minecraft/core/component/DataComponentType.builder:()Lnet/minecraft/core/component/DataComponentType$Builder;
+       3: getstatic     #127                // Field com/tom/storagemod/components/SimpleItemFilterComponent.CODEC:Lcom/mojang/serialization/Codec;
+       6: invokevirtual #114                // Method net/minecraft/core/component/DataComponentType$Builder.persistent:(Lcom/mojang/serialization/Codec;)Lnet/minecraft/core/component/DataComponentType$Builder;
+       9: invokevirtual #120                // Method net/minecraft/core/component/DataComponentType$Builder.build:()Lnet/minecraft/core/component/DataComponentType;
+      12: areturn
+
+  private static net.minecraft.core.component.DataComponentType lambda$static$1();
+    Code:
+       0: invokestatic  #102                // InterfaceMethod net/minecraft/core/component/DataComponentType.builder:()Lnet/minecraft/core/component/DataComponentType$Builder;
+       3: getstatic     #130                // Field com/tom/storagemod/components/WorldPos.CODEC:Lcom/mojang/serialization/Codec;
+       6: invokevirtual #114                // Method net/minecraft/core/component/DataComponentType$Builder.persistent:(Lcom/mojang/serialization/Codec;)Lnet/minecraft/core/component/DataComponentType$Builder;
+       9: invokevirtual #120                // Method net/minecraft/core/component/DataComponentType$Builder.build:()Lnet/minecraft/core/component/DataComponentType;
+      12: areturn
+
+  private static net.minecraft.core.component.DataComponentType lambda$static$0();
+    Code:
+       0: invokestatic  #102                // InterfaceMethod net/minecraft/core/component/DataComponentType.builder:()Lnet/minecraft/core/component/DataComponentType$Builder;
+       3: getstatic     #133                // Field net/minecraft/world/level/block/state/BlockState.CODEC:Lcom/mojang/serialization/Codec;
+       6: invokevirtual #114                // Method net/minecraft/core/component/DataComponentType$Builder.persistent:(Lcom/mojang/serialization/Codec;)Lnet/minecraft/core/component/DataComponentType$Builder;
+       9: invokevirtual #120                // Method net/minecraft/core/component/DataComponentType$Builder.build:()Lnet/minecraft/core/component/DataComponentType;
+      12: areturn
+
+  static {};
+    Code:
+       0: ldc           #136                // String inventory_connector
+       2: invokedynamic #138,  0            // InvokeDynamic #5:get:()Ljava/util/function/Supplier;
+       7: invokestatic  #141                // Method blockWithItem:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+      10: putstatic     #143                // Field connector:Lcom/tom/storagemod/platform/GameObject;
+      13: ldc           #147                // String storage_terminal
+      15: invokedynamic #149,  0            // InvokeDynamic #6:get:()Ljava/util/function/Supplier;
+      20: invokestatic  #141                // Method blockWithItem:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+      23: putstatic     #150                // Field terminal:Lcom/tom/storagemod/platform/GameObject;
+      26: ldc           #153                // String crafting_terminal
+      28: invokedynamic #155,  0            // InvokeDynamic #7:get:()Ljava/util/function/Supplier;
+      33: invokestatic  #141                // Method blockWithItem:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+      36: putstatic     #156                // Field craftingTerminal:Lcom/tom/storagemod/platform/GameObject;
+      39: ldc           #159                // String open_crate
+      41: invokedynamic #161,  0            // InvokeDynamic #8:get:()Ljava/util/function/Supplier;
+      46: invokestatic  #141                // Method blockWithItem:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+      49: putstatic     #162                // Field openCrate:Lcom/tom/storagemod/platform/GameObject;
+      52: ldc           #165                // String trim
+      54: invokedynamic #167,  0            // InvokeDynamic #9:get:()Ljava/util/function/Supplier;
+      59: invokestatic  #141                // Method blockWithItem:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+      62: putstatic     #168                // Field inventoryTrim:Lcom/tom/storagemod/platform/GameObject;
+      65: ldc           #171                // String painted_trim
+      67: invokedynamic #173,  0            // InvokeDynamic #10:get:()Ljava/util/function/Supplier;
+      72: invokestatic  #174                // Method com/tom/storagemod/item/PaintedBlockItem.makeHidden:()Ljava/util/function/Function;
+      75: invokestatic  #179                // Method blockWithItemNoTab:(Ljava/lang/String;Ljava/util/function/Supplier;Ljava/util/function/Function;)Lcom/tom/storagemod/platform/GameObject;
+      78: putstatic     #182                // Field paintedTrim:Lcom/tom/storagemod/platform/GameObject;
+      81: ldc           #185                // String level_emitter
+      83: invokedynamic #187,  0            // InvokeDynamic #11:get:()Ljava/util/function/Supplier;
+      88: invokestatic  #141                // Method blockWithItem:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+      91: putstatic     #188                // Field levelEmitter:Lcom/tom/storagemod/platform/GameObject;
+      94: ldc           #191                // String inventory_cable
+      96: invokedynamic #193,  0            // InvokeDynamic #12:get:()Ljava/util/function/Supplier;
+     101: invokestatic  #141                // Method blockWithItem:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+     104: putstatic     #194                // Field invCable:Lcom/tom/storagemod/platform/GameObject;
+     107: ldc           #197                // String inventory_cable_framed
+     109: invokedynamic #199,  0            // InvokeDynamic #13:get:()Ljava/util/function/Supplier;
+     114: invokestatic  #200                // Method com/tom/storagemod/item/PaintedBlockItem.make:()Ljava/util/function/Function;
+     117: invokestatic  #11                 // Method blockWithItem:(Ljava/lang/String;Ljava/util/function/Supplier;Ljava/util/function/Function;)Lcom/tom/storagemod/platform/GameObject;
+     120: putstatic     #203                // Field invCableFramed:Lcom/tom/storagemod/platform/GameObject;
+     123: ldc           #206                // String basic_inventory_hopper
+     125: invokedynamic #208,  0            // InvokeDynamic #14:get:()Ljava/util/function/Supplier;
+     130: invokestatic  #141                // Method blockWithItem:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+     133: putstatic     #209                // Field basicInvHopper:Lcom/tom/storagemod/platform/GameObject;
+     136: ldc           #212                // String inventory_interface
+     138: invokedynamic #214,  0            // InvokeDynamic #15:get:()Ljava/util/function/Supplier;
+     143: invokestatic  #141                // Method blockWithItem:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+     146: putstatic     #215                // Field invInterface:Lcom/tom/storagemod/platform/GameObject;
+     149: ldc           #218                // String filing_cabinet
+     151: invokedynamic #220,  0            // InvokeDynamic #16:get:()Ljava/util/function/Supplier;
+     156: invokestatic  #141                // Method blockWithItem:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+     159: putstatic     #221                // Field filingCabinet:Lcom/tom/storagemod/platform/GameObject;
+     162: ldc           #224                // String inventory_cable_connector
+     164: invokedynamic #226,  0            // InvokeDynamic #17:get:()Ljava/util/function/Supplier;
+     169: invokestatic  #141                // Method blockWithItem:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+     172: putstatic     #227                // Field invCableConnector:Lcom/tom/storagemod/platform/GameObject;
+     175: ldc           #230                // String inventory_cable_connector_framed
+     177: invokedynamic #232,  0            // InvokeDynamic #18:get:()Ljava/util/function/Supplier;
+     182: invokestatic  #141                // Method blockWithItem:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+     185: putstatic     #233                // Field invCableConnectorFramed:Lcom/tom/storagemod/platform/GameObject;
+     188: ldc           #236                // String inventory_proxy
+     190: invokedynamic #238,  0            // InvokeDynamic #19:get:()Ljava/util/function/Supplier;
+     195: invokestatic  #141                // Method blockWithItem:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+     198: putstatic     #239                // Field invProxy:Lcom/tom/storagemod/platform/GameObject;
+     201: ldc           #242                // String paint_kit
+     203: invokedynamic #244,  0            // InvokeDynamic #20:get:()Ljava/util/function/Supplier;
+     208: invokestatic  #33                 // Method item:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+     211: putstatic     #245                // Field paintingKit:Lcom/tom/storagemod/platform/GameObject;
+     214: ldc           #248                // String wireless_terminal
+     216: invokedynamic #250,  0            // InvokeDynamic #21:get:()Ljava/util/function/Supplier;
+     221: invokestatic  #33                 // Method item:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+     224: putstatic     #251                // Field wirelessTerminal:Lcom/tom/storagemod/platform/GameObject;
+     227: ldc           #254                // String adv_wireless_terminal
+     229: invokedynamic #256,  0            // InvokeDynamic #22:get:()Ljava/util/function/Supplier;
+     234: invokestatic  #33                 // Method item:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+     237: putstatic     #257                // Field advWirelessTerminal:Lcom/tom/storagemod/platform/GameObject;
+     240: ldc_w         #260                // String item_filter
+     243: invokedynamic #262,  0            // InvokeDynamic #23:get:()Ljava/util/function/Supplier;
+     248: invokestatic  #33                 // Method item:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+     251: putstatic     #263                // Field itemFilter:Lcom/tom/storagemod/platform/GameObject;
+     254: ldc_w         #266                // String polymorphic_item_filter
+     257: invokedynamic #268,  0            // InvokeDynamic #24:get:()Ljava/util/function/Supplier;
+     262: invokestatic  #33                 // Method item:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+     265: putstatic     #269                // Field polyItemFilter:Lcom/tom/storagemod/platform/GameObject;
+     268: ldc_w         #272                // String tag_item_filter
+     271: invokedynamic #274,  0            // InvokeDynamic #25:get:()Ljava/util/function/Supplier;
+     276: invokestatic  #33                 // Method item:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+     279: putstatic     #275                // Field tagItemFilter:Lcom/tom/storagemod/platform/GameObject;
+     282: ldc_w         #278                // String inventory_configurator
+     285: invokedynamic #280,  0            // InvokeDynamic #26:get:()Ljava/util/function/Supplier;
+     290: invokestatic  #33                 // Method item:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+     293: putstatic     #281                // Field invConfig:Lcom/tom/storagemod/platform/GameObject;
+     296: ldc           #136                // String inventory_connector
+     298: invokedynamic #284,  0            // InvokeDynamic #27:create:()Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;
+     303: iconst_1
+     304: anewarray     #85                 // class com/tom/storagemod/platform/GameObject
+     307: dup
+     308: iconst_0
+     309: getstatic     #143                // Field connector:Lcom/tom/storagemod/platform/GameObject;
+     312: aastore
+     313: invokestatic  #288                // Method blockEntity:(Ljava/lang/String;Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;[Lcom/tom/storagemod/platform/GameObject;)Lcom/tom/storagemod/platform/GameObject$GameObjectBlockEntity;
+     316: putstatic     #291                // Field connectorBE:Lcom/tom/storagemod/platform/GameObject$GameObjectBlockEntity;
+     319: ldc           #159                // String open_crate
+     321: invokedynamic #295,  0            // InvokeDynamic #28:create:()Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;
+     326: iconst_1
+     327: anewarray     #85                 // class com/tom/storagemod/platform/GameObject
+     330: dup
+     331: iconst_0
+     332: getstatic     #162                // Field openCrate:Lcom/tom/storagemod/platform/GameObject;
+     335: aastore
+     336: invokestatic  #288                // Method blockEntity:(Ljava/lang/String;Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;[Lcom/tom/storagemod/platform/GameObject;)Lcom/tom/storagemod/platform/GameObject$GameObjectBlockEntity;
+     339: putstatic     #296                // Field openCrateBE:Lcom/tom/storagemod/platform/GameObject$GameObjectBlockEntity;
+     342: ldc_w         #299                // String painted
+     345: invokedynamic #301,  0            // InvokeDynamic #29:create:()Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;
+     350: iconst_2
+     351: anewarray     #85                 // class com/tom/storagemod/platform/GameObject
+     354: dup
+     355: iconst_0
+     356: getstatic     #182                // Field paintedTrim:Lcom/tom/storagemod/platform/GameObject;
+     359: aastore
+     360: dup
+     361: iconst_1
+     362: getstatic     #203                // Field invCableFramed:Lcom/tom/storagemod/platform/GameObject;
+     365: aastore
+     366: invokestatic  #288                // Method blockEntity:(Ljava/lang/String;Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;[Lcom/tom/storagemod/platform/GameObject;)Lcom/tom/storagemod/platform/GameObject$GameObjectBlockEntity;
+     369: putstatic     #302                // Field paintedBE:Lcom/tom/storagemod/platform/GameObject$GameObjectBlockEntity;
+     372: ldc           #147                // String storage_terminal
+     374: invokedynamic #305,  0            // InvokeDynamic #30:create:()Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;
+     379: iconst_1
+     380: anewarray     #85                 // class com/tom/storagemod/platform/GameObject
+     383: dup
+     384: iconst_0
+     385: getstatic     #150                // Field terminal:Lcom/tom/storagemod/platform/GameObject;
+     388: aastore
+     389: invokestatic  #288                // Method blockEntity:(Ljava/lang/String;Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;[Lcom/tom/storagemod/platform/GameObject;)Lcom/tom/storagemod/platform/GameObject$GameObjectBlockEntity;
+     392: putstatic     #306                // Field terminalBE:Lcom/tom/storagemod/platform/GameObject$GameObjectBlockEntity;
+     395: ldc           #153                // String crafting_terminal
+     397: invokedynamic #309,  0            // InvokeDynamic #31:create:()Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;
+     402: iconst_1
+     403: anewarray     #85                 // class com/tom/storagemod/platform/GameObject
+     406: dup
+     407: iconst_0
+     408: getstatic     #156                // Field craftingTerminal:Lcom/tom/storagemod/platform/GameObject;
+     411: aastore
+     412: invokestatic  #288                // Method blockEntity:(Ljava/lang/String;Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;[Lcom/tom/storagemod/platform/GameObject;)Lcom/tom/storagemod/platform/GameObject$GameObjectBlockEntity;
+     415: putstatic     #310                // Field craftingTerminalBE:Lcom/tom/storagemod/platform/GameObject$GameObjectBlockEntity;
+     418: ldc           #185                // String level_emitter
+     420: invokedynamic #313,  0            // InvokeDynamic #32:create:()Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;
+     425: iconst_1
+     426: anewarray     #85                 // class com/tom/storagemod/platform/GameObject
+     429: dup
+     430: iconst_0
+     431: getstatic     #188                // Field levelEmitter:Lcom/tom/storagemod/platform/GameObject;
+     434: aastore
+     435: invokestatic  #288                // Method blockEntity:(Ljava/lang/String;Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;[Lcom/tom/storagemod/platform/GameObject;)Lcom/tom/storagemod/platform/GameObject$GameObjectBlockEntity;
+     438: putstatic     #314                // Field levelEmitterBE:Lcom/tom/storagemod/platform/GameObject$GameObjectBlockEntity;
+     441: ldc           #206                // String basic_inventory_hopper
+     443: invokedynamic #317,  0            // InvokeDynamic #33:create:()Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;
+     448: iconst_1
+     449: anewarray     #85                 // class com/tom/storagemod/platform/GameObject
+     452: dup
+     453: iconst_0
+     454: getstatic     #209                // Field basicInvHopper:Lcom/tom/storagemod/platform/GameObject;
+     457: aastore
+     458: invokestatic  #288                // Method blockEntity:(Ljava/lang/String;Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;[Lcom/tom/storagemod/platform/GameObject;)Lcom/tom/storagemod/platform/GameObject$GameObjectBlockEntity;
+     461: putstatic     #318                // Field basicInvHopperBE:Lcom/tom/storagemod/platform/GameObject$GameObjectBlockEntity;
+     464: ldc           #212                // String inventory_interface
+     466: invokedynamic #321,  0            // InvokeDynamic #34:create:()Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;
+     471: iconst_1
+     472: anewarray     #85                 // class com/tom/storagemod/platform/GameObject
+     475: dup
+     476: iconst_0
+     477: getstatic     #215                // Field invInterface:Lcom/tom/storagemod/platform/GameObject;
+     480: aastore
+     481: invokestatic  #288                // Method blockEntity:(Ljava/lang/String;Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;[Lcom/tom/storagemod/platform/GameObject;)Lcom/tom/storagemod/platform/GameObject$GameObjectBlockEntity;
+     484: putstatic     #322                // Field invInterfaceBE:Lcom/tom/storagemod/platform/GameObject$GameObjectBlockEntity;
+     487: ldc           #218                // String filing_cabinet
+     489: invokedynamic #325,  0            // InvokeDynamic #35:create:()Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;
+     494: iconst_1
+     495: anewarray     #85                 // class com/tom/storagemod/platform/GameObject
+     498: dup
+     499: iconst_0
+     500: getstatic     #221                // Field filingCabinet:Lcom/tom/storagemod/platform/GameObject;
+     503: aastore
+     504: invokestatic  #288                // Method blockEntity:(Ljava/lang/String;Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;[Lcom/tom/storagemod/platform/GameObject;)Lcom/tom/storagemod/platform/GameObject$GameObjectBlockEntity;
+     507: putstatic     #326                // Field filingCabinetBE:Lcom/tom/storagemod/platform/GameObject$GameObjectBlockEntity;
+     510: ldc_w         #329                // String inv_cable_connector
+     513: invokedynamic #331,  0            // InvokeDynamic #36:create:()Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;
+     518: iconst_2
+     519: anewarray     #85                 // class com/tom/storagemod/platform/GameObject
+     522: dup
+     523: iconst_0
+     524: getstatic     #227                // Field invCableConnector:Lcom/tom/storagemod/platform/GameObject;
+     527: aastore
+     528: dup
+     529: iconst_1
+     530: getstatic     #233                // Field invCableConnectorFramed:Lcom/tom/storagemod/platform/GameObject;
+     533: aastore
+     534: invokestatic  #288                // Method blockEntity:(Ljava/lang/String;Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;[Lcom/tom/storagemod/platform/GameObject;)Lcom/tom/storagemod/platform/GameObject$GameObjectBlockEntity;
+     537: putstatic     #332                // Field cableConnectorBE:Lcom/tom/storagemod/platform/GameObject$GameObjectBlockEntity;
+     540: ldc_w         #335                // String inv_proxy
+     543: invokedynamic #337,  0            // InvokeDynamic #37:create:()Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;
+     548: iconst_1
+     549: anewarray     #85                 // class com/tom/storagemod/platform/GameObject
+     552: dup
+     553: iconst_0
+     554: getstatic     #239                // Field invProxy:Lcom/tom/storagemod/platform/GameObject;
+     557: aastore
+     558: invokestatic  #288                // Method blockEntity:(Ljava/lang/String;Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;[Lcom/tom/storagemod/platform/GameObject;)Lcom/tom/storagemod/platform/GameObject$GameObjectBlockEntity;
+     561: putstatic     #338                // Field invProxyBE:Lcom/tom/storagemod/platform/GameObject$GameObjectBlockEntity;
+     564: ldc           #147                // String storage_terminal
+     566: invokedynamic #341,  0            // InvokeDynamic #38:create:()Lnet/minecraft/world/inventory/MenuType$MenuSupplier;
+     571: invokestatic  #344                // Method menu:(Ljava/lang/String;Lnet/minecraft/world/inventory/MenuType$MenuSupplier;)Lcom/tom/storagemod/platform/GameObject;
+     574: putstatic     #348                // Field storageTerminalMenu:Lcom/tom/storagemod/platform/GameObject;
+     577: ldc           #153                // String crafting_terminal
+     579: invokedynamic #351,  0            // InvokeDynamic #39:create:()Lnet/minecraft/world/inventory/MenuType$MenuSupplier;
+     584: invokestatic  #344                // Method menu:(Ljava/lang/String;Lnet/minecraft/world/inventory/MenuType$MenuSupplier;)Lcom/tom/storagemod/platform/GameObject;
+     587: putstatic     #352                // Field craftingTerminalMenu:Lcom/tom/storagemod/platform/GameObject;
+     590: ldc           #185                // String level_emitter
+     592: invokedynamic #355,  0            // InvokeDynamic #40:create:()Lnet/minecraft/world/inventory/MenuType$MenuSupplier;
+     597: invokestatic  #344                // Method menu:(Ljava/lang/String;Lnet/minecraft/world/inventory/MenuType$MenuSupplier;)Lcom/tom/storagemod/platform/GameObject;
+     600: putstatic     #356                // Field levelEmitterMenu:Lcom/tom/storagemod/platform/GameObject;
+     603: ldc_w         #359                // String inventory_link
+     606: invokedynamic #361,  0            // InvokeDynamic #41:create:()Lnet/minecraft/world/inventory/MenuType$MenuSupplier;
+     611: invokestatic  #344                // Method menu:(Ljava/lang/String;Lnet/minecraft/world/inventory/MenuType$MenuSupplier;)Lcom/tom/storagemod/platform/GameObject;
+     614: putstatic     #362                // Field inventoryLink:Lcom/tom/storagemod/platform/GameObject;
+     617: ldc_w         #260                // String item_filter
+     620: invokedynamic #365,  0            // InvokeDynamic #42:create:()Lnet/minecraft/world/inventory/MenuType$MenuSupplier;
+     625: invokestatic  #344                // Method menu:(Ljava/lang/String;Lnet/minecraft/world/inventory/MenuType$MenuSupplier;)Lcom/tom/storagemod/platform/GameObject;
+     628: putstatic     #366                // Field itemFilterMenu:Lcom/tom/storagemod/platform/GameObject;
+     631: ldc_w         #272                // String tag_item_filter
+     634: invokedynamic #369,  0            // InvokeDynamic #43:create:()Lnet/minecraft/world/inventory/MenuType$MenuSupplier;
+     639: invokestatic  #344                // Method menu:(Ljava/lang/String;Lnet/minecraft/world/inventory/MenuType$MenuSupplier;)Lcom/tom/storagemod/platform/GameObject;
+     642: putstatic     #370                // Field tagItemFilterMenu:Lcom/tom/storagemod/platform/GameObject;
+     645: ldc_w         #278                // String inventory_configurator
+     648: invokedynamic #373,  0            // InvokeDynamic #44:create:()Lnet/minecraft/world/inventory/MenuType$MenuSupplier;
+     653: invokestatic  #344                // Method menu:(Ljava/lang/String;Lnet/minecraft/world/inventory/MenuType$MenuSupplier;)Lcom/tom/storagemod/platform/GameObject;
+     656: putstatic     #374                // Field invConfigMenu:Lcom/tom/storagemod/platform/GameObject;
+     659: ldc           #218                // String filing_cabinet
+     661: invokedynamic #377,  0            // InvokeDynamic #45:create:()Lnet/minecraft/world/inventory/MenuType$MenuSupplier;
+     666: invokestatic  #344                // Method menu:(Ljava/lang/String;Lnet/minecraft/world/inventory/MenuType$MenuSupplier;)Lcom/tom/storagemod/platform/GameObject;
+     669: putstatic     #378                // Field filingCabinetMenu:Lcom/tom/storagemod/platform/GameObject;
+     672: getstatic     #381                // Field com/tom/storagemod/platform/Platform.DATA_COMPONENT_TYPES:Lcom/tom/storagemod/platform/GameObject$GameRegistry;
+     675: ldc_w         #384                // String paint_state
+     678: invokedynamic #386,  0            // InvokeDynamic #46:get:()Ljava/util/function/Supplier;
+     683: invokevirtual #23                 // Method com/tom/storagemod/platform/GameObject$GameRegistry.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+     686: putstatic     #387                // Field paintComponent:Lcom/tom/storagemod/platform/GameObject;
+     689: getstatic     #381                // Field com/tom/storagemod/platform/Platform.DATA_COMPONENT_TYPES:Lcom/tom/storagemod/platform/GameObject$GameRegistry;
+     692: ldc_w         #390                // String bound_pos
+     695: invokedynamic #392,  0            // InvokeDynamic #47:get:()Ljava/util/function/Supplier;
+     700: invokevirtual #23                 // Method com/tom/storagemod/platform/GameObject$GameRegistry.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+     703: putstatic     #393                // Field boundPosComponent:Lcom/tom/storagemod/platform/GameObject;
+     706: getstatic     #381                // Field com/tom/storagemod/platform/Platform.DATA_COMPONENT_TYPES:Lcom/tom/storagemod/platform/GameObject$GameRegistry;
+     709: ldc_w         #396                // String simple_item_filter
+     712: invokedynamic #398,  0            // InvokeDynamic #48:get:()Ljava/util/function/Supplier;
+     717: invokevirtual #23                 // Method com/tom/storagemod/platform/GameObject$GameRegistry.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+     720: putstatic     #399                // Field simpleItemFilterComponent:Lcom/tom/storagemod/platform/GameObject;
+     723: getstatic     #381                // Field com/tom/storagemod/platform/Platform.DATA_COMPONENT_TYPES:Lcom/tom/storagemod/platform/GameObject$GameRegistry;
+     726: ldc_w         #402                // String tag_filter
+     729: invokedynamic #404,  0            // InvokeDynamic #49:get:()Ljava/util/function/Supplier;
+     734: invokevirtual #23                 // Method com/tom/storagemod/platform/GameObject$GameRegistry.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+     737: putstatic     #405                // Field tagFilterComponent:Lcom/tom/storagemod/platform/GameObject;
+     740: getstatic     #381                // Field com/tom/storagemod/platform/Platform.DATA_COMPONENT_TYPES:Lcom/tom/storagemod/platform/GameObject$GameRegistry;
+     743: ldc_w         #408                // String configurator
+     746: invokedynamic #410,  0            // InvokeDynamic #50:get:()Ljava/util/function/Supplier;
+     751: invokevirtual #23                 // Method com/tom/storagemod/platform/GameObject$GameRegistry.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lcom/tom/storagemod/platform/GameObject;
+     754: putstatic     #411                // Field configuratorComponent:Lcom/tom/storagemod/platform/GameObject;
+     757: return
+}
+Compiled from "WirelessTerminalItem.java"
+public class com.tom.storagemod.item.WirelessTerminalItem extends net.minecraft.world.item.Item implements com.tom.storagemod.item.WirelessTerminal {
+  public com.tom.storagemod.item.WirelessTerminalItem();
+    Code:
+       0: aload_0
+       1: new           #1                  // class net/minecraft/world/item/Item$Properties
+       4: dup
+       5: invokespecial #3                  // Method net/minecraft/world/item/Item$Properties."<init>":()V
+       8: iconst_1
+       9: invokevirtual #7                  // Method net/minecraft/world/item/Item$Properties.stacksTo:(I)Lnet/minecraft/world/item/Item$Properties;
+      12: invokespecial #11                 // Method net/minecraft/world/item/Item."<init>":(Lnet/minecraft/world/item/Item$Properties;)V
+      15: return
+
+  public void appendHoverText(net.minecraft.world.item.ItemStack, net.minecraft.world.item.Item$TooltipContext, java.util.List<net.minecraft.network.chat.Component>, net.minecraft.world.item.TooltipFlag);
+    Code:
+       0: ldc           #16                 // String wireless_terminal
+       2: aload_3
+       3: iconst_1
+       4: anewarray     #18                 // class java/lang/Object
+       7: dup
+       8: iconst_0
+       9: invokestatic  #20                 // Method com/tom/storagemod/Config.get:()Lcom/tom/storagemod/Config;
+      12: getfield      #26                 // Field com/tom/storagemod/Config.wirelessRange:I
+      15: invokestatic  #30                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      18: aastore
+      19: invokestatic  #36                 // Method com/tom/storagemod/client/ClientUtil.tooltip:(Ljava/lang/String;Ljava/util/List;[Ljava/lang/Object;)V
+      22: return
+
+  public net.minecraft.world.InteractionResultHolder<net.minecraft.world.item.ItemStack> use(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand);
+    Code:
+       0: aload_2
+       1: invokestatic  #20                 // Method com/tom/storagemod/Config.get:()Lcom/tom/storagemod/Config;
+       4: getfield      #26                 // Field com/tom/storagemod/Config.wirelessRange:I
+       7: i2d
+       8: fconst_0
+       9: iconst_1
+      10: invokevirtual #42                 // Method net/minecraft/world/entity/player/Player.pick:(DFZ)Lnet/minecraft/world/phys/HitResult;
+      13: checkcast     #48                 // class net/minecraft/world/phys/BlockHitResult
+      16: astore        4
+      18: aload_1
+      19: aload         4
+      21: invokevirtual #50                 // Method net/minecraft/world/phys/BlockHitResult.getBlockPos:()Lnet/minecraft/core/BlockPos;
+      24: invokevirtual #54                 // Method net/minecraft/world/level/Level.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+      27: astore        5
+      29: aload         5
+      31: getstatic     #60                 // Field com/tom/storagemod/StorageTags.REMOTE_ACTIVATE:Lnet/minecraft/tags/TagKey;
+      34: invokevirtual #66                 // Method net/minecraft/world/level/block/state/BlockState.is:(Lnet/minecraft/tags/TagKey;)Z
+      37: ifeq          81
+      40: aload_1
+      41: aload         4
+      43: aload_2
+      44: aload_3
+      45: invokestatic  #72                 // Method com/tom/storagemod/platform/Platform.checkUse:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/phys/BlockHitResult;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;
+      48: astore        6
+      50: aload         6
+      52: ifnonnull     66
+      55: aload         5
+      57: aload_1
+      58: aload_2
+      59: aload         4
+      61: invokevirtual #78                 // Method net/minecraft/world/level/block/state/BlockState.useWithoutItem:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/InteractionResult;
+      64: astore        6
+      66: new           #82                 // class net/minecraft/world/InteractionResultHolder
+      69: dup
+      70: aload         6
+      72: aload_2
+      73: aload_3
+      74: invokevirtual #84                 // Method net/minecraft/world/entity/player/Player.getItemInHand:(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;
+      77: invokespecial #88                 // Method net/minecraft/world/InteractionResultHolder."<init>":(Lnet/minecraft/world/InteractionResult;Ljava/lang/Object;)V
+      80: areturn
+      81: aload_0
+      82: aload_1
+      83: aload_2
+      84: aload_3
+      85: invokespecial #91                 // Method net/minecraft/world/item/Item.use:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResultHolder;
+      88: areturn
+
+  public static boolean isPlayerHolding(net.minecraft.world.entity.player.Player);
+    Code:
+       0: aload_0
+       1: invokevirtual #95                 // Method net/minecraft/world/entity/player/Player.getMainHandItem:()Lnet/minecraft/world/item/ItemStack;
+       4: invokevirtual #99                 // Method net/minecraft/world/item/ItemStack.getItem:()Lnet/minecraft/world/item/Item;
+       7: getstatic     #105                // Field com/tom/storagemod/Content.wirelessTerminal:Lcom/tom/storagemod/platform/GameObject;
+      10: invokevirtual #111                // Method com/tom/storagemod/platform/GameObject.get:()Ljava/lang/Object;
+      13: if_acmpeq     32
+      16: aload_0
+      17: invokevirtual #116                // Method net/minecraft/world/entity/player/Player.getOffhandItem:()Lnet/minecraft/world/item/ItemStack;
+      20: invokevirtual #99                 // Method net/minecraft/world/item/ItemStack.getItem:()Lnet/minecraft/world/item/Item;
+      23: getstatic     #105                // Field com/tom/storagemod/Content.wirelessTerminal:Lcom/tom/storagemod/platform/GameObject;
+      26: invokevirtual #111                // Method com/tom/storagemod/platform/GameObject.get:()Ljava/lang/Object;
+      29: if_acmpne     36
+      32: iconst_1
+      33: goto          37
+      36: iconst_0
+      37: ireturn
+
+  public int getRange(net.minecraft.world.entity.player.Player, net.minecraft.world.item.ItemStack);
+    Code:
+       0: invokestatic  #20                 // Method com/tom/storagemod/Config.get:()Lcom/tom/storagemod/Config;
+       3: getfield      #26                 // Field com/tom/storagemod/Config.wirelessRange:I
+       6: ireturn
+
+  public void open(net.minecraft.world.entity.player.Player, net.minecraft.world.item.ItemStack);
+    Code:
+       0: return
+
+  public boolean canOpen(net.minecraft.world.item.ItemStack);
+    Code:
+       0: iconst_0
+       1: ireturn
+}
+Compiled from "WorldPos.java"
+public final class com.tom.storagemod.components.WorldPos extends java.lang.Record {
+  private final net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dim;
+
+  private final net.minecraft.core.BlockPos pos;
+
+  public static final com.mojang.serialization.Codec<com.tom.storagemod.components.WorldPos> CODEC;
+
+  public com.tom.storagemod.components.WorldPos(net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>, net.minecraft.core.BlockPos);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Record."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #7                  // Field dim:Lnet/minecraft/resources/ResourceKey;
+       9: aload_0
+      10: aload_2
+      11: putfield      #13                 // Field pos:Lnet/minecraft/core/BlockPos;
+      14: return
+
+  public net.minecraft.world.level.block.entity.BlockEntity getBlockEntity(net.minecraft.server.level.ServerLevel);
+    Code:
+       0: aload_1
+       1: invokevirtual #17                 // Method net/minecraft/server/level/ServerLevel.getServer:()Lnet/minecraft/server/MinecraftServer;
+       4: aload_0
+       5: getfield      #7                  // Field dim:Lnet/minecraft/resources/ResourceKey;
+       8: invokevirtual #23                 // Method net/minecraft/server/MinecraftServer.getLevel:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/server/level/ServerLevel;
+      11: astore_2
+      12: aload_2
+      13: ifnull        27
+      16: aload_2
+      17: aload_0
+      18: getfield      #13                 // Field pos:Lnet/minecraft/core/BlockPos;
+      21: invokevirtual #29                 // Method net/minecraft/world/level/Level.isLoaded:(Lnet/minecraft/core/BlockPos;)Z
+      24: ifne          29
+      27: aconst_null
+      28: areturn
+      29: aload_2
+      30: aload_0
+      31: getfield      #13                 // Field pos:Lnet/minecraft/core/BlockPos;
+      34: invokevirtual #35                 // Method net/minecraft/world/level/Level.getBlockEntity:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity;
+      37: areturn
+
+  public final java.lang.String toString();
+    Code:
+       0: aload_0
+       1: invokedynamic #91,  0             // InvokeDynamic #3:toString:(Lcom/tom/storagemod/components/WorldPos;)Ljava/lang/String;
+       6: areturn
+
+  public final int hashCode();
+    Code:
+       0: aload_0
+       1: invokedynamic #95,  0             // InvokeDynamic #3:hashCode:(Lcom/tom/storagemod/components/WorldPos;)I
+       6: ireturn
+
+  public final boolean equals(java.lang.Object);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokedynamic #99,  0             // InvokeDynamic #3:equals:(Lcom/tom/storagemod/components/WorldPos;Ljava/lang/Object;)Z
+       7: ireturn
+
+  public net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dim();
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field dim:Lnet/minecraft/resources/ResourceKey;
+       4: areturn
+
+  public net.minecraft.core.BlockPos pos();
+    Code:
+       0: aload_0
+       1: getfield      #13                 // Field pos:Lnet/minecraft/core/BlockPos;
+       4: areturn
+
+  private static com.mojang.datafixers.kinds.App lambda$static$0(com.mojang.serialization.codecs.RecordCodecBuilder$Instance);
+    Code:
+       0: aload_0
+       1: getstatic     #39                 // Field net/minecraft/core/registries/Registries.DIMENSION:Lnet/minecraft/resources/ResourceKey;
+       4: invokestatic  #44                 // Method net/minecraft/resources/ResourceKey.codec:(Lnet/minecraft/resources/ResourceKey;)Lcom/mojang/serialization/Codec;
+       7: ldc           #50                 // String bound_dim
+       9: invokeinterface #52,  2           // InterfaceMethod com/mojang/serialization/Codec.fieldOf:(Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;
+      14: invokedynamic #58,  0             // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+      19: invokevirtual #62                 // Method com/mojang/serialization/MapCodec.forGetter:(Ljava/util/function/Function;)Lcom/mojang/serialization/codecs/RecordCodecBuilder;
+      22: getstatic     #68                 // Field net/minecraft/core/BlockPos.CODEC:Lcom/mojang/serialization/Codec;
+      25: ldc           #74                 // String bounds_pos
+      27: invokeinterface #52,  2           // InterfaceMethod com/mojang/serialization/Codec.fieldOf:(Ljava/lang/String;)Lcom/mojang/serialization/MapCodec;
+      32: invokedynamic #76,  0             // InvokeDynamic #1:apply:()Ljava/util/function/Function;
+      37: invokevirtual #62                 // Method com/mojang/serialization/MapCodec.forGetter:(Ljava/util/function/Function;)Lcom/mojang/serialization/codecs/RecordCodecBuilder;
+      40: invokevirtual #77                 // Method com/mojang/serialization/codecs/RecordCodecBuilder$Instance.group:(Lcom/mojang/datafixers/kinds/App;Lcom/mojang/datafixers/kinds/App;)Lcom/mojang/datafixers/Products$P2;
+      43: aload_0
+      44: invokedynamic #83,  0             // InvokeDynamic #2:apply:()Ljava/util/function/BiFunction;
+      49: invokevirtual #86                 // Method com/mojang/datafixers/Products$P2.apply:(Lcom/mojang/datafixers/kinds/Applicative;Ljava/util/function/BiFunction;)Lcom/mojang/datafixers/kinds/App;
+      52: areturn
+
+  static {};
+    Code:
+       0: invokedynamic #103,  0            // InvokeDynamic #4:apply:()Ljava/util/function/Function;
+       5: invokestatic  #104                // Method com/mojang/serialization/codecs/RecordCodecBuilder.mapCodec:(Ljava/util/function/Function;)Lcom/mojang/serialization/MapCodec;
+       8: invokevirtual #110                // Method com/mojang/serialization/MapCodec.codec:()Lcom/mojang/serialization/Codec;
+      11: putstatic     #113                // Field CODEC:Lcom/mojang/serialization/Codec;
+      14: return
+}

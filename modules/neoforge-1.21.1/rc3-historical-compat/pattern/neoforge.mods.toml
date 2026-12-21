@@ -1,0 +1,20 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All rights reserved"
+
+[[mods]]
+modId = "motiquies_pattern_disconnect"
+version = "0.0.1"
+displayName = "Motiquies Pattern Schematics Disconnect Fix"
+description = "Keeps Pattern Schematics client preview cleanup safe across a disconnect."
+displayTest = "IGNORE_ALL_VERSION"
+
+[[dependencies.motiquies_pattern_disconnect]]
+modId = "create_pattern_schematics"
+type = "required"
+versionRange = "[2.0.10]"
+ordering = "NONE"
+side = "CLIENT"
+
+[[mixins]]
+config = "motiquies_pattern_disconnect.mixins.json"

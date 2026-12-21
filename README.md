@@ -1,6 +1,6 @@
 # Motiquies Open Source
 
-[从上游重建 RC3](rebuild/from-upstream/) · [逐项核对复建缺口](docs/REPRODUCTION-GAPS.md) · [RC4 经典机械源码](modules/rc4/dnd-legacy-core/) · [RC4 性能自选实验版与构建方法](modules/rc4/performance/)
+[3.4.1 双端完整重建入口](rebuild/stable-3.4.1/) · [从上游重建 RC3](rebuild/from-upstream/) · [逐项核对复建缺口](docs/REPRODUCTION-GAPS.md) · [RC4 经典机械源码](modules/rc4/dnd-legacy-core/) · [RC4 性能自选实验版与构建方法](modules/rc4/performance/)
 
 Motiquies 的定制修复、兼容层、数据迁移和构建工具。目标是让服务器的全部定制修改可以从公开源码和明确的上游依赖复现，并遵守每个组件的许可证。
 
@@ -25,6 +25,15 @@ Motiquies 的定制修复、兼容层、数据迁移和构建工具。目标是�
 - [JEI List Renderer Texture Fix](modules/rc3/jei-list-renderer-texture-fix/)：仅包含本项目的模组声明、构建脚本和纹理 SHA-256 锁；三条来自上游模组的 PNG 纹理未入库，由使用者从合法取得的模组文件提供，避免在授权未核实时再分发第三方素材。
 
 Nostalgia 相关的私有兼容源码仍按授权边界留在库外；所有新增模块各自的许可证、上游署名和未验证范围见模块 README 与 `registry/components.json`。
+
+## 3.4.1 双端完整重建
+
+[3.4.1 双端重建入口](rebuild/stable-3.4.1/) 提供客户端与服务端完整重建步骤、全部锁定清单和构建脚本入口：
+
+- 客户端目标 `registry/release-3.4.1-client-manifest.json`：**4,870 / 4,870** 逐字节一致；包括文本/默认配置覆盖、3.4.1 客户端覆盖层（22 份归档文本 + 2 张 PNG 与 4 个资源包/光影 ZIP 外部输入）、稳定组件和全部模组文件来源。
+- 服务端目标 `registry/release-3.4.1-server-manifest.json`：**3,897 / 3,902** 逐字节一致；余下 5 项为盘点后推进的运行态数据或临时文件，非源码/部署配置缺口。
+- `registry/release-3.4.1-mod-source-index.csv` 覆盖全部 331 个模组文件名，330 项可追溯到本仓库可编辑源码、补丁配方或锁定上游原件；`registry/release-3.4.1-gap-closure.csv` 逐项登记 890 项基线缺口的处置。
+- 仓库仍不存放第三方 JAR、ZIP、PNG、`.so`、世界、玩家数据或密钥；所有第三方/上游输入由使用者在仓库外按 README 和锁文件提供。Mechanomania KubeJS 文本不重新分发，由 `apply_stable_client_text.py --upstream-cache` 从合法上游包按 SHA-256 读取。
 
 ## 构建
 

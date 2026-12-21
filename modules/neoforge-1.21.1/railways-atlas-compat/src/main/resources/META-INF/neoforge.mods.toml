@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="motiquies_railways_atlas"
+version="0.1.0"
+displayName="Motiquies Railways Atlas Compatibility"
+description="Publishes Railways phantom track sprites after the active block atlas is ready."
+
+[[dependencies.motiquies_railways_atlas]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.motiquies_railways_atlas]]
+modId="railways"
+type="required"
+versionRange="[0.2.1+neoforge-mc1.21.1]"
+ordering="AFTER"
+side="CLIENT"
+
+[[mixins]]
+config="motiquies_railways_atlas.mixins.json"

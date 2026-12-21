@@ -2,6 +2,10 @@
 
 目标是完整复现服务器的全部定制修改。[组件登记](../registry/components.json)记录各组件的公开源码、许可、固定输入、构建证据及覆盖范围。完整生产部署仍有缺口。
 
+## 2026-12-21 · 3.4.1 双端重建资产
+
+[3.4.1 双端重建入口](../rebuild/stable-3.4.1/) 已加入公开仓库。客户端对 `registry/release-3.4.1-client-manifest.json` 达到 **4,870 / 4,870** 逐字节一致；服务端对 `registry/release-3.4.1-server-manifest.json` 达到 **3,897 / 3,902**，其余 5 项为盘点后推进的运行态文件或已移除临时文件。全部 331 个模组文件名的来源登记在 [`registry/release-3.4.1-mod-source-index.csv`](../registry/release-3.4.1-mod-source-index.csv)，890 项基线缺口处置在 [`registry/release-3.4.1-gap-closure.csv`](../registry/release-3.4.1-gap-closure.csv)。新增的 3.4.1 源码、文本默认值、构建脚本和恢复模块已在库内；第三方 JAR/ZIP/PNG/`.so` 以及 Mechanomania KubeJS 原文本仍由使用者提供合法外部输入。Nostalgia 私有兼容源码与生产运行配置值不随公库分发。
+
 ## 2026-12-17 · 从上游直接重建 RC3
 
 [从 Mechanomania 原包开始](../rebuild/from-upstream/)复建。12 月 17 日在空目录中核对 8,878 项，未用旧版 Motiquies 发行件作为构建输入。使用锁定的上游版本、迁移源码、各项开发依赖和本机 WinRAR。没有提供菜单设计原图。

@@ -1,0 +1,2736 @@
+Compiled from "PopupMenuManager.java"
+public class com.tom.storagemod.util.PopupMenuManager {
+  private final net.minecraft.client.gui.screens.Screen screen;
+
+  private int x;
+
+  private int y;
+
+  private java.util.List<com.tom.storagemod.util.PopupMenuManager$PopupElement> menu;
+
+  private int selected;
+
+  public com.tom.storagemod.util.PopupMenuManager(net.minecraft.client.gui.screens.Screen);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #7                  // Field screen:Lnet/minecraft/client/gui/screens/Screen;
+       9: return
+
+  public void open(double, double, com.tom.storagemod.util.PopupMenuManager$PopupElement...);
+    Code:
+       0: aload_0
+       1: aload         5
+       3: invokestatic  #13                 // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+       6: putfield      #19                 // Field menu:Ljava/util/List;
+       9: aload_0
+      10: dload_1
+      11: d2i
+      12: putfield      #23                 // Field x:I
+      15: aload_0
+      16: dload_3
+      17: d2i
+      18: putfield      #27                 // Field y:I
+      21: aload_0
+      22: iconst_m1
+      23: putfield      #30                 // Field selected:I
+      26: return
+
+  public void replace(com.tom.storagemod.util.PopupMenuManager$PopupElement...);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokestatic  #13                 // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+       5: putfield      #19                 // Field menu:Ljava/util/List;
+       8: aload_0
+       9: iconst_m1
+      10: putfield      #30                 // Field selected:I
+      13: return
+
+  public boolean render(net.minecraft.client.gui.GuiGraphics, net.minecraft.client.gui.Font, int, int);
+    Code:
+       0: aload_0
+       1: getfield      #19                 // Field menu:Ljava/util/List;
+       4: ifnull        68
+       7: aload_1
+       8: aload_2
+       9: iconst_0
+      10: aload_0
+      11: getfield      #19                 // Field menu:Ljava/util/List;
+      14: invokeinterface #33,  1           // InterfaceMethod java/util/List.size:()I
+      19: invokestatic  #39                 // InterfaceMethod java/util/stream/IntStream.range:(II)Ljava/util/stream/IntStream;
+      22: aload_0
+      23: iload_3
+      24: iload         4
+      26: invokedynamic #45,  0             // InvokeDynamic #0:apply:(Lcom/tom/storagemod/util/PopupMenuManager;II)Ljava/util/function/IntFunction;
+      31: invokeinterface #49,  2           // InterfaceMethod java/util/stream/IntStream.mapToObj:(Ljava/util/function/IntFunction;)Ljava/util/stream/Stream;
+      36: invokedynamic #53,  0             // InvokeDynamic #1:apply:()Ljava/util/function/Function;
+      41: invokeinterface #56,  2           // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+      46: invokeinterface #62,  1           // InterfaceMethod java/util/stream/Stream.toList:()Ljava/util/List;
+      51: aload_0
+      52: getfield      #23                 // Field x:I
+      55: bipush        12
+      57: isub
+      58: aload_0
+      59: getfield      #27                 // Field y:I
+      62: bipush        12
+      64: iadd
+      65: invokevirtual #66                 // Method net/minecraft/client/gui/GuiGraphics.renderTooltip:(Lnet/minecraft/client/gui/Font;Ljava/util/List;II)V
+      68: aload_0
+      69: getfield      #19                 // Field menu:Ljava/util/List;
+      72: ifnonnull     79
+      75: iconst_1
+      76: goto          80
+      79: iconst_0
+      80: ireturn
+
+  private static boolean isHovering(int, int, int, int, double, double);
+    Code:
+       0: dload         4
+       2: iload_0
+       3: iconst_1
+       4: isub
+       5: i2d
+       6: dcmpl
+       7: iflt          48
+      10: dload         4
+      12: iload_0
+      13: iload_2
+      14: iadd
+      15: iconst_1
+      16: iadd
+      17: i2d
+      18: dcmpg
+      19: ifge          48
+      22: dload         6
+      24: iload_1
+      25: iconst_1
+      26: isub
+      27: i2d
+      28: dcmpl
+      29: iflt          48
+      32: dload         6
+      34: iload_1
+      35: iload_3
+      36: iadd
+      37: iconst_1
+      38: iadd
+      39: i2d
+      40: dcmpg
+      41: ifge          48
+      44: iconst_1
+      45: goto          49
+      48: iconst_0
+      49: ireturn
+
+  public boolean mouseClick(double, double, int);
+    Code:
+       0: aload_0
+       1: getfield      #19                 // Field menu:Ljava/util/List;
+       4: ifnull        113
+       7: iconst_0
+       8: istore        6
+      10: iload         6
+      12: aload_0
+      13: getfield      #19                 // Field menu:Ljava/util/List;
+      16: invokeinterface #33,  1           // InterfaceMethod java/util/List.size:()I
+      21: if_icmpge     106
+      24: aload_0
+      25: getfield      #23                 // Field x:I
+      28: aload_0
+      29: getfield      #27                 // Field y:I
+      32: iload         6
+      34: bipush        10
+      36: imul
+      37: iadd
+      38: bipush        100
+      40: bipush        8
+      42: dload_1
+      43: dload_3
+      44: invokestatic  #72                 // Method isHovering:(IIIIDD)Z
+      47: ifeq          100
+      50: aload_0
+      51: getfield      #19                 // Field menu:Ljava/util/List;
+      54: iload         6
+      56: invokeinterface #76,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      61: checkcast     #80                 // class com/tom/storagemod/util/PopupMenuManager$PopupElement
+      64: dload_1
+      65: aload_0
+      66: getfield      #23                 // Field x:I
+      69: i2d
+      70: dsub
+      71: dload_3
+      72: aload_0
+      73: getfield      #27                 // Field y:I
+      76: i2d
+      77: dsub
+      78: iload         6
+      80: bipush        10
+      82: imul
+      83: i2d
+      84: dsub
+      85: iload         5
+      87: invokeinterface #82,  6           // InterfaceMethod com/tom/storagemod/util/PopupMenuManager$PopupElement.onClick:(DDI)V
+      92: aload_0
+      93: iload         6
+      95: putfield      #30                 // Field selected:I
+      98: iconst_1
+      99: ireturn
+     100: iinc          6, 1
+     103: goto          10
+     106: aload_0
+     107: aconst_null
+     108: putfield      #19                 // Field menu:Ljava/util/List;
+     111: iconst_1
+     112: ireturn
+     113: iconst_0
+     114: ireturn
+
+  public boolean keyPressed(int, int, int);
+    Code:
+       0: aload_0
+       1: getfield      #19                 // Field menu:Ljava/util/List;
+       4: ifnull        128
+       7: aload_0
+       8: getfield      #30                 // Field selected:I
+      11: iconst_m1
+      12: if_icmpeq     44
+      15: aload_0
+      16: getfield      #19                 // Field menu:Ljava/util/List;
+      19: aload_0
+      20: getfield      #30                 // Field selected:I
+      23: invokeinterface #76,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      28: checkcast     #80                 // class com/tom/storagemod/util/PopupMenuManager$PopupElement
+      31: iload_1
+      32: iload_2
+      33: iload_3
+      34: invokeinterface #86,  4           // InterfaceMethod com/tom/storagemod/util/PopupMenuManager$PopupElement.keyPressed:(III)Z
+      39: ifeq          44
+      42: iconst_1
+      43: ireturn
+      44: iload_1
+      45: sipush        264
+      48: if_icmpne     74
+      51: aload_0
+      52: aload_0
+      53: getfield      #30                 // Field selected:I
+      56: iconst_1
+      57: iadd
+      58: aload_0
+      59: getfield      #19                 // Field menu:Ljava/util/List;
+      62: invokeinterface #33,  1           // InterfaceMethod java/util/List.size:()I
+      67: irem
+      68: putfield      #30                 // Field selected:I
+      71: goto          126
+      74: iload_1
+      75: sipush        265
+      78: if_icmpne     114
+      81: aload_0
+      82: aload_0
+      83: getfield      #30                 // Field selected:I
+      86: aload_0
+      87: getfield      #19                 // Field menu:Ljava/util/List;
+      90: invokeinterface #33,  1           // InterfaceMethod java/util/List.size:()I
+      95: iadd
+      96: iconst_1
+      97: isub
+      98: aload_0
+      99: getfield      #19                 // Field menu:Ljava/util/List;
+     102: invokeinterface #33,  1           // InterfaceMethod java/util/List.size:()I
+     107: irem
+     108: putfield      #30                 // Field selected:I
+     111: goto          126
+     114: iload_1
+     115: sipush        256
+     118: if_icmpne     126
+     121: aload_0
+     122: aconst_null
+     123: putfield      #19                 // Field menu:Ljava/util/List;
+     126: iconst_1
+     127: ireturn
+     128: iconst_0
+     129: ireturn
+
+  public boolean charTyped(char, int);
+    Code:
+       0: aload_0
+       1: getfield      #19                 // Field menu:Ljava/util/List;
+       4: ifnull        45
+       7: aload_0
+       8: getfield      #30                 // Field selected:I
+      11: iconst_m1
+      12: if_icmpeq     45
+      15: aload_0
+      16: getfield      #19                 // Field menu:Ljava/util/List;
+      19: aload_0
+      20: getfield      #30                 // Field selected:I
+      23: invokeinterface #76,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      28: checkcast     #80                 // class com/tom/storagemod/util/PopupMenuManager$PopupElement
+      31: iload_1
+      32: iload_2
+      33: invokeinterface #92,  3           // InterfaceMethod com/tom/storagemod/util/PopupMenuManager$PopupElement.charTyped:(CI)Z
+      38: ifeq          45
+      41: iconst_1
+      42: goto          46
+      45: iconst_0
+      46: ireturn
+
+  public void close();
+    Code:
+       0: aload_0
+       1: aconst_null
+       2: putfield      #19                 // Field menu:Ljava/util/List;
+       5: return
+
+  private net.minecraft.network.chat.MutableComponent lambda$render$0(int, int, int);
+    Code:
+       0: aload_0
+       1: getfield      #19                 // Field menu:Ljava/util/List;
+       4: iload_3
+       5: invokeinterface #76,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      10: checkcast     #80                 // class com/tom/storagemod/util/PopupMenuManager$PopupElement
+      13: iload_1
+      14: aload_0
+      15: getfield      #23                 // Field x:I
+      18: isub
+      19: iload_2
+      20: aload_0
+      21: getfield      #27                 // Field y:I
+      24: isub
+      25: iload_3
+      26: bipush        10
+      28: imul
+      29: isub
+      30: aload_0
+      31: getfield      #30                 // Field selected:I
+      34: iload_3
+      35: if_icmpne     42
+      38: iconst_1
+      39: goto          43
+      42: iconst_0
+      43: invokeinterface #96,  4           // InterfaceMethod com/tom/storagemod/util/PopupMenuManager$PopupElement.getHoveredText:(IIZ)Lnet/minecraft/network/chat/MutableComponent;
+      48: areturn
+}
+Compiled from "StorageTerminalMenu.java"
+public class com.tom.storagemod.menu.StorageTerminalMenu extends net.minecraft.world.inventory.RecipeBookMenu<net.minecraft.world.item.crafting.CraftingInput, net.minecraft.world.item.crafting.CraftingRecipe> implements com.tom.storagemod.util.IDataReceiver, com.tom.storagemod.util.TerminalSyncManager$InteractHandler {
+  protected com.tom.storagemod.block.entity.StorageTerminalBlockEntity te;
+
+  protected int playerSlotsStart;
+
+  public java.util.List<com.tom.storagemod.menu.StorageTerminalMenu$SlotStorage> storageSlotList;
+
+  public java.util.List<com.tom.storagemod.inventory.TerminalItemStack> itemList;
+
+  public java.util.List<com.tom.storagemod.inventory.TerminalItemStack> itemListClient;
+
+  public java.util.List<com.tom.storagemod.inventory.TerminalItemStack> itemListClientSorted;
+
+  public java.util.List<com.tom.storagemod.menu.StorageTerminalMenu$SlotData> slotData;
+
+  public com.tom.storagemod.util.TerminalSyncManager sync;
+
+  private int lines;
+
+  protected net.minecraft.world.entity.player.Inventory pinv;
+
+  public java.lang.Runnable onPacket;
+
+  public int sorting;
+
+  public int modes;
+
+  public int searchType;
+
+  public int beaconLvl;
+
+  public int changeCount;
+
+  public int slotCount;
+
+  public int freeCount;
+
+  private int lastSlotCount;
+
+  private int lastFreeCount;
+
+  private boolean exactSlotCounts;
+
+  public java.lang.String search;
+
+  public boolean noSort;
+
+  public boolean itemsLoaded;
+
+  public net.minecraft.world.inventory.Slot offhand;
+
+  public com.tom.storagemod.menu.StorageTerminalMenu(int, net.minecraft.world.entity.player.Inventory, com.tom.storagemod.block.entity.StorageTerminalBlockEntity);
+    Code:
+       0: aload_0
+       1: getstatic     #1                  // Field com/tom/storagemod/Content.storageTerminalMenu:Lcom/tom/storagemod/platform/GameObject;
+       4: invokevirtual #7                  // Method com/tom/storagemod/platform/GameObject.get:()Ljava/lang/Object;
+       7: checkcast     #13                 // class net/minecraft/world/inventory/MenuType
+      10: iload_1
+      11: aload_2
+      12: aload_3
+      13: invokespecial #15                 // Method "<init>":(Lnet/minecraft/world/inventory/MenuType;ILnet/minecraft/world/entity/player/Inventory;Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;)V
+      16: aload_0
+      17: aload_2
+      18: bipush        8
+      20: bipush        120
+      22: invokevirtual #21                 // Method addPlayerSlots:(Lnet/minecraft/world/entity/player/Inventory;II)V
+      25: return
+
+  public com.tom.storagemod.menu.StorageTerminalMenu(net.minecraft.world.inventory.MenuType<?>, int, net.minecraft.world.entity.player.Inventory, com.tom.storagemod.block.entity.StorageTerminalBlockEntity);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload_2
+       3: invokespecial #25                 // Method net/minecraft/world/inventory/RecipeBookMenu."<init>":(Lnet/minecraft/world/inventory/MenuType;I)V
+       6: aload_0
+       7: new           #30                 // class java/util/ArrayList
+      10: dup
+      11: invokespecial #32                 // Method java/util/ArrayList."<init>":()V
+      14: putfield      #35                 // Field storageSlotList:Ljava/util/List;
+      17: aload_0
+      18: invokestatic  #39                 // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+      21: putfield      #45                 // Field itemList:Ljava/util/List;
+      24: aload_0
+      25: invokestatic  #39                 // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+      28: putfield      #48                 // Field itemListClient:Ljava/util/List;
+      31: aload_0
+      32: invokestatic  #39                 // Method com/google/common/collect/Lists.newArrayList:()Ljava/util/ArrayList;
+      35: putfield      #51                 // Field itemListClientSorted:Ljava/util/List;
+      38: aload_0
+      39: new           #30                 // class java/util/ArrayList
+      42: dup
+      43: invokespecial #32                 // Method java/util/ArrayList."<init>":()V
+      46: putfield      #54                 // Field slotData:Ljava/util/List;
+      49: aload_0
+      50: iconst_m1
+      51: putfield      #57                 // Field searchType:I
+      54: aload_0
+      55: iconst_m1
+      56: putfield      #61                 // Field lastSlotCount:I
+      59: aload_0
+      60: iconst_m1
+      61: putfield      #64                 // Field lastFreeCount:I
+      64: aload_0
+      65: iconst_0
+      66: putfield      #67                 // Field itemsLoaded:Z
+      69: aload_0
+      70: aload         4
+      72: putfield      #71                 // Field te:Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;
+      75: aload_0
+      76: aload_3
+      77: putfield      #75                 // Field pinv:Lnet/minecraft/world/entity/player/Inventory;
+      80: aload_0
+      81: new           #79                 // class com/tom/storagemod/util/TerminalSyncManager
+      84: dup
+      85: aload_3
+      86: getfield      #81                 // Field net/minecraft/world/entity/player/Inventory.player:Lnet/minecraft/world/entity/player/Player;
+      89: invokevirtual #87                 // Method net/minecraft/world/entity/player/Player.registryAccess:()Lnet/minecraft/core/RegistryAccess;
+      92: invokespecial #93                 // Method com/tom/storagemod/util/TerminalSyncManager."<init>":(Lnet/minecraft/core/RegistryAccess;)V
+      95: putfield      #96                 // Field sync:Lcom/tom/storagemod/util/TerminalSyncManager;
+      98: aload_0
+      99: aload         4
+     101: ifnull        112
+     104: aload         4
+     106: invokevirtual #100                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.getSorting:()I
+     109: goto          113
+     112: iconst_0
+     113: putfield      #106                // Field sorting:I
+     116: aload_0
+     117: aload         4
+     119: ifnull        130
+     122: aload         4
+     124: invokevirtual #109                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.getModes:()I
+     127: goto          131
+     130: iconst_0
+     131: putfield      #112                // Field modes:I
+     134: aload_0
+     135: aload         4
+     137: ifnull        148
+     140: aload         4
+     142: invokevirtual #115                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.getSearchType:()I
+     145: goto          149
+     148: iconst_0
+     149: putfield      #57                 // Field searchType:I
+     152: aload_0
+     153: invokevirtual #118                // Method addStorageSlots:()V
+     156: aload_0
+     157: aload_0
+     158: invokedynamic #121,  0            // InvokeDynamic #0:accept:(Lcom/tom/storagemod/menu/StorageTerminalMenu;)Ljava/util/function/IntConsumer;
+     163: aload_0
+     164: invokedynamic #125,  0            // InvokeDynamic #1:getAsInt:(Lcom/tom/storagemod/menu/StorageTerminalMenu;)Ljava/util/function/IntSupplier;
+     169: invokestatic  #129                // Method com/tom/storagemod/util/DataSlots.create:(Ljava/util/function/IntConsumer;Ljava/util/function/IntSupplier;)Lcom/tom/storagemod/util/DataSlots;
+     172: aload_0
+     173: invokedynamic #135,  0            // InvokeDynamic #2:run:(Lcom/tom/storagemod/menu/StorageTerminalMenu;)Ljava/lang/Runnable;
+     178: invokevirtual #139                // Method com/tom/storagemod/util/DataSlots.onUpdate:(Ljava/lang/Runnable;)Lcom/tom/storagemod/util/DataSlots;
+     181: invokevirtual #143                // Method addDataSlot:(Lnet/minecraft/world/inventory/DataSlot;)Lnet/minecraft/world/inventory/DataSlot;
+     184: pop
+     185: aload_0
+     186: aload_0
+     187: invokedynamic #147,  0            // InvokeDynamic #3:accept:(Lcom/tom/storagemod/menu/StorageTerminalMenu;)Ljava/util/function/IntConsumer;
+     192: aload_0
+     193: invokedynamic #148,  0            // InvokeDynamic #4:getAsInt:(Lcom/tom/storagemod/menu/StorageTerminalMenu;)Ljava/util/function/IntSupplier;
+     198: invokestatic  #129                // Method com/tom/storagemod/util/DataSlots.create:(Ljava/util/function/IntConsumer;Ljava/util/function/IntSupplier;)Lcom/tom/storagemod/util/DataSlots;
+     201: aload_0
+     202: invokedynamic #135,  0            // InvokeDynamic #2:run:(Lcom/tom/storagemod/menu/StorageTerminalMenu;)Ljava/lang/Runnable;
+     207: invokevirtual #139                // Method com/tom/storagemod/util/DataSlots.onUpdate:(Ljava/lang/Runnable;)Lcom/tom/storagemod/util/DataSlots;
+     210: invokevirtual #143                // Method addDataSlot:(Lnet/minecraft/world/inventory/DataSlot;)Lnet/minecraft/world/inventory/DataSlot;
+     213: pop
+     214: aload_0
+     215: aload_0
+     216: invokedynamic #149,  0            // InvokeDynamic #5:accept:(Lcom/tom/storagemod/menu/StorageTerminalMenu;)Ljava/util/function/IntConsumer;
+     221: aload_0
+     222: invokedynamic #150,  0            // InvokeDynamic #6:getAsInt:(Lcom/tom/storagemod/menu/StorageTerminalMenu;)Ljava/util/function/IntSupplier;
+     227: invokestatic  #129                // Method com/tom/storagemod/util/DataSlots.create:(Ljava/util/function/IntConsumer;Ljava/util/function/IntSupplier;)Lcom/tom/storagemod/util/DataSlots;
+     230: aload_0
+     231: invokedynamic #135,  0            // InvokeDynamic #2:run:(Lcom/tom/storagemod/menu/StorageTerminalMenu;)Ljava/lang/Runnable;
+     236: invokevirtual #139                // Method com/tom/storagemod/util/DataSlots.onUpdate:(Ljava/lang/Runnable;)Lcom/tom/storagemod/util/DataSlots;
+     239: invokevirtual #143                // Method addDataSlot:(Lnet/minecraft/world/inventory/DataSlot;)Lnet/minecraft/world/inventory/DataSlot;
+     242: pop
+     243: aload_0
+     244: aload_0
+     245: invokedynamic #151,  0            // InvokeDynamic #7:accept:(Lcom/tom/storagemod/menu/StorageTerminalMenu;)Ljava/util/function/IntConsumer;
+     250: aload         4
+     252: invokedynamic #152,  0            // InvokeDynamic #8:getAsInt:(Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;)Ljava/util/function/IntSupplier;
+     257: invokestatic  #129                // Method com/tom/storagemod/util/DataSlots.create:(Ljava/util/function/IntConsumer;Ljava/util/function/IntSupplier;)Lcom/tom/storagemod/util/DataSlots;
+     260: invokevirtual #143                // Method addDataSlot:(Lnet/minecraft/world/inventory/DataSlot;)Lnet/minecraft/world/inventory/DataSlot;
+     263: pop
+     264: aload_0
+     265: aload_0
+     266: invokedynamic #155,  0            // InvokeDynamic #9:accept:(Lcom/tom/storagemod/menu/StorageTerminalMenu;)Ljava/util/function/IntConsumer;
+     271: aload         4
+     273: invokedynamic #156,  0            // InvokeDynamic #10:getAsInt:(Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;)Ljava/util/function/IntSupplier;
+     278: invokestatic  #129                // Method com/tom/storagemod/util/DataSlots.create:(Ljava/util/function/IntConsumer;Ljava/util/function/IntSupplier;)Lcom/tom/storagemod/util/DataSlots;
+     281: invokevirtual #143                // Method addDataSlot:(Lnet/minecraft/world/inventory/DataSlot;)Lnet/minecraft/world/inventory/DataSlot;
+     284: pop
+     285: aload_0
+     286: aload_0
+     287: invokedynamic #157,  0            // InvokeDynamic #11:accept:(Lcom/tom/storagemod/menu/StorageTerminalMenu;)Ljava/util/function/IntConsumer;
+     292: aload         4
+     294: invokedynamic #158,  0            // InvokeDynamic #12:getAsInt:(Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;)Ljava/util/function/IntSupplier;
+     299: invokestatic  #129                // Method com/tom/storagemod/util/DataSlots.create:(Ljava/util/function/IntConsumer;Ljava/util/function/IntSupplier;)Lcom/tom/storagemod/util/DataSlots;
+     302: invokevirtual #143                // Method addDataSlot:(Lnet/minecraft/world/inventory/DataSlot;)Lnet/minecraft/world/inventory/DataSlot;
+     305: pop
+     306: return
+
+  private void updateGui();
+    Code:
+       0: aload_0
+       1: getfield      #159                // Field onPacket:Ljava/lang/Runnable;
+       4: ifnull        16
+       7: aload_0
+       8: getfield      #159                // Field onPacket:Ljava/lang/Runnable;
+      11: invokeinterface #163,  1          // InterfaceMethod java/lang/Runnable.run:()V
+      16: return
+
+  public com.tom.storagemod.menu.StorageTerminalMenu(net.minecraft.world.inventory.MenuType<?>, int, net.minecraft.world.entity.player.Inventory);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iload_2
+       3: aload_3
+       4: aconst_null
+       5: invokespecial #15                 // Method "<init>":(Lnet/minecraft/world/inventory/MenuType;ILnet/minecraft/world/entity/player/Inventory;Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;)V
+       8: return
+
+  protected void addStorageSlots();
+    Code:
+       0: aload_0
+       1: iconst_5
+       2: bipush        8
+       4: bipush        18
+       6: invokevirtual #167                // Method addStorageSlots:(III)V
+       9: return
+
+  public com.tom.storagemod.menu.StorageTerminalMenu(int, net.minecraft.world.entity.player.Inventory);
+    Code:
+       0: aload_0
+       1: getstatic     #1                  // Field com/tom/storagemod/Content.storageTerminalMenu:Lcom/tom/storagemod/platform/GameObject;
+       4: invokevirtual #7                  // Method com/tom/storagemod/platform/GameObject.get:()Ljava/lang/Object;
+       7: checkcast     #13                 // class net/minecraft/world/inventory/MenuType
+      10: iload_1
+      11: aload_2
+      12: invokespecial #170                // Method "<init>":(Lnet/minecraft/world/inventory/MenuType;ILnet/minecraft/world/entity/player/Inventory;)V
+      15: aload_0
+      16: aload_2
+      17: bipush        8
+      19: bipush        120
+      21: invokevirtual #21                 // Method addPlayerSlots:(Lnet/minecraft/world/entity/player/Inventory;II)V
+      24: return
+
+  protected void addPlayerSlots(net.minecraft.world.entity.player.Inventory, int, int);
+    Code:
+       0: aload_0
+       1: aload_0
+       2: getfield      #173                // Field slots:Lnet/minecraft/core/NonNullList;
+       5: invokevirtual #177                // Method net/minecraft/core/NonNullList.size:()I
+       8: iconst_1
+       9: isub
+      10: putfield      #182                // Field playerSlotsStart:I
+      13: iconst_0
+      14: istore        4
+      16: iload         4
+      18: iconst_3
+      19: if_icmpge     82
+      22: iconst_0
+      23: istore        5
+      25: iload         5
+      27: bipush        9
+      29: if_icmpge     76
+      32: aload_0
+      33: new           #185                // class net/minecraft/world/inventory/Slot
+      36: dup
+      37: aload_1
+      38: iload         5
+      40: iload         4
+      42: bipush        9
+      44: imul
+      45: iadd
+      46: bipush        9
+      48: iadd
+      49: iload_2
+      50: iload         5
+      52: bipush        18
+      54: imul
+      55: iadd
+      56: iload_3
+      57: iload         4
+      59: bipush        18
+      61: imul
+      62: iadd
+      63: invokespecial #187                // Method net/minecraft/world/inventory/Slot."<init>":(Lnet/minecraft/world/Container;III)V
+      66: invokevirtual #190                // Method addSlot:(Lnet/minecraft/world/inventory/Slot;)Lnet/minecraft/world/inventory/Slot;
+      69: pop
+      70: iinc          5, 1
+      73: goto          25
+      76: iinc          4, 1
+      79: goto          16
+      82: iconst_0
+      83: istore        4
+      85: iload         4
+      87: bipush        9
+      89: if_icmpge     124
+      92: aload_0
+      93: new           #185                // class net/minecraft/world/inventory/Slot
+      96: dup
+      97: aload_1
+      98: iload         4
+     100: iload_2
+     101: iload         4
+     103: bipush        18
+     105: imul
+     106: iadd
+     107: iload_3
+     108: bipush        58
+     110: iadd
+     111: invokespecial #187                // Method net/minecraft/world/inventory/Slot."<init>":(Lnet/minecraft/world/Container;III)V
+     114: invokevirtual #190                // Method addSlot:(Lnet/minecraft/world/inventory/Slot;)Lnet/minecraft/world/inventory/Slot;
+     117: pop
+     118: iinc          4, 1
+     121: goto          85
+     124: aload_0
+     125: aload_0
+     126: new           #194                // class com/tom/storagemod/menu/StorageTerminalMenu$1
+     129: dup
+     130: aload_0
+     131: aload_1
+     132: aload_1
+     133: getfield      #196                // Field net/minecraft/world/entity/player/Inventory.items:Lnet/minecraft/core/NonNullList;
+     136: invokevirtual #177                // Method net/minecraft/core/NonNullList.size:()I
+     139: aload_1
+     140: getfield      #199                // Field net/minecraft/world/entity/player/Inventory.armor:Lnet/minecraft/core/NonNullList;
+     143: invokevirtual #177                // Method net/minecraft/core/NonNullList.size:()I
+     146: iadd
+     147: iconst_0
+     148: iload_3
+     149: bipush        58
+     151: iadd
+     152: aload_1
+     153: invokespecial #202                // Method com/tom/storagemod/menu/StorageTerminalMenu$1."<init>":(Lcom/tom/storagemod/menu/StorageTerminalMenu;Lnet/minecraft/world/Container;IIILnet/minecraft/world/entity/player/Inventory;)V
+     156: invokevirtual #190                // Method addSlot:(Lnet/minecraft/world/inventory/Slot;)Lnet/minecraft/world/inventory/Slot;
+     159: putfield      #205                // Field offhand:Lnet/minecraft/world/inventory/Slot;
+     162: return
+
+  protected net.minecraft.world.inventory.Slot addSlot(net.minecraft.world.inventory.Slot);
+    Code:
+       0: aload_0
+       1: getfield      #54                 // Field slotData:Ljava/util/List;
+       4: new           #209                // class com/tom/storagemod/menu/StorageTerminalMenu$SlotData
+       7: dup
+       8: aload_1
+       9: invokespecial #211                // Method com/tom/storagemod/menu/StorageTerminalMenu$SlotData."<init>":(Lnet/minecraft/world/inventory/Slot;)V
+      12: invokeinterface #214,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      17: pop
+      18: aload_0
+      19: aload_1
+      20: invokespecial #220                // Method net/minecraft/world/inventory/RecipeBookMenu.addSlot:(Lnet/minecraft/world/inventory/Slot;)Lnet/minecraft/world/inventory/Slot;
+      23: areturn
+
+  public void setOffset(int, int);
+    Code:
+       0: aload_0
+       1: getfield      #54                 // Field slotData:Ljava/util/List;
+       4: iload_1
+       5: iload_2
+       6: invokedynamic #221,  0            // InvokeDynamic #13:accept:(II)Ljava/util/function/Consumer;
+      11: invokeinterface #224,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+      16: return
+
+  public final void addStorageSlots(int, int, int);
+    Code:
+       0: aload_0
+       1: getfield      #35                 // Field storageSlotList:Ljava/util/List;
+       4: invokeinterface #228,  1          // InterfaceMethod java/util/List.clear:()V
+       9: aload_0
+      10: iload_1
+      11: putfield      #231                // Field lines:I
+      14: iconst_0
+      15: istore        4
+      17: iload         4
+      19: iload_1
+      20: if_icmpge     82
+      23: iconst_0
+      24: istore        5
+      26: iload         5
+      28: bipush        9
+      30: if_icmpge     76
+      33: aload_0
+      34: new           #234                // class com/tom/storagemod/menu/StorageTerminalMenu$SlotStorage
+      37: dup
+      38: aload_0
+      39: getfield      #71                 // Field te:Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;
+      42: iload         4
+      44: bipush        9
+      46: imul
+      47: iload         5
+      49: iadd
+      50: iload_2
+      51: iload         5
+      53: bipush        18
+      55: imul
+      56: iadd
+      57: iload_3
+      58: iload         4
+      60: bipush        18
+      62: imul
+      63: iadd
+      64: invokespecial #236                // Method com/tom/storagemod/menu/StorageTerminalMenu$SlotStorage."<init>":(Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;III)V
+      67: invokevirtual #239                // Method addSlotToContainer:(Lcom/tom/storagemod/menu/StorageTerminalMenu$SlotStorage;)V
+      70: iinc          5, 1
+      73: goto          26
+      76: iinc          4, 1
+      79: goto          17
+      82: aload_0
+      83: fconst_0
+      84: invokevirtual #243                // Method scrollTo:(F)V
+      87: return
+
+  protected final void addSlotToContainer(com.tom.storagemod.menu.StorageTerminalMenu$SlotStorage);
+    Code:
+       0: aload_0
+       1: getfield      #35                 // Field storageSlotList:Ljava/util/List;
+       4: aload_1
+       5: invokeinterface #214,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      10: pop
+      11: return
+
+  public boolean stillValid(net.minecraft.world.entity.player.Player);
+    Code:
+       0: aload_0
+       1: getfield      #71                 // Field te:Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;
+       4: ifnull        19
+       7: aload_0
+       8: getfield      #71                 // Field te:Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;
+      11: aload_1
+      12: iconst_1
+      13: invokevirtual #247                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.canInteractWith:(Lnet/minecraft/world/entity/player/Player;Z)Z
+      16: ifeq          23
+      19: iconst_1
+      20: goto          24
+      23: iconst_0
+      24: ireturn
+
+  public final void scrollTo(float);
+    Code:
+       0: aload_0
+       1: getfield      #51                 // Field itemListClientSorted:Ljava/util/List;
+       4: invokeinterface #251,  1          // InterfaceMethod java/util/List.size:()I
+       9: bipush        9
+      11: iadd
+      12: iconst_1
+      13: isub
+      14: bipush        9
+      16: idiv
+      17: aload_0
+      18: getfield      #231                // Field lines:I
+      21: isub
+      22: istore_2
+      23: fload_1
+      24: iload_2
+      25: i2f
+      26: fmul
+      27: f2d
+      28: ldc2_w        #252                // double 0.5d
+      31: dadd
+      32: d2i
+      33: istore_3
+      34: iload_3
+      35: ifge          40
+      38: iconst_0
+      39: istore_3
+      40: iconst_0
+      41: istore        4
+      43: iload         4
+      45: aload_0
+      46: getfield      #231                // Field lines:I
+      49: if_icmpge     147
+      52: iconst_0
+      53: istore        5
+      55: iload         5
+      57: bipush        9
+      59: if_icmpge     141
+      62: iload         5
+      64: iload         4
+      66: iload_3
+      67: iadd
+      68: bipush        9
+      70: imul
+      71: iadd
+      72: istore        6
+      74: iload         6
+      76: iflt          122
+      79: iload         6
+      81: aload_0
+      82: getfield      #51                 // Field itemListClientSorted:Ljava/util/List;
+      85: invokeinterface #251,  1          // InterfaceMethod java/util/List.size:()I
+      90: if_icmpge     122
+      93: aload_0
+      94: iload         5
+      96: iload         4
+      98: bipush        9
+     100: imul
+     101: iadd
+     102: aload_0
+     103: getfield      #51                 // Field itemListClientSorted:Ljava/util/List;
+     106: iload         6
+     108: invokeinterface #254,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+     113: checkcast     #257                // class com/tom/storagemod/inventory/TerminalItemStack
+     116: invokevirtual #259                // Method setSlotContents:(ILcom/tom/storagemod/inventory/TerminalItemStack;)V
+     119: goto          135
+     122: aload_0
+     123: iload         5
+     125: iload         4
+     127: bipush        9
+     129: imul
+     130: iadd
+     131: aconst_null
+     132: invokevirtual #259                // Method setSlotContents:(ILcom/tom/storagemod/inventory/TerminalItemStack;)V
+     135: iinc          5, 1
+     138: goto          55
+     141: iinc          4, 1
+     144: goto          43
+     147: return
+
+  public final void setSlotContents(int, com.tom.storagemod.inventory.TerminalItemStack);
+    Code:
+       0: aload_0
+       1: getfield      #35                 // Field storageSlotList:Ljava/util/List;
+       4: iload_1
+       5: invokeinterface #254,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      10: checkcast     #234                // class com/tom/storagemod/menu/StorageTerminalMenu$SlotStorage
+      13: aload_2
+      14: putfield      #263                // Field com/tom/storagemod/menu/StorageTerminalMenu$SlotStorage.stack:Lcom/tom/storagemod/inventory/TerminalItemStack;
+      17: return
+
+  public final com.tom.storagemod.menu.StorageTerminalMenu$SlotStorage getSlotByID(int);
+    Code:
+       0: aload_0
+       1: getfield      #35                 // Field storageSlotList:Ljava/util/List;
+       4: iload_1
+       5: invokeinterface #254,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      10: checkcast     #234                // class com/tom/storagemod/menu/StorageTerminalMenu$SlotStorage
+      13: areturn
+
+  public void broadcastChanges();
+    Code:
+       0: aload_0
+       1: getfield      #71                 // Field te:Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;
+       4: ifnonnull     8
+       7: return
+       8: aload_0
+       9: getfield      #71                 // Field te:Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;
+      12: invokevirtual #267                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.getStacks:()Ljava/util/Map;
+      15: astore_1
+      16: aload_0
+      17: getfield      #271                // Field search:Ljava/lang/String;
+      20: ifnonnull     29
+      23: ldc_w         #275                // String
+      26: goto          33
+      29: aload_0
+      30: getfield      #271                // Field search:Ljava/lang/String;
+      33: astore_2
+      34: aload_0
+      35: getfield      #71                 // Field te:Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;
+      38: invokevirtual #277                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.getSlotCount:()I
+      41: istore_3
+      42: aload_0
+      43: getfield      #71                 // Field te:Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;
+      46: invokevirtual #280                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.getFreeCount:()I
+      49: istore        4
+      51: aload_2
+      52: aload_0
+      53: getfield      #271                // Field search:Ljava/lang/String;
+      56: invokevirtual #283                // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+      59: ifne          66
+      62: iconst_1
+      63: goto          67
+      66: iconst_0
+      67: istore        5
+      69: iload_3
+      70: aload_0
+      71: getfield      #61                 // Field lastSlotCount:I
+      74: if_icmpne     86
+      77: iload         4
+      79: aload_0
+      80: getfield      #64                 // Field lastFreeCount:I
+      83: if_icmpeq     90
+      86: iconst_1
+      87: goto          91
+      90: iconst_0
+      91: istore        6
+      93: iload         5
+      95: ifne          103
+      98: iload         6
+     100: ifeq          119
+     103: iload         5
+     105: aload_2
+     106: iload         6
+     108: iload_3
+     109: iload         4
+     111: invokedynamic #288,  0            // InvokeDynamic #14:accept:(ZLjava/lang/String;ZII)Ljava/util/function/Consumer;
+     116: goto          120
+     119: aconst_null
+     120: astore        7
+     122: aload_0
+     123: getfield      #96                 // Field sync:Lcom/tom/storagemod/util/TerminalSyncManager;
+     126: aload_0
+     127: getfield      #71                 // Field te:Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;
+     130: invokevirtual #291                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.getChangeCount:()I
+     133: aload_1
+     134: aload_0
+     135: getfield      #75                 // Field pinv:Lnet/minecraft/world/entity/player/Inventory;
+     138: getfield      #81                 // Field net/minecraft/world/entity/player/Inventory.player:Lnet/minecraft/world/entity/player/Player;
+     141: checkcast     #294                // class net/minecraft/server/level/ServerPlayer
+     144: aload         7
+     146: invokevirtual #296                // Method com/tom/storagemod/util/TerminalSyncManager.update:(ILjava/util/Map;Lnet/minecraft/server/level/ServerPlayer;Ljava/util/function/Consumer;)V
+     149: aload_0
+     150: aload_2
+     151: putfield      #271                // Field search:Ljava/lang/String;
+     154: aload_0
+     155: iload_3
+     156: putfield      #61                 // Field lastSlotCount:I
+     159: aload_0
+     160: iload         4
+     162: putfield      #64                 // Field lastFreeCount:I
+     165: aload_0
+     166: invokespecial #300                // Method net/minecraft/world/inventory/RecipeBookMenu.broadcastChanges:()V
+     169: return
+
+  public final void receiveClientNBTPacket(net.minecraft.nbt.CompoundTag);
+    Code:
+       0: aload_0
+       1: getfield      #96                 // Field sync:Lcom/tom/storagemod/util/TerminalSyncManager;
+       4: aload_0
+       5: getfield      #75                 // Field pinv:Lnet/minecraft/world/entity/player/Inventory;
+       8: getfield      #81                 // Field net/minecraft/world/entity/player/Inventory.player:Lnet/minecraft/world/entity/player/Player;
+      11: invokevirtual #87                 // Method net/minecraft/world/entity/player/Player.registryAccess:()Lnet/minecraft/core/RegistryAccess;
+      14: aload_1
+      15: invokevirtual #303                // Method com/tom/storagemod/util/TerminalSyncManager.receiveUpdate:(Lnet/minecraft/core/RegistryAccess;Lnet/minecraft/nbt/CompoundTag;)Z
+      18: ifeq          84
+      21: aload_0
+      22: aload_0
+      23: getfield      #96                 // Field sync:Lcom/tom/storagemod/util/TerminalSyncManager;
+      26: invokevirtual #307                // Method com/tom/storagemod/util/TerminalSyncManager.getAsList:()Ljava/util/List;
+      29: putfield      #45                 // Field itemList:Ljava/util/List;
+      32: aload_0
+      33: getfield      #311                // Field noSort:Z
+      36: ifeq          57
+      39: aload_0
+      40: getfield      #48                 // Field itemListClient:Ljava/util/List;
+      43: aload_0
+      44: invokedynamic #314,  0            // InvokeDynamic #15:accept:(Lcom/tom/storagemod/menu/StorageTerminalMenu;)Ljava/util/function/Consumer;
+      49: invokeinterface #224,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+      54: goto          72
+      57: aload_0
+      58: new           #30                 // class java/util/ArrayList
+      61: dup
+      62: aload_0
+      63: getfield      #45                 // Field itemList:Ljava/util/List;
+      66: invokespecial #317                // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+      69: putfield      #48                 // Field itemListClient:Ljava/util/List;
+      72: aload_0
+      73: iconst_1
+      74: putfield      #67                 // Field itemsLoaded:Z
+      77: aload_0
+      78: getfield      #75                 // Field pinv:Lnet/minecraft/world/entity/player/Inventory;
+      81: invokevirtual #320                // Method net/minecraft/world/entity/player/Inventory.setChanged:()V
+      84: aload_1
+      85: ldc_w         #323                // String s
+      88: invokevirtual #325                // Method net/minecraft/nbt/CompoundTag.contains:(Ljava/lang/String;)Z
+      91: ifeq          105
+      94: aload_0
+      95: aload_1
+      96: ldc_w         #323                // String s
+      99: invokevirtual #331                // Method net/minecraft/nbt/CompoundTag.getString:(Ljava/lang/String;)Ljava/lang/String;
+     102: putfield      #271                // Field search:Ljava/lang/String;
+     105: aload_1
+     106: ldc_w         #335                // String tsc
+     109: invokevirtual #325                // Method net/minecraft/nbt/CompoundTag.contains:(Ljava/lang/String;)Z
+     112: ifeq          135
+     115: aload_0
+     116: iconst_0
+     117: aload_1
+     118: ldc_w         #335                // String tsc
+     121: invokevirtual #337                // Method net/minecraft/nbt/CompoundTag.getInt:(Ljava/lang/String;)I
+     124: invokestatic  #341                // Method java/lang/Math.max:(II)I
+     127: putfield      #347                // Field slotCount:I
+     130: aload_0
+     131: iconst_1
+     132: putfield      #350                // Field exactSlotCounts:Z
+     135: aload_1
+     136: ldc_w         #353                // String tfc
+     139: invokevirtual #325                // Method net/minecraft/nbt/CompoundTag.contains:(Ljava/lang/String;)Z
+     142: ifeq          165
+     145: aload_0
+     146: iconst_0
+     147: aload_1
+     148: ldc_w         #353                // String tfc
+     151: invokevirtual #337                // Method net/minecraft/nbt/CompoundTag.getInt:(Ljava/lang/String;)I
+     154: invokestatic  #341                // Method java/lang/Math.max:(II)I
+     157: putfield      #355                // Field freeCount:I
+     160: aload_0
+     161: iconst_1
+     162: putfield      #350                // Field exactSlotCounts:Z
+     165: aload_0
+     166: getfield      #159                // Field onPacket:Ljava/lang/Runnable;
+     169: ifnull        181
+     172: aload_0
+     173: getfield      #159                // Field onPacket:Ljava/lang/Runnable;
+     176: invokeinterface #163,  1          // InterfaceMethod java/lang/Runnable.run:()V
+     181: return
+
+  public boolean hasExactSlotCounts();
+    Code:
+       0: aload_0
+       1: getfield      #350                // Field exactSlotCounts:Z
+       4: ireturn
+
+  public final net.minecraft.world.item.ItemStack quickMoveStack(net.minecraft.world.entity.player.Player, int);
+    Code:
+       0: aload_0
+       1: getfield      #173                // Field slots:Lnet/minecraft/core/NonNullList;
+       4: invokevirtual #177                // Method net/minecraft/core/NonNullList.size:()I
+       7: iload_2
+       8: if_icmple     144
+      11: iload_2
+      12: aload_0
+      13: getfield      #182                // Field playerSlotsStart:I
+      16: if_icmple     137
+      19: aload_0
+      20: getfield      #71                 // Field te:Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;
+      23: ifnull        137
+      26: aload_0
+      27: getfield      #173                // Field slots:Lnet/minecraft/core/NonNullList;
+      30: iload_2
+      31: invokevirtual #358                // Method net/minecraft/core/NonNullList.get:(I)Ljava/lang/Object;
+      34: ifnull        144
+      37: aload_0
+      38: getfield      #173                // Field slots:Lnet/minecraft/core/NonNullList;
+      41: iload_2
+      42: invokevirtual #358                // Method net/minecraft/core/NonNullList.get:(I)Ljava/lang/Object;
+      45: checkcast     #185                // class net/minecraft/world/inventory/Slot
+      48: invokevirtual #359                // Method net/minecraft/world/inventory/Slot.hasItem:()Z
+      51: ifeq          144
+      54: aload_0
+      55: getfield      #173                // Field slots:Lnet/minecraft/core/NonNullList;
+      58: iload_2
+      59: invokevirtual #358                // Method net/minecraft/core/NonNullList.get:(I)Ljava/lang/Object;
+      62: checkcast     #185                // class net/minecraft/world/inventory/Slot
+      65: astore_3
+      66: aload_3
+      67: invokevirtual #363                // Method net/minecraft/world/inventory/Slot.getItem:()Lnet/minecraft/world/item/ItemStack;
+      70: astore        4
+      72: aload_0
+      73: getfield      #71                 // Field te:Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;
+      76: new           #367                // class com/tom/storagemod/inventory/StoredItemStack
+      79: dup
+      80: aload         4
+      82: aload         4
+      84: invokevirtual #369                // Method net/minecraft/world/item/ItemStack.getCount:()I
+      87: i2l
+      88: invokespecial #374                // Method com/tom/storagemod/inventory/StoredItemStack."<init>":(Lnet/minecraft/world/item/ItemStack;J)V
+      91: invokevirtual #377                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.pushStack:(Lcom/tom/storagemod/inventory/StoredItemStack;)Lcom/tom/storagemod/inventory/StoredItemStack;
+      94: astore        5
+      96: aload         5
+      98: ifnull        109
+     101: aload         5
+     103: invokevirtual #381                // Method com/tom/storagemod/inventory/StoredItemStack.getActualStack:()Lnet/minecraft/world/item/ItemStack;
+     106: goto          112
+     109: getstatic     #384                // Field net/minecraft/world/item/ItemStack.EMPTY:Lnet/minecraft/world/item/ItemStack;
+     112: astore        6
+     114: aload_3
+     115: aload         6
+     117: invokevirtual #388                // Method net/minecraft/world/inventory/Slot.set:(Lnet/minecraft/world/item/ItemStack;)V
+     120: aload_1
+     121: invokevirtual #392                // Method net/minecraft/world/entity/player/Player.level:()Lnet/minecraft/world/level/Level;
+     124: getfield      #396                // Field net/minecraft/world/level/Level.isClientSide:Z
+     127: ifne          134
+     130: aload_0
+     131: invokevirtual #401                // Method broadcastChanges:()V
+     134: goto          144
+     137: aload_0
+     138: aload_1
+     139: iload_2
+     140: invokevirtual #402                // Method shiftClickItems:(Lnet/minecraft/world/entity/player/Player;I)Lnet/minecraft/world/item/ItemStack;
+     143: areturn
+     144: getstatic     #384                // Field net/minecraft/world/item/ItemStack.EMPTY:Lnet/minecraft/world/item/ItemStack;
+     147: areturn
+
+  protected net.minecraft.world.item.ItemStack shiftClickItems(net.minecraft.world.entity.player.Player, int);
+    Code:
+       0: getstatic     #384                // Field net/minecraft/world/item/ItemStack.EMPTY:Lnet/minecraft/world/item/ItemStack;
+       3: areturn
+
+  public void fillCraftSlotsStackedContents(net.minecraft.world.entity.player.StackedContents);
+    Code:
+       0: return
+
+  public void clearCraftingContent();
+    Code:
+       0: return
+
+  public int getResultSlotIndex();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public int getGridWidth();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public int getGridHeight();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public int getSize();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public void sendMessage(net.minecraft.nbt.CompoundTag);
+    Code:
+       0: aload_1
+       1: invokestatic  #406                // Method com/tom/storagemod/network/NetworkHandler.sendDataToServer:(Lnet/minecraft/nbt/CompoundTag;)V
+       4: return
+
+  public void receive(net.minecraft.nbt.CompoundTag);
+    Code:
+       0: aload_0
+       1: getfield      #75                 // Field pinv:Lnet/minecraft/world/entity/player/Inventory;
+       4: getfield      #81                 // Field net/minecraft/world/entity/player/Inventory.player:Lnet/minecraft/world/entity/player/Player;
+       7: invokevirtual #412                // Method net/minecraft/world/entity/player/Player.isSpectator:()Z
+      10: ifeq          14
+      13: return
+      14: aload_1
+      15: ldc_w         #323                // String s
+      18: invokevirtual #325                // Method net/minecraft/nbt/CompoundTag.contains:(Ljava/lang/String;)Z
+      21: ifeq          35
+      24: aload_0
+      25: aload_1
+      26: ldc_w         #323                // String s
+      29: invokevirtual #331                // Method net/minecraft/nbt/CompoundTag.getString:(Ljava/lang/String;)Ljava/lang/String;
+      32: putfield      #271                // Field search:Ljava/lang/String;
+      35: aload_0
+      36: getfield      #96                 // Field sync:Lcom/tom/storagemod/util/TerminalSyncManager;
+      39: aload_1
+      40: aload_0
+      41: invokevirtual #415                // Method com/tom/storagemod/util/TerminalSyncManager.receiveInteract:(Lnet/minecraft/nbt/CompoundTag;Lcom/tom/storagemod/util/TerminalSyncManager$InteractHandler;)V
+      44: aload_1
+      45: ldc_w         #419                // String c
+      48: invokevirtual #325                // Method net/minecraft/nbt/CompoundTag.contains:(Ljava/lang/String;)Z
+      51: ifeq          95
+      54: aload_1
+      55: ldc_w         #419                // String c
+      58: invokevirtual #421                // Method net/minecraft/nbt/CompoundTag.getCompound:(Ljava/lang/String;)Lnet/minecraft/nbt/CompoundTag;
+      61: astore_2
+      62: aload_0
+      63: aload_2
+      64: ldc_w         #323                // String s
+      67: invokevirtual #337                // Method net/minecraft/nbt/CompoundTag.getInt:(Ljava/lang/String;)I
+      70: putfield      #106                // Field sorting:I
+      73: aload_0
+      74: aload_2
+      75: ldc_w         #425                // String st
+      78: invokevirtual #337                // Method net/minecraft/nbt/CompoundTag.getInt:(Ljava/lang/String;)I
+      81: putfield      #57                 // Field searchType:I
+      84: aload_0
+      85: aload_2
+      86: ldc_w         #427                // String m
+      89: invokevirtual #337                // Method net/minecraft/nbt/CompoundTag.getInt:(Ljava/lang/String;)I
+      92: putfield      #112                // Field modes:I
+      95: return
+
+  public net.minecraft.world.inventory.RecipeBookType getRecipeBookType();
+    Code:
+       0: getstatic     #429                // Field net/minecraft/world/inventory/RecipeBookType.CRAFTING:Lnet/minecraft/world/inventory/RecipeBookType;
+       3: areturn
+
+  public boolean shouldMoveToInventory(int);
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public void onInteract(com.tom.storagemod.inventory.StoredItemStack, com.tom.storagemod.util.TerminalSyncManager$SlotAction, boolean);
+    Code:
+       0: aload_0
+       1: getfield      #75                 // Field pinv:Lnet/minecraft/world/entity/player/Inventory;
+       4: getfield      #81                 // Field net/minecraft/world/entity/player/Inventory.player:Lnet/minecraft/world/entity/player/Player;
+       7: checkcast     #294                // class net/minecraft/server/level/ServerPlayer
+      10: astore        4
+      12: aload         4
+      14: invokevirtual #435                // Method net/minecraft/server/level/ServerPlayer.resetLastActionTime:()V
+      17: aload_2
+      18: getstatic     #438                // Field com/tom/storagemod/util/TerminalSyncManager$SlotAction.SPACE_CLICK:Lcom/tom/storagemod/util/TerminalSyncManager$SlotAction;
+      21: if_acmpne     62
+      24: aload_0
+      25: getfield      #182                // Field playerSlotsStart:I
+      28: iconst_1
+      29: iadd
+      30: istore        5
+      32: iload         5
+      34: aload_0
+      35: getfield      #182                // Field playerSlotsStart:I
+      38: bipush        28
+      40: iadd
+      41: if_icmpge     59
+      44: aload_0
+      45: aload         4
+      47: iload         5
+      49: invokevirtual #444                // Method quickMoveStack:(Lnet/minecraft/world/entity/player/Player;I)Lnet/minecraft/world/item/ItemStack;
+      52: pop
+      53: iinc          5, 1
+      56: goto          32
+      59: goto          709
+      62: aload_2
+      63: getstatic     #447                // Field com/tom/storagemod/util/TerminalSyncManager$SlotAction.PULL_OR_PUSH_STACK:Lcom/tom/storagemod/util/TerminalSyncManager$SlotAction;
+      66: if_acmpne     165
+      69: aload_0
+      70: invokevirtual #450                // Method getCarried:()Lnet/minecraft/world/item/ItemStack;
+      73: astore        5
+      75: aload         5
+      77: invokevirtual #453                // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+      80: ifne          128
+      83: aload_0
+      84: getfield      #71                 // Field te:Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;
+      87: new           #367                // class com/tom/storagemod/inventory/StoredItemStack
+      90: dup
+      91: aload         5
+      93: invokespecial #456                // Method com/tom/storagemod/inventory/StoredItemStack."<init>":(Lnet/minecraft/world/item/ItemStack;)V
+      96: invokevirtual #377                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.pushStack:(Lcom/tom/storagemod/inventory/StoredItemStack;)Lcom/tom/storagemod/inventory/StoredItemStack;
+      99: astore        6
+     101: aload         6
+     103: ifnonnull     112
+     106: getstatic     #384                // Field net/minecraft/world/item/ItemStack.EMPTY:Lnet/minecraft/world/item/ItemStack;
+     109: goto          117
+     112: aload         6
+     114: invokevirtual #381                // Method com/tom/storagemod/inventory/StoredItemStack.getActualStack:()Lnet/minecraft/world/item/ItemStack;
+     117: astore        7
+     119: aload_0
+     120: aload         7
+     122: invokevirtual #458                // Method setCarried:(Lnet/minecraft/world/item/ItemStack;)V
+     125: goto          162
+     128: aload_1
+     129: ifnonnull     133
+     132: return
+     133: aload_0
+     134: getfield      #71                 // Field te:Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;
+     137: aload_1
+     138: aload_1
+     139: invokevirtual #461                // Method com/tom/storagemod/inventory/StoredItemStack.getMaxStackSize:()I
+     142: i2l
+     143: invokevirtual #464                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.pullStack:(Lcom/tom/storagemod/inventory/StoredItemStack;J)Lcom/tom/storagemod/inventory/StoredItemStack;
+     146: astore        6
+     148: aload         6
+     150: ifnull        162
+     153: aload_0
+     154: aload         6
+     156: invokevirtual #381                // Method com/tom/storagemod/inventory/StoredItemStack.getActualStack:()Lnet/minecraft/world/item/ItemStack;
+     159: invokevirtual #458                // Method setCarried:(Lnet/minecraft/world/item/ItemStack;)V
+     162: goto          709
+     165: aload_2
+     166: getstatic     #468                // Field com/tom/storagemod/util/TerminalSyncManager$SlotAction.PULL_ONE:Lcom/tom/storagemod/util/TerminalSyncManager$SlotAction;
+     169: if_acmpne     347
+     172: aload_0
+     173: invokevirtual #450                // Method getCarried:()Lnet/minecraft/world/item/ItemStack;
+     176: astore        5
+     178: aload_1
+     179: ifnonnull     183
+     182: return
+     183: iload_3
+     184: ifeq          259
+     187: aload_0
+     188: getfield      #71                 // Field te:Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;
+     191: aload_1
+     192: lconst_1
+     193: invokevirtual #464                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.pullStack:(Lcom/tom/storagemod/inventory/StoredItemStack;J)Lcom/tom/storagemod/inventory/StoredItemStack;
+     196: astore        6
+     198: aload         6
+     200: ifnull        256
+     203: aload         6
+     205: invokevirtual #381                // Method com/tom/storagemod/inventory/StoredItemStack.getActualStack:()Lnet/minecraft/world/item/ItemStack;
+     208: astore        7
+     210: aload_0
+     211: aload         7
+     213: aload_0
+     214: getfield      #182                // Field playerSlotsStart:I
+     217: iconst_1
+     218: iadd
+     219: aload_0
+     220: getfield      #173                // Field slots:Lnet/minecraft/core/NonNullList;
+     223: invokevirtual #177                // Method net/minecraft/core/NonNullList.size:()I
+     226: iconst_1
+     227: invokevirtual #471                // Method moveItemStackTo:(Lnet/minecraft/world/item/ItemStack;IIZ)Z
+     230: pop
+     231: aload         7
+     233: invokevirtual #369                // Method net/minecraft/world/item/ItemStack.getCount:()I
+     236: ifle          248
+     239: aload_0
+     240: getfield      #71                 // Field te:Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;
+     243: aload         7
+     245: invokevirtual #475                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.pushOrDrop:(Lnet/minecraft/world/item/ItemStack;)V
+     248: aload         4
+     250: invokevirtual #478                // Method net/minecraft/server/level/ServerPlayer.getInventory:()Lnet/minecraft/world/entity/player/Inventory;
+     253: invokevirtual #320                // Method net/minecraft/world/entity/player/Inventory.setChanged:()V
+     256: goto          344
+     259: aload         5
+     261: invokevirtual #453                // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+     264: ifne          319
+     267: aload         5
+     269: aload_1
+     270: invokevirtual #482                // Method com/tom/storagemod/inventory/StoredItemStack.getStack:()Lnet/minecraft/world/item/ItemStack;
+     273: invokestatic  #485                // Method net/minecraft/world/item/ItemStack.isSameItemSameComponents:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z
+     276: ifeq          344
+     279: aload         5
+     281: invokevirtual #369                // Method net/minecraft/world/item/ItemStack.getCount:()I
+     284: iconst_1
+     285: iadd
+     286: aload         5
+     288: invokevirtual #489                // Method net/minecraft/world/item/ItemStack.getMaxStackSize:()I
+     291: if_icmpgt     344
+     294: aload_0
+     295: getfield      #71                 // Field te:Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;
+     298: aload_1
+     299: lconst_1
+     300: invokevirtual #464                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.pullStack:(Lcom/tom/storagemod/inventory/StoredItemStack;J)Lcom/tom/storagemod/inventory/StoredItemStack;
+     303: astore        6
+     305: aload         6
+     307: ifnull        316
+     310: aload         5
+     312: iconst_1
+     313: invokevirtual #490                // Method net/minecraft/world/item/ItemStack.grow:(I)V
+     316: goto          344
+     319: aload_0
+     320: getfield      #71                 // Field te:Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;
+     323: aload_1
+     324: lconst_1
+     325: invokevirtual #464                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.pullStack:(Lcom/tom/storagemod/inventory/StoredItemStack;J)Lcom/tom/storagemod/inventory/StoredItemStack;
+     328: astore        6
+     330: aload         6
+     332: ifnull        344
+     335: aload_0
+     336: aload         6
+     338: invokevirtual #381                // Method com/tom/storagemod/inventory/StoredItemStack.getActualStack:()Lnet/minecraft/world/item/ItemStack;
+     341: invokevirtual #458                // Method setCarried:(Lnet/minecraft/world/item/ItemStack;)V
+     344: goto          709
+     347: aload_2
+     348: getstatic     #494                // Field com/tom/storagemod/util/TerminalSyncManager$SlotAction.GET_HALF:Lcom/tom/storagemod/util/TerminalSyncManager$SlotAction;
+     351: if_acmpne     488
+     354: aload_0
+     355: invokevirtual #450                // Method getCarried:()Lnet/minecraft/world/item/ItemStack;
+     358: astore        5
+     360: aload         5
+     362: invokevirtual #453                // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+     365: ifne          436
+     368: aload         5
+     370: aload         5
+     372: invokevirtual #369                // Method net/minecraft/world/item/ItemStack.getCount:()I
+     375: aload         5
+     377: invokevirtual #489                // Method net/minecraft/world/item/ItemStack.getMaxStackSize:()I
+     380: invokestatic  #497                // Method java/lang/Math.min:(II)I
+     383: iconst_2
+     384: idiv
+     385: iconst_1
+     386: invokestatic  #341                // Method java/lang/Math.max:(II)I
+     389: invokevirtual #500                // Method net/minecraft/world/item/ItemStack.split:(I)Lnet/minecraft/world/item/ItemStack;
+     392: astore        6
+     394: aload_0
+     395: getfield      #71                 // Field te:Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;
+     398: aload         6
+     400: invokevirtual #504                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.pushStack:(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/item/ItemStack;
+     403: astore        7
+     405: aload         5
+     407: aload         7
+     409: invokevirtual #453                // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+     412: ifne          423
+     415: aload         7
+     417: invokevirtual #369                // Method net/minecraft/world/item/ItemStack.getCount:()I
+     420: goto          424
+     423: iconst_0
+     424: invokevirtual #490                // Method net/minecraft/world/item/ItemStack.grow:(I)V
+     427: aload_0
+     428: aload         5
+     430: invokevirtual #458                // Method setCarried:(Lnet/minecraft/world/item/ItemStack;)V
+     433: goto          485
+     436: aload_1
+     437: ifnonnull     441
+     440: return
+     441: aload_0
+     442: getfield      #71                 // Field te:Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;
+     445: aload_1
+     446: aload_1
+     447: invokevirtual #507                // Method com/tom/storagemod/inventory/StoredItemStack.getQuantity:()J
+     450: aload_1
+     451: invokevirtual #461                // Method com/tom/storagemod/inventory/StoredItemStack.getMaxStackSize:()I
+     454: i2l
+     455: invokestatic  #511                // Method java/lang/Math.min:(JJ)J
+     458: ldc2_w        #514                // long 2l
+     461: ldiv
+     462: lconst_1
+     463: invokestatic  #516                // Method java/lang/Math.max:(JJ)J
+     466: invokevirtual #464                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.pullStack:(Lcom/tom/storagemod/inventory/StoredItemStack;J)Lcom/tom/storagemod/inventory/StoredItemStack;
+     469: astore        6
+     471: aload         6
+     473: ifnull        485
+     476: aload_0
+     477: aload         6
+     479: invokevirtual #381                // Method com/tom/storagemod/inventory/StoredItemStack.getActualStack:()Lnet/minecraft/world/item/ItemStack;
+     482: invokevirtual #458                // Method setCarried:(Lnet/minecraft/world/item/ItemStack;)V
+     485: goto          709
+     488: aload_2
+     489: getstatic     #518                // Field com/tom/storagemod/util/TerminalSyncManager$SlotAction.GET_QUARTER:Lcom/tom/storagemod/util/TerminalSyncManager$SlotAction;
+     492: if_acmpne     629
+     495: aload_0
+     496: invokevirtual #450                // Method getCarried:()Lnet/minecraft/world/item/ItemStack;
+     499: astore        5
+     501: aload         5
+     503: invokevirtual #453                // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+     506: ifne          577
+     509: aload         5
+     511: aload         5
+     513: invokevirtual #369                // Method net/minecraft/world/item/ItemStack.getCount:()I
+     516: aload         5
+     518: invokevirtual #489                // Method net/minecraft/world/item/ItemStack.getMaxStackSize:()I
+     521: invokestatic  #497                // Method java/lang/Math.min:(II)I
+     524: iconst_4
+     525: idiv
+     526: iconst_1
+     527: invokestatic  #341                // Method java/lang/Math.max:(II)I
+     530: invokevirtual #500                // Method net/minecraft/world/item/ItemStack.split:(I)Lnet/minecraft/world/item/ItemStack;
+     533: astore        6
+     535: aload_0
+     536: getfield      #71                 // Field te:Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;
+     539: aload         6
+     541: invokevirtual #504                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.pushStack:(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/item/ItemStack;
+     544: astore        7
+     546: aload         5
+     548: aload         7
+     550: invokevirtual #453                // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+     553: ifne          564
+     556: aload         7
+     558: invokevirtual #369                // Method net/minecraft/world/item/ItemStack.getCount:()I
+     561: goto          565
+     564: iconst_0
+     565: invokevirtual #490                // Method net/minecraft/world/item/ItemStack.grow:(I)V
+     568: aload_0
+     569: aload         5
+     571: invokevirtual #458                // Method setCarried:(Lnet/minecraft/world/item/ItemStack;)V
+     574: goto          626
+     577: aload_1
+     578: ifnonnull     582
+     581: return
+     582: aload_0
+     583: getfield      #71                 // Field te:Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;
+     586: aload_1
+     587: aload_1
+     588: invokevirtual #507                // Method com/tom/storagemod/inventory/StoredItemStack.getQuantity:()J
+     591: aload_1
+     592: invokevirtual #461                // Method com/tom/storagemod/inventory/StoredItemStack.getMaxStackSize:()I
+     595: i2l
+     596: invokestatic  #511                // Method java/lang/Math.min:(JJ)J
+     599: ldc2_w        #521                // long 4l
+     602: ldiv
+     603: lconst_1
+     604: invokestatic  #516                // Method java/lang/Math.max:(JJ)J
+     607: invokevirtual #464                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.pullStack:(Lcom/tom/storagemod/inventory/StoredItemStack;J)Lcom/tom/storagemod/inventory/StoredItemStack;
+     610: astore        6
+     612: aload         6
+     614: ifnull        626
+     617: aload_0
+     618: aload         6
+     620: invokevirtual #381                // Method com/tom/storagemod/inventory/StoredItemStack.getActualStack:()Lnet/minecraft/world/item/ItemStack;
+     623: invokevirtual #458                // Method setCarried:(Lnet/minecraft/world/item/ItemStack;)V
+     626: goto          709
+     629: aload_1
+     630: ifnonnull     634
+     633: return
+     634: aload_0
+     635: getfield      #71                 // Field te:Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;
+     638: aload_1
+     639: aload_1
+     640: invokevirtual #461                // Method com/tom/storagemod/inventory/StoredItemStack.getMaxStackSize:()I
+     643: i2l
+     644: invokevirtual #464                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.pullStack:(Lcom/tom/storagemod/inventory/StoredItemStack;J)Lcom/tom/storagemod/inventory/StoredItemStack;
+     647: astore        5
+     649: aload         5
+     651: ifnull        709
+     654: aload         5
+     656: invokevirtual #381                // Method com/tom/storagemod/inventory/StoredItemStack.getActualStack:()Lnet/minecraft/world/item/ItemStack;
+     659: astore        6
+     661: aload_0
+     662: aload         6
+     664: aload_0
+     665: getfield      #182                // Field playerSlotsStart:I
+     668: iconst_1
+     669: iadd
+     670: aload_0
+     671: getfield      #173                // Field slots:Lnet/minecraft/core/NonNullList;
+     674: invokevirtual #177                // Method net/minecraft/core/NonNullList.size:()I
+     677: iconst_1
+     678: isub
+     679: iconst_1
+     680: invokevirtual #471                // Method moveItemStackTo:(Lnet/minecraft/world/item/ItemStack;IIZ)Z
+     683: pop
+     684: aload         6
+     686: invokevirtual #369                // Method net/minecraft/world/item/ItemStack.getCount:()I
+     689: ifle          701
+     692: aload_0
+     693: getfield      #71                 // Field te:Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;
+     696: aload         6
+     698: invokevirtual #475                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.pushOrDrop:(Lnet/minecraft/world/item/ItemStack;)V
+     701: aload         4
+     703: invokevirtual #478                // Method net/minecraft/server/level/ServerPlayer.getInventory:()Lnet/minecraft/world/entity/player/Inventory;
+     706: invokevirtual #320                // Method net/minecraft/world/entity/player/Inventory.setChanged:()V
+     709: return
+
+  public boolean recipeMatches(net.minecraft.world.item.crafting.RecipeHolder<net.minecraft.world.item.crafting.CraftingRecipe>);
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  private void lambda$receiveClientNBTPacket$14(com.tom.storagemod.inventory.TerminalItemStack);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: getfield      #96                 // Field sync:Lcom/tom/storagemod/util/TerminalSyncManager;
+       5: aload_1
+       6: invokevirtual #523                // Method com/tom/storagemod/util/TerminalSyncManager.getAmount:(Lcom/tom/storagemod/inventory/StoredItemStack;)J
+       9: invokevirtual #527                // Method com/tom/storagemod/inventory/TerminalItemStack.setCount:(J)V
+      12: return
+
+  private static void lambda$broadcastChanges$13(boolean, java.lang.String, boolean, int, int, net.minecraft.nbt.CompoundTag);
+    Code:
+       0: iload_0
+       1: ifeq          13
+       4: aload         5
+       6: ldc_w         #323                // String s
+       9: aload_1
+      10: invokevirtual #531                // Method net/minecraft/nbt/CompoundTag.putString:(Ljava/lang/String;Ljava/lang/String;)V
+      13: iload_2
+      14: ifeq          36
+      17: aload         5
+      19: ldc_w         #335                // String tsc
+      22: iload_3
+      23: invokevirtual #535                // Method net/minecraft/nbt/CompoundTag.putInt:(Ljava/lang/String;I)V
+      26: aload         5
+      28: ldc_w         #353                // String tfc
+      31: iload         4
+      33: invokevirtual #535                // Method net/minecraft/nbt/CompoundTag.putInt:(Ljava/lang/String;I)V
+      36: return
+
+  private static void lambda$setOffset$12(int, int, com.tom.storagemod.menu.StorageTerminalMenu$SlotData);
+    Code:
+       0: aload_2
+       1: iload_0
+       2: iload_1
+       3: invokevirtual #539                // Method com/tom/storagemod/menu/StorageTerminalMenu$SlotData.setOffset:(II)V
+       6: return
+
+  private static int lambda$new$11(com.tom.storagemod.block.entity.StorageTerminalBlockEntity);
+    Code:
+       0: aload_0
+       1: ifnull        17
+       4: aload_0
+       5: invokevirtual #280                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.getFreeCount:()I
+       8: sipush        32767
+      11: invokestatic  #497                // Method java/lang/Math.min:(II)I
+      14: goto          18
+      17: iconst_m1
+      18: ireturn
+
+  private void lambda$new$10(int);
+    Code:
+       0: aload_0
+       1: getfield      #350                // Field exactSlotCounts:Z
+       4: ifne          12
+       7: aload_0
+       8: iload_1
+       9: putfield      #355                // Field freeCount:I
+      12: return
+
+  private static int lambda$new$9(com.tom.storagemod.block.entity.StorageTerminalBlockEntity);
+    Code:
+       0: aload_0
+       1: ifnull        17
+       4: aload_0
+       5: invokevirtual #277                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.getSlotCount:()I
+       8: sipush        32767
+      11: invokestatic  #497                // Method java/lang/Math.min:(II)I
+      14: goto          18
+      17: iconst_m1
+      18: ireturn
+
+  private void lambda$new$8(int);
+    Code:
+       0: aload_0
+       1: getfield      #350                // Field exactSlotCounts:Z
+       4: ifne          12
+       7: aload_0
+       8: iload_1
+       9: putfield      #347                // Field slotCount:I
+      12: return
+
+  private static int lambda$new$7(com.tom.storagemod.block.entity.StorageTerminalBlockEntity);
+    Code:
+       0: aload_0
+       1: ifnull        11
+       4: aload_0
+       5: invokevirtual #545                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.getBeaconLevel:()I
+       8: goto          12
+      11: iconst_m1
+      12: ireturn
+
+  private void lambda$new$6(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #548                // Field beaconLvl:I
+       5: return
+
+  private int lambda$new$5();
+    Code:
+       0: aload_0
+       1: getfield      #57                 // Field searchType:I
+       4: ireturn
+
+  private void lambda$new$4(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #57                 // Field searchType:I
+       5: return
+
+  private int lambda$new$3();
+    Code:
+       0: aload_0
+       1: getfield      #112                // Field modes:I
+       4: ireturn
+
+  private void lambda$new$2(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #112                // Field modes:I
+       5: return
+
+  private int lambda$new$1();
+    Code:
+       0: aload_0
+       1: getfield      #106                // Field sorting:I
+       4: ireturn
+
+  private void lambda$new$0(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #106                // Field sorting:I
+       5: return
+}
+Compiled from "StorageTerminalBlockEntity.java"
+public class com.tom.storagemod.block.entity.StorageTerminalBlockEntity extends com.tom.storagemod.platform.PlatformBlockEntity implements net.minecraft.world.MenuProvider,com.tom.storagemod.util.TickerUtil$TickableServer {
+  private static final java.util.Set<com.tom.storagemod.block.entity.StorageTerminalBlockEntity> LOADED_TERMINALS;
+
+  private com.tom.storagemod.inventory.NetworkInventory itemCache;
+
+  private java.util.Map<com.tom.storagemod.inventory.StoredItemStack, com.tom.storagemod.inventory.TerminalItemStack> items;
+
+  private int sort;
+
+  private int searchType;
+
+  private int modes;
+
+  private java.lang.String lastSearch;
+
+  private boolean updateItems;
+
+  private int changeCount;
+
+  private int beaconLevel;
+
+  private long changeTracker;
+
+  private long lastRecalculateGameTime;
+
+  private int slotCount;
+
+  private int freeCount;
+
+  public com.tom.storagemod.block.entity.StorageTerminalBlockEntity(net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+    Code:
+       0: aload_0
+       1: getstatic     #1                  // Field com/tom/storagemod/Content.terminalBE:Lcom/tom/storagemod/platform/GameObject$GameObjectBlockEntity;
+       4: invokevirtual #7                  // Method com/tom/storagemod/platform/GameObject$GameObjectBlockEntity.get:()Ljava/lang/Object;
+       7: checkcast     #13                 // class net/minecraft/world/level/block/entity/BlockEntityType
+      10: aload_1
+      11: aload_2
+      12: invokespecial #15                 // Method com/tom/storagemod/platform/PlatformBlockEntity."<init>":(Lnet/minecraft/world/level/block/entity/BlockEntityType;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V
+      15: aload_0
+      16: new           #21                 // class com/tom/storagemod/inventory/NetworkInventory
+      19: dup
+      20: invokespecial #23                 // Method com/tom/storagemod/inventory/NetworkInventory."<init>":()V
+      23: putfield      #26                 // Field itemCache:Lcom/tom/storagemod/inventory/NetworkInventory;
+      26: aload_0
+      27: new           #32                 // class java/util/HashMap
+      30: dup
+      31: invokespecial #34                 // Method java/util/HashMap."<init>":()V
+      34: putfield      #35                 // Field items:Ljava/util/Map;
+      37: aload_0
+      38: ldc           #39                 // String
+      40: putfield      #41                 // Field lastSearch:Ljava/lang/String;
+      43: aload_0
+      44: ldc2_w        #47                 // long -9223372036854775808l
+      47: putfield      #49                 // Field lastRecalculateGameTime:J
+      50: return
+
+  public com.tom.storagemod.block.entity.StorageTerminalBlockEntity(net.minecraft.world.level.block.entity.BlockEntityType<?>, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: invokespecial #15                 // Method com/tom/storagemod/platform/PlatformBlockEntity."<init>":(Lnet/minecraft/world/level/block/entity/BlockEntityType;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V
+       7: aload_0
+       8: new           #21                 // class com/tom/storagemod/inventory/NetworkInventory
+      11: dup
+      12: invokespecial #23                 // Method com/tom/storagemod/inventory/NetworkInventory."<init>":()V
+      15: putfield      #26                 // Field itemCache:Lcom/tom/storagemod/inventory/NetworkInventory;
+      18: aload_0
+      19: new           #32                 // class java/util/HashMap
+      22: dup
+      23: invokespecial #34                 // Method java/util/HashMap."<init>":()V
+      26: putfield      #35                 // Field items:Ljava/util/Map;
+      29: aload_0
+      30: ldc           #39                 // String
+      32: putfield      #41                 // Field lastSearch:Ljava/lang/String;
+      35: aload_0
+      36: ldc2_w        #47                 // long -9223372036854775808l
+      39: putfield      #49                 // Field lastRecalculateGameTime:J
+      42: return
+
+  public void onLoad();
+    Code:
+       0: aload_0
+       1: invokespecial #53                 // Method com/tom/storagemod/platform/PlatformBlockEntity.onLoad:()V
+       4: aload_0
+       5: getfield      #56                 // Field level:Lnet/minecraft/world/level/Level;
+       8: getfield      #60                 // Field net/minecraft/world/level/Level.isClientSide:Z
+      11: ifne          104
+      14: getstatic     #66                 // Field LOADED_TERMINALS:Ljava/util/Set;
+      17: aload_0
+      18: invokeinterface #70,  2           // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+      23: pop
+      24: aload_0
+      25: getfield      #56                 // Field level:Lnet/minecraft/world/level/Level;
+      28: aload_0
+      29: getfield      #76                 // Field worldPosition:Lnet/minecraft/core/BlockPos;
+      32: invokevirtual #80                 // Method net/minecraft/world/level/Level.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+      35: astore_1
+      36: aload_1
+      37: getstatic     #84                 // Field com/tom/storagemod/block/AbstractStorageTerminalBlock.FACING:Lnet/minecraft/world/level/block/state/properties/DirectionProperty;
+      40: invokevirtual #90                 // Method net/minecraft/world/level/block/state/BlockState.getValue:(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;
+      43: checkcast     #96                 // class net/minecraft/core/Direction
+      46: astore_2
+      47: aload_1
+      48: getstatic     #98                 // Field com/tom/storagemod/block/AbstractStorageTerminalBlock.TERMINAL_POS:Lnet/minecraft/world/level/block/state/properties/EnumProperty;
+      51: invokevirtual #90                 // Method net/minecraft/world/level/block/state/BlockState.getValue:(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;
+      54: checkcast     #102                // class com/tom/storagemod/block/AbstractStorageTerminalBlock$TerminalPos
+      57: astore_3
+      58: aload_3
+      59: getstatic     #104                // Field com/tom/storagemod/block/AbstractStorageTerminalBlock$TerminalPos.UP:Lcom/tom/storagemod/block/AbstractStorageTerminalBlock$TerminalPos;
+      62: if_acmpne     69
+      65: getstatic     #108                // Field net/minecraft/core/Direction.UP:Lnet/minecraft/core/Direction;
+      68: astore_2
+      69: aload_3
+      70: getstatic     #111                // Field com/tom/storagemod/block/AbstractStorageTerminalBlock$TerminalPos.DOWN:Lcom/tom/storagemod/block/AbstractStorageTerminalBlock$TerminalPos;
+      73: if_acmpne     80
+      76: getstatic     #114                // Field net/minecraft/core/Direction.DOWN:Lnet/minecraft/core/Direction;
+      79: astore_2
+      80: aload_0
+      81: getfield      #26                 // Field itemCache:Lcom/tom/storagemod/inventory/NetworkInventory;
+      84: aload_0
+      85: getfield      #56                 // Field level:Lnet/minecraft/world/level/Level;
+      88: aload_0
+      89: getfield      #76                 // Field worldPosition:Lnet/minecraft/core/BlockPos;
+      92: aload_2
+      93: invokevirtual #116                // Method net/minecraft/core/BlockPos.relative:(Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos;
+      96: aload_2
+      97: invokevirtual #122                // Method net/minecraft/core/Direction.getOpposite:()Lnet/minecraft/core/Direction;
+     100: aload_0
+     101: invokevirtual #126                // Method com/tom/storagemod/inventory/NetworkInventory.onLoad:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;Lcom/tom/storagemod/util/IValidInfo;)V
+     104: return
+
+  public void setRemoved();
+    Code:
+       0: getstatic     #66                 // Field LOADED_TERMINALS:Ljava/util/Set;
+       3: aload_0
+       4: invokeinterface #129,  2          // InterfaceMethod java/util/Set.remove:(Ljava/lang/Object;)Z
+       9: pop
+      10: aload_0
+      11: invokespecial #132                // Method com/tom/storagemod/platform/PlatformBlockEntity.setRemoved:()V
+      14: return
+
+  public net.minecraft.world.inventory.AbstractContainerMenu createMenu(int, net.minecraft.world.entity.player.Inventory, net.minecraft.world.entity.player.Player);
+    Code:
+       0: new           #135                // class com/tom/storagemod/menu/StorageTerminalMenu
+       3: dup
+       4: iload_1
+       5: aload_2
+       6: aload_0
+       7: invokespecial #137                // Method com/tom/storagemod/menu/StorageTerminalMenu."<init>":(ILnet/minecraft/world/entity/player/Inventory;Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;)V
+      10: areturn
+
+  public net.minecraft.network.chat.Component getDisplayName();
+    Code:
+       0: ldc           #140                // String menu.toms_storage.storage_terminal
+       2: invokestatic  #142                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       5: areturn
+
+  public java.util.Map<com.tom.storagemod.inventory.StoredItemStack, com.tom.storagemod.inventory.TerminalItemStack> getStacks();
+    Code:
+       0: aload_0
+       1: iconst_1
+       2: putfield      #148                // Field updateItems:Z
+       5: aload_0
+       6: getfield      #35                 // Field items:Ljava/util/Map;
+       9: areturn
+
+  public com.tom.storagemod.inventory.StoredItemStack pullStack(com.tom.storagemod.inventory.StoredItemStack, long);
+    Code:
+       0: aload_1
+       1: ifnonnull     6
+       4: aconst_null
+       5: areturn
+       6: aload_0
+       7: getfield      #26                 // Field itemCache:Lcom/tom/storagemod/inventory/NetworkInventory;
+      10: aload_0
+      11: getfield      #56                 // Field level:Lnet/minecraft/world/level/Level;
+      14: aload_0
+      15: getfield      #76                 // Field worldPosition:Lnet/minecraft/core/BlockPos;
+      18: invokevirtual #151                // Method com/tom/storagemod/inventory/NetworkInventory.getAccess:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Lcom/tom/storagemod/inventory/IInventoryAccess;
+      21: astore        4
+      23: aload         4
+      25: aload_1
+      26: invokevirtual #155                // Method com/tom/storagemod/inventory/StoredItemStack.getStack:()Lnet/minecraft/world/item/ItemStack;
+      29: lload_2
+      30: invokeinterface #161,  4          // InterfaceMethod com/tom/storagemod/inventory/IInventoryAccess.pullMatchingStack:(Lnet/minecraft/world/item/ItemStack;J)Lnet/minecraft/world/item/ItemStack;
+      35: astore        5
+      37: aload         5
+      39: invokevirtual #167                // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+      42: ifeq          47
+      45: aconst_null
+      46: areturn
+      47: new           #156                // class com/tom/storagemod/inventory/StoredItemStack
+      50: dup
+      51: aload         5
+      53: invokespecial #173                // Method com/tom/storagemod/inventory/StoredItemStack."<init>":(Lnet/minecraft/world/item/ItemStack;)V
+      56: areturn
+
+  public java.lang.Iterable<com.tom.storagemod.inventory.StoredItemStack> getFreshCraftingStacks();
+    Code:
+       0: aload_0
+       1: getfield      #26                 // Field itemCache:Lcom/tom/storagemod/inventory/NetworkInventory;
+       4: aload_0
+       5: getfield      #56                 // Field level:Lnet/minecraft/world/level/Level;
+       8: aload_0
+       9: getfield      #76                 // Field worldPosition:Lnet/minecraft/core/BlockPos;
+      12: invokevirtual #151                // Method com/tom/storagemod/inventory/NetworkInventory.getAccess:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Lcom/tom/storagemod/inventory/IInventoryAccess;
+      15: astore_1
+      16: aload_1
+      17: invokeinterface #176,  1          // InterfaceMethod com/tom/storagemod/inventory/IInventoryAccess.tracker:()Lcom/tom/storagemod/inventory/IInventoryAccess$IInventoryChangeTracker;
+      22: astore_2
+      23: aload_2
+      24: aload_0
+      25: getfield      #56                 // Field level:Lnet/minecraft/world/level/Level;
+      28: invokeinterface #180,  2          // InterfaceMethod com/tom/storagemod/inventory/IInventoryAccess$IInventoryChangeTracker.refreshNow:(Lnet/minecraft/world/level/Level;)J
+      33: pop2
+      34: aload_2
+      35: invokedynamic #186,  0            // InvokeDynamic #0:iterator:(Lcom/tom/storagemod/inventory/IInventoryAccess$IInventoryChangeTracker;)Ljava/lang/Iterable;
+      40: areturn
+
+  public java.lang.Iterable<com.tom.storagemod.inventory.StoredItemStack> getCachedCraftingStacks();
+    Code:
+       0: aload_0
+       1: invokedynamic #190,  0            // InvokeDynamic #1:iterator:(Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;)Ljava/lang/Iterable;
+       6: areturn
+
+  public com.tom.storagemod.inventory.StoredItemStack pushStack(com.tom.storagemod.inventory.StoredItemStack);
+    Code:
+       0: aload_1
+       1: ifnonnull     6
+       4: aconst_null
+       5: areturn
+       6: aload_0
+       7: getfield      #26                 // Field itemCache:Lcom/tom/storagemod/inventory/NetworkInventory;
+      10: aload_0
+      11: getfield      #56                 // Field level:Lnet/minecraft/world/level/Level;
+      14: aload_0
+      15: getfield      #76                 // Field worldPosition:Lnet/minecraft/core/BlockPos;
+      18: invokevirtual #151                // Method com/tom/storagemod/inventory/NetworkInventory.getAccess:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Lcom/tom/storagemod/inventory/IInventoryAccess;
+      21: astore_2
+      22: aload_2
+      23: aload_1
+      24: invokevirtual #193                // Method com/tom/storagemod/inventory/StoredItemStack.getActualStack:()Lnet/minecraft/world/item/ItemStack;
+      27: invokeinterface #196,  2          // InterfaceMethod com/tom/storagemod/inventory/IInventoryAccess.pushStack:(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/item/ItemStack;
+      32: astore_3
+      33: aload_3
+      34: invokevirtual #167                // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+      37: ifeq          42
+      40: aconst_null
+      41: areturn
+      42: new           #156                // class com/tom/storagemod/inventory/StoredItemStack
+      45: dup
+      46: aload_3
+      47: invokespecial #173                // Method com/tom/storagemod/inventory/StoredItemStack."<init>":(Lnet/minecraft/world/item/ItemStack;)V
+      50: areturn
+
+  public net.minecraft.world.item.ItemStack pushStack(net.minecraft.world.item.ItemStack);
+    Code:
+       0: aload_0
+       1: new           #156                // class com/tom/storagemod/inventory/StoredItemStack
+       4: dup
+       5: aload_1
+       6: invokespecial #173                // Method com/tom/storagemod/inventory/StoredItemStack."<init>":(Lnet/minecraft/world/item/ItemStack;)V
+       9: invokevirtual #200                // Method pushStack:(Lcom/tom/storagemod/inventory/StoredItemStack;)Lcom/tom/storagemod/inventory/StoredItemStack;
+      12: astore_2
+      13: aload_2
+      14: ifnonnull     23
+      17: getstatic     #203                // Field net/minecraft/world/item/ItemStack.EMPTY:Lnet/minecraft/world/item/ItemStack;
+      20: goto          27
+      23: aload_2
+      24: invokevirtual #193                // Method com/tom/storagemod/inventory/StoredItemStack.getActualStack:()Lnet/minecraft/world/item/ItemStack;
+      27: areturn
+
+  public void pushOrDrop(net.minecraft.world.item.ItemStack);
+    Code:
+       0: aload_1
+       1: invokevirtual #167                // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+       4: ifeq          8
+       7: return
+       8: aload_0
+       9: new           #156                // class com/tom/storagemod/inventory/StoredItemStack
+      12: dup
+      13: aload_1
+      14: invokespecial #173                // Method com/tom/storagemod/inventory/StoredItemStack."<init>":(Lnet/minecraft/world/item/ItemStack;)V
+      17: invokevirtual #200                // Method pushStack:(Lcom/tom/storagemod/inventory/StoredItemStack;)Lcom/tom/storagemod/inventory/StoredItemStack;
+      20: astore_2
+      21: aload_2
+      22: ifnull        33
+      25: aload_0
+      26: aload_2
+      27: invokevirtual #193                // Method com/tom/storagemod/inventory/StoredItemStack.getActualStack:()Lnet/minecraft/world/item/ItemStack;
+      30: invokevirtual #207                // Method dropItem:(Lnet/minecraft/world/item/ItemStack;)V
+      33: return
+
+  public void dropItem(net.minecraft.world.item.ItemStack);
+    Code:
+       0: aload_0
+       1: getfield      #56                 // Field level:Lnet/minecraft/world/level/Level;
+       4: aload_0
+       5: getfield      #76                 // Field worldPosition:Lnet/minecraft/core/BlockPos;
+       8: invokevirtual #210                // Method net/minecraft/core/BlockPos.getX:()I
+      11: i2f
+      12: ldc           #214                // float 0.5f
+      14: fadd
+      15: f2d
+      16: aload_0
+      17: getfield      #76                 // Field worldPosition:Lnet/minecraft/core/BlockPos;
+      20: invokevirtual #215                // Method net/minecraft/core/BlockPos.getY:()I
+      23: i2f
+      24: ldc           #214                // float 0.5f
+      26: fadd
+      27: f2d
+      28: aload_0
+      29: getfield      #76                 // Field worldPosition:Lnet/minecraft/core/BlockPos;
+      32: invokevirtual #218                // Method net/minecraft/core/BlockPos.getZ:()I
+      35: i2f
+      36: ldc           #214                // float 0.5f
+      38: fadd
+      39: f2d
+      40: aload_1
+      41: invokestatic  #221                // Method net/minecraft/world/Containers.dropItemStack:(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/item/ItemStack;)V
+      44: return
+
+  public void updateServer();
+    Code:
+       0: aload_0
+       1: getfield      #148                // Field updateItems:Z
+       4: ifeq          18
+       7: aload_0
+       8: iconst_0
+       9: invokevirtual #227                // Method recalculateItems:(Z)Z
+      12: pop
+      13: aload_0
+      14: iconst_0
+      15: putfield      #148                // Field updateItems:Z
+      18: aload_0
+      19: getfield      #56                 // Field level:Lnet/minecraft/world/level/Level;
+      22: invokevirtual #231                // Method net/minecraft/world/level/Level.getGameTime:()J
+      25: ldc2_w        #235                // long 40l
+      28: lrem
+      29: aload_0
+      30: getfield      #76                 // Field worldPosition:Lnet/minecraft/core/BlockPos;
+      33: invokevirtual #237                // Method net/minecraft/core/BlockPos.hashCode:()I
+      36: invokestatic  #240                // Method java/lang/Math.abs:(I)I
+      39: bipush        40
+      41: irem
+      42: i2l
+      43: lcmp
+      44: ifne          91
+      47: aload_0
+      48: new           #246                // class net/minecraft/world/phys/AABB
+      51: dup
+      52: aload_0
+      53: getfield      #76                 // Field worldPosition:Lnet/minecraft/core/BlockPos;
+      56: invokespecial #248                // Method net/minecraft/world/phys/AABB."<init>":(Lnet/minecraft/core/BlockPos;)V
+      59: ldc2_w        #251                // double 8.0d
+      62: invokevirtual #253                // Method net/minecraft/world/phys/AABB.inflate:(D)Lnet/minecraft/world/phys/AABB;
+      65: invokestatic  #257                // Method net/minecraft/core/BlockPos.betweenClosedStream:(Lnet/minecraft/world/phys/AABB;)Ljava/util/stream/Stream;
+      68: aload_0
+      69: invokedynamic #261,  0            // InvokeDynamic #2:applyAsInt:(Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;)Ljava/util/function/ToIntFunction;
+      74: invokeinterface #265,  2          // InterfaceMethod java/util/stream/Stream.mapToInt:(Ljava/util/function/ToIntFunction;)Ljava/util/stream/IntStream;
+      79: invokeinterface #271,  1          // InterfaceMethod java/util/stream/IntStream.max:()Ljava/util/OptionalInt;
+      84: iconst_m1
+      85: invokevirtual #277                // Method java/util/OptionalInt.orElse:(I)I
+      88: putfield      #282                // Field beaconLevel:I
+      91: return
+
+  private boolean recalculateItems(boolean);
+    Code:
+       0: invokestatic  #286                // Method java/lang/System.nanoTime:()J
+       3: lstore_2
+       4: aload_0
+       5: getfield      #56                 // Field level:Lnet/minecraft/world/level/Level;
+       8: invokevirtual #231                // Method net/minecraft/world/level/Level.getGameTime:()J
+      11: lstore        4
+      13: invokestatic  #291                // Method com/tom/storagemod/Config.get:()Lcom/tom/storagemod/Config;
+      16: getfield      #296                // Field com/tom/storagemod/Config.terminalRecalcCooldownTicks:I
+      19: istore        6
+      21: iload_1
+      22: ifne          131
+      25: iload         6
+      27: ifle          131
+      30: aload_0
+      31: getfield      #49                 // Field lastRecalculateGameTime:J
+      34: ldc2_w        #47                 // long -9223372036854775808l
+      37: lcmp
+      38: ifeq          131
+      41: lload         4
+      43: aload_0
+      44: getfield      #49                 // Field lastRecalculateGameTime:J
+      47: lsub
+      48: iload         6
+      50: i2l
+      51: lcmp
+      52: ifge          131
+      55: invokestatic  #291                // Method com/tom/storagemod/Config.get:()Lcom/tom/storagemod/Config;
+      58: getfield      #299                // Field com/tom/storagemod/Config.terminalScanDebug:Z
+      61: ifeq          129
+      64: bipush        20
+      66: iload         6
+      68: invokestatic  #302                // Method java/lang/Math.max:(II)I
+      71: istore        7
+      73: lload         4
+      75: iload         7
+      77: invokestatic  #305                // Method java/lang/Math.floorMod:(JI)I
+      80: aload_0
+      81: getfield      #76                 // Field worldPosition:Lnet/minecraft/core/BlockPos;
+      84: invokevirtual #237                // Method net/minecraft/core/BlockPos.hashCode:()I
+      87: iload         7
+      89: invokestatic  #309                // Method java/lang/Math.floorMod:(II)I
+      92: if_icmpne     129
+      95: getstatic     #311                // Field com/tom/storagemod/StorageMod.LOGGER:Lorg/apache/logging/log4j/Logger;
+      98: ldc_w         #317                // String Tom\'s Storage terminal recalc throttled: pos={}, cooldownTicks={}, nextInTicks={}
+     101: aload_0
+     102: getfield      #76                 // Field worldPosition:Lnet/minecraft/core/BlockPos;
+     105: iload         6
+     107: invokestatic  #319                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     110: iload         6
+     112: i2l
+     113: lload         4
+     115: aload_0
+     116: getfield      #49                 // Field lastRecalculateGameTime:J
+     119: lsub
+     120: lsub
+     121: invokestatic  #325                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+     124: invokeinterface #328,  5          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+     129: iconst_0
+     130: ireturn
+     131: aload_0
+     132: lload         4
+     134: putfield      #49                 // Field lastRecalculateGameTime:J
+     137: aload_0
+     138: getfield      #26                 // Field itemCache:Lcom/tom/storagemod/inventory/NetworkInventory;
+     141: aload_0
+     142: getfield      #56                 // Field level:Lnet/minecraft/world/level/Level;
+     145: aload_0
+     146: getfield      #76                 // Field worldPosition:Lnet/minecraft/core/BlockPos;
+     149: invokevirtual #151                // Method com/tom/storagemod/inventory/NetworkInventory.getAccess:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Lcom/tom/storagemod/inventory/IInventoryAccess;
+     152: astore        7
+     154: aload         7
+     156: invokeinterface #176,  1          // InterfaceMethod com/tom/storagemod/inventory/IInventoryAccess.tracker:()Lcom/tom/storagemod/inventory/IInventoryAccess$IInventoryChangeTracker;
+     161: astore        8
+     163: aload         8
+     165: aload_0
+     166: getfield      #56                 // Field level:Lnet/minecraft/world/level/Level;
+     169: invokeinterface #334,  2          // InterfaceMethod com/tom/storagemod/inventory/IInventoryAccess$IInventoryChangeTracker.getChangeTracker:(Lnet/minecraft/world/level/Level;)J
+     174: lstore        9
+     176: iload_1
+     177: ifne          190
+     180: aload_0
+     181: getfield      #337                // Field changeTracker:J
+     184: lload         9
+     186: lcmp
+     187: ifeq          453
+     190: aload_0
+     191: lload         9
+     193: putfield      #337                // Field changeTracker:J
+     196: aload         8
+     198: invokestatic  #291                // Method com/tom/storagemod/Config.get:()Lcom/tom/storagemod/Config;
+     201: getfield      #340                // Field com/tom/storagemod/Config.runMultithreaded:Z
+     204: invokeinterface #343,  2          // InterfaceMethod com/tom/storagemod/inventory/IInventoryAccess$IInventoryChangeTracker.streamWrappedStacks:(Z)Ljava/util/stream/Stream;
+     209: invokedynamic #347,  0            // InvokeDynamic #3:apply:()Ljava/util/function/Function;
+     214: invokeinterface #351,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+     219: invokeinterface #355,  1          // InterfaceMethod java/util/stream/Stream.toList:()Ljava/util/List;
+     224: astore        11
+     226: aload         11
+     228: invokeinterface #359,  1          // InterfaceMethod java/util/List.size:()I
+     233: i2l
+     234: lstore        12
+     236: invokestatic  #291                // Method com/tom/storagemod/Config.get:()Lcom/tom/storagemod/Config;
+     239: getfield      #340                // Field com/tom/storagemod/Config.runMultithreaded:Z
+     242: ifeq          289
+     245: aload_0
+     246: aload         11
+     248: invokeinterface #364,  1          // InterfaceMethod java/util/List.parallelStream:()Ljava/util/stream/Stream;
+     253: invokedynamic #368,  0            // InvokeDynamic #4:apply:()Ljava/util/function/Function;
+     258: aconst_null
+     259: invokedynamic #369,  0            // InvokeDynamic #5:apply:()Ljava/util/function/BinaryOperator;
+     264: invokedynamic #372,  0            // InvokeDynamic #6:apply:()Ljava/util/function/UnaryOperator;
+     269: invokestatic  #375                // Method com/tom/storagemod/util/Util.reducingWithCopy:(Ljava/lang/Object;Ljava/util/function/BinaryOperator;Ljava/util/function/UnaryOperator;)Ljava/util/stream/Collector;
+     272: invokestatic  #381                // Method java/util/stream/Collectors.groupingByConcurrent:(Ljava/util/function/Function;Ljava/util/stream/Collector;)Ljava/util/stream/Collector;
+     275: invokeinterface #387,  2          // InterfaceMethod java/util/stream/Stream.collect:(Ljava/util/stream/Collector;)Ljava/lang/Object;
+     280: checkcast     #391                // class java/util/Map
+     283: putfield      #35                 // Field items:Ljava/util/Map;
+     286: goto          327
+     289: aload_0
+     290: new           #32                 // class java/util/HashMap
+     293: dup
+     294: invokespecial #34                 // Method java/util/HashMap."<init>":()V
+     297: putfield      #35                 // Field items:Ljava/util/Map;
+     300: aload         11
+     302: aload_0
+     303: invokedynamic #393,  0            // InvokeDynamic #7:accept:(Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;)Ljava/util/function/Consumer;
+     308: invokeinterface #397,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+     313: aload_0
+     314: getfield      #35                 // Field items:Ljava/util/Map;
+     317: invokedynamic #401,  0            // InvokeDynamic #8:apply:()Ljava/util/function/BiFunction;
+     322: invokeinterface #404,  2          // InterfaceMethod java/util/Map.replaceAll:(Ljava/util/function/BiFunction;)V
+     327: aload_0
+     328: iconst_0
+     329: aload         7
+     331: invokeinterface #408,  1          // InterfaceMethod com/tom/storagemod/inventory/IInventoryAccess.getSlotCount:()I
+     336: invokestatic  #302                // Method java/lang/Math.max:(II)I
+     339: putfield      #411                // Field slotCount:I
+     342: aload_0
+     343: iconst_0
+     344: aload         7
+     346: invokeinterface #414,  1          // InterfaceMethod com/tom/storagemod/inventory/IInventoryAccess.getFreeSlotCount:()I
+     351: invokestatic  #302                // Method java/lang/Math.max:(II)I
+     354: putfield      #417                // Field freeCount:I
+     357: aload_0
+     358: dup
+     359: getfield      #420                // Field changeCount:I
+     362: iconst_1
+     363: iadd
+     364: putfield      #420                // Field changeCount:I
+     367: invokestatic  #286                // Method java/lang/System.nanoTime:()J
+     370: lload_2
+     371: lsub
+     372: ldc2_w        #423                // long 1000000l
+     375: ldiv
+     376: lstore        14
+     378: invokestatic  #291                // Method com/tom/storagemod/Config.get:()Lcom/tom/storagemod/Config;
+     381: getfield      #299                // Field com/tom/storagemod/Config.terminalScanDebug:Z
+     384: ifne          396
+     387: lload         14
+     389: ldc2_w        #425                // long 250l
+     392: lcmp
+     393: ifle          451
+     396: getstatic     #311                // Field com/tom/storagemod/StorageMod.LOGGER:Lorg/apache/logging/log4j/Logger;
+     399: ldc_w         #427                // String Tom\'s Storage terminal recalc: pos={}, force={}, rawEntries={}, mergedEntries={}, slots={}, freeSlots={}, elapsed={}ms
+     402: aload_0
+     403: getfield      #76                 // Field worldPosition:Lnet/minecraft/core/BlockPos;
+     406: iload_1
+     407: invokestatic  #429                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     410: lload         12
+     412: invokestatic  #325                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+     415: aload_0
+     416: getfield      #35                 // Field items:Ljava/util/Map;
+     419: invokeinterface #434,  1          // InterfaceMethod java/util/Map.size:()I
+     424: invokestatic  #319                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     427: aload_0
+     428: getfield      #411                // Field slotCount:I
+     431: invokestatic  #319                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     434: aload_0
+     435: getfield      #417                // Field freeCount:I
+     438: invokestatic  #319                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     441: lload         14
+     443: invokestatic  #325                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+     446: invokeinterface #435,  9          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+     451: iconst_1
+     452: ireturn
+     453: invokestatic  #291                // Method com/tom/storagemod/Config.get:()Lcom/tom/storagemod/Config;
+     456: getfield      #299                // Field com/tom/storagemod/Config.terminalScanDebug:Z
+     459: ifeq          497
+     462: invokestatic  #286                // Method java/lang/System.nanoTime:()J
+     465: lload_2
+     466: lsub
+     467: ldc2_w        #423                // long 1000000l
+     470: ldiv
+     471: lstore        11
+     473: getstatic     #311                // Field com/tom/storagemod/StorageMod.LOGGER:Lorg/apache/logging/log4j/Logger;
+     476: ldc_w         #438                // String Tom\'s Storage terminal recalc skipped: pos={}, force={}, unchanged=true, elapsed={}ms
+     479: aload_0
+     480: getfield      #76                 // Field worldPosition:Lnet/minecraft/core/BlockPos;
+     483: iload_1
+     484: invokestatic  #429                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     487: lload         11
+     489: invokestatic  #325                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+     492: invokeinterface #328,  5          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+     497: iconst_0
+     498: ireturn
+
+  public boolean forceRecalculateStorage();
+    Code:
+       0: aload_0
+       1: getfield      #56                 // Field level:Lnet/minecraft/world/level/Level;
+       4: ifnull        17
+       7: aload_0
+       8: getfield      #56                 // Field level:Lnet/minecraft/world/level/Level;
+      11: getfield      #60                 // Field net/minecraft/world/level/Level.isClientSide:Z
+      14: ifeq          19
+      17: iconst_0
+      18: ireturn
+      19: aload_0
+      20: getfield      #26                 // Field itemCache:Lcom/tom/storagemod/inventory/NetworkInventory;
+      23: invokevirtual #440                // Method com/tom/storagemod/inventory/NetworkInventory.markDirty:()V
+      26: aload_0
+      27: iconst_1
+      28: putfield      #148                // Field updateItems:Z
+      31: aload_0
+      32: iconst_1
+      33: invokevirtual #227                // Method recalculateItems:(Z)Z
+      36: ireturn
+
+  public static int forceRecalculateLoadedTerminals();
+    Code:
+       0: iconst_0
+       1: istore_0
+       2: getstatic     #66                 // Field LOADED_TERMINALS:Ljava/util/Set;
+       5: invokeinterface #443,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      10: astore_1
+      11: aload_1
+      12: invokeinterface #446,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      17: ifeq          80
+      20: aload_1
+      21: invokeinterface #451,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      26: checkcast     #27                 // class com/tom/storagemod/block/entity/StorageTerminalBlockEntity
+      29: astore_2
+      30: aload_2
+      31: ifnull        58
+      34: aload_2
+      35: invokevirtual #454                // Method isRemoved:()Z
+      38: ifne          58
+      41: aload_2
+      42: getfield      #56                 // Field level:Lnet/minecraft/world/level/Level;
+      45: ifnull        58
+      48: aload_2
+      49: getfield      #56                 // Field level:Lnet/minecraft/world/level/Level;
+      52: getfield      #60                 // Field net/minecraft/world/level/Level.isClientSide:Z
+      55: ifeq          67
+      58: aload_1
+      59: invokeinterface #457,  1          // InterfaceMethod java/util/Iterator.remove:()V
+      64: goto          11
+      67: aload_2
+      68: invokevirtual #459                // Method forceRecalculateStorage:()Z
+      71: ifeq          77
+      74: iinc          0, 1
+      77: goto          11
+      80: iload_0
+      81: ireturn
+
+  public static void clearLoadedTerminals();
+    Code:
+       0: getstatic     #66                 // Field LOADED_TERMINALS:Ljava/util/Set;
+       3: invokeinterface #462,  1          // InterfaceMethod java/util/Set.clear:()V
+       8: return
+
+  public boolean canInteractWith(net.minecraft.world.entity.player.Player, boolean);
+    Code:
+       0: aload_0
+       1: getfield      #56                 // Field level:Lnet/minecraft/world/level/Level;
+       4: aload_0
+       5: getfield      #76                 // Field worldPosition:Lnet/minecraft/core/BlockPos;
+       8: invokevirtual #465                // Method net/minecraft/world/level/Level.getBlockEntity:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity;
+      11: aload_0
+      12: if_acmpeq     17
+      15: iconst_0
+      16: ireturn
+      17: bipush        6
+      19: istore_3
+      20: aload_1
+      21: invokedynamic #469,  0            // InvokeDynamic #9:test:()Ljava/util/function/Predicate;
+      26: iconst_0
+      27: invokestatic  #319                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      30: aload_1
+      31: invokedynamic #473,  0            // InvokeDynamic #10:apply:(Lnet/minecraft/world/entity/player/Player;)Ljava/util/function/Function;
+      36: invokestatic  #476                // Method com/tom/storagemod/util/PlayerInvUtil.findItem:(Lnet/minecraft/world/entity/player/Player;Ljava/util/function/Predicate;Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;
+      39: checkcast     #320                // class java/lang/Integer
+      42: invokevirtual #482                // Method java/lang/Integer.intValue:()I
+      45: istore        4
+      47: invokestatic  #291                // Method com/tom/storagemod/Config.get:()Lcom/tom/storagemod/Config;
+      50: getfield      #485                // Field com/tom/storagemod/Config.wirelessTermBeaconLvl:I
+      53: iconst_m1
+      54: if_icmpeq     117
+      57: aload_0
+      58: getfield      #282                // Field beaconLevel:I
+      61: invokestatic  #291                // Method com/tom/storagemod/Config.get:()Lcom/tom/storagemod/Config;
+      64: getfield      #485                // Field com/tom/storagemod/Config.wirelessTermBeaconLvl:I
+      67: if_icmplt     117
+      70: iload         4
+      72: ifle          117
+      75: invokestatic  #291                // Method com/tom/storagemod/Config.get:()Lcom/tom/storagemod/Config;
+      78: getfield      #488                // Field com/tom/storagemod/Config.wirelessTermBeaconLvlCrossDim:I
+      81: iconst_m1
+      82: if_icmpeq     100
+      85: aload_0
+      86: getfield      #282                // Field beaconLevel:I
+      89: invokestatic  #291                // Method com/tom/storagemod/Config.get:()Lcom/tom/storagemod/Config;
+      92: getfield      #488                // Field com/tom/storagemod/Config.wirelessTermBeaconLvlCrossDim:I
+      95: if_icmplt     100
+      98: iconst_1
+      99: ireturn
+     100: aload_1
+     101: invokevirtual #491                // Method net/minecraft/world/entity/player/Player.level:()Lnet/minecraft/world/level/Level;
+     104: aload_0
+     105: getfield      #56                 // Field level:Lnet/minecraft/world/level/Level;
+     108: if_acmpne     115
+     111: iconst_1
+     112: goto          116
+     115: iconst_0
+     116: ireturn
+     117: iload_3
+     118: iload         4
+     120: invokestatic  #302                // Method java/lang/Math.max:(II)I
+     123: istore_3
+     124: iload_2
+     125: ifeq          134
+     128: iload_3
+     129: iload_3
+     130: iconst_4
+     131: idiv
+     132: iadd
+     133: istore_3
+     134: aload_1
+     135: invokevirtual #491                // Method net/minecraft/world/entity/player/Player.level:()Lnet/minecraft/world/level/Level;
+     138: aload_0
+     139: getfield      #56                 // Field level:Lnet/minecraft/world/level/Level;
+     142: if_acmpne     197
+     145: aload_1
+     146: aload_0
+     147: getfield      #76                 // Field worldPosition:Lnet/minecraft/core/BlockPos;
+     150: invokevirtual #210                // Method net/minecraft/core/BlockPos.getX:()I
+     153: i2d
+     154: ldc2_w        #496                // double 0.5d
+     157: dadd
+     158: aload_0
+     159: getfield      #76                 // Field worldPosition:Lnet/minecraft/core/BlockPos;
+     162: invokevirtual #215                // Method net/minecraft/core/BlockPos.getY:()I
+     165: i2d
+     166: ldc2_w        #496                // double 0.5d
+     169: dadd
+     170: aload_0
+     171: getfield      #76                 // Field worldPosition:Lnet/minecraft/core/BlockPos;
+     174: invokevirtual #218                // Method net/minecraft/core/BlockPos.getZ:()I
+     177: i2d
+     178: ldc2_w        #496                // double 0.5d
+     181: dadd
+     182: invokevirtual #498                // Method net/minecraft/world/entity/player/Player.distanceToSqr:(DDD)D
+     185: iload_3
+     186: iload_3
+     187: imul
+     188: i2d
+     189: dcmpl
+     190: ifgt          197
+     193: iconst_1
+     194: goto          198
+     197: iconst_0
+     198: ireturn
+
+  public int getSorting();
+    Code:
+       0: aload_0
+       1: getfield      #502                // Field sort:I
+       4: ireturn
+
+  public int getModes();
+    Code:
+       0: aload_0
+       1: getfield      #505                // Field modes:I
+       4: ireturn
+
+  public int getSearchType();
+    Code:
+       0: aload_0
+       1: getfield      #508                // Field searchType:I
+       4: ireturn
+
+  public void setSorting(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #502                // Field sort:I
+       5: aload_0
+       6: invokevirtual #511                // Method setChanged:()V
+       9: return
+
+  public void setModes(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #505                // Field modes:I
+       5: aload_0
+       6: invokevirtual #511                // Method setChanged:()V
+       9: return
+
+  public void setSearchType(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #508                // Field searchType:I
+       5: aload_0
+       6: invokevirtual #511                // Method setChanged:()V
+       9: return
+
+  public void saveAdditional(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: invokespecial #514                // Method com/tom/storagemod/platform/PlatformBlockEntity.saveAdditional:(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/core/HolderLookup$Provider;)V
+       6: aload_1
+       7: ldc_w         #518                // String sorting
+      10: aload_0
+      11: getfield      #502                // Field sort:I
+      14: invokevirtual #520                // Method net/minecraft/nbt/CompoundTag.putInt:(Ljava/lang/String;I)V
+      17: aload_1
+      18: ldc_w         #526                // String modes
+      21: aload_0
+      22: getfield      #505                // Field modes:I
+      25: invokevirtual #520                // Method net/minecraft/nbt/CompoundTag.putInt:(Ljava/lang/String;I)V
+      28: aload_1
+      29: ldc_w         #527                // String searchType
+      32: aload_0
+      33: getfield      #508                // Field searchType:I
+      36: invokevirtual #520                // Method net/minecraft/nbt/CompoundTag.putInt:(Ljava/lang/String;I)V
+      39: return
+
+  public void loadAdditional(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider);
+    Code:
+       0: aload_1
+       1: ldc_w         #528                // String sort
+       4: invokevirtual #529                // Method net/minecraft/nbt/CompoundTag.contains:(Ljava/lang/String;)Z
+       7: ifeq          165
+      10: aload_1
+      11: ldc_w         #528                // String sort
+      14: invokevirtual #533                // Method net/minecraft/nbt/CompoundTag.getInt:(Ljava/lang/String;)I
+      17: istore_3
+      18: iload_3
+      19: iconst_3
+      20: iand
+      21: istore        4
+      23: iload_3
+      24: iconst_4
+      25: iand
+      26: ifle          33
+      29: iconst_1
+      30: goto          34
+      33: iconst_0
+      34: istore        5
+      36: iload_3
+      37: bipush        24
+      39: iand
+      40: iconst_3
+      41: ishr
+      42: istore        6
+      44: aload_0
+      45: iload_3
+      46: sipush        224
+      49: iand
+      50: iconst_5
+      51: ishr
+      52: putfield      #508                // Field searchType:I
+      55: iload_3
+      56: sipush        512
+      59: iand
+      60: ifeq          67
+      63: iconst_1
+      64: goto          68
+      67: iconst_0
+      68: istore        7
+      70: iload_3
+      71: sipush        1024
+      74: iand
+      75: ifeq          82
+      78: iconst_1
+      79: goto          83
+      82: iconst_0
+      83: istore        8
+      85: iload_3
+      86: sipush        256
+      89: iand
+      90: ifeq          97
+      93: iconst_1
+      94: goto          98
+      97: iconst_0
+      98: istore        9
+     100: aload_0
+     101: iload         4
+     103: iload         8
+     105: ifeq          113
+     108: bipush        16
+     110: goto          114
+     113: iconst_0
+     114: ior
+     115: iload         9
+     117: ifeq          125
+     120: bipush        32
+     122: goto          126
+     125: iconst_0
+     126: ior
+     127: putfield      #505                // Field modes:I
+     130: aload_0
+     131: iload         6
+     133: iload         5
+     135: ifeq          144
+     138: sipush        256
+     141: goto          145
+     144: iconst_0
+     145: ior
+     146: iload         7
+     148: ifeq          157
+     151: sipush        512
+     154: goto          158
+     157: iconst_0
+     158: ior
+     159: putfield      #502                // Field sort:I
+     162: goto          198
+     165: aload_0
+     166: aload_1
+     167: ldc_w         #518                // String sorting
+     170: invokevirtual #533                // Method net/minecraft/nbt/CompoundTag.getInt:(Ljava/lang/String;)I
+     173: putfield      #502                // Field sort:I
+     176: aload_0
+     177: aload_1
+     178: ldc_w         #526                // String modes
+     181: invokevirtual #533                // Method net/minecraft/nbt/CompoundTag.getInt:(Ljava/lang/String;)I
+     184: putfield      #505                // Field modes:I
+     187: aload_0
+     188: aload_1
+     189: ldc_w         #527                // String searchType
+     192: invokevirtual #533                // Method net/minecraft/nbt/CompoundTag.getInt:(Ljava/lang/String;)I
+     195: putfield      #508                // Field searchType:I
+     198: aload_0
+     199: aload_1
+     200: aload_2
+     201: invokespecial #537                // Method com/tom/storagemod/platform/PlatformBlockEntity.loadAdditional:(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/core/HolderLookup$Provider;)V
+     204: return
+
+  public java.lang.String getLastSearch();
+    Code:
+       0: aload_0
+       1: getfield      #41                 // Field lastSearch:Ljava/lang/String;
+       4: areturn
+
+  public void setLastSearch(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #41                 // Field lastSearch:Ljava/lang/String;
+       5: return
+
+  public int getBeaconLevel();
+    Code:
+       0: aload_0
+       1: getfield      #282                // Field beaconLevel:I
+       4: ireturn
+
+  public int getChangeCount();
+    Code:
+       0: aload_0
+       1: getfield      #420                // Field changeCount:I
+       4: ireturn
+
+  public int getFreeCount();
+    Code:
+       0: aload_0
+       1: getfield      #417                // Field freeCount:I
+       4: ireturn
+
+  public int getSlotCount();
+    Code:
+       0: aload_0
+       1: getfield      #411                // Field slotCount:I
+       4: ireturn
+
+  private static java.lang.Integer lambda$canInteractWith$8(net.minecraft.world.entity.player.Player, net.minecraft.world.item.ItemStack);
+    Code:
+       0: aload_1
+       1: invokevirtual #540                // Method net/minecraft/world/item/ItemStack.getItem:()Lnet/minecraft/world/item/Item;
+       4: checkcast     #544                // class com/tom/storagemod/item/WirelessTerminal
+       7: aload_0
+       8: aload_1
+       9: invokeinterface #546,  3          // InterfaceMethod com/tom/storagemod/item/WirelessTerminal.getRange:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;)I
+      14: invokestatic  #319                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      17: areturn
+
+  private static boolean lambda$canInteractWith$7(net.minecraft.world.item.ItemStack);
+    Code:
+       0: aload_0
+       1: invokevirtual #540                // Method net/minecraft/world/item/ItemStack.getItem:()Lnet/minecraft/world/item/Item;
+       4: instanceof    #544                // class com/tom/storagemod/item/WirelessTerminal
+       7: ireturn
+
+  private static com.tom.storagemod.inventory.TerminalItemStack lambda$recalculateItems$6(com.tom.storagemod.inventory.StoredItemStack, com.tom.storagemod.inventory.TerminalItemStack);
+    Code:
+       0: new           #550                // class com/tom/storagemod/inventory/TerminalItemStack
+       3: dup
+       4: aload_1
+       5: invokespecial #552                // Method com/tom/storagemod/inventory/TerminalItemStack."<init>":(Lcom/tom/storagemod/inventory/StoredItemStack;)V
+       8: areturn
+
+  private void lambda$recalculateItems$5(com.tom.storagemod.inventory.TerminalItemStack);
+    Code:
+       0: aload_0
+       1: getfield      #35                 // Field items:Ljava/util/Map;
+       4: aload_1
+       5: aload_1
+       6: invokedynamic #555,  0            // InvokeDynamic #5:apply:()Ljava/util/function/BiFunction;
+      11: invokeinterface #556,  4          // InterfaceMethod java/util/Map.merge:(Ljava/lang/Object;Ljava/lang/Object;Ljava/util/function/BiFunction;)Ljava/lang/Object;
+      16: pop
+      17: return
+
+  private static com.tom.storagemod.inventory.StoredItemStack lambda$recalculateItems$4(com.tom.storagemod.inventory.TerminalItemStack);
+    Code:
+       0: aload_0
+       1: areturn
+
+  private int lambda$updateServer$3(net.minecraft.core.BlockPos);
+    Code:
+       0: aload_0
+       1: getfield      #56                 // Field level:Lnet/minecraft/world/level/Level;
+       4: aload_1
+       5: invokevirtual #560                // Method net/minecraft/world/level/Level.isLoaded:(Lnet/minecraft/core/BlockPos;)Z
+       8: ifeq          50
+      11: aload_0
+      12: getfield      #56                 // Field level:Lnet/minecraft/world/level/Level;
+      15: aload_1
+      16: invokevirtual #80                 // Method net/minecraft/world/level/Level.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+      19: astore_2
+      20: aload_2
+      21: getstatic     #564                // Field net/minecraft/world/level/block/Blocks.BEACON:Lnet/minecraft/world/level/block/Block;
+      24: invokevirtual #570                // Method net/minecraft/world/level/block/state/BlockState.is:(Lnet/minecraft/world/level/block/Block;)Z
+      27: ifeq          50
+      30: aload_0
+      31: getfield      #56                 // Field level:Lnet/minecraft/world/level/Level;
+      34: aload_1
+      35: invokevirtual #210                // Method net/minecraft/core/BlockPos.getX:()I
+      38: aload_1
+      39: invokevirtual #215                // Method net/minecraft/core/BlockPos.getY:()I
+      42: aload_1
+      43: invokevirtual #218                // Method net/minecraft/core/BlockPos.getZ:()I
+      46: invokestatic  #574                // Method com/tom/storagemod/util/BeaconLevelCalc.calcBeaconLevel:(Lnet/minecraft/world/level/Level;III)I
+      49: ireturn
+      50: iconst_m1
+      51: ireturn
+
+  private java.util.Iterator lambda$getCachedCraftingStacks$2();
+    Code:
+       0: aload_0
+       1: getfield      #35                 // Field items:Ljava/util/Map;
+       4: invokeinterface #580,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+       9: invokeinterface #584,  1          // InterfaceMethod java/util/Collection.stream:()Ljava/util/stream/Stream;
+      14: invokedynamic #589,  0            // InvokeDynamic #11:apply:()Ljava/util/function/Function;
+      19: invokeinterface #351,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+      24: invokeinterface #590,  1          // InterfaceMethod java/util/stream/Stream.iterator:()Ljava/util/Iterator;
+      29: areturn
+
+  private static com.tom.storagemod.inventory.StoredItemStack lambda$getCachedCraftingStacks$1(com.tom.storagemod.inventory.TerminalItemStack);
+    Code:
+       0: aload_0
+       1: areturn
+
+  private static java.util.Iterator lambda$getFreshCraftingStacks$0(com.tom.storagemod.inventory.IInventoryAccess$IInventoryChangeTracker);
+    Code:
+       0: aload_0
+       1: iconst_0
+       2: invokeinterface #343,  2          // InterfaceMethod com/tom/storagemod/inventory/IInventoryAccess$IInventoryChangeTracker.streamWrappedStacks:(Z)Ljava/util/stream/Stream;
+       7: invokeinterface #590,  1          // InterfaceMethod java/util/stream/Stream.iterator:()Ljava/util/Iterator;
+      12: areturn
+
+  static {};
+    Code:
+       0: new           #591                // class java/util/WeakHashMap
+       3: dup
+       4: invokespecial #593                // Method java/util/WeakHashMap."<init>":()V
+       7: invokestatic  #594                // Method java/util/Collections.newSetFromMap:(Ljava/util/Map;)Ljava/util/Set;
+      10: putstatic     #66                 // Field LOADED_TERMINALS:Ljava/util/Set;
+      13: return
+}

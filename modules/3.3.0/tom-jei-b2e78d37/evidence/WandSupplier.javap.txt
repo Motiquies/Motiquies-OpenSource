@@ -1,0 +1,1060 @@
+Compiled from "SupplierInventory.java"
+public class dev.polaris_light.constructionwand.wand.supplier.SupplierInventory implements dev.polaris_light.constructionwand.api.IWandSupplier {
+  protected final net.minecraft.world.entity.player.Player player;
+
+  protected final dev.polaris_light.constructionwand.basics.option.WandOptions options;
+
+  protected java.util.HashMap<net.minecraft.world.item.BlockItem, java.lang.Integer> itemCounts;
+
+  protected dev.polaris_light.constructionwand.basics.pool.IPool<net.minecraft.world.item.BlockItem> itemPool;
+
+  public dev.polaris_light.constructionwand.wand.supplier.SupplierInventory(net.minecraft.world.entity.player.Player, dev.polaris_light.constructionwand.basics.option.WandOptions);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #7                  // Field player:Lnet/minecraft/world/entity/player/Player;
+       9: aload_0
+      10: aload_2
+      11: putfield      #13                 // Field options:Ldev/polaris_light/constructionwand/basics/option/WandOptions;
+      14: return
+
+  public void getSupply(net.minecraft.world.item.BlockItem);
+    Code:
+       0: aload_0
+       1: new           #17                 // class java/util/LinkedHashMap
+       4: dup
+       5: invokespecial #19                 // Method java/util/LinkedHashMap."<init>":()V
+       8: putfield      #20                 // Field itemCounts:Ljava/util/HashMap;
+      11: aload_0
+      12: getfield      #7                  // Field player:Lnet/minecraft/world/entity/player/Player;
+      15: getstatic     #24                 // Field net/minecraft/world/InteractionHand.OFF_HAND:Lnet/minecraft/world/InteractionHand;
+      18: invokevirtual #30                 // Method net/minecraft/world/entity/player/Player.getItemInHand:(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;
+      21: astore_2
+      22: aload_0
+      23: new           #36                 // class dev/polaris_light/constructionwand/basics/pool/OrderedPool
+      26: dup
+      27: invokespecial #38                 // Method dev/polaris_light/constructionwand/basics/pool/OrderedPool."<init>":()V
+      30: putfield      #39                 // Field itemPool:Ldev/polaris_light/constructionwand/basics/pool/IPool;
+      33: aload_2
+      34: invokevirtual #43                 // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+      37: ifne          64
+      40: aload_2
+      41: invokevirtual #49                 // Method net/minecraft/world/item/ItemStack.getItem:()Lnet/minecraft/world/item/Item;
+      44: instanceof    #53                 // class net/minecraft/world/item/BlockItem
+      47: ifeq          64
+      50: aload_0
+      51: aload_2
+      52: invokevirtual #49                 // Method net/minecraft/world/item/ItemStack.getItem:()Lnet/minecraft/world/item/Item;
+      55: checkcast     #53                 // class net/minecraft/world/item/BlockItem
+      58: invokevirtual #55                 // Method addBlockItem:(Lnet/minecraft/world/item/BlockItem;)V
+      61: goto          146
+      64: aload_1
+      65: ifnull        146
+      68: aload_1
+      69: getstatic     #59                 // Field net/minecraft/world/item/Items.AIR:Lnet/minecraft/world/item/Item;
+      72: if_acmpeq     146
+      75: aload_0
+      76: aload_1
+      77: invokevirtual #55                 // Method addBlockItem:(Lnet/minecraft/world/item/BlockItem;)V
+      80: aload_0
+      81: getfield      #13                 // Field options:Ldev/polaris_light/constructionwand/basics/option/WandOptions;
+      84: getfield      #65                 // Field dev/polaris_light/constructionwand/basics/option/WandOptions.match:Ldev/polaris_light/constructionwand/basics/option/OptionEnum;
+      87: invokevirtual #71                 // Method dev/polaris_light/constructionwand/basics/option/OptionEnum.get:()Ljava/lang/Enum;
+      90: getstatic     #77                 // Field dev/polaris_light/constructionwand/basics/option/WandOptions$MATCH.EXACT:Ldev/polaris_light/constructionwand/basics/option/WandOptions$MATCH;
+      93: if_acmpeq     146
+      96: aload_1
+      97: invokestatic  #83                 // Method dev/polaris_light/constructionwand/basics/ReplacementRegistry.getMatchingSet:(Lnet/minecraft/world/item/Item;)Ljava/util/Set;
+     100: invokeinterface #89,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     105: astore_3
+     106: aload_3
+     107: invokeinterface #95,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     112: ifeq          146
+     115: aload_3
+     116: invokeinterface #100,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     121: checkcast     #104                // class net/minecraft/world/item/Item
+     124: astore        4
+     126: aload         4
+     128: instanceof    #53                 // class net/minecraft/world/item/BlockItem
+     131: ifeq          143
+     134: aload_0
+     135: aload         4
+     137: checkcast     #53                 // class net/minecraft/world/item/BlockItem
+     140: invokevirtual #55                 // Method addBlockItem:(Lnet/minecraft/world/item/BlockItem;)V
+     143: goto          106
+     146: return
+
+  protected void addBlockItem(net.minecraft.world.item.BlockItem);
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field player:Lnet/minecraft/world/entity/player/Player;
+       4: aload_1
+       5: invokestatic  #106                // Method dev/polaris_light/constructionwand/basics/WandUtil.countItem:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/Item;)I
+       8: istore_2
+       9: iload_2
+      10: ifle          36
+      13: aload_0
+      14: getfield      #20                 // Field itemCounts:Ljava/util/HashMap;
+      17: aload_1
+      18: iload_2
+      19: invokestatic  #112                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      22: invokevirtual #118                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      25: pop
+      26: aload_0
+      27: getfield      #39                 // Field itemPool:Ldev/polaris_light/constructionwand/basics/pool/IPool;
+      30: aload_1
+      31: invokeinterface #124,  2          // InterfaceMethod dev/polaris_light/constructionwand/basics/pool/IPool.add:(Ljava/lang/Object;)V
+      36: return
+
+  public dev.polaris_light.constructionwand.wand.undo.PlaceSnapshot getPlaceSnapshot(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.phys.BlockHitResult, net.minecraft.world.level.block.state.BlockState);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: getfield      #7                  // Field player:Lnet/minecraft/world/entity/player/Player;
+       5: aload_2
+       6: aload_0
+       7: getfield      #13                 // Field options:Ldev/polaris_light/constructionwand/basics/option/WandOptions;
+      10: getfield      #130                // Field dev/polaris_light/constructionwand/basics/option/WandOptions.replace:Ldev/polaris_light/constructionwand/basics/option/OptionBoolean;
+      13: invokevirtual #134                // Method dev/polaris_light/constructionwand/basics/option/OptionBoolean.get:()Ljava/lang/Boolean;
+      16: invokevirtual #139                // Method java/lang/Boolean.booleanValue:()Z
+      19: invokestatic  #144                // Method dev/polaris_light/constructionwand/basics/WandUtil.isPositionPlaceable:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;Z)Z
+      22: ifne          27
+      25: aconst_null
+      26: areturn
+      27: aload_0
+      28: getfield      #39                 // Field itemPool:Ldev/polaris_light/constructionwand/basics/pool/IPool;
+      31: invokeinterface #148,  1          // InterfaceMethod dev/polaris_light/constructionwand/basics/pool/IPool.reset:()V
+      36: aload_0
+      37: getfield      #39                 // Field itemPool:Ldev/polaris_light/constructionwand/basics/pool/IPool;
+      40: invokeinterface #151,  1          // InterfaceMethod dev/polaris_light/constructionwand/basics/pool/IPool.draw:()Ljava/lang/Object;
+      45: checkcast     #53                 // class net/minecraft/world/item/BlockItem
+      48: astore        5
+      50: aload         5
+      52: ifnonnull     57
+      55: aconst_null
+      56: areturn
+      57: aload_0
+      58: getfield      #20                 // Field itemCounts:Ljava/util/HashMap;
+      61: aload         5
+      63: invokevirtual #154                // Method java/util/HashMap.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      66: checkcast     #113                // class java/lang/Integer
+      69: invokevirtual #157                // Method java/lang/Integer.intValue:()I
+      72: istore        6
+      74: iload         6
+      76: ifne          82
+      79: goto          36
+      82: aload_1
+      83: aload_0
+      84: getfield      #7                  // Field player:Lnet/minecraft/world/entity/player/Player;
+      87: aload_3
+      88: aload_2
+      89: aload         5
+      91: aload         4
+      93: aload_0
+      94: getfield      #13                 // Field options:Ldev/polaris_light/constructionwand/basics/option/WandOptions;
+      97: invokestatic  #161                // Method dev/polaris_light/constructionwand/wand/undo/PlaceSnapshot.get:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/phys/BlockHitResult;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/item/BlockItem;Lnet/minecraft/world/level/block/state/BlockState;Ldev/polaris_light/constructionwand/basics/option/WandOptions;)Ldev/polaris_light/constructionwand/wand/undo/PlaceSnapshot;
+     100: astore        7
+     102: aload         7
+     104: ifnull        147
+     107: iload         6
+     109: iconst_1
+     110: isub
+     111: istore        8
+     113: aload_0
+     114: getfield      #20                 // Field itemCounts:Ljava/util/HashMap;
+     117: aload         5
+     119: iload         8
+     121: invokestatic  #112                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     124: invokevirtual #118                // Method java/util/HashMap.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     127: pop
+     128: iload         8
+     130: ifne          144
+     133: aload_0
+     134: getfield      #39                 // Field itemPool:Ldev/polaris_light/constructionwand/basics/pool/IPool;
+     137: aload         5
+     139: invokeinterface #166,  2          // InterfaceMethod dev/polaris_light/constructionwand/basics/pool/IPool.remove:(Ljava/lang/Object;)V
+     144: aload         7
+     146: areturn
+     147: goto          36
+
+  public int takeItemStack(net.minecraft.world.item.ItemStack);
+    Code:
+       0: aload_1
+       1: invokevirtual #169                // Method net/minecraft/world/item/ItemStack.getCount:()I
+       4: istore_2
+       5: aload_1
+       6: invokevirtual #49                 // Method net/minecraft/world/item/ItemStack.getItem:()Lnet/minecraft/world/item/Item;
+       9: astore_3
+      10: aload_0
+      11: getfield      #7                  // Field player:Lnet/minecraft/world/entity/player/Player;
+      14: invokevirtual #172                // Method net/minecraft/world/entity/player/Player.getInventory:()Lnet/minecraft/world/entity/player/Inventory;
+      17: getfield      #176                // Field net/minecraft/world/entity/player/Inventory.items:Lnet/minecraft/core/NonNullList;
+      20: ifnonnull     25
+      23: iload_2
+      24: ireturn
+      25: aload_0
+      26: getfield      #7                  // Field player:Lnet/minecraft/world/entity/player/Player;
+      29: invokevirtual #182                // Method net/minecraft/world/entity/player/Player.isCreative:()Z
+      32: ifeq          37
+      35: iconst_0
+      36: ireturn
+      37: aload_0
+      38: getfield      #7                  // Field player:Lnet/minecraft/world/entity/player/Player;
+      41: invokestatic  #185                // Method dev/polaris_light/constructionwand/basics/WandUtil.getHotbarWithOffhand:(Lnet/minecraft/world/entity/player/Player;)Ljava/util/List;
+      44: astore        4
+      46: aload_0
+      47: getfield      #7                  // Field player:Lnet/minecraft/world/entity/player/Player;
+      50: invokestatic  #189                // Method dev/polaris_light/constructionwand/basics/WandUtil.getMainInv:(Lnet/minecraft/world/entity/player/Player;)Ljava/util/List;
+      53: astore        5
+      55: aload_0
+      56: getfield      #7                  // Field player:Lnet/minecraft/world/entity/player/Player;
+      59: invokestatic  #192                // Method dev/polaris_light/constructionwand/basics/WandUtil.getArmor:(Lnet/minecraft/world/entity/player/Player;)Ljava/util/List;
+      62: astore        6
+      64: aload_0
+      65: getfield      #7                  // Field player:Lnet/minecraft/world/entity/player/Player;
+      68: invokestatic  #195                // Method dev/polaris_light/constructionwand/basics/WandUtil.getCuriosInv:(Lnet/minecraft/world/entity/player/Player;)Ljava/util/List;
+      71: astore        7
+      73: aload_0
+      74: iload_2
+      75: aload_3
+      76: aload         5
+      78: iconst_0
+      79: invokevirtual #198                // Method takeItemsInvList:(ILnet/minecraft/world/item/Item;Ljava/util/List;Z)I
+      82: istore_2
+      83: aload_0
+      84: iload_2
+      85: aload_3
+      86: aload         5
+      88: iconst_1
+      89: invokevirtual #198                // Method takeItemsInvList:(ILnet/minecraft/world/item/Item;Ljava/util/List;Z)I
+      92: istore_2
+      93: aload_0
+      94: iload_2
+      95: aload_3
+      96: aload         4
+      98: iconst_1
+      99: invokevirtual #198                // Method takeItemsInvList:(ILnet/minecraft/world/item/Item;Ljava/util/List;Z)I
+     102: istore_2
+     103: aload_0
+     104: iload_2
+     105: aload_3
+     106: aload         4
+     108: iconst_0
+     109: invokevirtual #198                // Method takeItemsInvList:(ILnet/minecraft/world/item/Item;Ljava/util/List;Z)I
+     112: istore_2
+     113: aload_0
+     114: iload_2
+     115: aload_3
+     116: aload         6
+     118: iconst_1
+     119: invokevirtual #198                // Method takeItemsInvList:(ILnet/minecraft/world/item/Item;Ljava/util/List;Z)I
+     122: istore_2
+     123: aload_0
+     124: iload_2
+     125: aload_3
+     126: aload         6
+     128: iconst_0
+     129: invokevirtual #198                // Method takeItemsInvList:(ILnet/minecraft/world/item/Item;Ljava/util/List;Z)I
+     132: istore_2
+     133: aload_0
+     134: iload_2
+     135: aload_3
+     136: aload         7
+     138: iconst_1
+     139: invokevirtual #198                // Method takeItemsInvList:(ILnet/minecraft/world/item/Item;Ljava/util/List;Z)I
+     142: istore_2
+     143: aload_0
+     144: iload_2
+     145: aload_3
+     146: aload         7
+     148: iconst_0
+     149: invokevirtual #198                // Method takeItemsInvList:(ILnet/minecraft/world/item/Item;Ljava/util/List;Z)I
+     152: istore_2
+     153: iload_2
+     154: ireturn
+
+  private int takeItemsInvList(int, net.minecraft.world.item.Item, java.util.List<net.minecraft.world.item.ItemStack>, boolean);
+    Code:
+       0: iload_1
+       1: ifne          6
+       4: iload_1
+       5: ireturn
+       6: aload_0
+       7: getfield      #7                  // Field player:Lnet/minecraft/world/entity/player/Player;
+      10: astore        6
+      12: aload         6
+      14: instanceof    #202                // class net/minecraft/server/level/ServerPlayer
+      17: ifeq          154
+      20: aload         6
+      22: checkcast     #202                // class net/minecraft/server/level/ServerPlayer
+      25: astore        5
+      27: getstatic     #204                // Field dev/polaris_light/constructionwand/ConstructionWand.containerManager:Ldev/polaris_light/constructionwand/containers/ContainerManager;
+      30: astore        6
+      32: new           #210                // class dev/polaris_light/constructionwand/containers/ContainerTrace
+      35: dup
+      36: aload         5
+      38: invokespecial #212                // Method dev/polaris_light/constructionwand/containers/ContainerTrace."<init>":(Lnet/minecraft/server/level/ServerPlayer;)V
+      41: astore        7
+      43: aload_3
+      44: invokeinterface #215,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      49: astore        8
+      51: aload         8
+      53: invokeinterface #95,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      58: ifeq          154
+      61: aload         8
+      63: invokeinterface #100,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      68: checkcast     #44                 // class net/minecraft/world/item/ItemStack
+      71: astore        9
+      73: iload_1
+      74: ifne          80
+      77: goto          154
+      80: iload         4
+      82: ifeq          106
+      85: aload         6
+      87: aload         5
+      89: aload         7
+      91: new           #44                 // class net/minecraft/world/item/ItemStack
+      94: dup
+      95: aload_2
+      96: invokespecial #218                // Method net/minecraft/world/item/ItemStack."<init>":(Lnet/minecraft/world/level/ItemLike;)V
+      99: aload         9
+     101: iload_1
+     102: invokevirtual #221                // Method dev/polaris_light/constructionwand/containers/ContainerManager.useItems:(Lnet/minecraft/world/entity/player/Player;Ldev/polaris_light/constructionwand/containers/ContainerTrace;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;I)I
+     105: istore_1
+     106: iload         4
+     108: ifne          151
+     111: aload         9
+     113: aload_2
+     114: invokestatic  #227                // Method dev/polaris_light/constructionwand/basics/WandUtil.stackEquals:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/Item;)Z
+     117: ifeq          151
+     120: iload_1
+     121: aload         9
+     123: invokevirtual #169                // Method net/minecraft/world/item/ItemStack.getCount:()I
+     126: invokestatic  #231                // Method java/lang/Math.min:(II)I
+     129: istore        10
+     131: aload         9
+     133: iload         10
+     135: invokevirtual #237                // Method net/minecraft/world/item/ItemStack.shrink:(I)V
+     138: iload_1
+     139: iload         10
+     141: isub
+     142: istore_1
+     143: aload         5
+     145: invokevirtual #241                // Method net/minecraft/server/level/ServerPlayer.getInventory:()Lnet/minecraft/world/entity/player/Inventory;
+     148: invokevirtual #242                // Method net/minecraft/world/entity/player/Inventory.setChanged:()V
+     151: goto          51
+     154: iload_1
+     155: ireturn
+}
+Compiled from "WandUtil.java"
+public class dev.polaris_light.constructionwand.basics.WandUtil {
+  public dev.polaris_light.constructionwand.basics.WandUtil();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static boolean stackEquals(net.minecraft.world.item.ItemStack, net.minecraft.world.item.ItemStack);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokestatic  #7                  // Method net/minecraft/world/item/ItemStack.isSameItemSameComponents:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z
+       5: ireturn
+
+  public static boolean stackEquals(net.minecraft.world.item.ItemStack, net.minecraft.world.item.Item);
+    Code:
+       0: new           #8                  // class net/minecraft/world/item/ItemStack
+       3: dup
+       4: aload_1
+       5: invokespecial #13                 // Method net/minecraft/world/item/ItemStack."<init>":(Lnet/minecraft/world/level/ItemLike;)V
+       8: astore_2
+       9: aload_0
+      10: aload_2
+      11: invokestatic  #16                 // Method stackEquals:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z
+      14: ireturn
+
+  public static net.minecraft.world.item.ItemStack holdingWand(net.minecraft.world.entity.player.Player);
+    Code:
+       0: aload_0
+       1: getstatic     #21                 // Field net/minecraft/world/InteractionHand.MAIN_HAND:Lnet/minecraft/world/InteractionHand;
+       4: invokevirtual #27                 // Method net/minecraft/world/entity/player/Player.getItemInHand:(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;
+       7: getstatic     #33                 // Field net/minecraft/world/item/ItemStack.EMPTY:Lnet/minecraft/world/item/ItemStack;
+      10: if_acmpeq     37
+      13: aload_0
+      14: getstatic     #21                 // Field net/minecraft/world/InteractionHand.MAIN_HAND:Lnet/minecraft/world/InteractionHand;
+      17: invokevirtual #27                 // Method net/minecraft/world/entity/player/Player.getItemInHand:(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;
+      20: invokevirtual #37                 // Method net/minecraft/world/item/ItemStack.getItem:()Lnet/minecraft/world/item/Item;
+      23: instanceof    #41                 // class dev/polaris_light/constructionwand/items/wand/ItemWand
+      26: ifeq          37
+      29: aload_0
+      30: getstatic     #21                 // Field net/minecraft/world/InteractionHand.MAIN_HAND:Lnet/minecraft/world/InteractionHand;
+      33: invokevirtual #27                 // Method net/minecraft/world/entity/player/Player.getItemInHand:(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;
+      36: areturn
+      37: aload_0
+      38: getstatic     #43                 // Field net/minecraft/world/InteractionHand.OFF_HAND:Lnet/minecraft/world/InteractionHand;
+      41: invokevirtual #27                 // Method net/minecraft/world/entity/player/Player.getItemInHand:(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;
+      44: getstatic     #33                 // Field net/minecraft/world/item/ItemStack.EMPTY:Lnet/minecraft/world/item/ItemStack;
+      47: if_acmpeq     74
+      50: aload_0
+      51: getstatic     #43                 // Field net/minecraft/world/InteractionHand.OFF_HAND:Lnet/minecraft/world/InteractionHand;
+      54: invokevirtual #27                 // Method net/minecraft/world/entity/player/Player.getItemInHand:(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;
+      57: invokevirtual #37                 // Method net/minecraft/world/item/ItemStack.getItem:()Lnet/minecraft/world/item/Item;
+      60: instanceof    #41                 // class dev/polaris_light/constructionwand/items/wand/ItemWand
+      63: ifeq          74
+      66: aload_0
+      67: getstatic     #43                 // Field net/minecraft/world/InteractionHand.OFF_HAND:Lnet/minecraft/world/InteractionHand;
+      70: invokevirtual #27                 // Method net/minecraft/world/entity/player/Player.getItemInHand:(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;
+      73: areturn
+      74: aconst_null
+      75: areturn
+
+  public static net.minecraft.core.BlockPos posFromVec(net.minecraft.world.phys.Vec3);
+    Code:
+       0: new           #46                 // class net/minecraft/core/BlockPos
+       3: dup
+       4: aload_0
+       5: getfield      #48                 // Field net/minecraft/world/phys/Vec3.x:D
+       8: invokestatic  #54                 // Method java/lang/Math.round:(D)J
+      11: l2i
+      12: aload_0
+      13: getfield      #60                 // Field net/minecraft/world/phys/Vec3.y:D
+      16: invokestatic  #54                 // Method java/lang/Math.round:(D)J
+      19: l2i
+      20: aload_0
+      21: getfield      #63                 // Field net/minecraft/world/phys/Vec3.z:D
+      24: invokestatic  #54                 // Method java/lang/Math.round:(D)J
+      27: l2i
+      28: invokespecial #66                 // Method net/minecraft/core/BlockPos."<init>":(III)V
+      31: areturn
+
+  public static net.minecraft.world.phys.Vec3 entityPositionVec(net.minecraft.world.entity.Entity);
+    Code:
+       0: new           #49                 // class net/minecraft/world/phys/Vec3
+       3: dup
+       4: aload_0
+       5: invokevirtual #69                 // Method net/minecraft/world/entity/Entity.getX:()D
+       8: aload_0
+       9: invokevirtual #75                 // Method net/minecraft/world/entity/Entity.getY:()D
+      12: aload_0
+      13: invokevirtual #78                 // Method net/minecraft/world/entity/Entity.getBbHeight:()F
+      16: fconst_2
+      17: fdiv
+      18: f2d
+      19: dadd
+      20: aload_0
+      21: invokevirtual #82                 // Method net/minecraft/world/entity/Entity.getZ:()D
+      24: invokespecial #85                 // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+      27: areturn
+
+  public static net.minecraft.world.phys.Vec3 blockPosVec(net.minecraft.core.BlockPos);
+    Code:
+       0: new           #49                 // class net/minecraft/world/phys/Vec3
+       3: dup
+       4: aload_0
+       5: invokevirtual #88                 // Method net/minecraft/core/BlockPos.getX:()I
+       8: i2d
+       9: aload_0
+      10: invokevirtual #91                 // Method net/minecraft/core/BlockPos.getY:()I
+      13: i2d
+      14: aload_0
+      15: invokevirtual #93                 // Method net/minecraft/core/BlockPos.getZ:()I
+      18: i2d
+      19: invokespecial #85                 // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+      22: areturn
+
+  public static java.util.List<net.minecraft.world.item.ItemStack> getHotbar(net.minecraft.world.entity.player.Player);
+    Code:
+       0: aload_0
+       1: invokevirtual #95                 // Method net/minecraft/world/entity/player/Player.getInventory:()Lnet/minecraft/world/entity/player/Inventory;
+       4: getfield      #99                 // Field net/minecraft/world/entity/player/Inventory.items:Lnet/minecraft/core/NonNullList;
+       7: iconst_0
+       8: bipush        9
+      10: invokevirtual #105                // Method net/minecraft/core/NonNullList.subList:(II)Ljava/util/List;
+      13: areturn
+
+  public static java.util.List<net.minecraft.world.item.ItemStack> getHotbarWithOffhand(net.minecraft.world.entity.player.Player);
+    Code:
+       0: new           #111                // class java/util/ArrayList
+       3: dup
+       4: aload_0
+       5: invokevirtual #95                 // Method net/minecraft/world/entity/player/Player.getInventory:()Lnet/minecraft/world/entity/player/Inventory;
+       8: getfield      #99                 // Field net/minecraft/world/entity/player/Inventory.items:Lnet/minecraft/core/NonNullList;
+      11: iconst_0
+      12: bipush        9
+      14: invokevirtual #105                // Method net/minecraft/core/NonNullList.subList:(II)Ljava/util/List;
+      17: invokespecial #113                // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+      20: astore_1
+      21: aload_1
+      22: aload_0
+      23: invokevirtual #95                 // Method net/minecraft/world/entity/player/Player.getInventory:()Lnet/minecraft/world/entity/player/Inventory;
+      26: getfield      #116                // Field net/minecraft/world/entity/player/Inventory.offhand:Lnet/minecraft/core/NonNullList;
+      29: invokevirtual #119                // Method java/util/ArrayList.addAll:(Ljava/util/Collection;)Z
+      32: pop
+      33: aload_1
+      34: areturn
+
+  public static java.util.List<net.minecraft.world.item.ItemStack> getMainInv(net.minecraft.world.entity.player.Player);
+    Code:
+       0: aload_0
+       1: invokevirtual #95                 // Method net/minecraft/world/entity/player/Player.getInventory:()Lnet/minecraft/world/entity/player/Inventory;
+       4: getfield      #99                 // Field net/minecraft/world/entity/player/Inventory.items:Lnet/minecraft/core/NonNullList;
+       7: bipush        9
+       9: aload_0
+      10: invokevirtual #95                 // Method net/minecraft/world/entity/player/Player.getInventory:()Lnet/minecraft/world/entity/player/Inventory;
+      13: getfield      #99                 // Field net/minecraft/world/entity/player/Inventory.items:Lnet/minecraft/core/NonNullList;
+      16: invokevirtual #123                // Method net/minecraft/core/NonNullList.size:()I
+      19: invokevirtual #105                // Method net/minecraft/core/NonNullList.subList:(II)Ljava/util/List;
+      22: areturn
+
+  public static java.util.List<net.minecraft.world.item.ItemStack> getArmor(net.minecraft.world.entity.player.Player);
+    Code:
+       0: aload_0
+       1: invokevirtual #95                 // Method net/minecraft/world/entity/player/Player.getInventory:()Lnet/minecraft/world/entity/player/Inventory;
+       4: getfield      #126                // Field net/minecraft/world/entity/player/Inventory.armor:Lnet/minecraft/core/NonNullList;
+       7: areturn
+
+  public static java.util.List<net.minecraft.world.item.ItemStack> getCuriosInv(net.minecraft.world.entity.player.Player);
+    Code:
+       0: new           #111                // class java/util/ArrayList
+       3: dup
+       4: invokespecial #129                // Method java/util/ArrayList."<init>":()V
+       7: astore_1
+       8: invokestatic  #130                // Method net/neoforged/fml/ModList.get:()Lnet/neoforged/fml/ModList;
+      11: ldc           #136                // String curios
+      13: invokevirtual #138                // Method net/neoforged/fml/ModList.isLoaded:(Ljava/lang/String;)Z
+      16: ifeq          32
+      19: aload_0
+      20: invokestatic  #142                // Method top/theillusivec4/curios/api/CuriosApi.getCuriosInventory:(Lnet/minecraft/world/entity/LivingEntity;)Ljava/util/Optional;
+      23: aload_1
+      24: invokedynamic #148,  0            // InvokeDynamic #0:accept:(Ljava/util/List;)Ljava/util/function/Consumer;
+      29: invokevirtual #152                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V
+      32: aload_1
+      33: areturn
+
+  public static java.util.List<net.minecraft.world.item.ItemStack> getFullInv(net.minecraft.world.entity.player.Player);
+    Code:
+       0: new           #111                // class java/util/ArrayList
+       3: dup
+       4: aload_0
+       5: invokevirtual #95                 // Method net/minecraft/world/entity/player/Player.getInventory:()Lnet/minecraft/world/entity/player/Inventory;
+       8: getfield      #116                // Field net/minecraft/world/entity/player/Inventory.offhand:Lnet/minecraft/core/NonNullList;
+      11: invokespecial #113                // Method java/util/ArrayList."<init>":(Ljava/util/Collection;)V
+      14: astore_1
+      15: aload_1
+      16: aload_0
+      17: invokevirtual #95                 // Method net/minecraft/world/entity/player/Player.getInventory:()Lnet/minecraft/world/entity/player/Inventory;
+      20: getfield      #99                 // Field net/minecraft/world/entity/player/Inventory.items:Lnet/minecraft/core/NonNullList;
+      23: invokevirtual #119                // Method java/util/ArrayList.addAll:(Ljava/util/Collection;)Z
+      26: pop
+      27: aload_1
+      28: aload_0
+      29: invokevirtual #95                 // Method net/minecraft/world/entity/player/Player.getInventory:()Lnet/minecraft/world/entity/player/Inventory;
+      32: getfield      #126                // Field net/minecraft/world/entity/player/Inventory.armor:Lnet/minecraft/core/NonNullList;
+      35: invokevirtual #119                // Method java/util/ArrayList.addAll:(Ljava/util/Collection;)Z
+      38: pop
+      39: aload_1
+      40: aload_0
+      41: invokestatic  #158                // Method getCuriosInv:(Lnet/minecraft/world/entity/player/Player;)Ljava/util/List;
+      44: invokevirtual #119                // Method java/util/ArrayList.addAll:(Ljava/util/Collection;)Z
+      47: pop
+      48: aload_1
+      49: areturn
+
+  public static int blockDistance(net.minecraft.core.BlockPos, net.minecraft.core.BlockPos);
+    Code:
+       0: aload_0
+       1: invokevirtual #88                 // Method net/minecraft/core/BlockPos.getX:()I
+       4: aload_1
+       5: invokevirtual #88                 // Method net/minecraft/core/BlockPos.getX:()I
+       8: isub
+       9: invokestatic  #162                // Method java/lang/Math.abs:(I)I
+      12: aload_0
+      13: invokevirtual #93                 // Method net/minecraft/core/BlockPos.getZ:()I
+      16: aload_1
+      17: invokevirtual #93                 // Method net/minecraft/core/BlockPos.getZ:()I
+      20: isub
+      21: invokestatic  #162                // Method java/lang/Math.abs:(I)I
+      24: invokestatic  #166                // Method java/lang/Math.max:(II)I
+      27: ireturn
+
+  public static boolean isTEAllowed(net.minecraft.world.level.block.state.BlockState);
+    Code:
+       0: aload_0
+       1: invokevirtual #170                // Method net/minecraft/world/level/block/state/BlockState.hasBlockEntity:()Z
+       4: ifne          9
+       7: iconst_1
+       8: ireturn
+       9: getstatic     #176                // Field net/minecraft/core/registries/BuiltInRegistries.BLOCK:Lnet/minecraft/core/DefaultedRegistry;
+      12: aload_0
+      13: invokevirtual #182                // Method net/minecraft/world/level/block/state/BlockState.getBlock:()Lnet/minecraft/world/level/block/Block;
+      16: invokeinterface #186,  2          // InterfaceMethod net/minecraft/core/DefaultedRegistry.getKey:(Ljava/lang/Object;)Lnet/minecraft/resources/ResourceLocation;
+      21: astore_1
+      22: aload_1
+      23: ifnonnull     28
+      26: iconst_0
+      27: ireturn
+      28: aload_1
+      29: invokevirtual #192                // Method net/minecraft/resources/ResourceLocation.toString:()Ljava/lang/String;
+      32: astore_2
+      33: aload_1
+      34: invokevirtual #198                // Method net/minecraft/resources/ResourceLocation.getNamespace:()Ljava/lang/String;
+      37: astore_3
+      38: getstatic     #201                // Field dev/polaris_light/constructionwand/basics/ConfigServer.TE_LIST:Lnet/neoforged/neoforge/common/ModConfigSpec$ConfigValue;
+      41: invokevirtual #207                // Method net/neoforged/neoforge/common/ModConfigSpec$ConfigValue.get:()Ljava/lang/Object;
+      44: checkcast     #212                // class java/util/List
+      47: aload_2
+      48: invokeinterface #214,  2          // InterfaceMethod java/util/List.contains:(Ljava/lang/Object;)Z
+      53: ifne          74
+      56: getstatic     #201                // Field dev/polaris_light/constructionwand/basics/ConfigServer.TE_LIST:Lnet/neoforged/neoforge/common/ModConfigSpec$ConfigValue;
+      59: invokevirtual #207                // Method net/neoforged/neoforge/common/ModConfigSpec$ConfigValue.get:()Ljava/lang/Object;
+      62: checkcast     #212                // class java/util/List
+      65: aload_3
+      66: invokeinterface #214,  2          // InterfaceMethod java/util/List.contains:(Ljava/lang/Object;)Z
+      71: ifeq          78
+      74: iconst_1
+      75: goto          79
+      78: iconst_0
+      79: istore        4
+      81: getstatic     #218                // Field dev/polaris_light/constructionwand/basics/ConfigServer.TE_WHITELIST:Lnet/neoforged/neoforge/common/ModConfigSpec$BooleanValue;
+      84: invokevirtual #222                // Method net/neoforged/neoforge/common/ModConfigSpec$BooleanValue.get:()Ljava/lang/Object;
+      87: checkcast     #225                // class java/lang/Boolean
+      90: invokevirtual #227                // Method java/lang/Boolean.booleanValue:()Z
+      93: istore        5
+      95: iload         5
+      97: iload         4
+      99: if_icmpne     106
+     102: iconst_1
+     103: goto          107
+     106: iconst_0
+     107: ireturn
+
+  public static boolean placeBlock(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.world.level.block.state.BlockState, net.minecraft.core.BlockPos, net.minecraft.world.item.BlockItem);
+    Code:
+       0: aload_0
+       1: aload_3
+       2: aload_2
+       3: invokevirtual #230                // Method net/minecraft/world/level/Level.setBlockAndUpdate:(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Z
+       6: ifne          21
+       9: getstatic     #236                // Field dev/polaris_light/constructionwand/ConstructionWand.LOGGER:Lorg/apache/logging/log4j/Logger;
+      12: ldc           #242                // String Block could not be placed
+      14: invokeinterface #244,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      19: iconst_0
+      20: ireturn
+      21: aload_0
+      22: invokevirtual #250                // Method net/minecraft/world/level/Level.dimension:()Lnet/minecraft/resources/ResourceKey;
+      25: aload_0
+      26: aload_3
+      27: invokestatic  #254                // Method net/neoforged/neoforge/common/util/BlockSnapshot.create:(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/core/BlockPos;)Lnet/neoforged/neoforge/common/util/BlockSnapshot;
+      30: astore        5
+      32: new           #260                // class net/neoforged/neoforge/event/level/BlockEvent$EntityPlaceEvent
+      35: dup
+      36: aload         5
+      38: aload_2
+      39: aload_1
+      40: invokespecial #262                // Method net/neoforged/neoforge/event/level/BlockEvent$EntityPlaceEvent."<init>":(Lnet/neoforged/neoforge/common/util/BlockSnapshot;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/entity/Entity;)V
+      43: astore        6
+      45: getstatic     #265                // Field net/neoforged/neoforge/common/NeoForge.EVENT_BUS:Lnet/neoforged/bus/api/IEventBus;
+      48: aload         6
+      50: invokeinterface #271,  2          // InterfaceMethod net/neoforged/bus/api/IEventBus.post:(Lnet/neoforged/bus/api/Event;)Lnet/neoforged/bus/api/Event;
+      55: pop
+      56: aload         6
+      58: invokevirtual #277                // Method net/neoforged/neoforge/event/level/BlockEvent$EntityPlaceEvent.isCanceled:()Z
+      61: ifeq          73
+      64: aload_0
+      65: aload_3
+      66: iconst_0
+      67: invokevirtual #280                // Method net/minecraft/world/level/Level.removeBlock:(Lnet/minecraft/core/BlockPos;Z)Z
+      70: pop
+      71: iconst_0
+      72: ireturn
+      73: aload         4
+      75: ifnonnull     97
+      78: new           #8                  // class net/minecraft/world/item/ItemStack
+      81: dup
+      82: aload_2
+      83: invokevirtual #182                // Method net/minecraft/world/level/block/state/BlockState.getBlock:()Lnet/minecraft/world/level/block/Block;
+      86: invokevirtual #284                // Method net/minecraft/world/level/block/Block.asItem:()Lnet/minecraft/world/item/Item;
+      89: invokespecial #13                 // Method net/minecraft/world/item/ItemStack."<init>":(Lnet/minecraft/world/level/ItemLike;)V
+      92: astore        7
+      94: goto          120
+      97: new           #8                  // class net/minecraft/world/item/ItemStack
+     100: dup
+     101: aload         4
+     103: invokespecial #13                 // Method net/minecraft/world/item/ItemStack."<init>":(Lnet/minecraft/world/level/ItemLike;)V
+     106: astore        7
+     108: aload_1
+     109: getstatic     #289                // Field net/minecraft/stats/Stats.ITEM_USED:Lnet/minecraft/stats/StatType;
+     112: aload         4
+     114: invokevirtual #295                // Method net/minecraft/stats/StatType.get:(Ljava/lang/Object;)Lnet/minecraft/stats/Stat;
+     117: invokevirtual #300                // Method net/minecraft/world/entity/player/Player.awardStat:(Lnet/minecraft/stats/Stat;)V
+     120: aload_2
+     121: invokevirtual #182                // Method net/minecraft/world/level/block/state/BlockState.getBlock:()Lnet/minecraft/world/level/block/Block;
+     124: aload_0
+     125: aload_3
+     126: aload_2
+     127: aload_1
+     128: aload         7
+     130: invokevirtual #304                // Method net/minecraft/world/level/block/Block.setPlacedBy:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;)V
+     133: iconst_1
+     134: ireturn
+
+  public static boolean removeBlock(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.world.level.block.state.BlockState, net.minecraft.core.BlockPos);
+    Code:
+       0: aload_0
+       1: aload_3
+       2: invokevirtual #308                // Method net/minecraft/world/level/Level.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+       5: astore        4
+       7: aload_0
+       8: aload_1
+       9: aload_3
+      10: invokevirtual #312                // Method net/minecraft/world/level/Level.mayInteract:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)Z
+      13: ifne          18
+      16: iconst_0
+      17: ireturn
+      18: aload_1
+      19: invokevirtual #316                // Method net/minecraft/world/entity/player/Player.isCreative:()Z
+      22: ifne          70
+      25: aload         4
+      27: aload_0
+      28: aload_3
+      29: invokevirtual #319                // Method net/minecraft/world/level/block/state/BlockState.getDestroySpeed:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)F
+      32: ldc_w         #323                // float -1.0f
+      35: fcmpg
+      36: ifle          47
+      39: aload_0
+      40: aload_3
+      41: invokevirtual #324                // Method net/minecraft/world/level/Level.getBlockEntity:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity;
+      44: ifnull        49
+      47: iconst_0
+      48: ireturn
+      49: aload_2
+      50: ifnull        70
+      53: aload         4
+      55: invokevirtual #182                // Method net/minecraft/world/level/block/state/BlockState.getBlock:()Lnet/minecraft/world/level/block/Block;
+      58: aload_2
+      59: invokevirtual #182                // Method net/minecraft/world/level/block/state/BlockState.getBlock:()Lnet/minecraft/world/level/block/Block;
+      62: invokestatic  #328                // Method dev/polaris_light/constructionwand/basics/ReplacementRegistry.matchBlocks:(Lnet/minecraft/world/level/block/Block;Lnet/minecraft/world/level/block/Block;)Z
+      65: ifne          70
+      68: iconst_0
+      69: ireturn
+      70: new           #334                // class net/neoforged/neoforge/event/level/BlockEvent$BreakEvent
+      73: dup
+      74: aload_0
+      75: aload_3
+      76: aload         4
+      78: aload_1
+      79: invokespecial #336                // Method net/neoforged/neoforge/event/level/BlockEvent$BreakEvent."<init>":(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/entity/player/Player;)V
+      82: astore        5
+      84: getstatic     #265                // Field net/neoforged/neoforge/common/NeoForge.EVENT_BUS:Lnet/neoforged/bus/api/IEventBus;
+      87: aload         5
+      89: invokeinterface #271,  2          // InterfaceMethod net/neoforged/bus/api/IEventBus.post:(Lnet/neoforged/bus/api/Event;)Lnet/neoforged/bus/api/Event;
+      94: pop
+      95: aload         5
+      97: invokevirtual #339                // Method net/neoforged/neoforge/event/level/BlockEvent$BreakEvent.isCanceled:()Z
+     100: ifeq          105
+     103: iconst_0
+     104: ireturn
+     105: aload_0
+     106: aload_3
+     107: iconst_0
+     108: invokevirtual #280                // Method net/minecraft/world/level/Level.removeBlock:(Lnet/minecraft/core/BlockPos;Z)Z
+     111: pop
+     112: iconst_1
+     113: ireturn
+
+  public static int countItem(net.minecraft.world.entity.player.Player, net.minecraft.world.item.Item);
+    Code:
+       0: aload_0
+       1: invokevirtual #95                 // Method net/minecraft/world/entity/player/Player.getInventory:()Lnet/minecraft/world/entity/player/Inventory;
+       4: getfield      #99                 // Field net/minecraft/world/entity/player/Inventory.items:Lnet/minecraft/core/NonNullList;
+       7: ifnonnull     12
+      10: iconst_0
+      11: ireturn
+      12: aload_0
+      13: invokevirtual #316                // Method net/minecraft/world/entity/player/Player.isCreative:()Z
+      16: ifeq          23
+      19: ldc_w         #342                // int 2147483647
+      22: ireturn
+      23: iconst_0
+      24: istore_2
+      25: aload_0
+      26: instanceof    #343                // class net/minecraft/server/level/ServerPlayer
+      29: ifeq          165
+      32: aload_0
+      33: checkcast     #343                // class net/minecraft/server/level/ServerPlayer
+      36: astore_3
+      37: getstatic     #345                // Field dev/polaris_light/constructionwand/ConstructionWand.containerManager:Ldev/polaris_light/constructionwand/containers/ContainerManager;
+      40: astore        4
+      42: new           #349                // class dev/polaris_light/constructionwand/containers/ContainerTrace
+      45: dup
+      46: aload_3
+      47: invokespecial #351                // Method dev/polaris_light/constructionwand/containers/ContainerTrace."<init>":(Lnet/minecraft/server/level/ServerPlayer;)V
+      50: astore        5
+      52: aload_3
+      53: invokestatic  #354                // Method getFullInv:(Lnet/minecraft/world/entity/player/Player;)Ljava/util/List;
+      56: astore        6
+      58: aload         6
+      60: invokeinterface #357,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+      65: astore        7
+      67: aload         7
+      69: invokeinterface #361,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      74: ifeq          165
+      77: aload         7
+      79: invokeinterface #366,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      84: checkcast     #8                  // class net/minecraft/world/item/ItemStack
+      87: astore        8
+      89: aload         8
+      91: ifnull        67
+      94: aload         8
+      96: invokevirtual #369                // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+      99: ifeq          105
+     102: goto          67
+     105: aload         8
+     107: aload_1
+     108: invokestatic  #372                // Method stackEquals:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/Item;)Z
+     111: ifeq          125
+     114: iload_2
+     115: aload         8
+     117: invokevirtual #375                // Method net/minecraft/world/item/ItemStack.getCount:()I
+     120: iadd
+     121: istore_2
+     122: goto          162
+     125: aload         4
+     127: aload_3
+     128: aload         5
+     130: new           #8                  // class net/minecraft/world/item/ItemStack
+     133: dup
+     134: aload_1
+     135: invokespecial #13                 // Method net/minecraft/world/item/ItemStack."<init>":(Lnet/minecraft/world/level/ItemLike;)V
+     138: aload         8
+     140: invokevirtual #378                // Method dev/polaris_light/constructionwand/containers/ContainerManager.countItems:(Lnet/minecraft/world/entity/player/Player;Ldev/polaris_light/constructionwand/containers/ContainerTrace;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)I
+     143: istore        9
+     145: iload         9
+     147: ldc_w         #342                // int 2147483647
+     150: if_icmpne     157
+     153: ldc_w         #342                // int 2147483647
+     156: ireturn
+     157: iload_2
+     158: iload         9
+     160: iadd
+     161: istore_2
+     162: goto          67
+     165: iload_2
+     166: ireturn
+
+  private static boolean isPositionModifiable(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.core.BlockPos);
+    Code:
+       0: aload_0
+       1: aload_2
+       2: invokevirtual #384                // Method net/minecraft/world/level/Level.isInWorldBounds:(Lnet/minecraft/core/BlockPos;)Z
+       5: ifne          10
+       8: iconst_0
+       9: ireturn
+      10: aload_0
+      11: aload_1
+      12: aload_2
+      13: invokevirtual #312                // Method net/minecraft/world/level/Level.mayInteract:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)Z
+      16: ifne          21
+      19: iconst_0
+      20: ireturn
+      21: getstatic     #388                // Field dev/polaris_light/constructionwand/basics/ConfigServer.MAX_RANGE:Lnet/neoforged/neoforge/common/ModConfigSpec$IntValue;
+      24: invokevirtual #392                // Method net/neoforged/neoforge/common/ModConfigSpec$IntValue.get:()Ljava/lang/Object;
+      27: checkcast     #340                // class java/lang/Integer
+      30: invokevirtual #395                // Method java/lang/Integer.intValue:()I
+      33: ifle          66
+      36: invokestatic  #398                // Method dev/polaris_light/constructionwand/compat/CompatManager.active:()Ldev/polaris_light/constructionwand/compat/ModCompat;
+      39: aload_0
+      40: aload_1
+      41: aload_2
+      42: invokeinterface #404,  4          // InterfaceMethod dev/polaris_light/constructionwand/compat/ModCompat.blockDistance:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)D
+      47: getstatic     #388                // Field dev/polaris_light/constructionwand/basics/ConfigServer.MAX_RANGE:Lnet/neoforged/neoforge/common/ModConfigSpec$IntValue;
+      50: invokevirtual #392                // Method net/neoforged/neoforge/common/ModConfigSpec$IntValue.get:()Ljava/lang/Object;
+      53: checkcast     #340                // class java/lang/Integer
+      56: invokevirtual #395                // Method java/lang/Integer.intValue:()I
+      59: i2d
+      60: dcmpl
+      61: ifle          66
+      64: iconst_0
+      65: ireturn
+      66: iconst_1
+      67: ireturn
+
+  public static boolean isPositionPlaceable(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.core.BlockPos, boolean);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: invokestatic  #410                // Method isPositionModifiable:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)Z
+       6: ifne          11
+       9: iconst_0
+      10: ireturn
+      11: aload_0
+      12: aload_2
+      13: invokevirtual #414                // Method net/minecraft/world/level/Level.isEmptyBlock:(Lnet/minecraft/core/BlockPos;)Z
+      16: ifeq          21
+      19: iconst_1
+      20: ireturn
+      21: iload_3
+      22: ifeq          78
+      25: aload_0
+      26: aload_2
+      27: invokevirtual #308                // Method net/minecraft/world/level/Level.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+      30: new           #417                // class dev/polaris_light/constructionwand/wand/WandItemUseContext
+      33: dup
+      34: aload_0
+      35: aload_1
+      36: new           #419                // class net/minecraft/world/phys/BlockHitResult
+      39: dup
+      40: new           #49                 // class net/minecraft/world/phys/Vec3
+      43: dup
+      44: dconst_0
+      45: dconst_0
+      46: dconst_0
+      47: invokespecial #85                 // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+      50: getstatic     #421                // Field net/minecraft/core/Direction.DOWN:Lnet/minecraft/core/Direction;
+      53: aload_2
+      54: iconst_0
+      55: invokespecial #427                // Method net/minecraft/world/phys/BlockHitResult."<init>":(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/core/Direction;Lnet/minecraft/core/BlockPos;Z)V
+      58: aload_2
+      59: getstatic     #430                // Field net/minecraft/world/item/Items.STONE:Lnet/minecraft/world/item/Item;
+      62: checkcast     #436                // class net/minecraft/world/item/BlockItem
+      65: invokespecial #438                // Method dev/polaris_light/constructionwand/wand/WandItemUseContext."<init>":(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/phys/BlockHitResult;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/item/BlockItem;)V
+      68: invokevirtual #441                // Method net/minecraft/world/level/block/state/BlockState.canBeReplaced:(Lnet/minecraft/world/item/context/BlockPlaceContext;)Z
+      71: ifeq          78
+      74: iconst_1
+      75: goto          79
+      78: iconst_0
+      79: ireturn
+
+  public static boolean isBlockRemovable(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.core.BlockPos);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: invokestatic  #410                // Method isPositionModifiable:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)Z
+       6: ifne          11
+       9: iconst_0
+      10: ireturn
+      11: aload_1
+      12: invokevirtual #316                // Method net/minecraft/world/entity/player/Player.isCreative:()Z
+      15: ifne          49
+      18: aload_0
+      19: aload_2
+      20: invokevirtual #308                // Method net/minecraft/world/level/Level.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+      23: aload_0
+      24: aload_2
+      25: invokevirtual #319                // Method net/minecraft/world/level/block/state/BlockState.getDestroySpeed:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)F
+      28: ldc_w         #323                // float -1.0f
+      31: fcmpg
+      32: ifle          47
+      35: aload_0
+      36: aload_2
+      37: invokevirtual #324                // Method net/minecraft/world/level/Level.getBlockEntity:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity;
+      40: ifnonnull     47
+      43: iconst_1
+      44: goto          48
+      47: iconst_0
+      48: ireturn
+      49: iconst_1
+      50: ireturn
+
+  public static boolean isBlockPermeable(net.minecraft.world.level.Level, net.minecraft.core.BlockPos);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #414                // Method net/minecraft/world/level/Level.isEmptyBlock:(Lnet/minecraft/core/BlockPos;)Z
+       5: ifne          24
+       8: aload_0
+       9: aload_1
+      10: invokevirtual #308                // Method net/minecraft/world/level/Level.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+      13: aload_0
+      14: aload_1
+      15: invokevirtual #445                // Method net/minecraft/world/level/block/state/BlockState.getCollisionShape:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/shapes/VoxelShape;
+      18: invokevirtual #449                // Method net/minecraft/world/phys/shapes/VoxelShape.isEmpty:()Z
+      21: ifeq          28
+      24: iconst_1
+      25: goto          29
+      28: iconst_0
+      29: ireturn
+
+  public static boolean entitiesCollidingWithBlock(net.minecraft.world.level.Level, net.minecraft.world.level.block.state.BlockState, net.minecraft.core.BlockPos);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: aload_2
+       3: invokevirtual #445                // Method net/minecraft/world/level/block/state/BlockState.getCollisionShape:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/shapes/VoxelShape;
+       6: astore_3
+       7: aload_3
+       8: invokevirtual #449                // Method net/minecraft/world/phys/shapes/VoxelShape.isEmpty:()Z
+      11: ifne          55
+      14: aload_3
+      15: invokevirtual #452                // Method net/minecraft/world/phys/shapes/VoxelShape.bounds:()Lnet/minecraft/world/phys/AABB;
+      18: aload_2
+      19: invokevirtual #456                // Method net/minecraft/world/phys/AABB.move:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/AABB;
+      22: astore        4
+      24: aload_0
+      25: ldc_w         #462                // class net/minecraft/world/entity/LivingEntity
+      28: aload         4
+      30: invokedynamic #464,  0            // InvokeDynamic #1:test:()Ljava/util/function/Predicate;
+      35: invokestatic  #468                // InterfaceMethod java/util/function/Predicate.not:(Ljava/util/function/Predicate;)Ljava/util/function/Predicate;
+      38: invokevirtual #474                // Method net/minecraft/world/level/Level.getEntitiesOfClass:(Ljava/lang/Class;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;
+      41: invokeinterface #478,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+      46: ifne          53
+      49: iconst_1
+      50: goto          54
+      53: iconst_0
+      54: ireturn
+      55: iconst_0
+      56: ireturn
+
+  public static net.minecraft.core.Direction fromVector(net.minecraft.world.phys.Vec3);
+    Code:
+       0: aload_0
+       1: getfield      #48                 // Field net/minecraft/world/phys/Vec3.x:D
+       4: aload_0
+       5: getfield      #60                 // Field net/minecraft/world/phys/Vec3.y:D
+       8: aload_0
+       9: getfield      #63                 // Field net/minecraft/world/phys/Vec3.z:D
+      12: invokestatic  #479                // Method net/minecraft/core/Direction.getNearest:(DDD)Lnet/minecraft/core/Direction;
+      15: areturn
+
+  private static void lambda$getCuriosInv$0(java.util.List, top.theillusivec4.curios.api.type.capability.ICuriosItemHandler);
+    Code:
+       0: aload_1
+       1: invokeinterface #483,  1          // InterfaceMethod top/theillusivec4/curios/api/type/capability/ICuriosItemHandler.getCurios:()Ljava/util/Map;
+       6: astore_2
+       7: aload_2
+       8: invokeinterface #489,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+      13: invokeinterface #495,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      18: astore_3
+      19: aload_3
+      20: invokeinterface #361,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      25: ifeq          96
+      28: aload_3
+      29: invokeinterface #366,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      34: checkcast     #498                // class top/theillusivec4/curios/api/type/inventory/ICurioStacksHandler
+      37: astore        4
+      39: iconst_0
+      40: istore        5
+      42: iload         5
+      44: aload         4
+      46: invokeinterface #500,  1          // InterfaceMethod top/theillusivec4/curios/api/type/inventory/ICurioStacksHandler.getSlots:()I
+      51: if_icmpge     93
+      54: aload         4
+      56: invokeinterface #503,  1          // InterfaceMethod top/theillusivec4/curios/api/type/inventory/ICurioStacksHandler.getStacks:()Ltop/theillusivec4/curios/api/type/inventory/IDynamicStackHandler;
+      61: iload         5
+      63: invokeinterface #507,  2          // InterfaceMethod top/theillusivec4/curios/api/type/inventory/IDynamicStackHandler.getStackInSlot:(I)Lnet/minecraft/world/item/ItemStack;
+      68: astore        6
+      70: aload         6
+      72: invokevirtual #369                // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+      75: ifne          87
+      78: aload_0
+      79: aload         6
+      81: invokeinterface #513,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      86: pop
+      87: iinc          5, 1
+      90: goto          42
+      93: goto          19
+      96: return
+}

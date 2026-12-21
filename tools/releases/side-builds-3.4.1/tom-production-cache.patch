@@ -1,0 +1,56 @@
+--- a/PlatformInventoryAccess.java
++++ b/PlatformInventoryAccess.java
+@@ -61,0 +62,2 @@
++		private static final String ITEM_SILO_ENTITY = "com.hlysine.create_connected.content.itemsilo.ItemSiloBlockEntity";
++
+@@ -66 +68,2 @@
+-				while (current != null && !current.getSimpleName().equals("ItemVaultBlockEntity")) {
++				while (current != null && !current.getSimpleName().equals("ItemVaultBlockEntity")
++						&& !current.getName().equals(ITEM_SILO_ENTITY)) {
+@@ -78 +81 @@
+-		private BlockCapabilityCache<IItemHandler, Direction> itemCache;
++		private CachedItemHandler itemCache;
+@@ -116,0 +120,4 @@
++			if (!hasValidOwner()) {
++				itemCache = null;
++				return null;
++			}
+@@ -118,6 +124,0 @@
+-			BlockCapabilityCache<IItemHandler, Direction> cache = getOrCreateCache();
+-			return cache == null ? null : cache.getCapability();
+-		}
+-
+-		private BlockCapabilityCache<IItemHandler, Direction> getOrCreateCache() {
+-			if (!valid)return null;
+@@ -125,4 +126,24 @@
+-				itemCache = BlockCapabilityCache.create(Capabilities.ItemHandler.BLOCK, serverLevel, inventoryPos, side,
+-						() -> valid && validityInfo != null && validityInfo.isObjectValid(), this::onInvalid);
+-			}
+-			return itemCache;
++				itemCache = new CachedItemHandler(serverLevel);
++			}
++			return itemCache == null ? null : itemCache.capability.getCapability();
++		}
++
++		private boolean hasValidOwner() {
++			return valid && validityInfo != null && validityInfo.isObjectValid();
++		}
++
++		private final class CachedItemHandler {
++			private final BlockCapabilityCache<IItemHandler, Direction> capability;
++
++			private CachedItemHandler(ServerLevel level) {
++				capability = BlockCapabilityCache.create(Capabilities.ItemHandler.BLOCK, level, inventoryPos, side,
++						this::isValid, BlockInventoryAccess.this::onInvalid);
++			}
++
++			private boolean isValid() {
++				if (itemCache != this)return false;
++				if (hasValidOwner())return true;
++				// NeoForge retires this cache without calling onInvalid when the owner is gone.
++				itemCache = null;
++				return false;
++			}
+@@ -158 +179 @@
+-			// Create item vaults are known physical inventories, not Tom's Storage
++			// Create item vaults and Create: Connected silos are physical inventories, not Tom's Storage

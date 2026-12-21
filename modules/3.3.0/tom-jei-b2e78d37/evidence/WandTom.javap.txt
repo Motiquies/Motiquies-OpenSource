@@ -1,0 +1,887 @@
+Compiled from "HandlerAdvWirelessTerminal.java"
+public class dev.polaris_light.constructionwand.containers.handlers.HandlerAdvWirelessTerminal implements dev.polaris_light.constructionwand.api.IContainerHandler {
+  public dev.polaris_light.constructionwand.containers.handlers.HandlerAdvWirelessTerminal();
+    Code:
+       0: aload_0
+       1: invokespecial #16                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public boolean matches(net.minecraft.world.entity.player.Player, net.minecraft.world.item.ItemStack, net.minecraft.world.item.ItemStack);
+    Code:
+       0: aload_3
+       1: invokevirtual #26                 // Method net/minecraft/world/item/ItemStack.getItem:()Lnet/minecraft/world/item/Item;
+       4: instanceof    #28                 // class com/tom/storagemod/item/AdvWirelessTerminalItem
+       7: ireturn
+
+  public int getSignature(net.minecraft.world.entity.player.Player, net.minecraft.world.item.ItemStack);
+    Code:
+       0: aload_2
+       1: getstatic     #41                 // Field com/tom/storagemod/Content.boundPosComponent:Lcom/tom/storagemod/platform/GameObject;
+       4: invokevirtual #47                 // Method com/tom/storagemod/platform/GameObject.get:()Ljava/lang/Object;
+       7: checkcast     #49                 // class net/minecraft/core/component/DataComponentType
+      10: invokevirtual #52                 // Method net/minecraft/world/item/ItemStack.get:(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;
+      13: checkcast     #54                 // class com/tom/storagemod/components/WorldPos
+      16: astore_3
+      17: aload_3
+      18: ifnonnull     23
+      21: iconst_m1
+      22: ireturn
+      23: aload_3
+      24: invokevirtual #58                 // Method com/tom/storagemod/components/WorldPos.pos:()Lnet/minecraft/core/BlockPos;
+      27: invokevirtual #64                 // Method net/minecraft/core/BlockPos.getX:()I
+      30: istore        4
+      32: aload_3
+      33: invokevirtual #58                 // Method com/tom/storagemod/components/WorldPos.pos:()Lnet/minecraft/core/BlockPos;
+      36: invokevirtual #67                 // Method net/minecraft/core/BlockPos.getY:()I
+      39: istore        5
+      41: aload_3
+      42: invokevirtual #58                 // Method com/tom/storagemod/components/WorldPos.pos:()Lnet/minecraft/core/BlockPos;
+      45: invokevirtual #70                 // Method net/minecraft/core/BlockPos.getZ:()I
+      48: istore        6
+      50: aload_3
+      51: invokevirtual #74                 // Method com/tom/storagemod/components/WorldPos.dim:()Lnet/minecraft/resources/ResourceKey;
+      54: invokevirtual #80                 // Method net/minecraft/resources/ResourceKey.location:()Lnet/minecraft/resources/ResourceLocation;
+      57: invokevirtual #86                 // Method net/minecraft/resources/ResourceLocation.toString:()Ljava/lang/String;
+      60: astore        7
+      62: iload         4
+      64: bipush        31
+      66: imul
+      67: iload         5
+      69: bipush        17
+      71: imul
+      72: iadd
+      73: iload         6
+      75: iadd
+      76: aload         7
+      78: invokevirtual #91                 // Method java/lang/String.hashCode:()I
+      81: ixor
+      82: ireturn
+
+  public int countItems(net.minecraft.world.entity.player.Player, dev.polaris_light.constructionwand.containers.ContainerTrace, net.minecraft.world.item.ItemStack, net.minecraft.world.item.ItemStack);
+    Code:
+       0: aload_1
+       1: instanceof    #101                // class net/minecraft/server/level/ServerPlayer
+       4: ifne          9
+       7: iconst_0
+       8: ireturn
+       9: aload_0
+      10: aload_1
+      11: aload         4
+      13: invokevirtual #105                // Method resolveTerminal:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;)Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;
+      16: astore        5
+      18: aload         5
+      20: ifnonnull     25
+      23: iconst_0
+      24: ireturn
+      25: iconst_0
+      26: istore        6
+      28: aload         5
+      30: invokevirtual #111                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.getStacks:()Ljava/util/Map;
+      33: invokeinterface #115,  1          // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+      38: invokeinterface #121,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      43: astore        7
+      45: aload         7
+      47: invokeinterface #127,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      52: ifeq          120
+      55: aload         7
+      57: invokeinterface #130,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      62: checkcast     #9                  // class java/util/Map$Entry
+      65: astore        8
+      67: aload         8
+      69: invokeinterface #133,  1          // InterfaceMethod java/util/Map$Entry.getKey:()Ljava/lang/Object;
+      74: checkcast     #135                // class com/tom/storagemod/inventory/StoredItemStack
+      77: invokevirtual #139                // Method com/tom/storagemod/inventory/StoredItemStack.getStack:()Lnet/minecraft/world/item/ItemStack;
+      80: aload_3
+      81: invokestatic  #145                // Method dev/polaris_light/constructionwand/basics/WandUtil.stackEquals:(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z
+      84: ifeq          117
+      87: iload         6
+      89: i2l
+      90: aload         8
+      92: invokeinterface #148,  1          // InterfaceMethod java/util/Map$Entry.getValue:()Ljava/lang/Object;
+      97: checkcast     #135                // class com/tom/storagemod/inventory/StoredItemStack
+     100: invokevirtual #152                // Method com/tom/storagemod/inventory/StoredItemStack.getQuantity:()J
+     103: ladd
+     104: l2i
+     105: istore        6
+     107: iload         6
+     109: ldc           #153                // int 2147483647
+     111: if_icmplt     117
+     114: ldc           #153                // int 2147483647
+     116: ireturn
+     117: goto          45
+     120: iload         6
+     122: ireturn
+
+  public int useItems(net.minecraft.world.entity.player.Player, dev.polaris_light.constructionwand.containers.ContainerTrace, net.minecraft.world.item.ItemStack, net.minecraft.world.item.ItemStack, int);
+    Code:
+       0: aload_1
+       1: instanceof    #101                // class net/minecraft/server/level/ServerPlayer
+       4: ifne          10
+       7: iload         5
+       9: ireturn
+      10: aload_0
+      11: aload_1
+      12: aload         4
+      14: invokevirtual #105                // Method resolveTerminal:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;)Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;
+      17: astore        6
+      19: aload         6
+      21: ifnonnull     27
+      24: iload         5
+      26: ireturn
+      27: aload         6
+      29: new           #135                // class com/tom/storagemod/inventory/StoredItemStack
+      32: dup
+      33: aload_3
+      34: iload         5
+      36: i2l
+      37: invokespecial #166                // Method com/tom/storagemod/inventory/StoredItemStack."<init>":(Lnet/minecraft/world/item/ItemStack;J)V
+      40: iload         5
+      42: i2l
+      43: invokevirtual #170                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.pullStack:(Lcom/tom/storagemod/inventory/StoredItemStack;J)Lcom/tom/storagemod/inventory/StoredItemStack;
+      46: dup
+      47: ifnonnull     55
+      50: pop
+      51: lconst_0
+      52: goto          58
+      55: invokevirtual #152                // Method com/tom/storagemod/inventory/StoredItemStack.getQuantity:()J
+      58: lstore        7
+      60: iload         5
+      62: lload         7
+      64: l2i
+      65: isub
+      66: ireturn
+
+  private com.tom.storagemod.block.entity.StorageTerminalBlockEntity resolveTerminal(net.minecraft.world.entity.player.Player, net.minecraft.world.item.ItemStack);
+    Code:
+       0: aload_2
+       1: getstatic     #41                 // Field com/tom/storagemod/Content.boundPosComponent:Lcom/tom/storagemod/platform/GameObject;
+       4: invokevirtual #47                 // Method com/tom/storagemod/platform/GameObject.get:()Ljava/lang/Object;
+       7: checkcast     #49                 // class net/minecraft/core/component/DataComponentType
+      10: invokevirtual #52                 // Method net/minecraft/world/item/ItemStack.get:(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;
+      13: checkcast     #54                 // class com/tom/storagemod/components/WorldPos
+      16: astore_3
+      17: aload_3
+      18: ifnonnull     23
+      21: aconst_null
+      22: areturn
+      23: aload_3
+      24: invokevirtual #58                 // Method com/tom/storagemod/components/WorldPos.pos:()Lnet/minecraft/core/BlockPos;
+      27: invokevirtual #64                 // Method net/minecraft/core/BlockPos.getX:()I
+      30: istore        4
+      32: aload_3
+      33: invokevirtual #58                 // Method com/tom/storagemod/components/WorldPos.pos:()Lnet/minecraft/core/BlockPos;
+      36: invokevirtual #67                 // Method net/minecraft/core/BlockPos.getY:()I
+      39: istore        5
+      41: aload_3
+      42: invokevirtual #58                 // Method com/tom/storagemod/components/WorldPos.pos:()Lnet/minecraft/core/BlockPos;
+      45: invokevirtual #70                 // Method net/minecraft/core/BlockPos.getZ:()I
+      48: istore        6
+      50: new           #60                 // class net/minecraft/core/BlockPos
+      53: dup
+      54: iload         4
+      56: iload         5
+      58: iload         6
+      60: invokespecial #176                // Method net/minecraft/core/BlockPos."<init>":(III)V
+      63: astore        7
+      65: aload_3
+      66: invokevirtual #74                 // Method com/tom/storagemod/components/WorldPos.dim:()Lnet/minecraft/resources/ResourceKey;
+      69: invokevirtual #80                 // Method net/minecraft/resources/ResourceKey.location:()Lnet/minecraft/resources/ResourceLocation;
+      72: invokevirtual #86                 // Method net/minecraft/resources/ResourceLocation.toString:()Ljava/lang/String;
+      75: astore        8
+      77: aload_1
+      78: invokevirtual #182                // Method net/minecraft/world/entity/player/Player.getServer:()Lnet/minecraft/server/MinecraftServer;
+      81: getstatic     #188                // Field net/minecraft/core/registries/Registries.DIMENSION:Lnet/minecraft/resources/ResourceKey;
+      84: aload         8
+      86: invokestatic  #192                // Method net/minecraft/resources/ResourceLocation.tryParse:(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      89: invokestatic  #196                // Method net/minecraft/resources/ResourceKey.create:(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/resources/ResourceKey;
+      92: invokevirtual #202                // Method net/minecraft/server/MinecraftServer.getLevel:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/server/level/ServerLevel;
+      95: astore        9
+      97: aload         9
+      99: ifnull        112
+     102: aload         9
+     104: aload         7
+     106: invokevirtual #208                // Method net/minecraft/world/level/Level.isLoaded:(Lnet/minecraft/core/BlockPos;)Z
+     109: ifne          114
+     112: aconst_null
+     113: areturn
+     114: aload         9
+     116: aload         7
+     118: invokevirtual #212                // Method net/minecraft/world/level/Level.getBlockEntity:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity;
+     121: astore        10
+     123: aload         10
+     125: instanceof    #107                // class com/tom/storagemod/block/entity/StorageTerminalBlockEntity
+     128: ifeq          160
+     131: aload         10
+     133: checkcast     #107                // class com/tom/storagemod/block/entity/StorageTerminalBlockEntity
+     136: astore        11
+     138: aload         11
+     140: invokevirtual #215                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.updateServer:()V
+     143: aload_0
+     144: aload         11
+     146: aload_1
+     147: invokevirtual #219                // Method canInteractWith:(Lcom/tom/storagemod/block/entity/StorageTerminalBlockEntity;Lnet/minecraft/world/entity/player/Player;)Z
+     150: ifeq          158
+     153: aload         11
+     155: goto          159
+     158: aconst_null
+     159: areturn
+     160: aconst_null
+     161: areturn
+
+  private boolean canInteractWith(com.tom.storagemod.block.entity.StorageTerminalBlockEntity, net.minecraft.world.entity.player.Player);
+    Code:
+       0: iconst_4
+       1: istore_3
+       2: invokestatic  #233                // Method com/tom/storagemod/Config.get:()Lcom/tom/storagemod/Config;
+       5: getfield      #236                // Field com/tom/storagemod/Config.advWirelessRange:I
+       8: istore        4
+      10: aload_1
+      11: invokevirtual #239                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.getBeaconLevel:()I
+      14: istore        5
+      16: invokestatic  #233                // Method com/tom/storagemod/Config.get:()Lcom/tom/storagemod/Config;
+      19: getfield      #242                // Field com/tom/storagemod/Config.wirelessTermBeaconLvl:I
+      22: iconst_m1
+      23: if_icmpeq     82
+      26: iload         5
+      28: invokestatic  #233                // Method com/tom/storagemod/Config.get:()Lcom/tom/storagemod/Config;
+      31: getfield      #242                // Field com/tom/storagemod/Config.wirelessTermBeaconLvl:I
+      34: if_icmplt     82
+      37: iload         4
+      39: ifle          82
+      42: invokestatic  #233                // Method com/tom/storagemod/Config.get:()Lcom/tom/storagemod/Config;
+      45: getfield      #245                // Field com/tom/storagemod/Config.wirelessTermBeaconLvlCrossDim:I
+      48: iconst_m1
+      49: if_icmpeq     65
+      52: iload         5
+      54: invokestatic  #233                // Method com/tom/storagemod/Config.get:()Lcom/tom/storagemod/Config;
+      57: getfield      #245                // Field com/tom/storagemod/Config.wirelessTermBeaconLvlCrossDim:I
+      60: if_icmplt     65
+      63: iconst_1
+      64: ireturn
+      65: aload_2
+      66: invokevirtual #249                // Method net/minecraft/world/entity/player/Player.level:()Lnet/minecraft/world/level/Level;
+      69: aload_1
+      70: invokevirtual #251                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.getLevel:()Lnet/minecraft/world/level/Level;
+      73: if_acmpne     80
+      76: iconst_1
+      77: goto          81
+      80: iconst_0
+      81: ireturn
+      82: iload_3
+      83: iload         4
+      85: invokestatic  #257                // Method java/lang/Math.max:(II)I
+      88: istore_3
+      89: aload_2
+      90: invokevirtual #249                // Method net/minecraft/world/entity/player/Player.level:()Lnet/minecraft/world/level/Level;
+      93: aload_1
+      94: invokevirtual #251                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.getLevel:()Lnet/minecraft/world/level/Level;
+      97: if_acmpne     156
+     100: aload_2
+     101: aload_1
+     102: invokevirtual #260                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.getBlockPos:()Lnet/minecraft/core/BlockPos;
+     105: invokevirtual #64                 // Method net/minecraft/core/BlockPos.getX:()I
+     108: i2d
+     109: ldc2_w        #261                // double 0.5d
+     112: dadd
+     113: aload_1
+     114: invokevirtual #260                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.getBlockPos:()Lnet/minecraft/core/BlockPos;
+     117: invokevirtual #67                 // Method net/minecraft/core/BlockPos.getY:()I
+     120: i2d
+     121: ldc2_w        #261                // double 0.5d
+     124: dadd
+     125: aload_1
+     126: invokevirtual #260                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.getBlockPos:()Lnet/minecraft/core/BlockPos;
+     129: invokevirtual #70                 // Method net/minecraft/core/BlockPos.getZ:()I
+     132: i2d
+     133: ldc2_w        #261                // double 0.5d
+     136: dadd
+     137: invokevirtual #266                // Method net/minecraft/world/entity/player/Player.distanceToSqr:(DDD)D
+     140: iload_3
+     141: iconst_2
+     142: imul
+     143: iload_3
+     144: imul
+     145: iconst_2
+     146: imul
+     147: i2d
+     148: dcmpl
+     149: ifgt          156
+     152: iconst_1
+     153: goto          157
+     156: iconst_0
+     157: ireturn
+}
+Compiled from "ContainerManager.java"
+public class dev.polaris_light.constructionwand.containers.ContainerManager {
+  private final java.util.ArrayList<dev.polaris_light.constructionwand.api.IContainerHandler> handlers;
+
+  public dev.polaris_light.constructionwand.containers.ContainerManager();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: new           #7                  // class java/util/ArrayList
+       8: dup
+       9: invokespecial #9                  // Method java/util/ArrayList."<init>":()V
+      12: putfield      #10                 // Field handlers:Ljava/util/ArrayList;
+      15: return
+
+  public boolean register(dev.polaris_light.constructionwand.api.IContainerHandler);
+    Code:
+       0: aload_0
+       1: getfield      #10                 // Field handlers:Ljava/util/ArrayList;
+       4: aload_1
+       5: invokevirtual #16                 // Method java/util/ArrayList.add:(Ljava/lang/Object;)Z
+       8: ireturn
+
+  public int countItems(net.minecraft.world.entity.player.Player, dev.polaris_light.constructionwand.containers.ContainerTrace, net.minecraft.world.item.ItemStack, net.minecraft.world.item.ItemStack);
+    Code:
+       0: aload_0
+       1: getfield      #10                 // Field handlers:Ljava/util/ArrayList;
+       4: invokevirtual #20                 // Method java/util/ArrayList.iterator:()Ljava/util/Iterator;
+       7: astore        5
+       9: aload         5
+      11: invokeinterface #24,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      16: ifeq          88
+      19: aload         5
+      21: invokeinterface #30,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      26: checkcast     #34                 // class dev/polaris_light/constructionwand/api/IContainerHandler
+      29: astore        6
+      31: aload         6
+      33: aload_1
+      34: aload_3
+      35: aload         4
+      37: invokeinterface #36,  4           // InterfaceMethod dev/polaris_light/constructionwand/api/IContainerHandler.matches:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z
+      42: ifeq          85
+      45: aload         6
+      47: aload_1
+      48: aload         4
+      50: invokeinterface #40,  3           // InterfaceMethod dev/polaris_light/constructionwand/api/IContainerHandler.getSignature:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;)I
+      55: istore        7
+      57: aload_2
+      58: iload         7
+      60: invokevirtual #44                 // Method dev/polaris_light/constructionwand/containers/ContainerTrace.push:(I)Z
+      63: ifeq          83
+      66: aload         6
+      68: aload_1
+      69: aload_2
+      70: aload_3
+      71: aload         4
+      73: invokeinterface #50,  5           // InterfaceMethod dev/polaris_light/constructionwand/api/IContainerHandler.countItems:(Lnet/minecraft/world/entity/player/Player;Ldev/polaris_light/constructionwand/containers/ContainerTrace;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)I
+      78: istore        8
+      80: iload         8
+      82: ireturn
+      83: iconst_0
+      84: ireturn
+      85: goto          9
+      88: iconst_0
+      89: ireturn
+
+  public int useItems(net.minecraft.world.entity.player.Player, dev.polaris_light.constructionwand.containers.ContainerTrace, net.minecraft.world.item.ItemStack, net.minecraft.world.item.ItemStack, int);
+    Code:
+       0: aload_0
+       1: getfield      #10                 // Field handlers:Ljava/util/ArrayList;
+       4: invokevirtual #20                 // Method java/util/ArrayList.iterator:()Ljava/util/Iterator;
+       7: astore        6
+       9: aload         6
+      11: invokeinterface #24,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      16: ifeq          91
+      19: aload         6
+      21: invokeinterface #30,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      26: checkcast     #34                 // class dev/polaris_light/constructionwand/api/IContainerHandler
+      29: astore        7
+      31: aload         7
+      33: aload_1
+      34: aload_3
+      35: aload         4
+      37: invokeinterface #36,  4           // InterfaceMethod dev/polaris_light/constructionwand/api/IContainerHandler.matches:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z
+      42: ifeq          88
+      45: aload         7
+      47: aload_1
+      48: aload         4
+      50: invokeinterface #40,  3           // InterfaceMethod dev/polaris_light/constructionwand/api/IContainerHandler.getSignature:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;)I
+      55: istore        8
+      57: aload_2
+      58: iload         8
+      60: invokevirtual #44                 // Method dev/polaris_light/constructionwand/containers/ContainerTrace.push:(I)Z
+      63: ifeq          85
+      66: aload         7
+      68: aload_1
+      69: aload_2
+      70: aload_3
+      71: aload         4
+      73: iload         5
+      75: invokeinterface #54,  6           // InterfaceMethod dev/polaris_light/constructionwand/api/IContainerHandler.useItems:(Lnet/minecraft/world/entity/player/Player;Ldev/polaris_light/constructionwand/containers/ContainerTrace;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;I)I
+      80: istore        9
+      82: iload         9
+      84: ireturn
+      85: iload         5
+      87: ireturn
+      88: goto          9
+      91: iload         5
+      93: ireturn
+}
+Compiled from "ContainerRegistrar.java"
+public class dev.polaris_light.constructionwand.containers.ContainerRegistrar {
+  public dev.polaris_light.constructionwand.containers.ContainerRegistrar();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void register();
+    Code:
+       0: invokestatic  #7                  // Method net/neoforged/fml/ModList.get:()Lnet/neoforged/fml/ModList;
+       3: ldc           #13                 // String l2backpack
+       5: invokevirtual #15                 // Method net/neoforged/fml/ModList.isLoaded:(Ljava/lang/String;)Z
+       8: ifeq          35
+      11: getstatic     #19                 // Field dev/polaris_light/constructionwand/ConstructionWand.containerManager:Ldev/polaris_light/constructionwand/containers/ContainerManager;
+      14: new           #25                 // class dev/polaris_light/constructionwand/containers/handlers/HandlerLightland
+      17: dup
+      18: invokespecial #27                 // Method dev/polaris_light/constructionwand/containers/handlers/HandlerLightland."<init>":()V
+      21: invokevirtual #28                 // Method dev/polaris_light/constructionwand/containers/ContainerManager.register:(Ldev/polaris_light/constructionwand/api/IContainerHandler;)Z
+      24: pop
+      25: getstatic     #34                 // Field dev/polaris_light/constructionwand/ConstructionWand.LOGGER:Lorg/apache/logging/log4j/Logger;
+      28: ldc           #38                 // String L2Backpack integration added
+      30: invokeinterface #40,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      35: invokestatic  #7                  // Method net/neoforged/fml/ModList.get:()Lnet/neoforged/fml/ModList;
+      38: ldc           #46                 // String botania
+      40: invokevirtual #15                 // Method net/neoforged/fml/ModList.isLoaded:(Ljava/lang/String;)Z
+      43: ifeq          70
+      46: getstatic     #19                 // Field dev/polaris_light/constructionwand/ConstructionWand.containerManager:Ldev/polaris_light/constructionwand/containers/ContainerManager;
+      49: new           #48                 // class dev/polaris_light/constructionwand/containers/handlers/HandlerBotania
+      52: dup
+      53: invokespecial #50                 // Method dev/polaris_light/constructionwand/containers/handlers/HandlerBotania."<init>":()V
+      56: invokevirtual #28                 // Method dev/polaris_light/constructionwand/containers/ContainerManager.register:(Ldev/polaris_light/constructionwand/api/IContainerHandler;)Z
+      59: pop
+      60: getstatic     #34                 // Field dev/polaris_light/constructionwand/ConstructionWand.LOGGER:Lorg/apache/logging/log4j/Logger;
+      63: ldc           #51                 // String Botania integration added
+      65: invokeinterface #40,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      70: invokestatic  #7                  // Method net/neoforged/fml/ModList.get:()Lnet/neoforged/fml/ModList;
+      73: ldc           #53                 // String curios
+      75: invokevirtual #15                 // Method net/neoforged/fml/ModList.isLoaded:(Ljava/lang/String;)Z
+      78: ifeq          91
+      81: getstatic     #34                 // Field dev/polaris_light/constructionwand/ConstructionWand.LOGGER:Lorg/apache/logging/log4j/Logger;
+      84: ldc           #55                 // String Curios integration added
+      86: invokeinterface #40,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      91: invokestatic  #7                  // Method net/neoforged/fml/ModList.get:()Lnet/neoforged/fml/ModList;
+      94: ldc           #57                 // String ae2
+      96: invokevirtual #15                 // Method net/neoforged/fml/ModList.isLoaded:(Ljava/lang/String;)Z
+      99: ifeq          140
+     102: getstatic     #19                 // Field dev/polaris_light/constructionwand/ConstructionWand.containerManager:Ldev/polaris_light/constructionwand/containers/ContainerManager;
+     105: new           #59                 // class dev/polaris_light/constructionwand/containers/handlers/HandlerPortableCell
+     108: dup
+     109: invokespecial #61                 // Method dev/polaris_light/constructionwand/containers/handlers/HandlerPortableCell."<init>":()V
+     112: invokevirtual #28                 // Method dev/polaris_light/constructionwand/containers/ContainerManager.register:(Ldev/polaris_light/constructionwand/api/IContainerHandler;)Z
+     115: pop
+     116: getstatic     #19                 // Field dev/polaris_light/constructionwand/ConstructionWand.containerManager:Ldev/polaris_light/constructionwand/containers/ContainerManager;
+     119: new           #62                 // class dev/polaris_light/constructionwand/containers/handlers/HandlerWirelessTerminal
+     122: dup
+     123: invokespecial #64                 // Method dev/polaris_light/constructionwand/containers/handlers/HandlerWirelessTerminal."<init>":()V
+     126: invokevirtual #28                 // Method dev/polaris_light/constructionwand/containers/ContainerManager.register:(Ldev/polaris_light/constructionwand/api/IContainerHandler;)Z
+     129: pop
+     130: getstatic     #34                 // Field dev/polaris_light/constructionwand/ConstructionWand.LOGGER:Lorg/apache/logging/log4j/Logger;
+     133: ldc           #65                 // String Applied Energistics 2 integration added
+     135: invokeinterface #40,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+     140: invokestatic  #7                  // Method net/neoforged/fml/ModList.get:()Lnet/neoforged/fml/ModList;
+     143: ldc           #67                 // String toms_storage
+     145: invokevirtual #15                 // Method net/neoforged/fml/ModList.isLoaded:(Ljava/lang/String;)Z
+     148: ifeq          175
+     151: getstatic     #19                 // Field dev/polaris_light/constructionwand/ConstructionWand.containerManager:Ldev/polaris_light/constructionwand/containers/ContainerManager;
+     154: new           #69                 // class dev/polaris_light/constructionwand/containers/handlers/HandlerAdvWirelessTerminal
+     157: dup
+     158: invokespecial #71                 // Method dev/polaris_light/constructionwand/containers/handlers/HandlerAdvWirelessTerminal."<init>":()V
+     161: invokevirtual #28                 // Method dev/polaris_light/constructionwand/containers/ContainerManager.register:(Ldev/polaris_light/constructionwand/api/IContainerHandler;)Z
+     164: pop
+     165: getstatic     #34                 // Field dev/polaris_light/constructionwand/ConstructionWand.LOGGER:Lorg/apache/logging/log4j/Logger;
+     168: ldc           #72                 // String Tom\'s Simple Storage integration added
+     170: invokeinterface #40,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+     175: invokestatic  #7                  // Method net/neoforged/fml/ModList.get:()Lnet/neoforged/fml/ModList;
+     178: ldc           #74                 // String refinedstorage
+     180: invokevirtual #15                 // Method net/neoforged/fml/ModList.isLoaded:(Ljava/lang/String;)Z
+     183: ifeq          210
+     186: getstatic     #19                 // Field dev/polaris_light/constructionwand/ConstructionWand.containerManager:Ldev/polaris_light/constructionwand/containers/ContainerManager;
+     189: new           #76                 // class dev/polaris_light/constructionwand/containers/handlers/HandlerWirelessGrid
+     192: dup
+     193: invokespecial #78                 // Method dev/polaris_light/constructionwand/containers/handlers/HandlerWirelessGrid."<init>":()V
+     196: invokevirtual #28                 // Method dev/polaris_light/constructionwand/containers/ContainerManager.register:(Ldev/polaris_light/constructionwand/api/IContainerHandler;)Z
+     199: pop
+     200: getstatic     #34                 // Field dev/polaris_light/constructionwand/ConstructionWand.LOGGER:Lorg/apache/logging/log4j/Logger;
+     203: ldc           #79                 // String Refined Storage integration added
+     205: invokeinterface #40,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+     210: invokestatic  #7                  // Method net/neoforged/fml/ModList.get:()Lnet/neoforged/fml/ModList;
+     213: ldc           #81                 // String beyonddimensions
+     215: invokevirtual #15                 // Method net/neoforged/fml/ModList.isLoaded:(Ljava/lang/String;)Z
+     218: ifeq          259
+     221: getstatic     #19                 // Field dev/polaris_light/constructionwand/ConstructionWand.containerManager:Ldev/polaris_light/constructionwand/containers/ContainerManager;
+     224: new           #83                 // class dev/polaris_light/constructionwand/containers/handlers/HandlerDimensionsNet
+     227: dup
+     228: invokespecial #85                 // Method dev/polaris_light/constructionwand/containers/handlers/HandlerDimensionsNet."<init>":()V
+     231: invokevirtual #28                 // Method dev/polaris_light/constructionwand/containers/ContainerManager.register:(Ldev/polaris_light/constructionwand/api/IContainerHandler;)Z
+     234: pop
+     235: getstatic     #19                 // Field dev/polaris_light/constructionwand/ConstructionWand.containerManager:Ldev/polaris_light/constructionwand/containers/ContainerManager;
+     238: new           #86                 // class dev/polaris_light/constructionwand/containers/handlers/HandlerNetTerminal
+     241: dup
+     242: invokespecial #88                 // Method dev/polaris_light/constructionwand/containers/handlers/HandlerNetTerminal."<init>":()V
+     245: invokevirtual #28                 // Method dev/polaris_light/constructionwand/containers/ContainerManager.register:(Ldev/polaris_light/constructionwand/api/IContainerHandler;)Z
+     248: pop
+     249: getstatic     #34                 // Field dev/polaris_light/constructionwand/ConstructionWand.LOGGER:Lorg/apache/logging/log4j/Logger;
+     252: ldc           #89                 // String Beyond Dimensions integration added
+     254: invokeinterface #40,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+     259: invokestatic  #7                  // Method net/neoforged/fml/ModList.get:()Lnet/neoforged/fml/ModList;
+     262: ldc           #91                 // String occultism
+     264: invokevirtual #15                 // Method net/neoforged/fml/ModList.isLoaded:(Ljava/lang/String;)Z
+     267: ifeq          294
+     270: getstatic     #19                 // Field dev/polaris_light/constructionwand/ConstructionWand.containerManager:Ldev/polaris_light/constructionwand/containers/ContainerManager;
+     273: new           #93                 // class dev/polaris_light/constructionwand/containers/handlers/HandlerOccultism
+     276: dup
+     277: invokespecial #95                 // Method dev/polaris_light/constructionwand/containers/handlers/HandlerOccultism."<init>":()V
+     280: invokevirtual #28                 // Method dev/polaris_light/constructionwand/containers/ContainerManager.register:(Ldev/polaris_light/constructionwand/api/IContainerHandler;)Z
+     283: pop
+     284: getstatic     #34                 // Field dev/polaris_light/constructionwand/ConstructionWand.LOGGER:Lorg/apache/logging/log4j/Logger;
+     287: ldc           #96                 // String Occultism integration added
+     289: invokeinterface #40,  2           // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+     294: getstatic     #19                 // Field dev/polaris_light/constructionwand/ConstructionWand.containerManager:Ldev/polaris_light/constructionwand/containers/ContainerManager;
+     297: new           #98                 // class dev/polaris_light/constructionwand/containers/handlers/HandlerShulkerbox
+     300: dup
+     301: invokespecial #100                // Method dev/polaris_light/constructionwand/containers/handlers/HandlerShulkerbox."<init>":()V
+     304: invokevirtual #28                 // Method dev/polaris_light/constructionwand/containers/ContainerManager.register:(Ldev/polaris_light/constructionwand/api/IContainerHandler;)Z
+     307: pop
+     308: getstatic     #19                 // Field dev/polaris_light/constructionwand/ConstructionWand.containerManager:Ldev/polaris_light/constructionwand/containers/ContainerManager;
+     311: new           #101                // class dev/polaris_light/constructionwand/containers/handlers/HandlerBundle
+     314: dup
+     315: invokespecial #103                // Method dev/polaris_light/constructionwand/containers/handlers/HandlerBundle."<init>":()V
+     318: invokevirtual #28                 // Method dev/polaris_light/constructionwand/containers/ContainerManager.register:(Ldev/polaris_light/constructionwand/api/IContainerHandler;)Z
+     321: pop
+     322: getstatic     #19                 // Field dev/polaris_light/constructionwand/ConstructionWand.containerManager:Ldev/polaris_light/constructionwand/containers/ContainerManager;
+     325: new           #104                // class dev/polaris_light/constructionwand/containers/handlers/HandlerCapability
+     328: dup
+     329: invokespecial #106                // Method dev/polaris_light/constructionwand/containers/handlers/HandlerCapability."<init>":()V
+     332: invokevirtual #28                 // Method dev/polaris_light/constructionwand/containers/ContainerManager.register:(Ldev/polaris_light/constructionwand/api/IContainerHandler;)Z
+     335: pop
+     336: return
+}
+Compiled from "ModItems.java"
+public class dev.polaris_light.constructionwand.items.ModItems {
+  public static final net.neoforged.neoforge.registries.DeferredRegister<net.minecraft.world.item.Item> ITEMS;
+
+  public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.item.Item, net.minecraft.world.item.Item> WAND_STONE;
+
+  public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.item.Item, net.minecraft.world.item.Item> WAND_IRON;
+
+  public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.item.Item, net.minecraft.world.item.Item> WAND_DIAMOND;
+
+  public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.item.Item, net.minecraft.world.item.Item> WAND_INFINITY;
+
+  public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.item.Item, net.minecraft.world.item.Item> CORE_ANGEL;
+
+  public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.item.Item, net.minecraft.world.item.Item> CORE_DESTRUCTION;
+
+  public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.item.Item, net.minecraft.world.item.Item>[] WANDS;
+
+  public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.item.Item, net.minecraft.world.item.Item>[] CORES;
+
+  public dev.polaris_light.constructionwand.items.ModItems();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static net.minecraft.world.item.Item$Properties propWand();
+    Code:
+       0: new           #7                  // class net/minecraft/world/item/Item$Properties
+       3: dup
+       4: invokespecial #9                  // Method net/minecraft/world/item/Item$Properties."<init>":()V
+       7: areturn
+
+  private static net.minecraft.world.item.Item$Properties propUpgrade();
+    Code:
+       0: new           #7                  // class net/minecraft/world/item/Item$Properties
+       3: dup
+       4: invokespecial #9                  // Method net/minecraft/world/item/Item$Properties."<init>":()V
+       7: iconst_1
+       8: invokevirtual #10                 // Method net/minecraft/world/item/Item$Properties.stacksTo:(I)Lnet/minecraft/world/item/Item$Properties;
+      11: areturn
+
+  public static void registerModelProperties();
+    Code:
+       0: getstatic     #14                 // Field WANDS:[Lnet/neoforged/neoforge/registries/DeferredHolder;
+       3: astore_0
+       4: aload_0
+       5: arraylength
+       6: istore_1
+       7: iconst_0
+       8: istore_2
+       9: iload_2
+      10: iload_1
+      11: if_icmpge     48
+      14: aload_0
+      15: iload_2
+      16: aaload
+      17: astore_3
+      18: aload_3
+      19: invokevirtual #20                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+      22: checkcast     #26                 // class net/minecraft/world/item/Item
+      25: astore        4
+      27: aload         4
+      29: ldc           #28                 // String using_core
+      31: invokestatic  #30                 // Method dev/polaris_light/constructionwand/ConstructionWand.loc:(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      34: invokedynamic #36,  0             // InvokeDynamic #0:call:()Lnet/minecraft/client/renderer/item/ItemPropertyFunction;
+      39: invokestatic  #40                 // Method net/minecraft/client/renderer/item/ItemProperties.register:(Lnet/minecraft/world/item/Item;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/client/renderer/item/ItemPropertyFunction;)V
+      42: iinc          2, 1
+      45: goto          9
+      48: return
+
+  public static void registerItemColors(net.neoforged.neoforge.client.event.RegisterColorHandlersEvent$Item);
+    Code:
+       0: getstatic     #14                 // Field WANDS:[Lnet/neoforged/neoforge/registries/DeferredHolder;
+       3: astore_1
+       4: aload_1
+       5: arraylength
+       6: istore_2
+       7: iconst_0
+       8: istore_3
+       9: iload_3
+      10: iload_2
+      11: if_icmpge     53
+      14: aload_1
+      15: iload_3
+      16: aaload
+      17: astore        4
+      19: aload         4
+      21: invokevirtual #20                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+      24: checkcast     #26                 // class net/minecraft/world/item/Item
+      27: astore        5
+      29: aload_0
+      30: invokedynamic #46,  0             // InvokeDynamic #1:getColor:()Lnet/minecraft/client/color/item/ItemColor;
+      35: iconst_1
+      36: anewarray     #50                 // class net/minecraft/world/level/ItemLike
+      39: dup
+      40: iconst_0
+      41: aload         5
+      43: aastore
+      44: invokevirtual #52                 // Method net/neoforged/neoforge/client/event/RegisterColorHandlersEvent$Item.register:(Lnet/minecraft/client/color/item/ItemColor;[Lnet/minecraft/world/level/ItemLike;)V
+      47: iinc          3, 1
+      50: goto          9
+      53: return
+
+  public static void addCreative(net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent);
+    Code:
+       0: aload_0
+       1: invokevirtual #57                 // Method net/neoforged/neoforge/event/BuildCreativeModeTabContentsEvent.getTabKey:()Lnet/minecraft/resources/ResourceKey;
+       4: getstatic     #63                 // Field net/minecraft/world/item/CreativeModeTabs.TOOLS_AND_UTILITIES:Lnet/minecraft/resources/ResourceKey;
+       7: if_acmpne     50
+      10: getstatic     #14                 // Field WANDS:[Lnet/neoforged/neoforge/registries/DeferredHolder;
+      13: astore_1
+      14: aload_1
+      15: arraylength
+      16: istore_2
+      17: iconst_0
+      18: istore_3
+      19: iload_3
+      20: iload_2
+      21: if_icmpge     47
+      24: aload_1
+      25: iload_3
+      26: aaload
+      27: astore        4
+      29: aload_0
+      30: aload         4
+      32: invokevirtual #20                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+      35: checkcast     #50                 // class net/minecraft/world/level/ItemLike
+      38: invokevirtual #69                 // Method net/neoforged/neoforge/event/BuildCreativeModeTabContentsEvent.accept:(Lnet/minecraft/world/level/ItemLike;)V
+      41: iinc          3, 1
+      44: goto          19
+      47: goto          97
+      50: aload_0
+      51: invokevirtual #57                 // Method net/neoforged/neoforge/event/BuildCreativeModeTabContentsEvent.getTabKey:()Lnet/minecraft/resources/ResourceKey;
+      54: getstatic     #73                 // Field net/minecraft/world/item/CreativeModeTabs.INGREDIENTS:Lnet/minecraft/resources/ResourceKey;
+      57: if_acmpne     97
+      60: getstatic     #76                 // Field CORES:[Lnet/neoforged/neoforge/registries/DeferredHolder;
+      63: astore_1
+      64: aload_1
+      65: arraylength
+      66: istore_2
+      67: iconst_0
+      68: istore_3
+      69: iload_3
+      70: iload_2
+      71: if_icmpge     97
+      74: aload_1
+      75: iload_3
+      76: aaload
+      77: astore        4
+      79: aload_0
+      80: aload         4
+      82: invokevirtual #20                 // Method net/neoforged/neoforge/registries/DeferredHolder.get:()Ljava/lang/Object;
+      85: checkcast     #50                 // class net/minecraft/world/level/ItemLike
+      88: invokevirtual #69                 // Method net/neoforged/neoforge/event/BuildCreativeModeTabContentsEvent.accept:(Lnet/minecraft/world/level/ItemLike;)V
+      91: iinc          3, 1
+      94: goto          69
+      97: return
+
+  private static int lambda$registerItemColors$7(net.minecraft.world.item.ItemStack, int);
+    Code:
+       0: iload_1
+       1: iconst_1
+       2: if_icmpne     40
+       5: aload_0
+       6: invokevirtual #79                 // Method net/minecraft/world/item/ItemStack.getItem:()Lnet/minecraft/world/item/Item;
+       9: instanceof    #85                 // class dev/polaris_light/constructionwand/items/wand/ItemWand
+      12: ifeq          40
+      15: new           #87                 // class dev/polaris_light/constructionwand/basics/option/WandOptions
+      18: dup
+      19: aload_0
+      20: invokespecial #89                 // Method dev/polaris_light/constructionwand/basics/option/WandOptions."<init>":(Lnet/minecraft/world/item/ItemStack;)V
+      23: getfield      #92                 // Field dev/polaris_light/constructionwand/basics/option/WandOptions.cores:Ldev/polaris_light/constructionwand/basics/option/WandUpgradesSelectable;
+      26: invokevirtual #96                 // Method dev/polaris_light/constructionwand/basics/option/WandUpgradesSelectable.get:()Ldev/polaris_light/constructionwand/api/IWandUpgrade;
+      29: checkcast     #101                // class dev/polaris_light/constructionwand/api/IWandCore
+      32: invokeinterface #103,  1          // InterfaceMethod dev/polaris_light/constructionwand/api/IWandCore.getColor:()I
+      37: goto          41
+      40: iconst_m1
+      41: ireturn
+
+  private static float lambda$registerModelProperties$6(net.minecraft.world.item.ItemStack, net.minecraft.client.multiplayer.ClientLevel, net.minecraft.world.entity.LivingEntity, int);
+    Code:
+       0: aload_2
+       1: ifnull        14
+       4: aload_0
+       5: invokevirtual #79                 // Method net/minecraft/world/item/ItemStack.getItem:()Lnet/minecraft/world/item/Item;
+       8: instanceof    #85                 // class dev/polaris_light/constructionwand/items/wand/ItemWand
+      11: ifne          18
+      14: fconst_0
+      15: goto          49
+      18: new           #87                 // class dev/polaris_light/constructionwand/basics/option/WandOptions
+      21: dup
+      22: aload_0
+      23: invokespecial #89                 // Method dev/polaris_light/constructionwand/basics/option/WandOptions."<init>":(Lnet/minecraft/world/item/ItemStack;)V
+      26: getfield      #92                 // Field dev/polaris_light/constructionwand/basics/option/WandOptions.cores:Ldev/polaris_light/constructionwand/basics/option/WandUpgradesSelectable;
+      29: invokevirtual #96                 // Method dev/polaris_light/constructionwand/basics/option/WandUpgradesSelectable.get:()Ldev/polaris_light/constructionwand/api/IWandUpgrade;
+      32: checkcast     #101                // class dev/polaris_light/constructionwand/api/IWandCore
+      35: invokeinterface #103,  1          // InterfaceMethod dev/polaris_light/constructionwand/api/IWandCore.getColor:()I
+      40: iconst_m1
+      41: if_icmpeq     48
+      44: fconst_1
+      45: goto          49
+      48: fconst_0
+      49: freturn
+
+  private static net.minecraft.world.item.Item lambda$static$5();
+    Code:
+       0: new           #106                // class dev/polaris_light/constructionwand/items/core/ItemCoreDestruction
+       3: dup
+       4: invokestatic  #108                // Method propUpgrade:()Lnet/minecraft/world/item/Item$Properties;
+       7: invokespecial #112                // Method dev/polaris_light/constructionwand/items/core/ItemCoreDestruction."<init>":(Lnet/minecraft/world/item/Item$Properties;)V
+      10: areturn
+
+  private static net.minecraft.world.item.Item lambda$static$4();
+    Code:
+       0: new           #115                // class dev/polaris_light/constructionwand/items/core/ItemCoreAngel
+       3: dup
+       4: invokestatic  #108                // Method propUpgrade:()Lnet/minecraft/world/item/Item$Properties;
+       7: invokespecial #117                // Method dev/polaris_light/constructionwand/items/core/ItemCoreAngel."<init>":(Lnet/minecraft/world/item/Item$Properties;)V
+      10: areturn
+
+  private static net.minecraft.world.item.Item lambda$static$3();
+    Code:
+       0: new           #118                // class dev/polaris_light/constructionwand/items/wand/ItemWandInfinity
+       3: dup
+       4: invokestatic  #120                // Method propWand:()Lnet/minecraft/world/item/Item$Properties;
+       7: invokespecial #123                // Method dev/polaris_light/constructionwand/items/wand/ItemWandInfinity."<init>":(Lnet/minecraft/world/item/Item$Properties;)V
+      10: areturn
+
+  private static net.minecraft.world.item.Item lambda$static$2();
+    Code:
+       0: new           #124                // class dev/polaris_light/constructionwand/items/wand/ItemWandBasic
+       3: dup
+       4: invokestatic  #120                // Method propWand:()Lnet/minecraft/world/item/Item$Properties;
+       7: getstatic     #126                // Field net/minecraft/world/item/Tiers.DIAMOND:Lnet/minecraft/world/item/Tiers;
+      10: invokespecial #132                // Method dev/polaris_light/constructionwand/items/wand/ItemWandBasic."<init>":(Lnet/minecraft/world/item/Item$Properties;Lnet/minecraft/world/item/Tier;)V
+      13: areturn
+
+  private static net.minecraft.world.item.Item lambda$static$1();
+    Code:
+       0: new           #124                // class dev/polaris_light/constructionwand/items/wand/ItemWandBasic
+       3: dup
+       4: invokestatic  #120                // Method propWand:()Lnet/minecraft/world/item/Item$Properties;
+       7: getstatic     #135                // Field net/minecraft/world/item/Tiers.IRON:Lnet/minecraft/world/item/Tiers;
+      10: invokespecial #132                // Method dev/polaris_light/constructionwand/items/wand/ItemWandBasic."<init>":(Lnet/minecraft/world/item/Item$Properties;Lnet/minecraft/world/item/Tier;)V
+      13: areturn
+
+  private static net.minecraft.world.item.Item lambda$static$0();
+    Code:
+       0: new           #124                // class dev/polaris_light/constructionwand/items/wand/ItemWandBasic
+       3: dup
+       4: invokestatic  #120                // Method propWand:()Lnet/minecraft/world/item/Item$Properties;
+       7: getstatic     #138                // Field net/minecraft/world/item/Tiers.STONE:Lnet/minecraft/world/item/Tiers;
+      10: invokespecial #132                // Method dev/polaris_light/constructionwand/items/wand/ItemWandBasic."<init>":(Lnet/minecraft/world/item/Item$Properties;Lnet/minecraft/world/item/Tier;)V
+      13: areturn
+
+  static {};
+    Code:
+       0: getstatic     #141                // Field net/minecraft/core/registries/Registries.ITEM:Lnet/minecraft/resources/ResourceKey;
+       3: ldc           #146                // String constructionwand
+       5: invokestatic  #148                // Method net/neoforged/neoforge/registries/DeferredRegister.create:(Lnet/minecraft/resources/ResourceKey;Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredRegister;
+       8: putstatic     #154                // Field ITEMS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+      11: getstatic     #154                // Field ITEMS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+      14: ldc           #158                // String stone_wand
+      16: invokedynamic #160,  0            // InvokeDynamic #2:get:()Ljava/util/function/Supplier;
+      21: invokevirtual #163                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+      24: putstatic     #166                // Field WAND_STONE:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      27: getstatic     #154                // Field ITEMS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+      30: ldc           #170                // String iron_wand
+      32: invokedynamic #172,  0            // InvokeDynamic #3:get:()Ljava/util/function/Supplier;
+      37: invokevirtual #163                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+      40: putstatic     #173                // Field WAND_IRON:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      43: getstatic     #154                // Field ITEMS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+      46: ldc           #176                // String diamond_wand
+      48: invokedynamic #178,  0            // InvokeDynamic #4:get:()Ljava/util/function/Supplier;
+      53: invokevirtual #163                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+      56: putstatic     #179                // Field WAND_DIAMOND:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      59: getstatic     #154                // Field ITEMS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+      62: ldc           #182                // String infinity_wand
+      64: invokedynamic #184,  0            // InvokeDynamic #5:get:()Ljava/util/function/Supplier;
+      69: invokevirtual #163                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+      72: putstatic     #185                // Field WAND_INFINITY:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      75: getstatic     #154                // Field ITEMS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+      78: ldc           #188                // String core_angel
+      80: invokedynamic #190,  0            // InvokeDynamic #6:get:()Ljava/util/function/Supplier;
+      85: invokevirtual #163                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+      88: putstatic     #191                // Field CORE_ANGEL:Lnet/neoforged/neoforge/registries/DeferredHolder;
+      91: getstatic     #154                // Field ITEMS:Lnet/neoforged/neoforge/registries/DeferredRegister;
+      94: ldc           #194                // String core_destruction
+      96: invokedynamic #196,  0            // InvokeDynamic #7:get:()Ljava/util/function/Supplier;
+     101: invokevirtual #163                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     104: putstatic     #197                // Field CORE_DESTRUCTION:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     107: iconst_4
+     108: anewarray     #21                 // class net/neoforged/neoforge/registries/DeferredHolder
+     111: dup
+     112: iconst_0
+     113: getstatic     #166                // Field WAND_STONE:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     116: aastore
+     117: dup
+     118: iconst_1
+     119: getstatic     #173                // Field WAND_IRON:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     122: aastore
+     123: dup
+     124: iconst_2
+     125: getstatic     #179                // Field WAND_DIAMOND:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     128: aastore
+     129: dup
+     130: iconst_3
+     131: getstatic     #185                // Field WAND_INFINITY:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     134: aastore
+     135: putstatic     #14                 // Field WANDS:[Lnet/neoforged/neoforge/registries/DeferredHolder;
+     138: iconst_2
+     139: anewarray     #21                 // class net/neoforged/neoforge/registries/DeferredHolder
+     142: dup
+     143: iconst_0
+     144: getstatic     #191                // Field CORE_ANGEL:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     147: aastore
+     148: dup
+     149: iconst_1
+     150: getstatic     #197                // Field CORE_DESTRUCTION:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     153: aastore
+     154: putstatic     #76                 // Field CORES:[Lnet/neoforged/neoforge/registries/DeferredHolder;
+     157: return
+}

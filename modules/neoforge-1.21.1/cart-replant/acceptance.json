@@ -1,0 +1,23 @@
+{
+  "module": "local.cart-replant",
+  "artifactSha256": "82115d3a5fbd683cb05d36996772b372a8c448b985d81aacad50f6876d40114d",
+  "passed": true,
+  "gates": {
+    "build": true,
+    "isolated-runtime": true,
+    "mounted-offline": true,
+    "unload-reload": true,
+    "restart": true,
+    "normal-player-denied": true,
+    "negative-controls": true
+  },
+  "scope": "Isolated RC3, synthetic identity. Does not certify a production backup or production release.",
+  "productionDeployed": false,
+  "checks": {
+    "94": "0473e0363feffce02b20069afbbfc5648dff08dcde3bc9da056326bf116fd5e6",
+    "95": "2e181334b0d7ed34b2a3f0453d507834ea2f372a2279ea7523c6640f21350d0b",
+    "98": "79a6fb1d4dd8bb402cc501700a82ea05109be6d0569f172cc38ba8c45907e091",
+    "99": "afc993c93a528361369de51d0883585879c39afa81ce557a5c61a0bc7f06ad76",
+    "101": "5716090a928aa734f28fedc57476f3d3d84ad2ab939ffa43cdc21374f2e84447"
+  }
+}

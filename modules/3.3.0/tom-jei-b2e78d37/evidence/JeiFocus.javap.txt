@@ -1,0 +1,462 @@
+Compiled from "ScreenFocusHandler.java"
+public class mezz.jei.gui.input.focus.ScreenFocusHandler implements mezz.jei.gui.input.focus.IFocusHandler {
+  private static final mezz.jei.common.util.ReflectionUtil reflectionUtil;
+
+  private final net.minecraft.client.gui.screens.Screen screen;
+
+  private final mezz.jei.gui.input.focus.IFocusHandler focusedElement;
+
+  private final net.minecraft.client.gui.components.events.GuiEventListener storedInScreenFocus;
+
+  public static mezz.jei.gui.input.focus.ScreenFocusHandler create(net.minecraft.client.gui.screens.Screen);
+    Code:
+       0: aload_0
+       1: invokevirtual #29                 // Method net/minecraft/client/gui/screens/Screen.getFocused:()Lnet/minecraft/client/gui/components/events/GuiEventListener;
+       4: astore_1
+       5: aload_1
+       6: ifnull        19
+       9: aload_1
+      10: invokestatic  #34                 // Method mezz/jei/gui/input/focus/GuiEventListenerFocusHandler.create:(Lnet/minecraft/client/gui/components/events/GuiEventListener;)Lmezz/jei/gui/input/focus/IFocusHandler;
+      13: astore_2
+      14: aload_1
+      15: astore_3
+      16: goto          70
+      19: getstatic     #38                 // Field reflectionUtil:Lmezz/jei/common/util/ReflectionUtil;
+      22: aload_0
+      23: ldc           #40                 // class net/minecraft/client/gui/components/EditBox
+      25: invokevirtual #46                 // Method mezz/jei/common/util/ReflectionUtil.getFieldWithClass:(Ljava/lang/Object;Ljava/lang/Class;)Ljava/util/stream/Stream;
+      28: invokedynamic #68,  0             // InvokeDynamic #0:test:()Ljava/util/function/Predicate;
+      33: invokeinterface #74,  2           // InterfaceMethod java/util/stream/Stream.filter:(Ljava/util/function/Predicate;)Ljava/util/stream/Stream;
+      38: invokeinterface #78,  1           // InterfaceMethod java/util/stream/Stream.findFirst:()Ljava/util/Optional;
+      43: aconst_null
+      44: invokevirtual #84                 // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      47: checkcast     #40                 // class net/minecraft/client/gui/components/EditBox
+      50: astore        4
+      52: aload         4
+      54: ifnull        66
+      57: aload         4
+      59: invokestatic  #34                 // Method mezz/jei/gui/input/focus/GuiEventListenerFocusHandler.create:(Lnet/minecraft/client/gui/components/events/GuiEventListener;)Lmezz/jei/gui/input/focus/IFocusHandler;
+      62: astore_2
+      63: goto          68
+      66: aconst_null
+      67: areturn
+      68: aconst_null
+      69: astore_3
+      70: new           #2                  // class mezz/jei/gui/input/focus/ScreenFocusHandler
+      73: dup
+      74: aload_0
+      75: aload_2
+      76: aload_3
+      77: invokespecial #88                 // Method "<init>":(Lnet/minecraft/client/gui/screens/Screen;Lmezz/jei/gui/input/focus/IFocusHandler;Lnet/minecraft/client/gui/components/events/GuiEventListener;)V
+      80: areturn
+
+  public mezz.jei.gui.input.focus.ScreenFocusHandler(net.minecraft.client.gui.screens.Screen, mezz.jei.gui.input.focus.IFocusHandler, net.minecraft.client.gui.components.events.GuiEventListener);
+    Code:
+       0: aload_0
+       1: invokespecial #94                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #96                 // Field screen:Lnet/minecraft/client/gui/screens/Screen;
+       9: aload_0
+      10: aload_2
+      11: putfield      #98                 // Field focusedElement:Lmezz/jei/gui/input/focus/IFocusHandler;
+      14: aload_0
+      15: aload_3
+      16: putfield      #100                // Field storedInScreenFocus:Lnet/minecraft/client/gui/components/events/GuiEventListener;
+      19: return
+
+  public void unFocus();
+    Code:
+       0: aload_0
+       1: getfield      #98                 // Field focusedElement:Lmezz/jei/gui/input/focus/IFocusHandler;
+       4: ifnull        31
+       7: aload_0
+       8: getfield      #98                 // Field focusedElement:Lmezz/jei/gui/input/focus/IFocusHandler;
+      11: invokeinterface #105,  1          // InterfaceMethod mezz/jei/gui/input/focus/IFocusHandler.unFocus:()V
+      16: aload_0
+      17: getfield      #100                // Field storedInScreenFocus:Lnet/minecraft/client/gui/components/events/GuiEventListener;
+      20: ifnull        31
+      23: aload_0
+      24: getfield      #96                 // Field screen:Lnet/minecraft/client/gui/screens/Screen;
+      27: aconst_null
+      28: invokevirtual #109                // Method net/minecraft/client/gui/screens/Screen.setFocused:(Lnet/minecraft/client/gui/components/events/GuiEventListener;)V
+      31: return
+
+  public void focus();
+    Code:
+       0: aload_0
+       1: getfield      #98                 // Field focusedElement:Lmezz/jei/gui/input/focus/IFocusHandler;
+       4: ifnull        34
+       7: aload_0
+       8: getfield      #98                 // Field focusedElement:Lmezz/jei/gui/input/focus/IFocusHandler;
+      11: invokeinterface #112,  1          // InterfaceMethod mezz/jei/gui/input/focus/IFocusHandler.focus:()V
+      16: aload_0
+      17: getfield      #100                // Field storedInScreenFocus:Lnet/minecraft/client/gui/components/events/GuiEventListener;
+      20: ifnull        34
+      23: aload_0
+      24: getfield      #96                 // Field screen:Lnet/minecraft/client/gui/screens/Screen;
+      27: aload_0
+      28: getfield      #100                // Field storedInScreenFocus:Lnet/minecraft/client/gui/components/events/GuiEventListener;
+      31: invokevirtual #109                // Method net/minecraft/client/gui/screens/Screen.setFocused:(Lnet/minecraft/client/gui/components/events/GuiEventListener;)V
+      34: return
+
+  static {};
+    Code:
+       0: new           #42                 // class mezz/jei/common/util/ReflectionUtil
+       3: dup
+       4: invokespecial #114                // Method mezz/jei/common/util/ReflectionUtil."<init>":()V
+       7: putstatic     #38                 // Field reflectionUtil:Lmezz/jei/common/util/ReflectionUtil;
+      10: return
+}
+Compiled from "GuiEventListenerFocusHandler.java"
+public class mezz.jei.gui.input.focus.GuiEventListenerFocusHandler implements mezz.jei.gui.input.focus.IFocusHandler {
+  private final net.minecraft.client.gui.components.events.GuiEventListener guiEventListener;
+
+  private boolean unfocused;
+
+  public static mezz.jei.gui.input.focus.IFocusHandler create(net.minecraft.client.gui.components.events.GuiEventListener);
+    Code:
+       0: aload_0
+       1: instanceof    #15                 // class net/minecraft/client/gui/components/EditBox
+       4: ifeq          21
+       7: aload_0
+       8: checkcast     #15                 // class net/minecraft/client/gui/components/EditBox
+      11: astore_1
+      12: new           #17                 // class mezz/jei/gui/input/focus/EditBoxFocusHandler
+      15: dup
+      16: aload_1
+      17: invokespecial #21                 // Method mezz/jei/gui/input/focus/EditBoxFocusHandler."<init>":(Lnet/minecraft/client/gui/components/EditBox;)V
+      20: areturn
+      21: new           #2                  // class mezz/jei/gui/input/focus/GuiEventListenerFocusHandler
+      24: dup
+      25: aload_0
+      26: invokespecial #24                 // Method "<init>":(Lnet/minecraft/client/gui/components/events/GuiEventListener;)V
+      29: areturn
+
+  private mezz.jei.gui.input.focus.GuiEventListenerFocusHandler(net.minecraft.client.gui.components.events.GuiEventListener);
+    Code:
+       0: aload_0
+       1: invokespecial #29                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #31                 // Field guiEventListener:Lnet/minecraft/client/gui/components/events/GuiEventListener;
+       9: return
+
+  public void unFocus();
+    Code:
+       0: aload_0
+       1: aload_0
+       2: getfield      #31                 // Field guiEventListener:Lnet/minecraft/client/gui/components/events/GuiEventListener;
+       5: invokeinterface #40,  1           // InterfaceMethod net/minecraft/client/gui/components/events/GuiEventListener.isFocused:()Z
+      10: putfield      #42                 // Field unfocused:Z
+      13: aload_0
+      14: getfield      #42                 // Field unfocused:Z
+      17: ifeq          30
+      20: aload_0
+      21: getfield      #31                 // Field guiEventListener:Lnet/minecraft/client/gui/components/events/GuiEventListener;
+      24: iconst_0
+      25: invokeinterface #46,  2           // InterfaceMethod net/minecraft/client/gui/components/events/GuiEventListener.setFocused:(Z)V
+      30: return
+
+  public void focus();
+    Code:
+       0: aload_0
+       1: getfield      #42                 // Field unfocused:Z
+       4: ifeq          29
+       7: aload_0
+       8: getfield      #31                 // Field guiEventListener:Lnet/minecraft/client/gui/components/events/GuiEventListener;
+      11: invokeinterface #40,  1           // InterfaceMethod net/minecraft/client/gui/components/events/GuiEventListener.isFocused:()Z
+      16: ifne          29
+      19: aload_0
+      20: getfield      #31                 // Field guiEventListener:Lnet/minecraft/client/gui/components/events/GuiEventListener;
+      23: iconst_1
+      24: invokeinterface #46,  2           // InterfaceMethod net/minecraft/client/gui/components/events/GuiEventListener.setFocused:(Z)V
+      29: aload_0
+      30: iconst_0
+      31: putfield      #42                 // Field unfocused:Z
+      34: return
+}
+Compiled from "EditBoxFocusHandler.java"
+public class mezz.jei.gui.input.focus.EditBoxFocusHandler implements mezz.jei.gui.input.focus.IFocusHandler {
+  private final net.minecraft.client.gui.components.EditBox editBox;
+
+  private final boolean canLoseFocus;
+
+  private boolean wasFocused;
+
+  public mezz.jei.gui.input.focus.EditBoxFocusHandler(net.minecraft.client.gui.components.EditBox);
+    Code:
+       0: aload_0
+       1: invokespecial #17                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #19                 // Field editBox:Lnet/minecraft/client/gui/components/EditBox;
+       9: getstatic     #25                 // Field mezz/jei/common/platform/Services.PLATFORM:Lmezz/jei/common/platform/IPlatformHelper;
+      12: invokeinterface #31,  1           // InterfaceMethod mezz/jei/common/platform/IPlatformHelper.getScreenHelper:()Lmezz/jei/common/platform/IPlatformScreenHelper;
+      17: astore_2
+      18: aload_0
+      19: aload_2
+      20: aload_0
+      21: getfield      #19                 // Field editBox:Lnet/minecraft/client/gui/components/EditBox;
+      24: invokeinterface #36,  2           // InterfaceMethod mezz/jei/common/platform/IPlatformScreenHelper.canLoseFocus:(Lnet/minecraft/client/gui/components/EditBox;)Z
+      29: putfield      #38                 // Field canLoseFocus:Z
+      32: return
+
+  public void unFocus();
+    Code:
+       0: aload_0
+       1: getfield      #19                 // Field editBox:Lnet/minecraft/client/gui/components/EditBox;
+       4: invokevirtual #49                 // Method net/minecraft/client/gui/components/EditBox.isFocused:()Z
+       7: istore_1
+       8: iload_1
+       9: ifeq          35
+      12: aload_0
+      13: getfield      #38                 // Field canLoseFocus:Z
+      16: ifne          27
+      19: aload_0
+      20: getfield      #19                 // Field editBox:Lnet/minecraft/client/gui/components/EditBox;
+      23: iconst_1
+      24: invokevirtual #53                 // Method net/minecraft/client/gui/components/EditBox.setCanLoseFocus:(Z)V
+      27: aload_0
+      28: getfield      #19                 // Field editBox:Lnet/minecraft/client/gui/components/EditBox;
+      31: iconst_0
+      32: invokevirtual #56                 // Method net/minecraft/client/gui/components/EditBox.setFocused:(Z)V
+      35: aload_0
+      36: iload_1
+      37: putfield      #58                 // Field wasFocused:Z
+      40: return
+
+  public void focus();
+    Code:
+       0: aload_0
+       1: getfield      #58                 // Field wasFocused:Z
+       4: ifeq          45
+       7: aload_0
+       8: getfield      #19                 // Field editBox:Lnet/minecraft/client/gui/components/EditBox;
+      11: invokevirtual #49                 // Method net/minecraft/client/gui/components/EditBox.isFocused:()Z
+      14: ifne          25
+      17: aload_0
+      18: getfield      #19                 // Field editBox:Lnet/minecraft/client/gui/components/EditBox;
+      21: iconst_1
+      22: invokevirtual #56                 // Method net/minecraft/client/gui/components/EditBox.setFocused:(Z)V
+      25: aload_0
+      26: getfield      #38                 // Field canLoseFocus:Z
+      29: ifne          40
+      32: aload_0
+      33: getfield      #19                 // Field editBox:Lnet/minecraft/client/gui/components/EditBox;
+      36: iconst_0
+      37: invokevirtual #53                 // Method net/minecraft/client/gui/components/EditBox.setCanLoseFocus:(Z)V
+      40: aload_0
+      41: iconst_0
+      42: putfield      #58                 // Field wasFocused:Z
+      45: return
+}
+Compiled from "TextFieldInputHandler.java"
+public class mezz.jei.gui.input.handlers.TextFieldInputHandler implements mezz.jei.gui.input.IUserInputHandler {
+  private final mezz.jei.gui.input.GuiTextFieldFilter textFieldFilter;
+
+  public mezz.jei.gui.input.handlers.TextFieldInputHandler(mezz.jei.gui.input.GuiTextFieldFilter);
+    Code:
+       0: aload_0
+       1: invokespecial #32                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #34                 // Field textFieldFilter:Lmezz/jei/gui/input/GuiTextFieldFilter;
+       9: return
+
+  public java.util.Optional<mezz.jei.gui.input.IUserInputHandler> handleUserInput(net.minecraft.client.gui.screens.Screen, mezz.jei.gui.input.UserInput, mezz.jei.common.input.IInternalKeyMappings);
+    Code:
+       0: aload_0
+       1: aload_2
+       2: aload_3
+       3: invokevirtual #43                 // Method handleUserInputBoolean:(Lmezz/jei/gui/input/UserInput;Lmezz/jei/common/input/IInternalKeyMappings;)Z
+       6: ifeq          14
+       9: aload_0
+      10: invokestatic  #49                 // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;
+      13: areturn
+      14: invokestatic  #53                 // Method java/util/Optional.empty:()Ljava/util/Optional;
+      17: areturn
+
+  private boolean handleUserInputBoolean(mezz.jei.gui.input.UserInput, mezz.jei.common.input.IInternalKeyMappings);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokeinterface #65,  1           // InterfaceMethod mezz/jei/common/input/IInternalKeyMappings.getEnterKey:()Lmezz/jei/api/runtime/IJeiKeyMapping;
+       7: invokevirtual #69                 // Method mezz/jei/gui/input/UserInput.is:(Lmezz/jei/api/runtime/IJeiKeyMapping;)Z
+      10: ifne          26
+      13: aload_1
+      14: aload_2
+      15: invokeinterface #72,  1           // InterfaceMethod mezz/jei/common/input/IInternalKeyMappings.getEscapeKey:()Lmezz/jei/api/runtime/IJeiKeyMapping;
+      20: invokevirtual #69                 // Method mezz/jei/gui/input/UserInput.is:(Lmezz/jei/api/runtime/IJeiKeyMapping;)Z
+      23: ifeq          33
+      26: aload_0
+      27: aload_1
+      28: iconst_0
+      29: invokevirtual #76                 // Method handleSetFocused:(Lmezz/jei/gui/input/UserInput;Z)Z
+      32: ireturn
+      33: aload_1
+      34: aload_2
+      35: invokeinterface #79,  1           // InterfaceMethod mezz/jei/common/input/IInternalKeyMappings.getFocusSearch:()Lmezz/jei/api/runtime/IJeiKeyMapping;
+      40: invokevirtual #69                 // Method mezz/jei/gui/input/UserInput.is:(Lmezz/jei/api/runtime/IJeiKeyMapping;)Z
+      43: ifeq          53
+      46: aload_0
+      47: aload_1
+      48: iconst_1
+      49: invokevirtual #76                 // Method handleSetFocused:(Lmezz/jei/gui/input/UserInput;Z)Z
+      52: ireturn
+      53: aload_1
+      54: aload_2
+      55: invokeinterface #82,  1           // InterfaceMethod mezz/jei/common/input/IInternalKeyMappings.getHoveredClearSearchBar:()Lmezz/jei/api/runtime/IJeiKeyMapping;
+      60: invokevirtual #69                 // Method mezz/jei/gui/input/UserInput.is:(Lmezz/jei/api/runtime/IJeiKeyMapping;)Z
+      63: ifeq          90
+      66: aload_0
+      67: getfield      #34                 // Field textFieldFilter:Lmezz/jei/gui/input/GuiTextFieldFilter;
+      70: aload_1
+      71: invokevirtual #86                 // Method mezz/jei/gui/input/UserInput.getMouseX:()D
+      74: aload_1
+      75: invokevirtual #89                 // Method mezz/jei/gui/input/UserInput.getMouseY:()D
+      78: invokevirtual #95                 // Method mezz/jei/gui/input/GuiTextFieldFilter.isMouseOver:(DD)Z
+      81: ifeq          90
+      84: aload_0
+      85: aload_1
+      86: invokevirtual #99                 // Method handleHoveredClearSearchBar:(Lmezz/jei/gui/input/UserInput;)Z
+      89: ireturn
+      90: aload_1
+      91: aload_0
+      92: getfield      #34                 // Field textFieldFilter:Lmezz/jei/gui/input/GuiTextFieldFilter;
+      95: dup
+      96: invokestatic  #105                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+      99: pop
+     100: invokedynamic #117,  0            // InvokeDynamic #0:isMouseOver:(Lmezz/jei/gui/input/GuiTextFieldFilter;)Lmezz/jei/gui/input/IMouseOverable;
+     105: aload_0
+     106: getfield      #34                 // Field textFieldFilter:Lmezz/jei/gui/input/GuiTextFieldFilter;
+     109: dup
+     110: invokestatic  #105                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+     113: pop
+     114: invokedynamic #128,  0            // InvokeDynamic #1:mouseClicked:(Lmezz/jei/gui/input/GuiTextFieldFilter;)Lmezz/jei/gui/input/UserInput$MouseClickable;
+     119: aload_0
+     120: getfield      #34                 // Field textFieldFilter:Lmezz/jei/gui/input/GuiTextFieldFilter;
+     123: dup
+     124: invokestatic  #105                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+     127: pop
+     128: invokedynamic #139,  0            // InvokeDynamic #2:keyPressed:(Lmezz/jei/gui/input/GuiTextFieldFilter;)Lmezz/jei/gui/input/UserInput$KeyPressable;
+     133: invokevirtual #143                // Method mezz/jei/gui/input/UserInput.callVanilla:(Lmezz/jei/gui/input/IMouseOverable;Lmezz/jei/gui/input/UserInput$MouseClickable;Lmezz/jei/gui/input/UserInput$KeyPressable;)Z
+     136: ifeq          148
+     139: aload_0
+     140: aload_1
+     141: iconst_1
+     142: invokevirtual #76                 // Method handleSetFocused:(Lmezz/jei/gui/input/UserInput;Z)Z
+     145: pop
+     146: iconst_1
+     147: ireturn
+     148: aload_1
+     149: aload_2
+     150: invokeinterface #146,  1          // InterfaceMethod mezz/jei/common/input/IInternalKeyMappings.getPreviousSearch:()Lmezz/jei/api/runtime/IJeiKeyMapping;
+     155: invokevirtual #69                 // Method mezz/jei/gui/input/UserInput.is:(Lmezz/jei/api/runtime/IJeiKeyMapping;)Z
+     158: ifeq          170
+     161: aload_0
+     162: aload_1
+     163: getstatic     #150                // Field mezz/jei/common/util/TextHistory$Direction.PREVIOUS:Lmezz/jei/common/util/TextHistory$Direction;
+     166: invokevirtual #154                // Method handleNavigateHistory:(Lmezz/jei/gui/input/UserInput;Lmezz/jei/common/util/TextHistory$Direction;)Z
+     169: ireturn
+     170: aload_1
+     171: aload_2
+     172: invokeinterface #157,  1          // InterfaceMethod mezz/jei/common/input/IInternalKeyMappings.getNextSearch:()Lmezz/jei/api/runtime/IJeiKeyMapping;
+     177: invokevirtual #69                 // Method mezz/jei/gui/input/UserInput.is:(Lmezz/jei/api/runtime/IJeiKeyMapping;)Z
+     180: ifeq          192
+     183: aload_0
+     184: aload_1
+     185: getstatic     #160                // Field mezz/jei/common/util/TextHistory$Direction.NEXT:Lmezz/jei/common/util/TextHistory$Direction;
+     188: invokevirtual #154                // Method handleNavigateHistory:(Lmezz/jei/gui/input/UserInput;Lmezz/jei/common/util/TextHistory$Direction;)Z
+     191: ireturn
+     192: aload_0
+     193: getfield      #34                 // Field textFieldFilter:Lmezz/jei/gui/input/GuiTextFieldFilter;
+     196: invokevirtual #164                // Method mezz/jei/gui/input/GuiTextFieldFilter.canConsumeInput:()Z
+     199: ifeq          213
+     202: aload_1
+     203: invokevirtual #167                // Method mezz/jei/gui/input/UserInput.isAllowedChatCharacter:()Z
+     206: ifeq          213
+     209: iconst_1
+     210: goto          214
+     213: iconst_0
+     214: ireturn
+
+  private boolean handleSetFocused(mezz.jei.gui.input.UserInput, boolean);
+    Code:
+       0: aload_0
+       1: getfield      #34                 // Field textFieldFilter:Lmezz/jei/gui/input/GuiTextFieldFilter;
+       4: invokevirtual #170                // Method mezz/jei/gui/input/GuiTextFieldFilter.isFocused:()Z
+       7: iload_2
+       8: if_icmpeq     28
+      11: aload_1
+      12: invokevirtual #173                // Method mezz/jei/gui/input/UserInput.isSimulate:()Z
+      15: ifne          26
+      18: aload_0
+      19: getfield      #34                 // Field textFieldFilter:Lmezz/jei/gui/input/GuiTextFieldFilter;
+      22: iload_2
+      23: invokevirtual #177                // Method mezz/jei/gui/input/GuiTextFieldFilter.setFocused:(Z)V
+      26: iconst_1
+      27: ireturn
+      28: iconst_0
+      29: ireturn
+
+  private boolean handleHoveredClearSearchBar(mezz.jei.gui.input.UserInput);
+    Code:
+       0: aload_1
+       1: invokevirtual #173                // Method mezz/jei/gui/input/UserInput.isSimulate:()Z
+       4: ifne          24
+       7: aload_0
+       8: getfield      #34                 // Field textFieldFilter:Lmezz/jei/gui/input/GuiTextFieldFilter;
+      11: ldc           #181                // String
+      13: invokevirtual #185                // Method mezz/jei/gui/input/GuiTextFieldFilter.setValue:(Ljava/lang/String;)V
+      16: aload_0
+      17: getfield      #34                 // Field textFieldFilter:Lmezz/jei/gui/input/GuiTextFieldFilter;
+      20: iconst_1
+      21: invokevirtual #177                // Method mezz/jei/gui/input/GuiTextFieldFilter.setFocused:(Z)V
+      24: iconst_1
+      25: ireturn
+
+  private boolean handleNavigateHistory(mezz.jei.gui.input.UserInput, mezz.jei.common.util.TextHistory$Direction);
+    Code:
+       0: aload_0
+       1: getfield      #34                 // Field textFieldFilter:Lmezz/jei/gui/input/GuiTextFieldFilter;
+       4: invokevirtual #170                // Method mezz/jei/gui/input/GuiTextFieldFilter.isFocused:()Z
+       7: ifeq          42
+      10: aload_0
+      11: getfield      #34                 // Field textFieldFilter:Lmezz/jei/gui/input/GuiTextFieldFilter;
+      14: aload_2
+      15: invokevirtual #189                // Method mezz/jei/gui/input/GuiTextFieldFilter.getHistory:(Lmezz/jei/common/util/TextHistory$Direction;)Ljava/util/Optional;
+      18: aload_0
+      19: aload_1
+      20: invokedynamic #201,  0            // InvokeDynamic #3:apply:(Lmezz/jei/gui/input/handlers/TextFieldInputHandler;Lmezz/jei/gui/input/UserInput;)Ljava/util/function/Function;
+      25: invokevirtual #205                // Method java/util/Optional.map:(Ljava/util/function/Function;)Ljava/util/Optional;
+      28: iconst_0
+      29: invokestatic  #211                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      32: invokevirtual #214                // Method java/util/Optional.orElse:(Ljava/lang/Object;)Ljava/lang/Object;
+      35: checkcast     #207                // class java/lang/Boolean
+      38: invokevirtual #217                // Method java/lang/Boolean.booleanValue:()Z
+      41: ireturn
+      42: iconst_0
+      43: ireturn
+
+  public void unfocus();
+    Code:
+       0: aload_0
+       1: getfield      #34                 // Field textFieldFilter:Lmezz/jei/gui/input/GuiTextFieldFilter;
+       4: iconst_0
+       5: invokevirtual #177                // Method mezz/jei/gui/input/GuiTextFieldFilter.setFocused:(Z)V
+       8: return
+
+  private java.lang.Boolean lambda$handleNavigateHistory$0(mezz.jei.gui.input.UserInput, java.lang.String);
+    Code:
+       0: aload_1
+       1: invokevirtual #173                // Method mezz/jei/gui/input/UserInput.isSimulate:()Z
+       4: ifne          15
+       7: aload_0
+       8: getfield      #34                 // Field textFieldFilter:Lmezz/jei/gui/input/GuiTextFieldFilter;
+      11: aload_2
+      12: invokevirtual #185                // Method mezz/jei/gui/input/GuiTextFieldFilter.setValue:(Ljava/lang/String;)V
+      15: iconst_1
+      16: invokestatic  #211                // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      19: areturn
+}

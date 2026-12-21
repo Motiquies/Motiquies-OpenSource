@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "module": "local.restaurant-workpoint-e41",
+  "sourceRoot": "${CODEX_ROOT}/2026-11-07/d-d-tools-2-2-5/work/release-3.3.0/fixes-e41-restaurant-workpoint",
+  "importedFrozenFiles": [
+    {
+      "path": "README.md",
+      "source": "README.md",
+      "sha256": "d7e0a87fde5a9ff5cd8238c98acd18dd3d50dae47816e23cacdea0068e0fa68a"
+    },
+    {
+      "path": "build.py",
+      "source": "build.py",
+      "sha256": "031be42c1338f3853b76e0aa0b30349ca03a88e208ed0117aa6df57da4106eb2"
+    },
+    {
+      "path": "provenance/source/build.before-sdk-env.py",
+      "source": "build/provenance/build.before-sdk-env.py",
+      "sha256": "60471705b36f39f38a0c22508a132005c41963f1ec6f87e33256b6caf3b8c5c7"
+    },
+    {
+      "path": "src/main/java/org/motiquies/restaurantworkpoint/RestaurantWorkpointMod.java",
+      "source": "src/main/java/org/motiquies/restaurantworkpoint/RestaurantWorkpointMod.java",
+      "sha256": "686b13a3be97b4dd3be6db91dd549b9b15c26de67ff7244c5bd9fc9f3de8b521"
+    },
+    {
+      "path": "src/main/java/org/motiquies/restaurantworkpoint/mixin/StockpotWorkpointMixin.java",
+      "source": "src/main/java/org/motiquies/restaurantworkpoint/mixin/StockpotWorkpointMixin.java",
+      "sha256": "a43340ee63c7b085bf02656b69a5afdd390b24e23493a978bdb93e91847dc2a2"
+    },
+    {
+      "path": "src/main/resources/META-INF/neoforge.mods.toml",
+      "source": "src/main/resources/META-INF/neoforge.mods.toml",
+      "sha256": "e61a3f04051f00a69f379f82994ac5099a2d5a3d9cb31c8c445526a7c53d1f29"
+    },
+    {
+      "path": "src/main/resources/motiquies_restaurant_workpoint.mixins.json",
+      "source": "src/main/resources/motiquies_restaurant_workpoint.mixins.json",
+      "sha256": "7bb3a675f9ab358a939988912d37cef6c292b49e1e008b9e880aa48158daed72"
+    },
+    {
+      "path": "test/fixtures/com/github/tartaricacid/touhoulittlemaid/entity/passive/EntityMaid.java",
+      "source": "test/fixtures/com/github/tartaricacid/touhoulittlemaid/entity/passive/EntityMaid.java",
+      "sha256": "42f94fcafc0af89688642a9fb165c794c2b4122560e7752068e8ac752bc0ab41"
+    },
+    {
+      "path": "test/fixtures/com/github/ysbbbbbb/kaleidoscopecookery/init/ModPoi.java",
+      "source": "test/fixtures/com/github/ysbbbbbb/kaleidoscopecookery/init/ModPoi.java",
+      "sha256": "128f3c7a418e49d7599d33dae5d07266ef0ca4b97f2e731f641248a1db98f587"
+    },
+    {
+      "path": "test/fixtures/com/mastermarisa/maid_restaurant/config/RestaurantConfig.java",
+      "source": "test/fixtures/com/mastermarisa/maid_restaurant/config/RestaurantConfig.java",
+      "sha256": "58b2fcc609404eb296fa57c5387379bb753a6ae9fa1dff873e86154321144d35"
+    },
+    {
+      "path": "test/fixtures/com/mastermarisa/maid_restaurant/data/TagBlock.java",
+      "source": "test/fixtures/com/mastermarisa/maid_restaurant/data/TagBlock.java",
+      "sha256": "220c9972af47c8940fa5c74400f1b85fcbc6de8e1352c6158ebf139e6553a87c"
+    },
+    {
+      "path": "test/fixtures/com/mastermarisa/maid_restaurant/utils/BlockUsageManager.java",
+      "source": "test/fixtures/com/mastermarisa/maid_restaurant/utils/BlockUsageManager.java",
+      "sha256": "fcd6923ceea8e5c0ac60b0771a9280470053c46b0f74fb78f4cd2a542e94f487"
+    },
+    {
+      "path": "test/fixtures/net/minecraft/core/BlockPos.java",
+      "source": "test/fixtures/net/minecraft/core/BlockPos.java",
+      "sha256": "8f27aef8556724b11d4f75598b9f7680c73a86c97acc4795b86aeac96fef3611"
+    },
+    {
+      "path": "test/fixtures/net/minecraft/core/Direction.java",
+      "source": "test/fixtures/net/minecraft/core/Direction.java",
+      "sha256": "ed9759c526662e8cf5515fe2cc5a1befd719ad1862b5616c01021c84a0f6a765"
+    },
+    {
+      "path": "test/fixtures/net/minecraft/core/Holder.java",
+      "source": "test/fixtures/net/minecraft/core/Holder.java",
+      "sha256": "8e341740111eb0dda4fd88b7023cd4db89bb051679c38e6cf23ef9dfebec80cd"
+    },
+    {
+      "path": "test/fixtures/net/minecraft/core/Vec3i.java",
+      "source": "test/fixtures/net/minecraft/core/Vec3i.java",
+      "sha256": "9807b77c7452ee1840f65a323b32a8bacd497d5e2b9df66d218c29b3105f6618"
+    },
+    {
+      "path": "test/fixtures/net/minecraft/server/level/ServerChunkCache.java",
+      "source": "test/fixtures/net/minecraft/server/level/ServerChunkCache.java",
+      "sha256": "fcc40742c7edb4df8ec528462da62fcdd51ba4d0c333014f90ae404ca936d777"
+    },
+    {
+      "path": "test/fixtures/net/minecraft/server/level/ServerLevel.java",
+      "source": "test/fixtures/net/minecraft/server/level/ServerLevel.java",
+      "sha256": "fa4e080aa5624cb1974b92197fe11c58753e510450586fa49e8d6bcd99f366dd"
+    },
+    {
+      "path": "test/fixtures/net/minecraft/tags/TagKey.java",
+      "source": "test/fixtures/net/minecraft/tags/TagKey.java",
+      "sha256": "3fe74f17497fac42fe084dde59a6e0cc171bf8778e79731f1e6ea80687e93a22"
+    },
+    {
+      "path": "test/fixtures/net/minecraft/world/entity/ai/village/poi/PoiManager.java",
+      "source": "test/fixtures/net/minecraft/world/entity/ai/village/poi/PoiManager.java",
+      "sha256": "93a263ab8cd8c04f9c58d9eed2015075f61b7fa2632bb147e793165ed3af8c51"
+    },
+    {
+      "path": "test/fixtures/net/minecraft/world/entity/ai/village/poi/PoiRecord.java",
+      "source": "test/fixtures/net/minecraft/world/entity/ai/village/poi/PoiRecord.java",
+      "sha256": "775702ff3cbecad69dd9066ce8687a9729a2fb3a14fbe4219b4aa0b6dae0f14a"
+    },
+    {
+      "path": "test/fixtures/net/minecraft/world/entity/ai/village/poi/PoiType.java",
+      "source": "test/fixtures/net/minecraft/world/entity/ai/village/poi/PoiType.java",
+      "sha256": "b7325b063a61fdb8b5c45d928bd993df51d8fe2ff4a4f0f6891a77a0ba95dd54"
+    },
+    {
+      "path": "test/fixtures/net/minecraft/world/level/block/Block.java",
+      "source": "test/fixtures/net/minecraft/world/level/block/Block.java",
+      "sha256": "9f62e6fcf12db488115e962ce334b44184ad222197564568b8c0dc5e0feb3ebe"
+    },
+    {
+      "path": "test/fixtures/net/minecraft/world/level/block/state/BlockState.java",
+      "source": "test/fixtures/net/minecraft/world/level/block/state/BlockState.java",
+      "sha256": "2f4b11e9b091c26becc3db02c8e4da736e79141b20a18ba753c89786bf63bf6b"
+    },
+    {
+      "path": "test/fixtures/net/minecraft/world/level/chunk/LevelChunk.java",
+      "source": "test/fixtures/net/minecraft/world/level/chunk/LevelChunk.java",
+      "sha256": "70d7497d0f652d7cb14c20ee891465b7af8ac3a041ec1d9d7ee7a666348e0a1d"
+    },
+    {
+      "path": "test/fixtures/net/minecraft/world/phys/AABB.java",
+      "source": "test/fixtures/net/minecraft/world/phys/AABB.java",
+      "sha256": "bda40605bb5a3b7ac1eef452d916f96a2690f9d7b298c021d5df227ac49b42ba"
+    },
+    {
+      "path": "test/fixtures/net/neoforged/neoforge/registries/DeferredHolder.java",
+      "source": "test/fixtures/net/neoforged/neoforge/registries/DeferredHolder.java",
+      "sha256": "2d8a2317339b8ccaaa0e024f8333fbc921bf18bb8c02f29006cd7c29c7be7ed2"
+    },
+    {
+      "path": "test/java/org/motiquies/restaurantworkpoint/MixinWeaveTest.java",
+      "source": "test/java/org/motiquies/restaurantworkpoint/MixinWeaveTest.java",
+      "sha256": "ba4783c9ece1f3fe6275a48cb7895bdaec42012df02f4c5bcaeb7c2309d63663"
+    },
+    {
+      "path": "test/java/org/motiquies/restaurantworkpoint/OfflineMixinService.java",
+      "source": "test/java/org/motiquies/restaurantworkpoint/OfflineMixinService.java",
+      "sha256": "5a2f2349be7db4c1d7570a25568dfff3aea774ca992bbf8b5a2ad4c508b01f5a"
+    },
+    {
+      "path": "test/java/org/motiquies/restaurantworkpoint/OfflineProperties.java",
+      "source": "test/java/org/motiquies/restaurantworkpoint/OfflineProperties.java",
+      "sha256": "72b6a3f20a836c3a237ded2ecc63976a39e6874d5f79495f5fc3fcfba8988ca6"
+    },
+    {
+      "path": "test/java/org/motiquies/restaurantworkpoint/StockpotSelectionTest.java",
+      "source": "test/java/org/motiquies/restaurantworkpoint/StockpotSelectionTest.java",
+      "sha256": "adff6732fd796503af8e879a4369668385a074ce31c64c9c15ae04fca504c536"
+    }
+  ],
+  "candidateArtifact": {
+    "name": "motiquies-restaurant-workpoint-1.0.0.jar",
+    "sha256": "09fa2221fad9e75250d07225b46d831682e413c7cb3df9175d52663b411b006c"
+  },
+  "sourceStatus": "frozen first-party source import; exact copied bytes",
+  "offlineValidation": {
+    "pinnedOriginalChecks": 83,
+    "pinnedOriginalExpectedFailures": 13,
+    "realMixinWeave": true,
+    "candidateSelectorChecks": 83,
+    "candidateFailures": 0
+  },
+  "actualGameValidation": "PENDING",
+  "releaseEligible": false,
+  "excluded": [
+    "build outputs",
+    "vendor JARs/classes/transformed bytecode",
+    "game/runtime data",
+    "private QA logs and receipts"
+  ],
+  "license": "All Rights Reserved as declared in original first-party mod metadata; no MIT license inferred"
+}

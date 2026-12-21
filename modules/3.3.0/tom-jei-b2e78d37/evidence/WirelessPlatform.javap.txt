@@ -1,0 +1,640 @@
+Compiled from "GameObject.java"
+public class com.tom.storagemod.platform.GameObject$GameRegistry<T> {
+  protected final net.neoforged.neoforge.registries.DeferredRegister<T> handle;
+
+  public com.tom.storagemod.platform.GameObject$GameRegistry(net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<T>>);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: ldc           #9                  // String toms_storage
+       8: invokestatic  #11                 // Method net/neoforged/neoforge/registries/DeferredRegister.create:(Lnet/minecraft/resources/ResourceKey;Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredRegister;
+      11: putfield      #17                 // Field handle:Lnet/neoforged/neoforge/registries/DeferredRegister;
+      14: return
+
+  public <I extends T> com.tom.storagemod.platform.GameObject<I> register(java.lang.String, java.util.function.Supplier<? extends I>);
+    Code:
+       0: new           #23                 // class com/tom/storagemod/platform/GameObject
+       3: dup
+       4: aload_0
+       5: getfield      #17                 // Field handle:Lnet/neoforged/neoforge/registries/DeferredRegister;
+       8: aload_1
+       9: aload_2
+      10: invokevirtual #25                 // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+      13: invokespecial #29                 // Method com/tom/storagemod/platform/GameObject."<init>":(Lnet/neoforged/neoforge/registries/DeferredHolder;)V
+      16: areturn
+
+  public void register(net.neoforged.bus.api.IEventBus);
+    Code:
+       0: aload_0
+       1: getfield      #17                 // Field handle:Lnet/neoforged/neoforge/registries/DeferredRegister;
+       4: aload_1
+       5: invokevirtual #32                 // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Lnet/neoforged/bus/api/IEventBus;)V
+       8: return
+}
+Compiled from "Platform.java"
+public class com.tom.storagemod.platform.Platform {
+  public static final com.tom.storagemod.platform.GameObject$GameRegistry<net.minecraft.world.item.Item> ITEMS;
+
+  public static final com.tom.storagemod.platform.GameObject$GameRegistry<net.minecraft.world.level.block.Block> BLOCKS;
+
+  public static final com.tom.storagemod.platform.GameObject$GameRegistryBE BLOCK_ENTITY;
+
+  public static final com.tom.storagemod.platform.GameObject$GameRegistry<net.minecraft.world.inventory.MenuType<?>> MENU_TYPE;
+
+  public static final net.neoforged.neoforge.registries.DeferredRegister<net.minecraft.world.item.CreativeModeTab> TAB;
+
+  public static final net.neoforged.neoforge.registries.DeferredRegister<net.neoforged.neoforge.attachment.AttachmentType<?>> ATTACHMENT_TYPES;
+
+  public static final com.tom.storagemod.platform.GameObject$GameRegistry<net.minecraft.core.component.DataComponentType<?>> DATA_COMPONENT_TYPES;
+
+  private static java.util.List<net.minecraft.world.item.Item> tabItems;
+
+  public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.item.CreativeModeTab, net.minecraft.world.item.CreativeModeTab> STORAGE_MOD_TAB;
+
+  public static final java.util.function.Supplier<net.neoforged.neoforge.attachment.AttachmentType<com.tom.storagemod.block.entity.BlockFilterAttachment>> BLOCK_FILTER;
+
+  public static boolean vivecraft;
+
+  private static boolean curios;
+
+  public com.tom.storagemod.platform.Platform();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static <I extends net.minecraft.world.item.Item> I addItemToTab(I);
+    Code:
+       0: getstatic     #7                  // Field tabItems:Ljava/util/List;
+       3: aload_0
+       4: invokeinterface #13,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       9: pop
+      10: aload_0
+      11: areturn
+
+  public static void register(net.neoforged.bus.api.IEventBus);
+    Code:
+       0: getstatic     #19                 // Field ITEMS:Lcom/tom/storagemod/platform/GameObject$GameRegistry;
+       3: aload_0
+       4: invokevirtual #23                 // Method com/tom/storagemod/platform/GameObject$GameRegistry.register:(Lnet/neoforged/bus/api/IEventBus;)V
+       7: getstatic     #29                 // Field BLOCKS:Lcom/tom/storagemod/platform/GameObject$GameRegistry;
+      10: aload_0
+      11: invokevirtual #23                 // Method com/tom/storagemod/platform/GameObject$GameRegistry.register:(Lnet/neoforged/bus/api/IEventBus;)V
+      14: getstatic     #32                 // Field BLOCK_ENTITY:Lcom/tom/storagemod/platform/GameObject$GameRegistryBE;
+      17: aload_0
+      18: invokevirtual #36                 // Method com/tom/storagemod/platform/GameObject$GameRegistryBE.register:(Lnet/neoforged/bus/api/IEventBus;)V
+      21: getstatic     #39                 // Field MENU_TYPE:Lcom/tom/storagemod/platform/GameObject$GameRegistry;
+      24: aload_0
+      25: invokevirtual #23                 // Method com/tom/storagemod/platform/GameObject$GameRegistry.register:(Lnet/neoforged/bus/api/IEventBus;)V
+      28: getstatic     #42                 // Field TAB:Lnet/neoforged/neoforge/registries/DeferredRegister;
+      31: aload_0
+      32: invokevirtual #46                 // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Lnet/neoforged/bus/api/IEventBus;)V
+      35: getstatic     #49                 // Field ATTACHMENT_TYPES:Lnet/neoforged/neoforge/registries/DeferredRegister;
+      38: aload_0
+      39: invokevirtual #46                 // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Lnet/neoforged/bus/api/IEventBus;)V
+      42: getstatic     #52                 // Field DATA_COMPONENT_TYPES:Lcom/tom/storagemod/platform/GameObject$GameRegistry;
+      45: aload_0
+      46: invokevirtual #23                 // Method com/tom/storagemod/platform/GameObject$GameRegistry.register:(Lnet/neoforged/bus/api/IEventBus;)V
+      49: return
+
+  public static net.minecraft.world.InteractionResult checkUse(net.minecraft.world.level.Level, net.minecraft.world.phys.BlockHitResult, net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand);
+    Code:
+       0: new           #55                 // class net/neoforged/neoforge/event/entity/player/PlayerInteractEvent$RightClickBlock
+       3: dup
+       4: aload_2
+       5: aload_3
+       6: aload_1
+       7: invokevirtual #57                 // Method net/minecraft/world/phys/BlockHitResult.getBlockPos:()Lnet/minecraft/core/BlockPos;
+      10: aload_1
+      11: invokespecial #63                 // Method net/neoforged/neoforge/event/entity/player/PlayerInteractEvent$RightClickBlock."<init>":(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/BlockHitResult;)V
+      14: astore        4
+      16: getstatic     #66                 // Field net/neoforged/neoforge/common/NeoForge.EVENT_BUS:Lnet/neoforged/bus/api/IEventBus;
+      19: aload         4
+      21: invokeinterface #72,  2           // InterfaceMethod net/neoforged/bus/api/IEventBus.post:(Lnet/neoforged/bus/api/Event;)Lnet/neoforged/bus/api/Event;
+      26: pop
+      27: aload         4
+      29: invokevirtual #78                 // Method net/neoforged/neoforge/event/entity/player/PlayerInteractEvent$RightClickBlock.isCanceled:()Z
+      32: ifeq          41
+      35: aload         4
+      37: invokevirtual #82                 // Method net/neoforged/neoforge/event/entity/player/PlayerInteractEvent$RightClickBlock.getCancellationResult:()Lnet/minecraft/world/InteractionResult;
+      40: areturn
+      41: aconst_null
+      42: areturn
+
+  public static <T> T checkExtraSlots(net.minecraft.world.entity.player.Player, java.util.function.Predicate<net.minecraft.world.item.ItemStack>, T, java.util.function.Function<net.minecraft.world.item.ItemStack, T>);
+    Code:
+       0: getstatic     #86                 // Field curios:Z
+       3: ifeq          66
+       6: aload_0
+       7: getstatic     #90                 // Field top/theillusivec4/curios/api/CuriosCapability.INVENTORY:Lnet/neoforged/neoforge/capabilities/EntityCapability;
+      10: invokevirtual #96                 // Method net/minecraft/world/entity/player/Player.getCapability:(Lnet/neoforged/neoforge/capabilities/EntityCapability;)Ljava/lang/Object;
+      13: checkcast     #102                // class top/theillusivec4/curios/api/type/capability/ICuriosItemHandler
+      16: astore        4
+      18: aload         4
+      20: ifnonnull     25
+      23: aload_2
+      24: areturn
+      25: aload         4
+      27: aload_1
+      28: invokeinterface #104,  2          // InterfaceMethod top/theillusivec4/curios/api/type/capability/ICuriosItemHandler.findCurios:(Ljava/util/function/Predicate;)Ljava/util/List;
+      33: astore        5
+      35: aload         5
+      37: invokeinterface #108,  1          // InterfaceMethod java/util/List.isEmpty:()Z
+      42: ifne          66
+      45: aload_3
+      46: aload         5
+      48: iconst_0
+      49: invokeinterface #111,  2          // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+      54: checkcast     #115                // class top/theillusivec4/curios/api/SlotResult
+      57: invokevirtual #117                // Method top/theillusivec4/curios/api/SlotResult.stack:()Lnet/minecraft/world/item/ItemStack;
+      60: invokeinterface #121,  2          // InterfaceMethod java/util/function/Function.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+      65: areturn
+      66: aload_2
+      67: areturn
+
+  public static boolean notifyBlocks(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.core.Direction);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_0
+       3: aload_1
+       4: invokevirtual #127                // Method net/minecraft/world/level/Level.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+       7: aload_2
+       8: invokestatic  #133                // Method java/util/EnumSet.of:(Ljava/lang/Enum;)Ljava/util/EnumSet;
+      11: iconst_0
+      12: invokestatic  #139                // Method net/neoforged/neoforge/event/EventHooks.onNeighborNotify:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Ljava/util/EnumSet;Z)Lnet/neoforged/neoforge/event/level/BlockEvent$NeighborNotifyEvent;
+      15: invokevirtual #145                // Method net/neoforged/neoforge/event/level/BlockEvent$NeighborNotifyEvent.isCanceled:()Z
+      18: ifne          25
+      21: iconst_1
+      22: goto          26
+      25: iconst_0
+      26: ireturn
+
+  public static net.minecraft.network.RegistryFriendlyByteBuf makeRegByteBuf(io.netty.buffer.ByteBuf, net.minecraft.core.RegistryAccess);
+    Code:
+       0: new           #148                // class net/minecraft/network/RegistryFriendlyByteBuf
+       3: dup
+       4: aload_0
+       5: aload_1
+       6: getstatic     #150                // Field net/neoforged/neoforge/network/connection/ConnectionType.NEOFORGE:Lnet/neoforged/neoforge/network/connection/ConnectionType;
+       9: invokespecial #156                // Method net/minecraft/network/RegistryFriendlyByteBuf."<init>":(Lio/netty/buffer/ByteBuf;Lnet/minecraft/core/RegistryAccess;Lnet/neoforged/neoforge/network/connection/ConnectionType;)V
+      12: areturn
+
+  public static net.minecraft.world.item.ItemStack getCloneItemStack(net.minecraft.world.level.Level, net.minecraft.world.phys.HitResult, net.minecraft.core.BlockPos, net.minecraft.world.entity.player.Player);
+    Code:
+       0: aload_0
+       1: aload_2
+       2: invokevirtual #127                // Method net/minecraft/world/level/Level.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+       5: aload_1
+       6: aload_0
+       7: aload_2
+       8: aload_3
+       9: invokevirtual #159                // Method net/minecraft/world/level/block/state/BlockState.getCloneItemStack:(Lnet/minecraft/world/phys/HitResult;Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/item/ItemStack;
+      12: areturn
+
+  public static boolean canScrapeWithItem(net.minecraft.world.item.ItemStack, net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand);
+    Code:
+       0: aload_0
+       1: getstatic     #165                // Field net/neoforged/neoforge/common/ItemAbilities.AXE_SCRAPE:Lnet/neoforged/neoforge/common/ItemAbility;
+       4: invokevirtual #171                // Method net/minecraft/world/item/ItemStack.canPerformAction:(Lnet/neoforged/neoforge/common/ItemAbility;)Z
+       7: ireturn
+
+  private static net.neoforged.neoforge.attachment.AttachmentType lambda$static$3();
+    Code:
+       0: invokedynamic #177,  0            // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+       5: invokestatic  #180                // Method net/neoforged/neoforge/attachment/AttachmentType.serializable:(Ljava/util/function/Function;)Lnet/neoforged/neoforge/attachment/AttachmentType$Builder;
+       8: invokevirtual #186                // Method net/neoforged/neoforge/attachment/AttachmentType$Builder.build:()Lnet/neoforged/neoforge/attachment/AttachmentType;
+      11: areturn
+
+  private static net.minecraft.world.item.CreativeModeTab lambda$static$2();
+    Code:
+       0: invokestatic  #192                // Method net/minecraft/world/item/CreativeModeTab.builder:()Lnet/minecraft/world/item/CreativeModeTab$Builder;
+       3: ldc           #198                // String itemGroup.toms_storage.tab
+       5: invokestatic  #200                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       8: invokevirtual #206                // Method net/minecraft/world/item/CreativeModeTab$Builder.title:(Lnet/minecraft/network/chat/Component;)Lnet/minecraft/world/item/CreativeModeTab$Builder;
+      11: invokedynamic #212,  0            // InvokeDynamic #1:get:()Ljava/util/function/Supplier;
+      16: invokevirtual #215                // Method net/minecraft/world/item/CreativeModeTab$Builder.icon:(Ljava/util/function/Supplier;)Lnet/minecraft/world/item/CreativeModeTab$Builder;
+      19: invokedynamic #219,  0            // InvokeDynamic #2:accept:()Lnet/minecraft/world/item/CreativeModeTab$DisplayItemsGenerator;
+      24: invokevirtual #223                // Method net/minecraft/world/item/CreativeModeTab$Builder.displayItems:(Lnet/minecraft/world/item/CreativeModeTab$DisplayItemsGenerator;)Lnet/minecraft/world/item/CreativeModeTab$Builder;
+      27: invokevirtual #227                // Method net/minecraft/world/item/CreativeModeTab$Builder.build:()Lnet/minecraft/world/item/CreativeModeTab;
+      30: areturn
+
+  private static void lambda$static$1(net.minecraft.world.item.CreativeModeTab$ItemDisplayParameters, net.minecraft.world.item.CreativeModeTab$Output);
+    Code:
+       0: getstatic     #7                  // Field tabItems:Ljava/util/List;
+       3: aload_1
+       4: dup
+       5: invokestatic  #230                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       8: pop
+       9: invokedynamic #235,  0            // InvokeDynamic #3:accept:(Lnet/minecraft/world/item/CreativeModeTab$Output;)Ljava/util/function/Consumer;
+      14: invokeinterface #238,  2          // InterfaceMethod java/util/List.forEach:(Ljava/util/function/Consumer;)V
+      19: return
+
+  private static net.minecraft.world.item.ItemStack lambda$static$0();
+    Code:
+       0: new           #172                // class net/minecraft/world/item/ItemStack
+       3: dup
+       4: getstatic     #242                // Field com/tom/storagemod/Content.terminal:Lcom/tom/storagemod/platform/GameObject;
+       7: invokevirtual #248                // Method com/tom/storagemod/platform/GameObject.get:()Ljava/lang/Object;
+      10: checkcast     #253                // class net/minecraft/world/level/ItemLike
+      13: invokespecial #255                // Method net/minecraft/world/item/ItemStack."<init>":(Lnet/minecraft/world/level/ItemLike;)V
+      16: areturn
+
+  static {};
+    Code:
+       0: new           #24                 // class com/tom/storagemod/platform/GameObject$GameRegistry
+       3: dup
+       4: getstatic     #258                // Field net/minecraft/core/registries/Registries.ITEM:Lnet/minecraft/resources/ResourceKey;
+       7: invokespecial #264                // Method com/tom/storagemod/platform/GameObject$GameRegistry."<init>":(Lnet/minecraft/resources/ResourceKey;)V
+      10: putstatic     #19                 // Field ITEMS:Lcom/tom/storagemod/platform/GameObject$GameRegistry;
+      13: new           #24                 // class com/tom/storagemod/platform/GameObject$GameRegistry
+      16: dup
+      17: getstatic     #267                // Field net/minecraft/core/registries/Registries.BLOCK:Lnet/minecraft/resources/ResourceKey;
+      20: invokespecial #264                // Method com/tom/storagemod/platform/GameObject$GameRegistry."<init>":(Lnet/minecraft/resources/ResourceKey;)V
+      23: putstatic     #29                 // Field BLOCKS:Lcom/tom/storagemod/platform/GameObject$GameRegistry;
+      26: new           #37                 // class com/tom/storagemod/platform/GameObject$GameRegistryBE
+      29: dup
+      30: invokespecial #270                // Method com/tom/storagemod/platform/GameObject$GameRegistryBE."<init>":()V
+      33: putstatic     #32                 // Field BLOCK_ENTITY:Lcom/tom/storagemod/platform/GameObject$GameRegistryBE;
+      36: new           #24                 // class com/tom/storagemod/platform/GameObject$GameRegistry
+      39: dup
+      40: getstatic     #271                // Field net/minecraft/core/registries/Registries.MENU:Lnet/minecraft/resources/ResourceKey;
+      43: invokespecial #264                // Method com/tom/storagemod/platform/GameObject$GameRegistry."<init>":(Lnet/minecraft/resources/ResourceKey;)V
+      46: putstatic     #39                 // Field MENU_TYPE:Lcom/tom/storagemod/platform/GameObject$GameRegistry;
+      49: getstatic     #274                // Field net/minecraft/core/registries/Registries.CREATIVE_MODE_TAB:Lnet/minecraft/resources/ResourceKey;
+      52: ldc_w         #279                // String toms_storage
+      55: invokestatic  #281                // Method net/neoforged/neoforge/registries/DeferredRegister.create:(Lnet/minecraft/resources/ResourceKey;Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredRegister;
+      58: putstatic     #42                 // Field TAB:Lnet/neoforged/neoforge/registries/DeferredRegister;
+      61: getstatic     #285                // Field net/neoforged/neoforge/registries/NeoForgeRegistries$Keys.ATTACHMENT_TYPES:Lnet/minecraft/resources/ResourceKey;
+      64: ldc_w         #279                // String toms_storage
+      67: invokestatic  #281                // Method net/neoforged/neoforge/registries/DeferredRegister.create:(Lnet/minecraft/resources/ResourceKey;Ljava/lang/String;)Lnet/neoforged/neoforge/registries/DeferredRegister;
+      70: putstatic     #49                 // Field ATTACHMENT_TYPES:Lnet/neoforged/neoforge/registries/DeferredRegister;
+      73: new           #24                 // class com/tom/storagemod/platform/GameObject$GameRegistry
+      76: dup
+      77: getstatic     #289                // Field net/minecraft/core/registries/Registries.DATA_COMPONENT_TYPE:Lnet/minecraft/resources/ResourceKey;
+      80: invokespecial #264                // Method com/tom/storagemod/platform/GameObject$GameRegistry."<init>":(Lnet/minecraft/resources/ResourceKey;)V
+      83: putstatic     #52                 // Field DATA_COMPONENT_TYPES:Lcom/tom/storagemod/platform/GameObject$GameRegistry;
+      86: new           #292                // class java/util/ArrayList
+      89: dup
+      90: invokespecial #294                // Method java/util/ArrayList."<init>":()V
+      93: putstatic     #7                  // Field tabItems:Ljava/util/List;
+      96: getstatic     #42                 // Field TAB:Lnet/neoforged/neoforge/registries/DeferredRegister;
+      99: ldc_w         #295                // String tab
+     102: invokedynamic #297,  0            // InvokeDynamic #4:get:()Ljava/util/function/Supplier;
+     107: invokevirtual #298                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     110: putstatic     #301                // Field STORAGE_MOD_TAB:Lnet/neoforged/neoforge/registries/DeferredHolder;
+     113: getstatic     #49                 // Field ATTACHMENT_TYPES:Lnet/neoforged/neoforge/registries/DeferredRegister;
+     116: ldc_w         #305                // String block_filter
+     119: invokedynamic #307,  0            // InvokeDynamic #5:get:()Ljava/util/function/Supplier;
+     124: invokevirtual #298                // Method net/neoforged/neoforge/registries/DeferredRegister.register:(Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/neoforged/neoforge/registries/DeferredHolder;
+     127: putstatic     #308                // Field BLOCK_FILTER:Ljava/util/function/Supplier;
+     130: invokestatic  #312                // Method net/neoforged/fml/ModList.get:()Lnet/neoforged/fml/ModList;
+     133: ldc_w         #317                // String vivecraft
+     136: invokevirtual #319                // Method net/neoforged/fml/ModList.isLoaded:(Ljava/lang/String;)Z
+     139: putstatic     #323                // Field vivecraft:Z
+     142: invokestatic  #312                // Method net/neoforged/fml/ModList.get:()Lnet/neoforged/fml/ModList;
+     145: ldc_w         #325                // String curios
+     148: invokevirtual #319                // Method net/neoforged/fml/ModList.isLoaded:(Ljava/lang/String;)Z
+     151: putstatic     #86                 // Field curios:Z
+     154: return
+}
+Compiled from "WirelessTerminal.java"
+public interface com.tom.storagemod.item.WirelessTerminal {
+  public abstract int getRange(net.minecraft.world.entity.player.Player, net.minecraft.world.item.ItemStack);
+
+  public abstract void open(net.minecraft.world.entity.player.Player, net.minecraft.world.item.ItemStack);
+
+  public abstract boolean canOpen(net.minecraft.world.item.ItemStack);
+}
+Compiled from "AdvWirelessTerminalItem.java"
+public class com.tom.storagemod.item.AdvWirelessTerminalItem extends net.minecraft.world.item.Item implements com.tom.storagemod.item.WirelessTerminal {
+  public com.tom.storagemod.item.AdvWirelessTerminalItem();
+    Code:
+       0: aload_0
+       1: new           #1                  // class net/minecraft/world/item/Item$Properties
+       4: dup
+       5: invokespecial #3                  // Method net/minecraft/world/item/Item$Properties."<init>":()V
+       8: iconst_1
+       9: invokevirtual #7                  // Method net/minecraft/world/item/Item$Properties.stacksTo:(I)Lnet/minecraft/world/item/Item$Properties;
+      12: invokespecial #11                 // Method net/minecraft/world/item/Item."<init>":(Lnet/minecraft/world/item/Item$Properties;)V
+      15: return
+
+  public void appendHoverText(net.minecraft.world.item.ItemStack, net.minecraft.world.item.Item$TooltipContext, java.util.List<net.minecraft.network.chat.Component>, net.minecraft.world.item.TooltipFlag);
+    Code:
+       0: ldc           #16                 // String adv_wireless_terminal
+       2: aload_3
+       3: iconst_1
+       4: anewarray     #18                 // class java/lang/Object
+       7: dup
+       8: iconst_0
+       9: invokestatic  #20                 // Method com/tom/storagemod/Config.get:()Lcom/tom/storagemod/Config;
+      12: getfield      #26                 // Field com/tom/storagemod/Config.advWirelessRange:I
+      15: invokestatic  #30                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      18: aastore
+      19: invokestatic  #36                 // Method com/tom/storagemod/client/ClientUtil.tooltip:(Ljava/lang/String;Ljava/util/List;[Ljava/lang/Object;)V
+      22: invokestatic  #20                 // Method com/tom/storagemod/Config.get:()Lcom/tom/storagemod/Config;
+      25: getfield      #42                 // Field com/tom/storagemod/Config.wirelessTermBeaconLvl:I
+      28: iconst_m1
+      29: if_icmpeq     99
+      32: ldc           #45                 // String adv_wireless_terminal.beacon
+      34: iconst_0
+      35: aload_3
+      36: iconst_0
+      37: anewarray     #18                 // class java/lang/Object
+      40: invokestatic  #47                 // Method com/tom/storagemod/client/ClientUtil.tooltip:(Ljava/lang/String;ZLjava/util/List;[Ljava/lang/Object;)V
+      43: ldc           #50                 // String adv_wireless_terminal.beacon1
+      45: iconst_0
+      46: aload_3
+      47: iconst_1
+      48: anewarray     #18                 // class java/lang/Object
+      51: dup
+      52: iconst_0
+      53: invokestatic  #20                 // Method com/tom/storagemod/Config.get:()Lcom/tom/storagemod/Config;
+      56: getfield      #42                 // Field com/tom/storagemod/Config.wirelessTermBeaconLvl:I
+      59: invokestatic  #30                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      62: aastore
+      63: invokestatic  #47                 // Method com/tom/storagemod/client/ClientUtil.tooltip:(Ljava/lang/String;ZLjava/util/List;[Ljava/lang/Object;)V
+      66: invokestatic  #20                 // Method com/tom/storagemod/Config.get:()Lcom/tom/storagemod/Config;
+      69: getfield      #52                 // Field com/tom/storagemod/Config.wirelessTermBeaconLvlCrossDim:I
+      72: iconst_m1
+      73: if_icmpeq     99
+      76: ldc           #55                 // String adv_wireless_terminal.beacon2
+      78: iconst_0
+      79: aload_3
+      80: iconst_1
+      81: anewarray     #18                 // class java/lang/Object
+      84: dup
+      85: iconst_0
+      86: invokestatic  #20                 // Method com/tom/storagemod/Config.get:()Lcom/tom/storagemod/Config;
+      89: getfield      #52                 // Field com/tom/storagemod/Config.wirelessTermBeaconLvlCrossDim:I
+      92: invokestatic  #30                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      95: aastore
+      96: invokestatic  #47                 // Method com/tom/storagemod/client/ClientUtil.tooltip:(Ljava/lang/String;ZLjava/util/List;[Ljava/lang/Object;)V
+      99: aload_1
+     100: getstatic     #57                 // Field com/tom/storagemod/Content.boundPosComponent:Lcom/tom/storagemod/platform/GameObject;
+     103: invokevirtual #63                 // Method com/tom/storagemod/platform/GameObject.get:()Ljava/lang/Object;
+     106: checkcast     #68                 // class net/minecraft/core/component/DataComponentType
+     109: invokevirtual #70                 // Method net/minecraft/world/item/ItemStack.get:(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;
+     112: checkcast     #75                 // class com/tom/storagemod/components/WorldPos
+     115: astore        5
+     117: aload         5
+     119: ifnull        210
+     122: aload         5
+     124: invokevirtual #77                 // Method com/tom/storagemod/components/WorldPos.pos:()Lnet/minecraft/core/BlockPos;
+     127: invokevirtual #81                 // Method net/minecraft/core/BlockPos.getX:()I
+     130: istore        6
+     132: aload         5
+     134: invokevirtual #77                 // Method com/tom/storagemod/components/WorldPos.pos:()Lnet/minecraft/core/BlockPos;
+     137: invokevirtual #87                 // Method net/minecraft/core/BlockPos.getY:()I
+     140: istore        7
+     142: aload         5
+     144: invokevirtual #77                 // Method com/tom/storagemod/components/WorldPos.pos:()Lnet/minecraft/core/BlockPos;
+     147: invokevirtual #90                 // Method net/minecraft/core/BlockPos.getZ:()I
+     150: istore        8
+     152: aload         5
+     154: invokevirtual #93                 // Method com/tom/storagemod/components/WorldPos.dim:()Lnet/minecraft/resources/ResourceKey;
+     157: invokevirtual #97                 // Method net/minecraft/resources/ResourceKey.location:()Lnet/minecraft/resources/ResourceLocation;
+     160: invokevirtual #103                // Method net/minecraft/resources/ResourceLocation.toString:()Ljava/lang/String;
+     163: astore        9
+     165: aload_3
+     166: ldc           #109                // String tooltip.toms_storage.adv_wireless_terminal.bound
+     168: iconst_4
+     169: anewarray     #18                 // class java/lang/Object
+     172: dup
+     173: iconst_0
+     174: iload         6
+     176: invokestatic  #30                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     179: aastore
+     180: dup
+     181: iconst_1
+     182: iload         7
+     184: invokestatic  #30                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     187: aastore
+     188: dup
+     189: iconst_2
+     190: iload         8
+     192: invokestatic  #30                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     195: aastore
+     196: dup
+     197: iconst_3
+     198: aload         9
+     200: aastore
+     201: invokestatic  #111                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+     204: invokeinterface #117,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     209: pop
+     210: aload_3
+     211: ldc           #123                // String tooltip.toms_storage.adv_wireless_terminal.keybind
+     213: iconst_1
+     214: anewarray     #18                 // class java/lang/Object
+     217: dup
+     218: iconst_0
+     219: ldc           #125                // String tooltip.toms_storage.adv_wireless_terminal.keybind.outline
+     221: iconst_1
+     222: anewarray     #18                 // class java/lang/Object
+     225: dup
+     226: iconst_0
+     227: ldc           #127                // String key.toms_storage.open_terminal
+     229: invokestatic  #129                // InterfaceMethod net/minecraft/network/chat/Component.keybind:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     232: aastore
+     233: invokestatic  #111                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+     236: getstatic     #133                // Field net/minecraft/ChatFormatting.GREEN:Lnet/minecraft/ChatFormatting;
+     239: invokevirtual #139                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+     242: aastore
+     243: invokestatic  #111                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+     246: invokeinterface #117,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     251: pop
+     252: return
+
+  public net.minecraft.world.InteractionResultHolder<net.minecraft.world.item.ItemStack> use(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand);
+    Code:
+       0: new           #145                // class net/minecraft/world/InteractionResultHolder
+       3: dup
+       4: aload_1
+       5: aload_2
+       6: aload_3
+       7: invokevirtual #147                // Method net/minecraft/world/entity/player/Player.getItemInHand:(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;
+      10: aload_2
+      11: aload_3
+      12: invokestatic  #153                // Method activateTerminal:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;
+      15: aload_2
+      16: aload_3
+      17: invokevirtual #147                // Method net/minecraft/world/entity/player/Player.getItemInHand:(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;
+      20: invokespecial #159                // Method net/minecraft/world/InteractionResultHolder."<init>":(Lnet/minecraft/world/InteractionResult;Ljava/lang/Object;)V
+      23: areturn
+
+  public static net.minecraft.world.InteractionResult activateTerminal(net.minecraft.world.level.Level, net.minecraft.world.item.ItemStack, net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand);
+    Code:
+       0: aload_1
+       1: getstatic     #57                 // Field com/tom/storagemod/Content.boundPosComponent:Lcom/tom/storagemod/platform/GameObject;
+       4: invokevirtual #63                 // Method com/tom/storagemod/platform/GameObject.get:()Ljava/lang/Object;
+       7: checkcast     #68                 // class net/minecraft/core/component/DataComponentType
+      10: invokevirtual #70                 // Method net/minecraft/world/item/ItemStack.get:(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;
+      13: checkcast     #75                 // class com/tom/storagemod/components/WorldPos
+      16: astore        4
+      18: aload         4
+      20: ifnull        205
+      23: aload_0
+      24: getfield      #162                // Field net/minecraft/world/level/Level.isClientSide:Z
+      27: ifne          201
+      30: aload         4
+      32: invokevirtual #77                 // Method com/tom/storagemod/components/WorldPos.pos:()Lnet/minecraft/core/BlockPos;
+      35: invokevirtual #81                 // Method net/minecraft/core/BlockPos.getX:()I
+      38: istore        5
+      40: aload         4
+      42: invokevirtual #77                 // Method com/tom/storagemod/components/WorldPos.pos:()Lnet/minecraft/core/BlockPos;
+      45: invokevirtual #87                 // Method net/minecraft/core/BlockPos.getY:()I
+      48: istore        6
+      50: aload         4
+      52: invokevirtual #77                 // Method com/tom/storagemod/components/WorldPos.pos:()Lnet/minecraft/core/BlockPos;
+      55: invokevirtual #90                 // Method net/minecraft/core/BlockPos.getZ:()I
+      58: istore        7
+      60: aload_0
+      61: invokevirtual #168                // Method net/minecraft/world/level/Level.getServer:()Lnet/minecraft/server/MinecraftServer;
+      64: aload         4
+      66: invokevirtual #93                 // Method com/tom/storagemod/components/WorldPos.dim:()Lnet/minecraft/resources/ResourceKey;
+      69: invokevirtual #172                // Method net/minecraft/server/MinecraftServer.getLevel:(Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/server/level/ServerLevel;
+      72: astore        8
+      74: aload         8
+      76: new           #82                 // class net/minecraft/core/BlockPos
+      79: dup
+      80: iload         5
+      82: iload         6
+      84: iload         7
+      86: invokespecial #178                // Method net/minecraft/core/BlockPos."<init>":(III)V
+      89: invokevirtual #181                // Method net/minecraft/world/level/Level.isLoaded:(Lnet/minecraft/core/BlockPos;)Z
+      92: ifeq          188
+      95: new           #185                // class net/minecraft/world/phys/BlockHitResult
+      98: dup
+      99: new           #187                // class net/minecraft/world/phys/Vec3
+     102: dup
+     103: iload         5
+     105: i2d
+     106: iload         6
+     108: i2d
+     109: iload         7
+     111: i2d
+     112: invokespecial #189                // Method net/minecraft/world/phys/Vec3."<init>":(DDD)V
+     115: getstatic     #192                // Field net/minecraft/core/Direction.UP:Lnet/minecraft/core/Direction;
+     118: new           #82                 // class net/minecraft/core/BlockPos
+     121: dup
+     122: iload         5
+     124: iload         6
+     126: iload         7
+     128: invokespecial #178                // Method net/minecraft/core/BlockPos."<init>":(III)V
+     131: iconst_1
+     132: invokespecial #198                // Method net/minecraft/world/phys/BlockHitResult."<init>":(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/core/Direction;Lnet/minecraft/core/BlockPos;Z)V
+     135: astore        9
+     137: aload         8
+     139: aload         9
+     141: invokevirtual #201                // Method net/minecraft/world/phys/BlockHitResult.getBlockPos:()Lnet/minecraft/core/BlockPos;
+     144: invokevirtual #204                // Method net/minecraft/world/level/Level.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+     147: astore        10
+     149: aload         10
+     151: getstatic     #208                // Field com/tom/storagemod/StorageTags.REMOTE_ACTIVATE:Lnet/minecraft/tags/TagKey;
+     154: invokevirtual #214                // Method net/minecraft/world/level/block/state/BlockState.is:(Lnet/minecraft/tags/TagKey;)Z
+     157: ifeq          175
+     160: aload         10
+     162: aload         8
+     164: aload_2
+     165: aload         9
+     167: invokevirtual #220                // Method net/minecraft/world/level/block/state/BlockState.useWithoutItem:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/InteractionResult;
+     170: astore        11
+     172: aload         11
+     174: areturn
+     175: aload_2
+     176: ldc           #224                // String chat.toms_storage.terminal_invalid_block
+     178: invokestatic  #226                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     181: iconst_1
+     182: invokevirtual #228                // Method net/minecraft/world/entity/player/Player.displayClientMessage:(Lnet/minecraft/network/chat/Component;Z)V
+     185: goto          198
+     188: aload_2
+     189: ldc           #232                // String chat.toms_storage.terminal_not_loaded
+     191: invokestatic  #226                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     194: iconst_1
+     195: invokevirtual #228                // Method net/minecraft/world/entity/player/Player.displayClientMessage:(Lnet/minecraft/network/chat/Component;Z)V
+     198: goto          205
+     201: getstatic     #234                // Field net/minecraft/world/InteractionResult.CONSUME:Lnet/minecraft/world/InteractionResult;
+     204: areturn
+     205: getstatic     #240                // Field net/minecraft/world/InteractionResult.PASS:Lnet/minecraft/world/InteractionResult;
+     208: areturn
+
+  public net.minecraft.world.InteractionResult useOn(net.minecraft.world.item.context.UseOnContext);
+    Code:
+       0: aload_1
+       1: invokevirtual #243                // Method net/minecraft/world/item/context/UseOnContext.isSecondaryUseActive:()Z
+       4: ifeq          117
+       7: aload_1
+       8: invokevirtual #249                // Method net/minecraft/world/item/context/UseOnContext.getLevel:()Lnet/minecraft/world/level/Level;
+      11: getfield      #162                // Field net/minecraft/world/level/Level.isClientSide:Z
+      14: ifne          113
+      17: aload_1
+      18: invokevirtual #252                // Method net/minecraft/world/item/context/UseOnContext.getClickedPos:()Lnet/minecraft/core/BlockPos;
+      21: astore_2
+      22: aload_1
+      23: invokevirtual #249                // Method net/minecraft/world/item/context/UseOnContext.getLevel:()Lnet/minecraft/world/level/Level;
+      26: aload_2
+      27: invokevirtual #204                // Method net/minecraft/world/level/Level.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+      30: astore_3
+      31: aload_3
+      32: getstatic     #208                // Field com/tom/storagemod/StorageTags.REMOTE_ACTIVATE:Lnet/minecraft/tags/TagKey;
+      35: invokevirtual #214                // Method net/minecraft/world/level/block/state/BlockState.is:(Lnet/minecraft/tags/TagKey;)Z
+      38: ifeq          110
+      41: aload_1
+      42: invokevirtual #255                // Method net/minecraft/world/item/context/UseOnContext.getItemInHand:()Lnet/minecraft/world/item/ItemStack;
+      45: astore        4
+      47: aload         4
+      49: invokestatic  #258                // Method net/minecraft/core/component/DataComponentPatch.builder:()Lnet/minecraft/core/component/DataComponentPatch$Builder;
+      52: getstatic     #57                 // Field com/tom/storagemod/Content.boundPosComponent:Lcom/tom/storagemod/platform/GameObject;
+      55: invokevirtual #63                 // Method com/tom/storagemod/platform/GameObject.get:()Ljava/lang/Object;
+      58: checkcast     #68                 // class net/minecraft/core/component/DataComponentType
+      61: new           #75                 // class com/tom/storagemod/components/WorldPos
+      64: dup
+      65: aload_1
+      66: invokevirtual #249                // Method net/minecraft/world/item/context/UseOnContext.getLevel:()Lnet/minecraft/world/level/Level;
+      69: invokevirtual #264                // Method net/minecraft/world/level/Level.dimension:()Lnet/minecraft/resources/ResourceKey;
+      72: aload_2
+      73: invokespecial #267                // Method com/tom/storagemod/components/WorldPos."<init>":(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/core/BlockPos;)V
+      76: invokevirtual #270                // Method net/minecraft/core/component/DataComponentPatch$Builder.set:(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Lnet/minecraft/core/component/DataComponentPatch$Builder;
+      79: invokevirtual #276                // Method net/minecraft/core/component/DataComponentPatch$Builder.build:()Lnet/minecraft/core/component/DataComponentPatch;
+      82: invokevirtual #280                // Method net/minecraft/world/item/ItemStack.applyComponents:(Lnet/minecraft/core/component/DataComponentPatch;)V
+      85: aload_1
+      86: invokevirtual #284                // Method net/minecraft/world/item/context/UseOnContext.getPlayer:()Lnet/minecraft/world/entity/player/Player;
+      89: ifnull        106
+      92: aload_1
+      93: invokevirtual #284                // Method net/minecraft/world/item/context/UseOnContext.getPlayer:()Lnet/minecraft/world/entity/player/Player;
+      96: ldc_w         #288                // String chat.toms_storage.terminal_bound
+      99: invokestatic  #226                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     102: iconst_1
+     103: invokevirtual #228                // Method net/minecraft/world/entity/player/Player.displayClientMessage:(Lnet/minecraft/network/chat/Component;Z)V
+     106: getstatic     #290                // Field net/minecraft/world/InteractionResult.SUCCESS:Lnet/minecraft/world/InteractionResult;
+     109: areturn
+     110: goto          117
+     113: getstatic     #234                // Field net/minecraft/world/InteractionResult.CONSUME:Lnet/minecraft/world/InteractionResult;
+     116: areturn
+     117: getstatic     #240                // Field net/minecraft/world/InteractionResult.PASS:Lnet/minecraft/world/InteractionResult;
+     120: areturn
+
+  public int getRange(net.minecraft.world.entity.player.Player, net.minecraft.world.item.ItemStack);
+    Code:
+       0: invokestatic  #20                 // Method com/tom/storagemod/Config.get:()Lcom/tom/storagemod/Config;
+       3: getfield      #26                 // Field com/tom/storagemod/Config.advWirelessRange:I
+       6: ireturn
+
+  public void open(net.minecraft.world.entity.player.Player, net.minecraft.world.item.ItemStack);
+    Code:
+       0: aload_1
+       1: invokevirtual #293                // Method net/minecraft/world/entity/player/Player.level:()Lnet/minecraft/world/level/Level;
+       4: aload_2
+       5: aload_1
+       6: getstatic     #296                // Field net/minecraft/world/InteractionHand.MAIN_HAND:Lnet/minecraft/world/InteractionHand;
+       9: invokestatic  #153                // Method activateTerminal:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/InteractionResult;
+      12: pop
+      13: return
+
+  public boolean canOpen(net.minecraft.world.item.ItemStack);
+    Code:
+       0: iconst_1
+       1: ireturn
+}

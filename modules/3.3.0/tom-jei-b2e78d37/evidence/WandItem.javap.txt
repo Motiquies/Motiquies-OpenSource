@@ -1,0 +1,393 @@
+Compiled from "ItemWand.java"
+public abstract class dev.polaris_light.constructionwand.items.wand.ItemWand extends net.minecraft.world.item.Item implements dev.polaris_light.constructionwand.data.ICustomItemModel {
+  public dev.polaris_light.constructionwand.items.wand.ItemWand(net.minecraft.world.item.Item$Properties);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #1                  // Method net/minecraft/world/item/Item."<init>":(Lnet/minecraft/world/item/Item$Properties;)V
+       5: return
+
+  public net.minecraft.world.InteractionResult useOn(net.minecraft.world.item.context.UseOnContext);
+    Code:
+       0: aload_1
+       1: invokevirtual #7                  // Method net/minecraft/world/item/context/UseOnContext.getPlayer:()Lnet/minecraft/world/entity/player/Player;
+       4: astore_2
+       5: aload_1
+       6: invokevirtual #13                 // Method net/minecraft/world/item/context/UseOnContext.getHand:()Lnet/minecraft/world/InteractionHand;
+       9: astore_3
+      10: aload_1
+      11: invokevirtual #17                 // Method net/minecraft/world/item/context/UseOnContext.getLevel:()Lnet/minecraft/world/level/Level;
+      14: astore        4
+      16: aload         4
+      18: getfield      #21                 // Field net/minecraft/world/level/Level.isClientSide:Z
+      21: ifne          28
+      24: aload_2
+      25: ifnonnull     32
+      28: getstatic     #27                 // Field net/minecraft/world/InteractionResult.FAIL:Lnet/minecraft/world/InteractionResult;
+      31: areturn
+      32: aload_2
+      33: aload_3
+      34: invokevirtual #33                 // Method net/minecraft/world/entity/player/Player.getItemInHand:(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;
+      37: astore        5
+      39: getstatic     #39                 // Field dev/polaris_light/constructionwand/ConstructionWand.undoHistory:Ldev/polaris_light/constructionwand/wand/undo/UndoHistory;
+      42: aload_2
+      43: invokevirtual #45                 // Method dev/polaris_light/constructionwand/wand/undo/UndoHistory.isUndoActive:(Lnet/minecraft/world/entity/player/Player;)Z
+      46: ifeq          75
+      49: getstatic     #39                 // Field dev/polaris_light/constructionwand/ConstructionWand.undoHistory:Ldev/polaris_light/constructionwand/wand/undo/UndoHistory;
+      52: aload_2
+      53: aload         4
+      55: aload_1
+      56: invokevirtual #51                 // Method net/minecraft/world/item/context/UseOnContext.getClickedPos:()Lnet/minecraft/core/BlockPos;
+      59: invokevirtual #55                 // Method dev/polaris_light/constructionwand/wand/undo/UndoHistory.undo:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Z
+      62: ifeq          71
+      65: getstatic     #59                 // Field net/minecraft/world/InteractionResult.SUCCESS:Lnet/minecraft/world/InteractionResult;
+      68: goto          74
+      71: getstatic     #27                 // Field net/minecraft/world/InteractionResult.FAIL:Lnet/minecraft/world/InteractionResult;
+      74: areturn
+      75: aload_2
+      76: aload         4
+      78: new           #62                 // class net/minecraft/world/phys/BlockHitResult
+      81: dup
+      82: aload_1
+      83: invokevirtual #64                 // Method net/minecraft/world/item/context/UseOnContext.getClickLocation:()Lnet/minecraft/world/phys/Vec3;
+      86: aload_1
+      87: invokevirtual #68                 // Method net/minecraft/world/item/context/UseOnContext.getClickedFace:()Lnet/minecraft/core/Direction;
+      90: aload_1
+      91: invokevirtual #51                 // Method net/minecraft/world/item/context/UseOnContext.getClickedPos:()Lnet/minecraft/core/BlockPos;
+      94: iconst_0
+      95: invokespecial #72                 // Method net/minecraft/world/phys/BlockHitResult."<init>":(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/core/Direction;Lnet/minecraft/core/BlockPos;Z)V
+      98: aload         5
+     100: invokestatic  #75                 // Method getWandJob:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/phys/BlockHitResult;Lnet/minecraft/world/item/ItemStack;)Ldev/polaris_light/constructionwand/wand/WandJob;
+     103: astore        6
+     105: aload         6
+     107: invokevirtual #81                 // Method dev/polaris_light/constructionwand/wand/WandJob.doIt:()Z
+     110: ifeq          119
+     113: getstatic     #59                 // Field net/minecraft/world/InteractionResult.SUCCESS:Lnet/minecraft/world/InteractionResult;
+     116: goto          122
+     119: getstatic     #27                 // Field net/minecraft/world/InteractionResult.FAIL:Lnet/minecraft/world/InteractionResult;
+     122: areturn
+
+  public net.minecraft.world.InteractionResultHolder<net.minecraft.world.item.ItemStack> use(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand);
+    Code:
+       0: aload_2
+       1: aload_3
+       2: invokevirtual #33                 // Method net/minecraft/world/entity/player/Player.getItemInHand:(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;
+       5: astore        4
+       7: getstatic     #39                 // Field dev/polaris_light/constructionwand/ConstructionWand.undoHistory:Ldev/polaris_light/constructionwand/wand/undo/UndoHistory;
+      10: aload_2
+      11: invokevirtual #45                 // Method dev/polaris_light/constructionwand/wand/undo/UndoHistory.isUndoActive:(Lnet/minecraft/world/entity/player/Player;)Z
+      14: ifne          95
+      17: aload_1
+      18: getfield      #21                 // Field net/minecraft/world/level/Level.isClientSide:Z
+      21: ifeq          30
+      24: aload         4
+      26: invokestatic  #87                 // Method net/minecraft/world/InteractionResultHolder.fail:(Ljava/lang/Object;)Lnet/minecraft/world/InteractionResultHolder;
+      29: areturn
+      30: aload_1
+      31: aload_2
+      32: invokestatic  #93                 // Method getPlayerTarget:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/player/Player;)Lnet/minecraft/world/phys/BlockHitResult;
+      35: astore        5
+      37: aload         5
+      39: ifnonnull     62
+      42: aload_2
+      43: invokevirtual #97                 // Method net/minecraft/world/entity/player/Player.getLookAngle:()Lnet/minecraft/world/phys/Vec3;
+      46: aload_2
+      47: invokevirtual #97                 // Method net/minecraft/world/entity/player/Player.getLookAngle:()Lnet/minecraft/world/phys/Vec3;
+      50: invokestatic  #100                // Method dev/polaris_light/constructionwand/basics/WandUtil.fromVector:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/core/Direction;
+      53: aload_2
+      54: invokevirtual #106                // Method net/minecraft/world/entity/player/Player.blockPosition:()Lnet/minecraft/core/BlockPos;
+      57: invokestatic  #109                // Method net/minecraft/world/phys/BlockHitResult.miss:(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/core/Direction;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/BlockHitResult;
+      60: astore        5
+      62: aload_2
+      63: aload_1
+      64: aload         5
+      66: aload         4
+      68: invokestatic  #75                 // Method getWandJob:(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/phys/BlockHitResult;Lnet/minecraft/world/item/ItemStack;)Ldev/polaris_light/constructionwand/wand/WandJob;
+      71: astore        6
+      73: aload         6
+      75: invokevirtual #81                 // Method dev/polaris_light/constructionwand/wand/WandJob.doIt:()Z
+      78: ifeq          89
+      81: aload         4
+      83: invokestatic  #113                // Method net/minecraft/world/InteractionResultHolder.success:(Ljava/lang/Object;)Lnet/minecraft/world/InteractionResultHolder;
+      86: goto          94
+      89: aload         4
+      91: invokestatic  #87                 // Method net/minecraft/world/InteractionResultHolder.fail:(Ljava/lang/Object;)Lnet/minecraft/world/InteractionResultHolder;
+      94: areturn
+      95: aload         4
+      97: invokestatic  #87                 // Method net/minecraft/world/InteractionResultHolder.fail:(Ljava/lang/Object;)Lnet/minecraft/world/InteractionResultHolder;
+     100: areturn
+
+  private static net.minecraft.world.phys.BlockHitResult getPlayerTarget(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player);
+    Code:
+       0: aload_1
+       1: getstatic     #116                // Field net/minecraft/world/entity/ai/attributes/Attributes.BLOCK_INTERACTION_RANGE:Lnet/minecraft/core/Holder;
+       4: invokevirtual #122                // Method net/minecraft/world/entity/player/Player.getAttributeValue:(Lnet/minecraft/core/Holder;)D
+       7: dstore_2
+       8: aload_1
+       9: invokevirtual #126                // Method net/minecraft/world/entity/player/Player.getEyePosition:()Lnet/minecraft/world/phys/Vec3;
+      12: astore        4
+      14: aload         4
+      16: aload_1
+      17: invokevirtual #97                 // Method net/minecraft/world/entity/player/Player.getLookAngle:()Lnet/minecraft/world/phys/Vec3;
+      20: dload_2
+      21: invokevirtual #129                // Method net/minecraft/world/phys/Vec3.scale:(D)Lnet/minecraft/world/phys/Vec3;
+      24: invokevirtual #135                // Method net/minecraft/world/phys/Vec3.add:(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      27: astore        5
+      29: aload_0
+      30: new           #139                // class net/minecraft/world/level/ClipContext
+      33: dup
+      34: aload         4
+      36: aload         5
+      38: getstatic     #141                // Field net/minecraft/world/level/ClipContext$Block.OUTLINE:Lnet/minecraft/world/level/ClipContext$Block;
+      41: getstatic     #147                // Field net/minecraft/world/level/ClipContext$Fluid.NONE:Lnet/minecraft/world/level/ClipContext$Fluid;
+      44: aload_1
+      45: invokespecial #153                // Method net/minecraft/world/level/ClipContext."<init>":(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/level/ClipContext$Block;Lnet/minecraft/world/level/ClipContext$Fluid;Lnet/minecraft/world/entity/Entity;)V
+      48: invokevirtual #156                // Method net/minecraft/world/level/Level.clip:(Lnet/minecraft/world/level/ClipContext;)Lnet/minecraft/world/phys/BlockHitResult;
+      51: astore        6
+      53: aload         6
+      55: invokevirtual #160                // Method net/minecraft/world/phys/BlockHitResult.getType:()Lnet/minecraft/world/phys/HitResult$Type;
+      58: getstatic     #164                // Field net/minecraft/world/phys/HitResult$Type.BLOCK:Lnet/minecraft/world/phys/HitResult$Type;
+      61: if_acmpne     69
+      64: aload         6
+      66: goto          70
+      69: aconst_null
+      70: areturn
+
+  public static dev.polaris_light.constructionwand.wand.WandJob getWandJob(net.minecraft.world.entity.player.Player, net.minecraft.world.level.Level, net.minecraft.world.phys.BlockHitResult, net.minecraft.world.item.ItemStack);
+    Code:
+       0: new           #82                 // class dev/polaris_light/constructionwand/wand/WandJob
+       3: dup
+       4: aload_0
+       5: aload_1
+       6: aload_2
+       7: aload_3
+       8: invokespecial #170                // Method dev/polaris_light/constructionwand/wand/WandJob."<init>":(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/phys/BlockHitResult;Lnet/minecraft/world/item/ItemStack;)V
+      11: astore        4
+      13: aload         4
+      15: invokevirtual #173                // Method dev/polaris_light/constructionwand/wand/WandJob.getSnapshots:()V
+      18: aload         4
+      20: areturn
+
+  public boolean isCorrectToolForDrops(net.minecraft.world.item.ItemStack, net.minecraft.world.level.block.state.BlockState);
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public boolean isValidRepairItem(net.minecraft.world.item.ItemStack, net.minecraft.world.item.ItemStack);
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public int remainingDurability(net.minecraft.world.item.ItemStack);
+    Code:
+       0: ldc           #179                // int 2147483647
+       2: ireturn
+
+  public void appendHoverText(net.minecraft.world.item.ItemStack, net.minecraft.world.item.Item$TooltipContext, java.util.List<net.minecraft.network.chat.Component>, net.minecraft.world.item.TooltipFlag);
+    Code:
+       0: new           #180                // class dev/polaris_light/constructionwand/basics/option/WandOptions
+       3: dup
+       4: aload_1
+       5: invokespecial #182                // Method dev/polaris_light/constructionwand/basics/option/WandOptions."<init>":(Lnet/minecraft/world/item/ItemStack;)V
+       8: astore        5
+      10: aload         5
+      12: getfield      #185                // Field dev/polaris_light/constructionwand/basics/option/WandOptions.cores:Ldev/polaris_light/constructionwand/basics/option/WandUpgradesSelectable;
+      15: invokevirtual #189                // Method dev/polaris_light/constructionwand/basics/option/WandUpgradesSelectable.get:()Ldev/polaris_light/constructionwand/api/IWandUpgrade;
+      18: checkcast     #195                // class dev/polaris_light/constructionwand/api/IWandCore
+      21: invokeinterface #197,  1          // InterfaceMethod dev/polaris_light/constructionwand/api/IWandCore.getWandAction:()Ldev/polaris_light/constructionwand/api/IWandAction;
+      26: aload_1
+      27: invokeinterface #201,  2          // InterfaceMethod dev/polaris_light/constructionwand/api/IWandAction.getLimit:(Lnet/minecraft/world/item/ItemStack;)I
+      32: istore        6
+      34: ldc           #207                // String constructionwand.tooltip.
+      36: astore        7
+      38: invokestatic  #209                // Method net/minecraft/client/gui/screens/Screen.hasShiftDown:()Z
+      41: ifeq          240
+      44: iconst_1
+      45: istore        8
+      47: iload         8
+      49: aload         5
+      51: getfield      #214                // Field dev/polaris_light/constructionwand/basics/option/WandOptions.allOptions:[Ldev/polaris_light/constructionwand/basics/option/IOption;
+      54: arraylength
+      55: if_icmpge     116
+      58: aload         5
+      60: getfield      #214                // Field dev/polaris_light/constructionwand/basics/option/WandOptions.allOptions:[Ldev/polaris_light/constructionwand/basics/option/IOption;
+      63: iload         8
+      65: aaload
+      66: astore        9
+      68: aload_3
+      69: aload         9
+      71: invokeinterface #218,  1          // InterfaceMethod dev/polaris_light/constructionwand/basics/option/IOption.getKeyTranslation:()Ljava/lang/String;
+      76: invokestatic  #224                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      79: getstatic     #230                // Field net/minecraft/ChatFormatting.AQUA:Lnet/minecraft/ChatFormatting;
+      82: invokevirtual #236                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+      85: aload         9
+      87: invokeinterface #242,  1          // InterfaceMethod dev/polaris_light/constructionwand/basics/option/IOption.getValueTranslation:()Ljava/lang/String;
+      92: invokestatic  #224                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      95: getstatic     #245                // Field net/minecraft/ChatFormatting.GRAY:Lnet/minecraft/ChatFormatting;
+      98: invokevirtual #236                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+     101: invokevirtual #248                // Method net/minecraft/network/chat/MutableComponent.append:(Lnet/minecraft/network/chat/Component;)Lnet/minecraft/network/chat/MutableComponent;
+     104: invokeinterface #252,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     109: pop
+     110: iinc          8, 1
+     113: goto          47
+     116: aload         5
+     118: getfield      #185                // Field dev/polaris_light/constructionwand/basics/option/WandOptions.cores:Ldev/polaris_light/constructionwand/basics/option/WandUpgradesSelectable;
+     121: invokevirtual #257                // Method dev/polaris_light/constructionwand/basics/option/WandUpgradesSelectable.getUpgrades:()Ljava/util/ArrayList;
+     124: invokevirtual #261                // Method java/util/ArrayList.isEmpty:()Z
+     127: ifne          349
+     130: aload_3
+     131: ldc_w         #266                // String
+     134: invokestatic  #268                // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     137: invokeinterface #252,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     142: pop
+     143: aload_3
+     144: aload         7
+     146: invokedynamic #271,  0            // InvokeDynamic #0:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     151: invokestatic  #224                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     154: getstatic     #245                // Field net/minecraft/ChatFormatting.GRAY:Lnet/minecraft/ChatFormatting;
+     157: invokevirtual #236                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+     160: invokeinterface #252,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     165: pop
+     166: aload         5
+     168: getfield      #185                // Field dev/polaris_light/constructionwand/basics/option/WandOptions.cores:Ldev/polaris_light/constructionwand/basics/option/WandUpgradesSelectable;
+     171: invokevirtual #257                // Method dev/polaris_light/constructionwand/basics/option/WandUpgradesSelectable.getUpgrades:()Ljava/util/ArrayList;
+     174: invokevirtual #275                // Method java/util/ArrayList.iterator:()Ljava/util/Iterator;
+     177: astore        8
+     179: aload         8
+     181: invokeinterface #279,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     186: ifeq          237
+     189: aload         8
+     191: invokeinterface #284,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     196: checkcast     #195                // class dev/polaris_light/constructionwand/api/IWandCore
+     199: astore        9
+     201: aload_3
+     202: aload         5
+     204: getfield      #185                // Field dev/polaris_light/constructionwand/basics/option/WandOptions.cores:Ldev/polaris_light/constructionwand/basics/option/WandUpgradesSelectable;
+     207: invokevirtual #288                // Method dev/polaris_light/constructionwand/basics/option/WandUpgradesSelectable.getKeyTranslation:()Ljava/lang/String;
+     210: aload         9
+     212: invokeinterface #289,  1          // InterfaceMethod dev/polaris_light/constructionwand/api/IWandCore.getRegistryName:()Lnet/minecraft/resources/ResourceLocation;
+     217: invokevirtual #293                // Method net/minecraft/resources/ResourceLocation.toString:()Ljava/lang/String;
+     220: invokedynamic #298,  0            // InvokeDynamic #1:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+     225: invokestatic  #224                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     228: invokeinterface #252,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     233: pop
+     234: goto          179
+     237: goto          349
+     240: aload         5
+     242: getfield      #214                // Field dev/polaris_light/constructionwand/basics/option/WandOptions.allOptions:[Ldev/polaris_light/constructionwand/basics/option/IOption;
+     245: iconst_0
+     246: aaload
+     247: astore        8
+     249: aload_3
+     250: aload         7
+     252: invokedynamic #301,  0            // InvokeDynamic #2:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     257: iconst_1
+     258: anewarray     #302                // class java/lang/Object
+     261: dup
+     262: iconst_0
+     263: iload         6
+     265: invokestatic  #304                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     268: aastore
+     269: invokestatic  #308                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+     272: getstatic     #245                // Field net/minecraft/ChatFormatting.GRAY:Lnet/minecraft/ChatFormatting;
+     275: invokevirtual #236                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+     278: invokeinterface #252,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     283: pop
+     284: aload_3
+     285: aload         8
+     287: invokeinterface #218,  1          // InterfaceMethod dev/polaris_light/constructionwand/basics/option/IOption.getKeyTranslation:()Ljava/lang/String;
+     292: invokestatic  #224                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     295: getstatic     #230                // Field net/minecraft/ChatFormatting.AQUA:Lnet/minecraft/ChatFormatting;
+     298: invokevirtual #236                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+     301: aload         8
+     303: invokeinterface #242,  1          // InterfaceMethod dev/polaris_light/constructionwand/basics/option/IOption.getValueTranslation:()Ljava/lang/String;
+     308: invokestatic  #224                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     311: getstatic     #311                // Field net/minecraft/ChatFormatting.WHITE:Lnet/minecraft/ChatFormatting;
+     314: invokevirtual #236                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+     317: invokevirtual #248                // Method net/minecraft/network/chat/MutableComponent.append:(Lnet/minecraft/network/chat/Component;)Lnet/minecraft/network/chat/MutableComponent;
+     320: invokeinterface #252,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     325: pop
+     326: aload_3
+     327: aload         7
+     329: invokedynamic #314,  0            // InvokeDynamic #3:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     334: invokestatic  #224                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+     337: getstatic     #230                // Field net/minecraft/ChatFormatting.AQUA:Lnet/minecraft/ChatFormatting;
+     340: invokevirtual #236                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+     343: invokeinterface #252,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     348: pop
+     349: return
+
+  public static void optionMessage(net.minecraft.world.entity.player.Player, dev.polaris_light.constructionwand.basics.option.IOption<?>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokeinterface #218,  1          // InterfaceMethod dev/polaris_light/constructionwand/basics/option/IOption.getKeyTranslation:()Ljava/lang/String;
+       7: invokestatic  #224                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      10: getstatic     #230                // Field net/minecraft/ChatFormatting.AQUA:Lnet/minecraft/ChatFormatting;
+      13: invokevirtual #236                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+      16: aload_1
+      17: invokeinterface #242,  1          // InterfaceMethod dev/polaris_light/constructionwand/basics/option/IOption.getValueTranslation:()Ljava/lang/String;
+      22: invokestatic  #224                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      25: getstatic     #311                // Field net/minecraft/ChatFormatting.WHITE:Lnet/minecraft/ChatFormatting;
+      28: invokevirtual #236                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+      31: invokevirtual #248                // Method net/minecraft/network/chat/MutableComponent.append:(Lnet/minecraft/network/chat/Component;)Lnet/minecraft/network/chat/MutableComponent;
+      34: ldc_w         #315                // String  -
+      37: invokestatic  #268                // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      40: getstatic     #245                // Field net/minecraft/ChatFormatting.GRAY:Lnet/minecraft/ChatFormatting;
+      43: invokevirtual #236                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+      46: invokevirtual #248                // Method net/minecraft/network/chat/MutableComponent.append:(Lnet/minecraft/network/chat/Component;)Lnet/minecraft/network/chat/MutableComponent;
+      49: aload_1
+      50: invokeinterface #317,  1          // InterfaceMethod dev/polaris_light/constructionwand/basics/option/IOption.getDescTranslation:()Ljava/lang/String;
+      55: invokestatic  #224                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      58: getstatic     #311                // Field net/minecraft/ChatFormatting.WHITE:Lnet/minecraft/ChatFormatting;
+      61: invokevirtual #236                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+      64: invokevirtual #248                // Method net/minecraft/network/chat/MutableComponent.append:(Lnet/minecraft/network/chat/Component;)Lnet/minecraft/network/chat/MutableComponent;
+      67: iconst_1
+      68: invokevirtual #320                // Method net/minecraft/world/entity/player/Player.displayClientMessage:(Lnet/minecraft/network/chat/Component;Z)V
+      71: return
+
+  public void generateCustomItemModel(dev.polaris_light.constructionwand.data.ItemModelGenerator, java.lang.String);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokedynamic #324,  0            // InvokeDynamic #4:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       7: ldc_w         #325                // String item/handheld
+      10: invokevirtual #327                // Method dev/polaris_light/constructionwand/data/ItemModelGenerator.withExistingParent:(Ljava/lang/String;Ljava/lang/String;)Lnet/neoforged/neoforge/client/model/generators/ModelBuilder;
+      13: checkcast     #333                // class net/neoforged/neoforge/client/model/generators/ItemModelBuilder
+      16: ldc_w         #335                // String layer0
+      19: aload_1
+      20: aload_2
+      21: invokedynamic #337,  0            // InvokeDynamic #5:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      26: invokevirtual #338                // Method dev/polaris_light/constructionwand/data/ItemModelGenerator.modLoc:(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      29: invokevirtual #342                // Method net/neoforged/neoforge/client/model/generators/ItemModelBuilder.texture:(Ljava/lang/String;Lnet/minecraft/resources/ResourceLocation;)Lnet/neoforged/neoforge/client/model/generators/ModelBuilder;
+      32: checkcast     #333                // class net/neoforged/neoforge/client/model/generators/ItemModelBuilder
+      35: ldc_w         #346                // String layer1
+      38: aload_1
+      39: ldc_w         #348                // String item/overlay_core
+      42: invokevirtual #338                // Method dev/polaris_light/constructionwand/data/ItemModelGenerator.modLoc:(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      45: invokevirtual #342                // Method net/neoforged/neoforge/client/model/generators/ItemModelBuilder.texture:(Ljava/lang/String;Lnet/minecraft/resources/ResourceLocation;)Lnet/neoforged/neoforge/client/model/generators/ModelBuilder;
+      48: astore_3
+      49: aload_1
+      50: aload_2
+      51: ldc_w         #325                // String item/handheld
+      54: invokevirtual #327                // Method dev/polaris_light/constructionwand/data/ItemModelGenerator.withExistingParent:(Ljava/lang/String;Ljava/lang/String;)Lnet/neoforged/neoforge/client/model/generators/ModelBuilder;
+      57: checkcast     #333                // class net/neoforged/neoforge/client/model/generators/ItemModelBuilder
+      60: ldc_w         #335                // String layer0
+      63: aload_1
+      64: aload_2
+      65: invokedynamic #337,  0            // InvokeDynamic #5:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      70: invokevirtual #338                // Method dev/polaris_light/constructionwand/data/ItemModelGenerator.modLoc:(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      73: invokevirtual #342                // Method net/neoforged/neoforge/client/model/generators/ItemModelBuilder.texture:(Ljava/lang/String;Lnet/minecraft/resources/ResourceLocation;)Lnet/neoforged/neoforge/client/model/generators/ModelBuilder;
+      76: checkcast     #333                // class net/neoforged/neoforge/client/model/generators/ItemModelBuilder
+      79: invokevirtual #350                // Method net/neoforged/neoforge/client/model/generators/ItemModelBuilder.override:()Lnet/neoforged/neoforge/client/model/generators/ItemModelBuilder$OverrideBuilder;
+      82: aload_1
+      83: ldc_w         #354                // String using_core
+      86: invokevirtual #338                // Method dev/polaris_light/constructionwand/data/ItemModelGenerator.modLoc:(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      89: fconst_1
+      90: invokevirtual #356                // Method net/neoforged/neoforge/client/model/generators/ItemModelBuilder$OverrideBuilder.predicate:(Lnet/minecraft/resources/ResourceLocation;F)Lnet/neoforged/neoforge/client/model/generators/ItemModelBuilder$OverrideBuilder;
+      93: aload_3
+      94: invokevirtual #362                // Method net/neoforged/neoforge/client/model/generators/ItemModelBuilder$OverrideBuilder.model:(Lnet/neoforged/neoforge/client/model/generators/ModelFile;)Lnet/neoforged/neoforge/client/model/generators/ItemModelBuilder$OverrideBuilder;
+      97: invokevirtual #366                // Method net/neoforged/neoforge/client/model/generators/ItemModelBuilder$OverrideBuilder.end:()Lnet/neoforged/neoforge/client/model/generators/ItemModelBuilder;
+     100: pop
+     101: return
+}

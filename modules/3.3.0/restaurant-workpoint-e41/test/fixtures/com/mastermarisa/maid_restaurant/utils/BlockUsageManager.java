@@ -1,0 +1,1 @@
+package com.mastermarisa.maid_restaurant.utils;import java.util.*;import net.minecraft.core.BlockPos;public class BlockUsageManager{public static final Map<BlockPos,Integer> users=new HashMap<>();public static int getUserCount(BlockPos p){return users.getOrDefault(p,0);}}

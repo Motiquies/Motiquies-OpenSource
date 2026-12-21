@@ -1,0 +1,21 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="motiquies_mobile_lite"
+version="0.3.7-lab"
+displayName="Motiquies Mobile Lite"
+[[mixins]]
+config="motiquies-mobile-lite.mixins.json"
+[[dependencies.motiquies_mobile_lite]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="CLIENT"
+[[dependencies.motiquies_mobile_lite]]
+modId="motiquies_menus"
+type="required"
+versionRange="[0.2.7,)"
+ordering="AFTER"
+side="CLIENT"

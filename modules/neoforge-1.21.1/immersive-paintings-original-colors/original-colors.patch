@@ -1,0 +1,546 @@
+--- a/modules/neoforge-1.21.1/immersivepaintings--1.21.1-neoforge/common/src/main/java/net/conczin/immersive_paintings/ClientPaintingManager.java
++++ b/modules/neoforge-1.21.1/immersivepaintings--1.21.1-neoforge/common/src/main/java/net/conczin/immersive_paintings/ClientPaintingManager.java
+@@ -16,14 +16,17 @@
+ import java.io.IOException;
+ import java.util.Collections;
+ import java.util.HashMap;
++import java.util.HashSet;
+ import java.util.Map;
+ import java.util.Optional;
++import java.util.Set;
+ import java.util.concurrent.*;
+ 
+ public class ClientPaintingManager {
+     private static final Map<ResourceLocation, Painting> paintings = Collections.synchronizedMap(new HashMap<>());
+ 
+     private static final Map<ResourceLocation, Map<Size, ResourceLocation>> textureMap = Collections.synchronizedMap(new HashMap<>());
++    private static final Set<ResourceLocation> translucentTextures = Collections.synchronizedSet(new HashSet<>());
+ 
+     private static final Map<String, Boolean> requested = Collections.synchronizedMap(new HashMap<>());
+ 
+@@ -37,6 +40,10 @@
+ 
+     public static Optional<Painting> getPainting(ResourceLocation identifier) {
+         return Optional.ofNullable(paintings.get(identifier));
++    }
++
++    public static boolean isTranslucentTexture(ResourceLocation texture) {
++        return translucentTextures.contains(texture);
+     }
+ 
+     private static String textureIdentifier(ResourceLocation identifier, Size size) {
+@@ -158,6 +165,7 @@
+             TextureManager manager = Minecraft.getInstance().getTextureManager();
+             map.forEach((size, id) -> {
+                 paintingCache.delete(textureIdentifier(identifier, size));
++                translucentTextures.remove(id);
+                 manager.release(id);
+             });
+         }
+@@ -192,8 +200,13 @@
+             }
+ 
+             BufferedImage finalTarget = target;
++            Painting painting = paintings.get(identifier);
++            boolean translucent = painting != null && painting.is(Painting.Type.PAINTING) && !painting.has(Painting.Flag.GRAFFITI)
++                    && ImageManipulations.hasTransparency(finalTarget);
+             Minecraft.getInstance().execute(() -> {
++                if (textureMap.get(identifier) != mapping) return;
+                 ResourceLocation id = Minecraft.getInstance().getTextureManager().register(Main.MOD_ID + "/" + path, new DynamicTexture(ImageManipulations.bufferedToNative(finalTarget)));
++                if (translucent) translucentTextures.add(id);
+                 mapping.put(realSize, id);
+ 
+                 if (size == Size.THUMBNAIL && Minecraft.getInstance().screen instanceof ImmersivePaintingScreen screen) {
+--- a/modules/neoforge-1.21.1/immersivepaintings--1.21.1-neoforge/common/src/main/java/net/conczin/immersive_paintings/client/gui/ImmersivePaintingScreen.java
++++ b/modules/neoforge-1.21.1/immersivepaintings--1.21.1-neoforge/common/src/main/java/net/conczin/immersive_paintings/client/gui/ImmersivePaintingScreen.java
+@@ -1,5 +1,6 @@
+ package net.conczin.immersive_paintings.client.gui;
+ 
++import com.mojang.blaze3d.systems.RenderSystem;
+ import com.mojang.blaze3d.vertex.PoseStack;
+ import net.conczin.immersive_paintings.ClientPaintingManager;
+ import net.conczin.immersive_paintings.Main;
+@@ -77,7 +78,6 @@
+ 
+     private final Map<ResourceLocation, PaintingWidget> paintingWidgets = new HashMap<>();
+     private BufferedImage currentImage;
+-    private static int currentImagePixelZoomCache = -1;
+     private String currentImageName;
+     private PixelatorSettings settings;
+     private BufferedImage pixelatedImage;
+@@ -89,7 +89,9 @@
+     private int deleteAllConfirmStep;
+     private Component error;
+     private boolean shouldReProcess;
+-    private static volatile boolean shouldUpload;
++    private boolean shouldUpload;
++    private boolean previewPending;
++    private Button saveWidget;
+ 
+     private final static ExecutorService service = Executors.newFixedThreadPool(1);
+ 
+@@ -160,10 +162,10 @@
+                 }
+             }
+             case CREATE -> {
+-                if (shouldReProcess && currentImage != null) {
+-                    service.submit(() -> pixelateImage());
+-                    shouldReProcess = false;
+-                }
++                if (shouldReProcess && !previewPending && currentImage != null) {
++                    queuePreview();
++                }
++                saveWidget.active = canSavePreview();
+ 
+                 if (shouldUpload && pixelatedImage != null) {
+                     Minecraft.getInstance().getTextureManager().register(Main.locate("temp_pixelated"), new DynamicTexture(ImageManipulations.bufferedToNative(pixelatedImage)));
+@@ -179,8 +181,17 @@
+                 poseStack.pushPose();
+                 poseStack.translate(width / 2.0f - tw * size / 2.0f, height / 2.0f - th * size / 2.0f, 0.0f);
+                 poseStack.scale(size, size, 1.0f);
+-                graphics.blit(Main.locate("temp_pixelated"), 0, 0, 0, 0, tw, th, tw, th);
+-                poseStack.popPose();
++                boolean originalColors = settings.keepOriginalColors;
++                if (originalColors) {
++                    RenderSystem.enableBlend();
++                    RenderSystem.defaultBlendFunc();
++                }
++                try {
++                    graphics.blit(Main.locate("temp_pixelated"), 0, 0, 0, 0, tw, th, tw, th);
++                } finally {
++                    if (originalColors) RenderSystem.disableBlend();
++                    poseStack.popPose();
++                }
+             }
+             case DELETE, ADMIN_DELETE -> {
+                 Component component;
+@@ -375,14 +386,28 @@
+                 addRenderableWidget(new IntegerSliderWidget(width / 2 - 200, y, 100, 20, "immersive_paintings.gui.colors", settings.colors, 2, 25, v -> {
+                     settings.colors = v;
+                     shouldReProcess = true;
+-                })).active = !settings.pixelArt;
++                })).active = settings.usesColorEffects();
+                 y += 22;
+ 
+                 // Dither
+                 addRenderableWidget(new PercentageSliderWidget(width / 2 - 200, y, 100, 20, "immersive_paintings.gui.dither", settings.dither, v -> {
+                     settings.dither = v;
+                     shouldReProcess = true;
+-                })).active = !settings.pixelArt;
++                })).active = settings.usesColorEffects();
++
++                if (!entity.isGraffiti()) {
++                    addRenderableWidget(Checkbox.builder(Component.translatable("immersive_paintings.gui.original_colors"), font)
++                            .pos(width / 2 - 200, y + 22)
++                            .maxWidth(100)
++                            .selected(settings.keepOriginalColors)
++                            .tooltip(Tooltip.create(Component.translatable("immersive_paintings.gui.original_colors.tooltip")))
++                            .onValueChange((widget, checked) -> {
++                                settings.keepOriginalColors = checked;
++                                shouldReProcess = true;
++                                refreshPage();
++                            })
++                            .build());
++                }
+ 
+                 // PixelArt
+                 y = height / 2 - 50;
+@@ -451,8 +476,9 @@
+                 );
+ 
+                 // Save
+-                addRenderableWidget(Button.builder(
++                saveWidget = addRenderableWidget(Button.builder(
+                                 Component.translatable("immersive_paintings.gui.save"), v -> {
++                                    if (!canSavePreview()) return;
+                                     byte[] encoded;
+ 
+                                     try {
+@@ -482,6 +508,7 @@
+                         .bounds(width / 2 + 5, height / 2 + 75, 80, 20)
+                         .build()
+                 );
++                saveWidget.active = canSavePreview();
+             }
+             case YOURS, PLAYERS -> {
+                 rebuildPaintings();
+@@ -835,9 +862,8 @@
+                         b -> {
+                             currentImage = ((PaintingWidget) b).getImage();
+                             if (currentImage != null) {
+-                                currentImagePixelZoomCache = -1;
+                                 currentImageName = file.getName();
+-                                settings = new PixelatorSettings(currentImage, minResolution, maxResolution);
++                                settings = importSettings(currentImage);
+                                 setPage(Page.CREATE);
+                                 pixelateImage();
+                             }
+@@ -1077,10 +1103,9 @@
+ 
+     private boolean loadImage(String path) {
+         currentImage = loadImage(path, Main.locate("temp"));
+-        currentImagePixelZoomCache = -1;
+         if (currentImage != null) {
+             currentImageName = toFileName(path);
+-            settings = new PixelatorSettings(currentImage, minResolution, maxResolution);
++            settings = importSettings(currentImage);
+             setPage(Page.CREATE);
+             pixelateImage();
+             return true;
+@@ -1100,7 +1125,7 @@
+         try (InputStream stream = path.startsWith("http://") || path.startsWith("https://") ? openUrlStream(path) : new FileInputStream(path)) {
+             BufferedImage image = ImageIO.read(stream);
+             if (image != null) {
+-                preprocessImage(image);
++                clearError();
+                 Minecraft.getInstance().execute(() -> {
+                     Minecraft.getInstance().getTextureManager().register(identifier, new DynamicTexture(ImageManipulations.bufferedToNative(image)));
+                 });
+@@ -1119,43 +1144,51 @@
+         return connection.getInputStream();
+     }
+ 
+-    // Only graffiti properly supports alpha
+-    private void preprocessImage(BufferedImage image) {
+-        clearError();
+-        if (!entity.isGraffiti()) {
+-            for (int x = 0; x < image.getWidth(); x++) {
+-                for (int y = 0; y < image.getHeight(); y++) {
+-                    int color = image.getRGB(x, y);
+-                    int alpha = (color >> 24) & 255;
+-                    if (alpha != 255) {
+-                        if (error == null) {
+-                            setError(Component.translatable("immersive_paintings.gui.graffiti_warning"));
+-                        }
+-                        //image.setRGB(x, y, color & ((0xFF << 24) | 0x00ffffff));
+-                        color = (255 << 24) | (color & 0x00ffffff);
+-                        image.setRGB(x, y, color);
+-                    }
+-                }
+-            }
+-        }
+-    }
+-
+-    private static int getCurrentImagePixelZoomCache(BufferedImage currentImage) {
+-        if (currentImagePixelZoomCache < 0) {
+-            currentImagePixelZoomCache = ImageManipulations.scanForPixelArtMultiple(currentImage);
+-        }
+-        return currentImagePixelZoomCache;
+-    }
+-
+     private void adaptToPixelArt() {
+-        double zoom = getCurrentImagePixelZoomCache(currentImage);
++        double zoom = settings.pixelArtZoom(currentImage);
+         settings.width = Math.clamp((int) (currentImage.getWidth() / zoom / settings.resolution), 1, 16);
+         settings.height = Math.clamp((int) (currentImage.getHeight() / zoom / settings.resolution), 1, 16);
+     }
+ 
+     private void pixelateImage() {
++        shouldReProcess = false;
+         pixelatedImage = pixelateImage(currentImage, settings);
+         shouldUpload = true;
++        if (saveWidget != null) saveWidget.active = canSavePreview();
++    }
++
++    private PixelatorSettings importSettings(BufferedImage image) {
++        PixelatorSettings imported = new PixelatorSettings(image, minResolution, maxResolution);
++        imported.legacyOpaqueSource = !entity.isGraffiti();
++        return imported;
++    }
++
++    private boolean canSavePreview() {
++        return pixelatedImage != null && !shouldReProcess && !previewPending;
++    }
++
++    private void queuePreview() {
++        BufferedImage input = currentImage;
++        PixelatorSettings activeSettings = settings;
++        PixelatorSettings snapshot = activeSettings.snapshot();
++        shouldReProcess = false;
++        previewPending = true;
++        service.submit(() -> {
++            BufferedImage result = null;
++            try {
++                result = pixelateImage(input, snapshot);
++            } catch (RuntimeException e) {
++                Main.LOGGER.error("could not render painting preview", e);
++            }
++            BufferedImage finished = result;
++            Minecraft.getInstance().execute(() -> {
++                previewPending = false;
++                if (page == Page.CREATE && currentImage == input && settings == activeSettings && !shouldReProcess) {
++                    pixelatedImage = finished;
++                    shouldUpload = finished != null;
++                }
++            });
++        });
+     }
+ 
+     public static BufferedImage pixelateImage(BufferedImage currentImage, PixelatorSettings settings) {
+@@ -1164,7 +1197,7 @@
+         //zoom
+         float zoom;
+         if (settings.pixelArt) {
+-            zoom = getCurrentImagePixelZoomCache(currentImage);
++            zoom = settings.pixelArtZoom(currentImage);
+         } else {
+             float fx = (float) currentImage.getWidth() / pixelatedImage.getWidth();
+             float fy = (float) currentImage.getHeight() / pixelatedImage.getHeight();
+@@ -1180,10 +1213,11 @@
+         }
+ 
+         //downscale
+-        ImageManipulations.resize(pixelatedImage, currentImage, zoom, ox, oy);
++        ImageManipulations.resize(pixelatedImage, currentImage, zoom, ox, oy,
++                settings.legacyOpaqueSource && !settings.keepOriginalColors);
+ 
+         //dither
+-        if (settings.dither > 0 && !settings.pixelArt) {
++        if (settings.dither > 0 && settings.usesColorEffects()) {
+             if (settings.colors > 1) {
+                 ImageManipulations.dither(pixelatedImage, settings.dither / settings.colors);
+             } else {
+@@ -1192,7 +1226,7 @@
+         }
+ 
+         //reduce colors
+-        if (settings.colors > 1 && !settings.pixelArt) {
++        if (settings.colors > 1 && settings.usesColorEffects()) {
+             ImageManipulations.reduceColors(pixelatedImage, settings.colors);
+         }
+ 
+@@ -1233,6 +1267,9 @@
+         public double offsetY;
+         public double zoom;
+         public boolean pixelArt;
++        public boolean keepOriginalColors;
++        public boolean legacyOpaqueSource;
++        private int pixelArtMultiple = -1;
+         public boolean hidden = false;
+         public boolean nsfw;
+ 
+@@ -1246,6 +1283,25 @@
+             this.offsetY = offsetY;
+             this.zoom = zoom;
+             this.pixelArt = pixelArt;
++        }
++
++        private boolean usesColorEffects() {
++            return !pixelArt && !keepOriginalColors;
++        }
++
++        private int pixelArtZoom(BufferedImage currentImage) {
++            if (pixelArtMultiple < 0) {
++                pixelArtMultiple = ImageManipulations.scanForPixelArtMultiple(currentImage, legacyOpaqueSource);
++            }
++            return pixelArtMultiple;
++        }
++
++        private PixelatorSettings snapshot() {
++            PixelatorSettings copy = new PixelatorSettings(dither, colors, resolution, width, height, offsetX, offsetY, zoom, pixelArt);
++            copy.keepOriginalColors = keepOriginalColors;
++            copy.legacyOpaqueSource = legacyOpaqueSource;
++            copy.pixelArtMultiple = pixelArtMultiple;
++            return copy;
+         }
+ 
+         PixelatorSettings(BufferedImage currentImage, int minResolution, int maxResolution) {
+--- a/modules/neoforge-1.21.1/immersivepaintings--1.21.1-neoforge/common/src/main/java/net/conczin/immersive_paintings/client/gui/widget/PaintingWidget.java
++++ b/modules/neoforge-1.21.1/immersivepaintings--1.21.1-neoforge/common/src/main/java/net/conczin/immersive_paintings/client/gui/widget/PaintingWidget.java
+@@ -1,7 +1,9 @@
+ package net.conczin.immersive_paintings.client.gui.widget;
+ 
++import com.mojang.blaze3d.systems.RenderSystem;
+ import com.mojang.blaze3d.vertex.PoseStack;
+ 
++import net.conczin.immersive_paintings.ClientPaintingManager;
+ import net.conczin.immersive_paintings.Painting;
+ import net.conczin.immersive_paintings.registration.Configs;
+ import net.minecraft.client.gui.GuiGraphics;
+@@ -72,7 +74,16 @@
+         }
+         pose.translate(getX() + (width - paintingWidth * scale) / 2, getY() + (height - paintingHeight * scale) / 2, 0.0f);
+         pose.scale(scale, scale, 1.0f);
+-        graphics.blit(identifier, 0, 0, 0, 0, paintingWidth, paintingHeight, paintingWidth, paintingHeight);
+-        pose.popPose();
++        boolean translucent = ClientPaintingManager.isTranslucentTexture(identifier);
++        if (translucent) {
++            RenderSystem.enableBlend();
++            RenderSystem.defaultBlendFunc();
++        }
++        try {
++            graphics.blit(identifier, 0, 0, 0, 0, paintingWidth, paintingHeight, paintingWidth, paintingHeight);
++        } finally {
++            if (translucent) RenderSystem.disableBlend();
++            pose.popPose();
++        }
+     }
+-}
+\ No newline at end of file
++}
+--- a/modules/neoforge-1.21.1/immersivepaintings--1.21.1-neoforge/common/src/main/java/net/conczin/immersive_paintings/client/render/ImmersivePaintingEntityRenderer.java
++++ b/modules/neoforge-1.21.1/immersivepaintings--1.21.1-neoforge/common/src/main/java/net/conczin/immersive_paintings/client/render/ImmersivePaintingEntityRenderer.java
+@@ -96,7 +96,16 @@
+         boolean graffiti = entity.isGraffiti();
+ 
+         //canvas
+-        vertexConsumer = buffer.getBuffer(graffiti ? RenderType.entityTranslucent(getTextureLocation(entity)) : RenderType.entitySolid(getTextureLocation(entity)));
++        ResourceLocation texture = getTextureLocation(entity);
++        RenderType canvasType;
++        if (graffiti) {
++            canvasType = RenderType.entityTranslucent(texture);
++        } else if (ClientPaintingManager.isTranslucentTexture(texture)) {
++            canvasType = RenderType.entityTranslucentCull(texture);
++        } else {
++            canvasType = RenderType.entitySolid(texture);
++        }
++        vertexConsumer = buffer.getBuffer(canvasType);
+         renderFaces(graffiti ? "objects/graffiti.obj" : "objects/canvas.obj", pose, vertexConsumer, getLight(light, glowing), widthPixels, heightPixels, hasFrame ? 1.0f : 0.0f);
+ 
+         //frame
+@@ -175,4 +184,4 @@
+     private void vertex(PoseStack.Pose pose, VertexConsumer vertexConsumer, float x, float y, float z, float u, float v, float normalX, float normalY, float normalZ, int light) {
+         vertexConsumer.addVertex(pose, x, y, z - 0.5f).setColor(255, 255, 255, 255).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, normalX, normalY, normalZ);
+     }
+-}
+\ No newline at end of file
++}
+--- a/modules/neoforge-1.21.1/immersivepaintings--1.21.1-neoforge/common/src/main/java/net/conczin/immersive_paintings/util/ImageManipulations.java
++++ b/modules/neoforge-1.21.1/immersivepaintings--1.21.1-neoforge/common/src/main/java/net/conczin/immersive_paintings/util/ImageManipulations.java
+@@ -117,6 +117,10 @@
+     }
+ 
+     public static void resize(BufferedImage image, BufferedImage source, float zoom, int ox, int oy) {
++        resize(image, source, zoom, ox, oy, false);
++    }
++
++    public static void resize(BufferedImage image, BufferedImage source, float zoom, int ox, int oy, boolean legacyOpaqueSource) {
+         ColorModel sourceModel = source.getColorModel();
+ 
+         for (int x = 0; x < image.getWidth(); x++) {
+@@ -126,6 +130,9 @@
+                 for (int px = Math.max(0, (int) (ox + zoom * x)); px < Math.min(source.getWidth(), ox + zoom * (x + 1)); px++) {
+                     for (int py = Math.max(0, (int) (oy + zoom * y)); py < Math.min(source.getHeight(), oy + zoom * (y + 1)); py++) {
+                         Object elements = source.getRaster().getDataElements(px, py, null);
++                        if (legacyOpaqueSource) {
++                            elements = legacyOpaqueElements(sourceModel, elements);
++                        }
+ 
+                         red += sourceModel.getRed(elements);
+                         green += sourceModel.getGreen(elements);
+@@ -146,6 +153,19 @@
+                 image.setRGB(x, y, (alpha << 24) | (red << 16) | (green << 8) | blue);
+             }
+         }
++    }
++
++    public static boolean hasTransparency(BufferedImage image) {
++        if (!image.getColorModel().hasAlpha()) return false;
++        int width = image.getWidth();
++        int[] row = new int[width];
++        for (int y = 0; y < image.getHeight(); y++) {
++            image.getRGB(0, y, width, 1, row, 0, width);
++            for (int pixel : row) {
++                if ((pixel >>> 24) != 255) return true;
++            }
++        }
++        return false;
+     }
+ 
+     public static void dither(BufferedImage image, double dither) {
+@@ -246,9 +266,14 @@
+     private static final int MAX_OFF_COLOR_PIXELS_PER_TILE = 1;
+ 
+     public static int scanForPixelArtMultiple(BufferedImage image) {
++        return scanForPixelArtMultiple(image, false);
++    }
++
++    public static int scanForPixelArtMultiple(BufferedImage image, boolean legacyOpaqueSource) {
+         int maxMultiple = Math.min(MAX_PIXEL_ART_MULTIPLE, Math.min(image.getWidth(), image.getHeight()));
+         for (int multiple = maxMultiple; multiple > 1; multiple--) {
+-            if (image.getWidth() % multiple == 0 && image.getHeight() % multiple == 0 && isPixelArtMultiple(image, multiple)) {
++            if (image.getWidth() % multiple == 0 && image.getHeight() % multiple == 0
++                    && isPixelArtMultiple(image, multiple, legacyOpaqueSource)) {
+                 return multiple;
+             }
+         }
+@@ -256,10 +281,10 @@
+         return 1;
+     }
+ 
+-    private static boolean isPixelArtMultiple(BufferedImage image, int multiple) {
++    private static boolean isPixelArtMultiple(BufferedImage image, int multiple, boolean legacyOpaqueSource) {
+         for (int tileX = 0; tileX < image.getWidth(); tileX += multiple) {
+             for (int tileY = 0; tileY < image.getHeight(); tileY += multiple) {
+-                if (!isSingleColorTile(image, tileX, tileY, multiple)) {
++                if (!isSingleColorTile(image, tileX, tileY, multiple, legacyOpaqueSource)) {
+                     return false;
+                 }
+             }
+@@ -267,7 +292,7 @@
+         return true;
+     }
+ 
+-    private static boolean isSingleColorTile(BufferedImage image, int tileX, int tileY, int size) {
++    private static boolean isSingleColorTile(BufferedImage image, int tileX, int tileY, int size, boolean legacyOpaqueSource) {
+         long red = 0;
+         long green = 0;
+         long blue = 0;
+@@ -276,7 +301,7 @@
+ 
+         for (int x = tileX; x < tileX + size; x++) {
+             for (int y = tileY; y < tileY + size; y++) {
+-                int color = image.getRGB(x, y);
++                int color = pixelArtColor(image, x, y, legacyOpaqueSource);
+                 red += (color >> 16) & 0xFF;
+                 green += (color >> 8) & 0xFF;
+                 blue += color & 0xFF;
+@@ -292,7 +317,7 @@
+ 
+         for (int x = tileX; x < tileX + size; x++) {
+             for (int y = tileY; y < tileY + size; y++) {
+-                int color = image.getRGB(x, y);
++                int color = pixelArtColor(image, x, y, legacyOpaqueSource);
+                 if (!isCloseColor(color, averageRed, averageGreen, averageBlue, averageAlpha) && ++offColorPixels > MAX_OFF_COLOR_PIXELS_PER_TILE) {
+                     return false;
+                 }
+@@ -300,6 +325,17 @@
+         }
+ 
+         return true;
++    }
++
++    private static int pixelArtColor(BufferedImage image, int x, int y, boolean legacyOpaqueSource) {
++        if (!legacyOpaqueSource) return image.getRGB(x, y);
++        ColorModel model = image.getColorModel();
++        return model.getRGB(legacyOpaqueElements(model, image.getRaster().getDataElements(x, y, null)));
++    }
++
++    private static Object legacyOpaqueElements(ColorModel model, Object elements) {
++        // Match the former setRGB operation without modifying the original import.
++        return model.getAlpha(elements) == 255 ? elements : model.getDataElements(model.getRGB(elements) | 0xff000000, elements);
+     }
+ 
+     private static boolean isCloseColor(int color, int red, int green, int blue, int alpha) {
+--- a/modules/neoforge-1.21.1/immersivepaintings--1.21.1-neoforge/common/src/main/resources/assets/immersive_paintings/lang/en_us.json
++++ b/modules/neoforge-1.21.1/immersivepaintings--1.21.1-neoforge/common/src/main/resources/assets/immersive_paintings/lang/en_us.json
+@@ -157,5 +157,7 @@
+   "immersive_paintings.gui.delete_all_confirm": "Confirm (%s left)",
+   "immersive_paintings.gui.confirm_admin_deletion_progress": "Delete ALL paintings by this author? Confirmed %s/%s. Keep clicking to finish.",
+   "immersive_paintings.gui.browse.opening": "Opening file dialog...",
+-  "immersive_paintings.error.file_dialog_failed": "Could not open the system file dialog. Try drag-and-drop or a URL."
++  "immersive_paintings.error.file_dialog_failed": "Could not open the system file dialog. Try drag-and-drop or a URL.",
++  "immersive_paintings.gui.original_colors": "Original colors",
++  "immersive_paintings.gui.original_colors.tooltip": "Keep the image colors and transparency. Painting size, crop, zoom and resolution still apply."
+ }
+--- a/modules/neoforge-1.21.1/immersivepaintings--1.21.1-neoforge/common/src/main/resources/assets/immersive_paintings/lang/zh_cn.json
++++ b/modules/neoforge-1.21.1/immersivepaintings--1.21.1-neoforge/common/src/main/resources/assets/immersive_paintings/lang/zh_cn.json
+@@ -146,5 +146,7 @@
+   "immersive_paintings.gui.delete_all_confirm": "再确认（还剩 %s 次）",
+   "immersive_paintings.gui.confirm_admin_deletion_progress": "确定删除该作者的全部作品？已确认 %s/%s 次，请继续点击完成。",
+   "immersive_paintings.gui.browse.opening": "正在打开文件选择窗口...",
+-  "immersive_paintings.error.file_dialog_failed": "无法打开系统文件窗口，请改用拖放图片或输入网址。"
++  "immersive_paintings.error.file_dialog_failed": "无法打开系统文件窗口，请改用拖放图片或输入网址。",
++  "immersive_paintings.gui.original_colors": "保留原色",
++  "immersive_paintings.gui.original_colors.tooltip": "保留图片的颜色和透明度，仍可调整画作尺寸、裁切、缩放和分辨率。"
+ }

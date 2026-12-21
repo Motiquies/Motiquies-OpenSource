@@ -1,0 +1,63 @@
+#是否在本地单人世界中启动 MineAstr 集成服务器桥接。
+localWorldServerEnabled = false
+#是否在游戏内显示 AstrBot 提供的本地化译文。
+gameTranslationsEnabled = true
+#显示译文时是否同时保留原文。
+showOriginalTranslatedMessages = true
+#是否显示准星所指告示牌及外部画框接口的浮选译文。
+signTranslationsEnabled = true
+#告示牌和外部显示接口的最大显示距离。
+# Default: 8
+# Range: 1 ~ 32
+signTranslationMaxDistance = 8
+#告示牌和外部显示接口的译文缩放比例。
+# Default: 1.0
+# Range: 0.5 ~ 2.0
+signTranslationScale = 1.0
+#截图请求策略：ASK、AUTO 或 DISABLED。
+#Allowed Values: ASK, AUTO, DISABLED
+screenshotMode = "ASK"
+#发送给 AstrBot 的截图最大宽度。
+# Default: 240
+# Range: 64 ~ 1024
+screenshotMaxWidth = 240
+#发送给 AstrBot 的截图最大高度。
+# Default: 135
+# Range: 36 ~ 1024
+screenshotMaxHeight = 135
+#截图 JPEG 质量，范围 0.10 到 0.95。
+# Default: 0.35
+# Range: 0.1 ~ 0.95
+screenshotJpegQuality = 0.35
+#单张截图编码后的最大字节数。
+# Default: 131072
+# Range: 8192 ~ 524288
+screenshotMaxBytes = 131072
+#是否接收 AstrBot 图片消息。关闭后服务端将不再向该玩家发送图片，与是否安装 ChatImage 无关。
+receiveImageMessages = true
+#是否接收 AstrBot 图片消息；MineAstr 自带内联缩略图，兼容独立的 ChatImage 功能。
+acceptBotImages = true
+#是否允许使用 F8 键唤起客户端配置界面。
+openConfigKeyEnabled = true
+#聊天内图片显示比例（百分比），自动限制在聊天视口内。
+# Default: 100
+# Range: 50 ~ 300
+chatImageScale = 100
+#启用 ModernUI 风格的聊天缓动滚动与新消息淡入。
+chatAnimationsEnabled = true
+#聊天区域最大高度占屏幕的百分比；0 跟随 Minecraft 设置。
+# Default: 0
+# Range: 0 ~ 100
+chatMaxHeightPercent = 0
+#聊天滚动缓动时长（毫秒）。
+# Default: 180
+# Range: 80 ~ 500
+chatScrollDuration = 180
+#新消息淡入和上移时长（毫秒）。
+# Default: 200
+# Range: 80 ~ 500
+chatArrivalDuration = 200
+#新消息额外上移距离（聊天 GUI 像素）。
+# Default: 4
+# Range: 0 ~ 12
+chatArrivalDistance = 4

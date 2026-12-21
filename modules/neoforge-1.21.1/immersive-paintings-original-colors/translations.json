@@ -1,0 +1,10 @@
+{
+  "assets/immersive_paintings/lang/en_us.json": {
+    "immersive_paintings.gui.original_colors": "Original colors",
+    "immersive_paintings.gui.original_colors.tooltip": "Keep the image colors and transparency. Painting size, crop, zoom and resolution still apply."
+  },
+  "assets/immersive_paintings/lang/zh_cn.json": {
+    "immersive_paintings.gui.original_colors": "保留原色",
+    "immersive_paintings.gui.original_colors.tooltip": "保留图片的颜色和透明度，仍可调整画作尺寸、裁切、缩放和分辨率。"
+  }
+}

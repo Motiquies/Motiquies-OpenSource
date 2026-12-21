@@ -1,0 +1,449 @@
+Compiled from "TerminalSearchModeButton.java"
+public class com.tom.storagemod.screen.widget.TerminalSearchModeButton extends com.tom.storagemod.screen.widget.IconButton {
+  private static final net.minecraft.resources.ResourceLocation ICON;
+
+  private static final net.minecraft.resources.ResourceLocation AUTO;
+
+  private static final net.minecraft.resources.ResourceLocation KEEP;
+
+  private static final net.minecraft.resources.ResourceLocation SYNC;
+
+  private int searchType;
+
+  public com.tom.storagemod.screen.widget.TerminalSearchModeButton(int, int, com.tom.storagemod.util.PopupMenuManager, boolean, java.lang.Runnable);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: iload_2
+       3: ldc           #1                  // String
+       5: invokestatic  #3                  // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+       8: getstatic     #9                  // Field ICON:Lnet/minecraft/resources/ResourceLocation;
+      11: aload_3
+      12: iload         4
+      14: aload         5
+      16: invokestatic  #15                 // Method handleClick:(Lcom/tom/storagemod/util/PopupMenuManager;ZLjava/lang/Runnable;)Lnet/minecraft/client/gui/components/Button$OnPress;
+      19: invokespecial #19                 // Method com/tom/storagemod/screen/widget/IconButton."<init>":(IILnet/minecraft/network/chat/Component;Lnet/minecraft/resources/ResourceLocation;Lnet/minecraft/client/gui/components/Button$OnPress;)V
+      22: aload_0
+      23: iconst_m1
+      24: putfield      #25                 // Field searchType:I
+      27: return
+
+  private static net.minecraft.client.gui.components.Button$OnPress handleClick(com.tom.storagemod.util.PopupMenuManager, boolean, java.lang.Runnable);
+    Code:
+       0: aload_0
+       1: aload_2
+       2: iload_1
+       3: invokedynamic #29,  0             // InvokeDynamic #0:onPress:(Lcom/tom/storagemod/util/PopupMenuManager;Ljava/lang/Runnable;Z)Lnet/minecraft/client/gui/components/Button$OnPress;
+       8: areturn
+
+  private void flipBit(int);
+    Code:
+       0: aload_0
+       1: getfield      #25                 // Field searchType:I
+       4: istore_2
+       5: iload_2
+       6: iload_1
+       7: iand
+       8: ifeq          20
+      11: iload_2
+      12: iload_1
+      13: iconst_m1
+      14: ixor
+      15: iand
+      16: istore_2
+      17: goto          24
+      20: iload_2
+      21: iload_1
+      22: ior
+      23: istore_2
+      24: aload_0
+      25: iload_2
+      26: invokevirtual #33                 // Method setSearchType:(I)V
+      29: return
+
+  protected void drawIcon(net.minecraft.client.gui.GuiGraphics, int, int, float);
+    Code:
+       0: aload_0
+       1: invokevirtual #37                 // Method getX:()I
+       4: istore        5
+       6: aload_0
+       7: invokevirtual #41                 // Method getY:()I
+      10: istore        6
+      12: aload_1
+      13: getstatic     #9                  // Field ICON:Lnet/minecraft/resources/ResourceLocation;
+      16: iload         5
+      18: iconst_1
+      19: iadd
+      20: iload         6
+      22: iconst_1
+      23: iadd
+      24: bipush        14
+      26: bipush        14
+      28: invokevirtual #44                 // Method net/minecraft/client/gui/GuiGraphics.blitSprite:(Lnet/minecraft/resources/ResourceLocation;IIII)V
+      31: aload_0
+      32: getfield      #25                 // Field searchType:I
+      35: iconst_1
+      36: iand
+      37: ifle          59
+      40: aload_1
+      41: getstatic     #50                 // Field AUTO:Lnet/minecraft/resources/ResourceLocation;
+      44: iload         5
+      46: iconst_1
+      47: iadd
+      48: iload         6
+      50: iconst_1
+      51: iadd
+      52: bipush        14
+      54: bipush        14
+      56: invokevirtual #44                 // Method net/minecraft/client/gui/GuiGraphics.blitSprite:(Lnet/minecraft/resources/ResourceLocation;IIII)V
+      59: aload_0
+      60: getfield      #25                 // Field searchType:I
+      63: iconst_2
+      64: iand
+      65: ifle          87
+      68: aload_1
+      69: getstatic     #53                 // Field KEEP:Lnet/minecraft/resources/ResourceLocation;
+      72: iload         5
+      74: iconst_1
+      75: iadd
+      76: iload         6
+      78: iconst_1
+      79: iadd
+      80: bipush        14
+      82: bipush        14
+      84: invokevirtual #44                 // Method net/minecraft/client/gui/GuiGraphics.blitSprite:(Lnet/minecraft/resources/ResourceLocation;IIII)V
+      87: aload_0
+      88: getfield      #25                 // Field searchType:I
+      91: iconst_4
+      92: iand
+      93: ifle          115
+      96: aload_1
+      97: getstatic     #56                 // Field SYNC:Lnet/minecraft/resources/ResourceLocation;
+     100: iload         5
+     102: iconst_1
+     103: iadd
+     104: iload         6
+     106: iconst_1
+     107: iadd
+     108: bipush        14
+     110: bipush        14
+     112: invokevirtual #44                 // Method net/minecraft/client/gui/GuiGraphics.blitSprite:(Lnet/minecraft/resources/ResourceLocation;IIII)V
+     115: return
+
+  public void setSearchType(int);
+    Code:
+       0: aload_0
+       1: getfield      #25                 // Field searchType:I
+       4: iload_1
+       5: if_icmpeq     90
+       8: new           #59                 // class java/lang/StringBuilder
+      11: dup
+      12: ldc           #61                 // String tooltip.toms_storage.search
+      14: invokespecial #63                 // Method java/lang/StringBuilder."<init>":(Ljava/lang/String;)V
+      17: astore_2
+      18: iload_1
+      19: iconst_1
+      20: iand
+      21: ifle          31
+      24: aload_2
+      25: ldc           #66                 // String _auto
+      27: invokevirtual #68                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      30: pop
+      31: iload_1
+      32: iconst_2
+      33: iand
+      34: ifle          44
+      37: aload_2
+      38: ldc           #72                 // String _keep
+      40: invokevirtual #68                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      43: pop
+      44: iload_1
+      45: iconst_4
+      46: iand
+      47: ifle          57
+      50: aload_2
+      51: ldc           #74                 // String _sync
+      53: invokevirtual #68                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      56: pop
+      57: aload_0
+      58: aload_2
+      59: invokevirtual #76                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      62: iconst_1
+      63: anewarray     #80                 // class java/lang/Object
+      66: dup
+      67: iconst_0
+      68: ldc           #82                 // String tooltip.toms_storage.recipe_book
+      70: iconst_0
+      71: anewarray     #80                 // class java/lang/Object
+      74: invokestatic  #84                 // Method net/minecraft/client/resources/language/I18n.get:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      77: invokestatic  #90                 // InterfaceMethod com/tom/storagemod/util/IAutoFillTerminal.getHandlerNameOr:(Ljava/lang/String;)Ljava/lang/String;
+      80: aastore
+      81: invokestatic  #96                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      84: invokestatic  #99                 // Method net/minecraft/client/gui/components/Tooltip.create:(Lnet/minecraft/network/chat/Component;)Lnet/minecraft/client/gui/components/Tooltip;
+      87: invokevirtual #105                // Method setTooltip:(Lnet/minecraft/client/gui/components/Tooltip;)V
+      90: aload_0
+      91: iload_1
+      92: putfield      #25                 // Field searchType:I
+      95: return
+
+  public int getSearchType();
+    Code:
+       0: aload_0
+       1: getfield      #25                 // Field searchType:I
+       4: ireturn
+
+  private static void lambda$handleClick$8(com.tom.storagemod.util.PopupMenuManager, java.lang.Runnable, boolean, net.minecraft.client.gui.components.Button);
+    Code:
+       0: aload_3
+       1: checkcast     #10                 // class com/tom/storagemod/screen/widget/TerminalSearchModeButton
+       4: astore        4
+       6: ldc           #82                 // String tooltip.toms_storage.recipe_book
+       8: iconst_0
+       9: anewarray     #80                 // class java/lang/Object
+      12: invokestatic  #84                 // Method net/minecraft/client/resources/language/I18n.get:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      15: invokestatic  #90                 // InterfaceMethod com/tom/storagemod/util/IAutoFillTerminal.getHandlerNameOr:(Ljava/lang/String;)Ljava/lang/String;
+      18: astore        5
+      20: aload_0
+      21: aload         4
+      23: invokevirtual #37                 // Method getX:()I
+      26: bipush        16
+      28: iadd
+      29: i2d
+      30: aload         4
+      32: invokevirtual #41                 // Method getY:()I
+      35: bipush        16
+      37: iadd
+      38: i2d
+      39: iconst_4
+      40: anewarray     #109                // class com/tom/storagemod/util/PopupMenuManager$PopupElement
+      43: dup
+      44: iconst_0
+      45: new           #111                // class com/tom/storagemod/util/PopupMenuManager$ButtonElement
+      48: dup
+      49: aload         4
+      51: invokedynamic #113,  0            // InvokeDynamic #1:get:(Lcom/tom/storagemod/screen/widget/TerminalSearchModeButton;)Ljava/util/function/Supplier;
+      56: aload         4
+      58: aload_1
+      59: invokedynamic #116,  0            // InvokeDynamic #2:run:(Lcom/tom/storagemod/screen/widget/TerminalSearchModeButton;Ljava/lang/Runnable;)Ljava/lang/Runnable;
+      64: invokespecial #120                // Method com/tom/storagemod/util/PopupMenuManager$ButtonElement."<init>":(Ljava/util/function/Supplier;Ljava/lang/Runnable;)V
+      67: aastore
+      68: dup
+      69: iconst_1
+      70: new           #111                // class com/tom/storagemod/util/PopupMenuManager$ButtonElement
+      73: dup
+      74: aload         4
+      76: invokedynamic #123,  0            // InvokeDynamic #3:get:(Lcom/tom/storagemod/screen/widget/TerminalSearchModeButton;)Ljava/util/function/Supplier;
+      81: aload         4
+      83: aload_1
+      84: invokedynamic #124,  0            // InvokeDynamic #4:run:(Lcom/tom/storagemod/screen/widget/TerminalSearchModeButton;Ljava/lang/Runnable;)Ljava/lang/Runnable;
+      89: invokespecial #120                // Method com/tom/storagemod/util/PopupMenuManager$ButtonElement."<init>":(Ljava/util/function/Supplier;Ljava/lang/Runnable;)V
+      92: aastore
+      93: dup
+      94: iconst_2
+      95: new           #111                // class com/tom/storagemod/util/PopupMenuManager$ButtonElement
+      98: dup
+      99: iload_2
+     100: aload         5
+     102: aload         4
+     104: invokedynamic #125,  0            // InvokeDynamic #5:get:(ZLjava/lang/String;Lcom/tom/storagemod/screen/widget/TerminalSearchModeButton;)Ljava/util/function/Supplier;
+     109: aload         4
+     111: aload_1
+     112: invokedynamic #128,  0            // InvokeDynamic #6:run:(Lcom/tom/storagemod/screen/widget/TerminalSearchModeButton;Ljava/lang/Runnable;)Ljava/lang/Runnable;
+     117: invokespecial #120                // Method com/tom/storagemod/util/PopupMenuManager$ButtonElement."<init>":(Ljava/util/function/Supplier;Ljava/lang/Runnable;)V
+     120: aastore
+     121: dup
+     122: iconst_3
+     123: new           #111                // class com/tom/storagemod/util/PopupMenuManager$ButtonElement
+     126: dup
+     127: iload_2
+     128: aload         5
+     130: aload         4
+     132: invokedynamic #129,  0            // InvokeDynamic #7:get:(ZLjava/lang/String;Lcom/tom/storagemod/screen/widget/TerminalSearchModeButton;)Ljava/util/function/Supplier;
+     137: aload         4
+     139: aload_1
+     140: invokedynamic #130,  0            // InvokeDynamic #8:run:(Lcom/tom/storagemod/screen/widget/TerminalSearchModeButton;Ljava/lang/Runnable;)Ljava/lang/Runnable;
+     145: invokespecial #120                // Method com/tom/storagemod/util/PopupMenuManager$ButtonElement."<init>":(Ljava/util/function/Supplier;Ljava/lang/Runnable;)V
+     148: aastore
+     149: invokevirtual #131                // Method com/tom/storagemod/util/PopupMenuManager.open:(DD[Lcom/tom/storagemod/util/PopupMenuManager$PopupElement;)V
+     152: return
+
+  private static void lambda$handleClick$7(com.tom.storagemod.screen.widget.TerminalSearchModeButton, java.lang.Runnable);
+    Code:
+       0: aload_0
+       1: bipush        8
+       3: invokevirtual #137                // Method flipBit:(I)V
+       6: aload_1
+       7: invokeinterface #140,  1          // InterfaceMethod java/lang/Runnable.run:()V
+      12: return
+
+  private static net.minecraft.network.chat.MutableComponent lambda$handleClick$6(boolean, java.lang.String, com.tom.storagemod.screen.widget.TerminalSearchModeButton);
+    Code:
+       0: iload_0
+       1: ifeq          42
+       4: ldc           #145                // String tooltip.toms_storage.opt.search_smart
+       6: iconst_2
+       7: anewarray     #80                 // class java/lang/Object
+      10: dup
+      11: iconst_0
+      12: aload_1
+      13: aastore
+      14: dup
+      15: iconst_1
+      16: aload_2
+      17: getfield      #25                 // Field searchType:I
+      20: bipush        8
+      22: iand
+      23: ifne          32
+      26: getstatic     #147                // Field net/minecraft/network/chat/CommonComponents.GUI_YES:Lnet/minecraft/network/chat/Component;
+      29: goto          35
+      32: getstatic     #153                // Field net/minecraft/network/chat/CommonComponents.GUI_NO:Lnet/minecraft/network/chat/Component;
+      35: aastore
+      36: invokestatic  #96                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      39: goto          75
+      42: ldc           #1                  // String
+      44: invokestatic  #156                // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      47: ldc           #145                // String tooltip.toms_storage.opt.search_smart
+      49: iconst_2
+      50: anewarray     #80                 // class java/lang/Object
+      53: dup
+      54: iconst_0
+      55: aload_1
+      56: aastore
+      57: dup
+      58: iconst_1
+      59: getstatic     #153                // Field net/minecraft/network/chat/CommonComponents.GUI_NO:Lnet/minecraft/network/chat/Component;
+      62: aastore
+      63: invokestatic  #96                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      66: getstatic     #159                // Field net/minecraft/ChatFormatting.DARK_GRAY:Lnet/minecraft/ChatFormatting;
+      69: invokevirtual #165                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+      72: invokevirtual #171                // Method net/minecraft/network/chat/MutableComponent.append:(Lnet/minecraft/network/chat/Component;)Lnet/minecraft/network/chat/MutableComponent;
+      75: areturn
+
+  private static void lambda$handleClick$5(com.tom.storagemod.screen.widget.TerminalSearchModeButton, java.lang.Runnable);
+    Code:
+       0: aload_0
+       1: iconst_4
+       2: invokevirtual #137                // Method flipBit:(I)V
+       5: aload_1
+       6: invokeinterface #140,  1          // InterfaceMethod java/lang/Runnable.run:()V
+      11: return
+
+  private static net.minecraft.network.chat.MutableComponent lambda$handleClick$4(boolean, java.lang.String, com.tom.storagemod.screen.widget.TerminalSearchModeButton);
+    Code:
+       0: iload_0
+       1: ifeq          41
+       4: ldc           #174                // String tooltip.toms_storage.opt.search_sync
+       6: iconst_2
+       7: anewarray     #80                 // class java/lang/Object
+      10: dup
+      11: iconst_0
+      12: aload_1
+      13: aastore
+      14: dup
+      15: iconst_1
+      16: aload_2
+      17: getfield      #25                 // Field searchType:I
+      20: iconst_4
+      21: iand
+      22: ifeq          31
+      25: getstatic     #147                // Field net/minecraft/network/chat/CommonComponents.GUI_YES:Lnet/minecraft/network/chat/Component;
+      28: goto          34
+      31: getstatic     #153                // Field net/minecraft/network/chat/CommonComponents.GUI_NO:Lnet/minecraft/network/chat/Component;
+      34: aastore
+      35: invokestatic  #96                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      38: goto          74
+      41: ldc           #1                  // String
+      43: invokestatic  #156                // InterfaceMethod net/minecraft/network/chat/Component.literal:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      46: ldc           #174                // String tooltip.toms_storage.opt.search_sync
+      48: iconst_2
+      49: anewarray     #80                 // class java/lang/Object
+      52: dup
+      53: iconst_0
+      54: aload_1
+      55: aastore
+      56: dup
+      57: iconst_1
+      58: getstatic     #153                // Field net/minecraft/network/chat/CommonComponents.GUI_NO:Lnet/minecraft/network/chat/Component;
+      61: aastore
+      62: invokestatic  #96                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      65: getstatic     #159                // Field net/minecraft/ChatFormatting.DARK_GRAY:Lnet/minecraft/ChatFormatting;
+      68: invokevirtual #165                // Method net/minecraft/network/chat/MutableComponent.withStyle:(Lnet/minecraft/ChatFormatting;)Lnet/minecraft/network/chat/MutableComponent;
+      71: invokevirtual #171                // Method net/minecraft/network/chat/MutableComponent.append:(Lnet/minecraft/network/chat/Component;)Lnet/minecraft/network/chat/MutableComponent;
+      74: areturn
+
+  private static void lambda$handleClick$3(com.tom.storagemod.screen.widget.TerminalSearchModeButton, java.lang.Runnable);
+    Code:
+       0: aload_0
+       1: iconst_2
+       2: invokevirtual #137                // Method flipBit:(I)V
+       5: aload_1
+       6: invokeinterface #140,  1          // InterfaceMethod java/lang/Runnable.run:()V
+      11: return
+
+  private static net.minecraft.network.chat.MutableComponent lambda$handleClick$2(com.tom.storagemod.screen.widget.TerminalSearchModeButton);
+    Code:
+       0: ldc           #176                // String tooltip.toms_storage.opt.search_keep
+       2: iconst_1
+       3: anewarray     #80                 // class java/lang/Object
+       6: dup
+       7: iconst_0
+       8: aload_0
+       9: getfield      #25                 // Field searchType:I
+      12: iconst_2
+      13: iand
+      14: ifeq          23
+      17: getstatic     #147                // Field net/minecraft/network/chat/CommonComponents.GUI_YES:Lnet/minecraft/network/chat/Component;
+      20: goto          26
+      23: getstatic     #153                // Field net/minecraft/network/chat/CommonComponents.GUI_NO:Lnet/minecraft/network/chat/Component;
+      26: aastore
+      27: invokestatic  #96                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      30: areturn
+
+  private static void lambda$handleClick$1(com.tom.storagemod.screen.widget.TerminalSearchModeButton, java.lang.Runnable);
+    Code:
+       0: aload_0
+       1: iconst_1
+       2: invokevirtual #137                // Method flipBit:(I)V
+       5: aload_1
+       6: invokeinterface #140,  1          // InterfaceMethod java/lang/Runnable.run:()V
+      11: return
+
+  private static net.minecraft.network.chat.MutableComponent lambda$handleClick$0(com.tom.storagemod.screen.widget.TerminalSearchModeButton);
+    Code:
+       0: ldc           #178                // String tooltip.toms_storage.opt.search_auto
+       2: iconst_1
+       3: anewarray     #80                 // class java/lang/Object
+       6: dup
+       7: iconst_0
+       8: aload_0
+       9: getfield      #25                 // Field searchType:I
+      12: iconst_1
+      13: iand
+      14: ifeq          23
+      17: getstatic     #147                // Field net/minecraft/network/chat/CommonComponents.GUI_YES:Lnet/minecraft/network/chat/Component;
+      20: goto          26
+      23: getstatic     #153                // Field net/minecraft/network/chat/CommonComponents.GUI_NO:Lnet/minecraft/network/chat/Component;
+      26: aastore
+      27: invokestatic  #96                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      30: areturn
+
+  static {};
+    Code:
+       0: ldc           #182                // String toms_storage
+       2: ldc           #184                // String icons/search_mode
+       4: invokestatic  #186                // Method net/minecraft/resources/ResourceLocation.tryBuild:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+       7: putstatic     #9                  // Field ICON:Lnet/minecraft/resources/ResourceLocation;
+      10: ldc           #182                // String toms_storage
+      12: ldc           #192                // String icons/search_mode_auto
+      14: invokestatic  #186                // Method net/minecraft/resources/ResourceLocation.tryBuild:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      17: putstatic     #50                 // Field AUTO:Lnet/minecraft/resources/ResourceLocation;
+      20: ldc           #182                // String toms_storage
+      22: ldc           #194                // String icons/search_mode_keep
+      24: invokestatic  #186                // Method net/minecraft/resources/ResourceLocation.tryBuild:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      27: putstatic     #53                 // Field KEEP:Lnet/minecraft/resources/ResourceLocation;
+      30: ldc           #182                // String toms_storage
+      32: ldc           #196                // String icons/search_mode_sync
+      34: invokestatic  #186                // Method net/minecraft/resources/ResourceLocation.tryBuild:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+      37: putstatic     #56                 // Field SYNC:Lnet/minecraft/resources/ResourceLocation;
+      40: return
+}

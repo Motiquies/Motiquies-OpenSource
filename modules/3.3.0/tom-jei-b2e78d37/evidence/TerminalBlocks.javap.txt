@@ -1,0 +1,558 @@
+Compiled from "AbstractStorageTerminalBlock.java"
+public abstract class com.tom.storagemod.block.AbstractStorageTerminalBlock extends net.minecraft.world.level.block.BaseEntityBlock implements net.minecraft.world.level.block.SimpleWaterloggedBlock,com.tom.storagemod.block.IInventoryCable {
+  public static final net.minecraft.world.level.block.state.properties.EnumProperty<com.tom.storagemod.block.AbstractStorageTerminalBlock$TerminalPos> TERMINAL_POS;
+
+  public static final net.minecraft.world.level.block.state.properties.DirectionProperty FACING;
+
+  public static final net.minecraft.world.level.block.state.properties.BooleanProperty WATERLOGGED;
+
+  private static final net.minecraft.world.phys.shapes.VoxelShape SHAPE_N;
+
+  private static final net.minecraft.world.phys.shapes.VoxelShape SHAPE_S;
+
+  private static final net.minecraft.world.phys.shapes.VoxelShape SHAPE_E;
+
+  private static final net.minecraft.world.phys.shapes.VoxelShape SHAPE_W;
+
+  private static final net.minecraft.world.phys.shapes.VoxelShape SHAPE_U;
+
+  private static final net.minecraft.world.phys.shapes.VoxelShape SHAPE_D;
+
+  public com.tom.storagemod.block.AbstractStorageTerminalBlock();
+    Code:
+       0: aload_0
+       1: invokestatic  #1                  // Method net/minecraft/world/level/block/state/BlockBehaviour$Properties.of:()Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;
+       4: getstatic     #7                  // Field net/minecraft/world/level/material/MapColor.WOOD:Lnet/minecraft/world/level/material/MapColor;
+       7: invokevirtual #13                 // Method net/minecraft/world/level/block/state/BlockBehaviour$Properties.mapColor:(Lnet/minecraft/world/level/material/MapColor;)Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;
+      10: getstatic     #17                 // Field net/minecraft/world/level/block/SoundType.WOOD:Lnet/minecraft/world/level/block/SoundType;
+      13: invokevirtual #22                 // Method net/minecraft/world/level/block/state/BlockBehaviour$Properties.sound:(Lnet/minecraft/world/level/block/SoundType;)Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;
+      16: ldc           #26                 // float 3.0f
+      18: invokevirtual #27                 // Method net/minecraft/world/level/block/state/BlockBehaviour$Properties.strength:(F)Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;
+      21: invokedynamic #31,  0             // InvokeDynamic #0:applyAsInt:()Ljava/util/function/ToIntFunction;
+      26: invokevirtual #35                 // Method net/minecraft/world/level/block/state/BlockBehaviour$Properties.lightLevel:(Ljava/util/function/ToIntFunction;)Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;
+      29: invokespecial #39                 // Method net/minecraft/world/level/block/BaseEntityBlock."<init>":(Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;)V
+      32: aload_0
+      33: aload_0
+      34: invokevirtual #45                 // Method defaultBlockState:()Lnet/minecraft/world/level/block/state/BlockState;
+      37: getstatic     #51                 // Field TERMINAL_POS:Lnet/minecraft/world/level/block/state/properties/EnumProperty;
+      40: getstatic     #55                 // Field com/tom/storagemod/block/AbstractStorageTerminalBlock$TerminalPos.CENTER:Lcom/tom/storagemod/block/AbstractStorageTerminalBlock$TerminalPos;
+      43: invokevirtual #61                 // Method net/minecraft/world/level/block/state/BlockState.setValue:(Lnet/minecraft/world/level/block/state/properties/Property;Ljava/lang/Comparable;)Ljava/lang/Object;
+      46: checkcast     #62                 // class net/minecraft/world/level/block/state/BlockState
+      49: getstatic     #67                 // Field WATERLOGGED:Lnet/minecraft/world/level/block/state/properties/BooleanProperty;
+      52: iconst_0
+      53: invokestatic  #71                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+      56: invokevirtual #61                 // Method net/minecraft/world/level/block/state/BlockState.setValue:(Lnet/minecraft/world/level/block/state/properties/Property;Ljava/lang/Comparable;)Ljava/lang/Object;
+      59: checkcast     #62                 // class net/minecraft/world/level/block/state/BlockState
+      62: getstatic     #77                 // Field FACING:Lnet/minecraft/world/level/block/state/properties/DirectionProperty;
+      65: getstatic     #81                 // Field net/minecraft/core/Direction.NORTH:Lnet/minecraft/core/Direction;
+      68: invokevirtual #61                 // Method net/minecraft/world/level/block/state/BlockState.setValue:(Lnet/minecraft/world/level/block/state/properties/Property;Ljava/lang/Comparable;)Ljava/lang/Object;
+      71: checkcast     #62                 // class net/minecraft/world/level/block/state/BlockState
+      74: invokevirtual #87                 // Method registerDefaultState:(Lnet/minecraft/world/level/block/state/BlockState;)V
+      77: return
+
+  public net.minecraft.world.level.block.RenderShape getRenderShape(net.minecraft.world.level.block.state.BlockState);
+    Code:
+       0: getstatic     #91                 // Field net/minecraft/world/level/block/RenderShape.MODEL:Lnet/minecraft/world/level/block/RenderShape;
+       3: areturn
+
+  protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition$Builder<net.minecraft.world.level.block.Block, net.minecraft.world.level.block.state.BlockState>);
+    Code:
+       0: aload_1
+       1: iconst_3
+       2: anewarray     #97                 // class net/minecraft/world/level/block/state/properties/Property
+       5: dup
+       6: iconst_0
+       7: getstatic     #77                 // Field FACING:Lnet/minecraft/world/level/block/state/properties/DirectionProperty;
+      10: aastore
+      11: dup
+      12: iconst_1
+      13: getstatic     #67                 // Field WATERLOGGED:Lnet/minecraft/world/level/block/state/properties/BooleanProperty;
+      16: aastore
+      17: dup
+      18: iconst_2
+      19: getstatic     #51                 // Field TERMINAL_POS:Lnet/minecraft/world/level/block/state/properties/EnumProperty;
+      22: aastore
+      23: invokevirtual #99                 // Method net/minecraft/world/level/block/state/StateDefinition$Builder.add:([Lnet/minecraft/world/level/block/state/properties/Property;)Lnet/minecraft/world/level/block/state/StateDefinition$Builder;
+      26: pop
+      27: return
+
+  protected net.minecraft.world.InteractionResult useWithoutItem(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.entity.player.Player, net.minecraft.world.phys.BlockHitResult);
+    Code:
+       0: aload_2
+       1: getfield      #105                // Field net/minecraft/world/level/Level.isClientSide:Z
+       4: ifeq          11
+       7: getstatic     #111                // Field net/minecraft/world/InteractionResult.SUCCESS:Lnet/minecraft/world/InteractionResult;
+      10: areturn
+      11: aload_2
+      12: aload_3
+      13: invokevirtual #117                // Method net/minecraft/world/level/Level.getBlockEntity:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity;
+      16: astore        6
+      18: aload         6
+      20: instanceof    #121                // class com/tom/storagemod/block/entity/StorageTerminalBlockEntity
+      23: ifeq          66
+      26: aload         6
+      28: checkcast     #121                // class com/tom/storagemod/block/entity/StorageTerminalBlockEntity
+      31: astore        7
+      33: aload         7
+      35: aload         4
+      37: iconst_0
+      38: invokevirtual #123                // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity.canInteractWith:(Lnet/minecraft/world/entity/player/Player;Z)Z
+      41: ifeq          55
+      44: aload         4
+      46: aload         7
+      48: invokevirtual #127                // Method net/minecraft/world/entity/player/Player.openMenu:(Lnet/minecraft/world/MenuProvider;)Ljava/util/OptionalInt;
+      51: pop
+      52: goto          66
+      55: aload         4
+      57: ldc           #133                // String chat.toms_storage.terminal_out_of_range
+      59: invokestatic  #135                // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;
+      62: iconst_1
+      63: invokevirtual #141                // Method net/minecraft/world/entity/player/Player.displayClientMessage:(Lnet/minecraft/network/chat/Component;Z)V
+      66: getstatic     #111                // Field net/minecraft/world/InteractionResult.SUCCESS:Lnet/minecraft/world/InteractionResult;
+      69: areturn
+
+  public net.minecraft.world.level.block.state.BlockState rotate(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.block.Rotation);
+    Code:
+       0: aload_1
+       1: getstatic     #77                 // Field FACING:Lnet/minecraft/world/level/block/state/properties/DirectionProperty;
+       4: aload_2
+       5: aload_1
+       6: getstatic     #77                 // Field FACING:Lnet/minecraft/world/level/block/state/properties/DirectionProperty;
+       9: invokevirtual #145                // Method net/minecraft/world/level/block/state/BlockState.getValue:(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;
+      12: checkcast     #82                 // class net/minecraft/core/Direction
+      15: invokevirtual #149                // Method net/minecraft/world/level/block/Rotation.rotate:(Lnet/minecraft/core/Direction;)Lnet/minecraft/core/Direction;
+      18: invokevirtual #61                 // Method net/minecraft/world/level/block/state/BlockState.setValue:(Lnet/minecraft/world/level/block/state/properties/Property;Ljava/lang/Comparable;)Ljava/lang/Object;
+      21: checkcast     #62                 // class net/minecraft/world/level/block/state/BlockState
+      24: areturn
+
+  public net.minecraft.world.level.block.state.BlockState mirror(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.block.Mirror);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: aload_1
+       3: getstatic     #77                 // Field FACING:Lnet/minecraft/world/level/block/state/properties/DirectionProperty;
+       6: invokevirtual #145                // Method net/minecraft/world/level/block/state/BlockState.getValue:(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;
+       9: checkcast     #82                 // class net/minecraft/core/Direction
+      12: invokevirtual #155                // Method net/minecraft/world/level/block/Mirror.getRotation:(Lnet/minecraft/core/Direction;)Lnet/minecraft/world/level/block/Rotation;
+      15: invokevirtual #161                // Method net/minecraft/world/level/block/state/BlockState.rotate:(Lnet/minecraft/world/level/block/Rotation;)Lnet/minecraft/world/level/block/state/BlockState;
+      18: areturn
+
+  public net.minecraft.world.level.block.state.BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext);
+    Code:
+       0: aload_1
+       1: invokevirtual #164                // Method net/minecraft/world/item/context/BlockPlaceContext.getClickedFace:()Lnet/minecraft/core/Direction;
+       4: invokevirtual #170                // Method net/minecraft/core/Direction.getOpposite:()Lnet/minecraft/core/Direction;
+       7: astore_2
+       8: aload_1
+       9: invokevirtual #173                // Method net/minecraft/world/item/context/BlockPlaceContext.getLevel:()Lnet/minecraft/world/level/Level;
+      12: aload_1
+      13: invokevirtual #177                // Method net/minecraft/world/item/context/BlockPlaceContext.getClickedPos:()Lnet/minecraft/core/BlockPos;
+      16: invokevirtual #181                // Method net/minecraft/world/level/Level.getFluidState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState;
+      19: astore_3
+      20: getstatic     #55                 // Field com/tom/storagemod/block/AbstractStorageTerminalBlock$TerminalPos.CENTER:Lcom/tom/storagemod/block/AbstractStorageTerminalBlock$TerminalPos;
+      23: astore        4
+      25: aload_2
+      26: invokevirtual #185                // Method net/minecraft/core/Direction.getAxis:()Lnet/minecraft/core/Direction$Axis;
+      29: getstatic     #189                // Field net/minecraft/core/Direction$Axis.Y:Lnet/minecraft/core/Direction$Axis;
+      32: if_acmpne     64
+      35: aload_2
+      36: getstatic     #195                // Field net/minecraft/core/Direction.UP:Lnet/minecraft/core/Direction;
+      39: if_acmpne     47
+      42: getstatic     #198                // Field com/tom/storagemod/block/AbstractStorageTerminalBlock$TerminalPos.UP:Lcom/tom/storagemod/block/AbstractStorageTerminalBlock$TerminalPos;
+      45: astore        4
+      47: aload_2
+      48: getstatic     #200                // Field net/minecraft/core/Direction.DOWN:Lnet/minecraft/core/Direction;
+      51: if_acmpne     59
+      54: getstatic     #203                // Field com/tom/storagemod/block/AbstractStorageTerminalBlock$TerminalPos.DOWN:Lcom/tom/storagemod/block/AbstractStorageTerminalBlock$TerminalPos;
+      57: astore        4
+      59: aload_1
+      60: invokevirtual #205                // Method net/minecraft/world/item/context/BlockPlaceContext.getHorizontalDirection:()Lnet/minecraft/core/Direction;
+      63: astore_2
+      64: aload_0
+      65: invokevirtual #45                 // Method defaultBlockState:()Lnet/minecraft/world/level/block/state/BlockState;
+      68: getstatic     #77                 // Field FACING:Lnet/minecraft/world/level/block/state/properties/DirectionProperty;
+      71: aload_2
+      72: invokevirtual #185                // Method net/minecraft/core/Direction.getAxis:()Lnet/minecraft/core/Direction$Axis;
+      75: getstatic     #189                // Field net/minecraft/core/Direction$Axis.Y:Lnet/minecraft/core/Direction$Axis;
+      78: if_acmpne     87
+      81: getstatic     #81                 // Field net/minecraft/core/Direction.NORTH:Lnet/minecraft/core/Direction;
+      84: goto          88
+      87: aload_2
+      88: invokevirtual #61                 // Method net/minecraft/world/level/block/state/BlockState.setValue:(Lnet/minecraft/world/level/block/state/properties/Property;Ljava/lang/Comparable;)Ljava/lang/Object;
+      91: checkcast     #62                 // class net/minecraft/world/level/block/state/BlockState
+      94: getstatic     #51                 // Field TERMINAL_POS:Lnet/minecraft/world/level/block/state/properties/EnumProperty;
+      97: aload         4
+      99: invokevirtual #61                 // Method net/minecraft/world/level/block/state/BlockState.setValue:(Lnet/minecraft/world/level/block/state/properties/Property;Ljava/lang/Comparable;)Ljava/lang/Object;
+     102: checkcast     #62                 // class net/minecraft/world/level/block/state/BlockState
+     105: getstatic     #67                 // Field WATERLOGGED:Lnet/minecraft/world/level/block/state/properties/BooleanProperty;
+     108: aload_3
+     109: invokevirtual #208                // Method net/minecraft/world/level/material/FluidState.getType:()Lnet/minecraft/world/level/material/Fluid;
+     112: getstatic     #214                // Field net/minecraft/world/level/material/Fluids.WATER:Lnet/minecraft/world/level/material/FlowingFluid;
+     115: if_acmpne     122
+     118: iconst_1
+     119: goto          123
+     122: iconst_0
+     123: invokestatic  #71                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+     126: invokevirtual #61                 // Method net/minecraft/world/level/block/state/BlockState.setValue:(Lnet/minecraft/world/level/block/state/properties/Property;Ljava/lang/Comparable;)Ljava/lang/Object;
+     129: checkcast     #62                 // class net/minecraft/world/level/block/state/BlockState
+     132: areturn
+
+  public net.minecraft.world.level.material.FluidState getFluidState(net.minecraft.world.level.block.state.BlockState);
+    Code:
+       0: aload_1
+       1: getstatic     #67                 // Field WATERLOGGED:Lnet/minecraft/world/level/block/state/properties/BooleanProperty;
+       4: invokevirtual #145                // Method net/minecraft/world/level/block/state/BlockState.getValue:(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;
+       7: checkcast     #72                 // class java/lang/Boolean
+      10: invokevirtual #220                // Method java/lang/Boolean.booleanValue:()Z
+      13: ifeq          26
+      16: getstatic     #214                // Field net/minecraft/world/level/material/Fluids.WATER:Lnet/minecraft/world/level/material/FlowingFluid;
+      19: iconst_0
+      20: invokevirtual #224                // Method net/minecraft/world/level/material/FlowingFluid.getSource:(Z)Lnet/minecraft/world/level/material/FluidState;
+      23: goto          31
+      26: aload_0
+      27: aload_1
+      28: invokespecial #230                // Method net/minecraft/world/level/block/BaseEntityBlock.getFluidState:(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/material/FluidState;
+      31: areturn
+
+  public net.minecraft.world.level.block.state.BlockState updateShape(net.minecraft.world.level.block.state.BlockState, net.minecraft.core.Direction, net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.LevelAccessor, net.minecraft.core.BlockPos, net.minecraft.core.BlockPos);
+    Code:
+       0: aload_1
+       1: getstatic     #67                 // Field WATERLOGGED:Lnet/minecraft/world/level/block/state/properties/BooleanProperty;
+       4: invokevirtual #145                // Method net/minecraft/world/level/block/state/BlockState.getValue:(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;
+       7: checkcast     #72                 // class java/lang/Boolean
+      10: invokevirtual #220                // Method java/lang/Boolean.booleanValue:()Z
+      13: ifeq          36
+      16: aload         4
+      18: aload         5
+      20: getstatic     #214                // Field net/minecraft/world/level/material/Fluids.WATER:Lnet/minecraft/world/level/material/FlowingFluid;
+      23: getstatic     #214                // Field net/minecraft/world/level/material/Fluids.WATER:Lnet/minecraft/world/level/material/FlowingFluid;
+      26: aload         4
+      28: invokevirtual #233                // Method net/minecraft/world/level/material/FlowingFluid.getTickDelay:(Lnet/minecraft/world/level/LevelReader;)I
+      31: invokeinterface #237,  4          // InterfaceMethod net/minecraft/world/level/LevelAccessor.scheduleTick:(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/material/Fluid;I)V
+      36: aload_0
+      37: aload_1
+      38: aload_2
+      39: aload_3
+      40: aload         4
+      42: aload         5
+      44: aload         6
+      46: invokespecial #243                // Method net/minecraft/world/level/block/BaseEntityBlock.updateShape:(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+      49: areturn
+
+  public net.minecraft.world.phys.shapes.VoxelShape getShape(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.BlockGetter, net.minecraft.core.BlockPos, net.minecraft.world.phys.shapes.CollisionContext);
+    Code:
+       0: aload_1
+       1: getstatic     #51                 // Field TERMINAL_POS:Lnet/minecraft/world/level/block/state/properties/EnumProperty;
+       4: invokevirtual #145                // Method net/minecraft/world/level/block/state/BlockState.getValue:(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;
+       7: checkcast     #56                 // class com/tom/storagemod/block/AbstractStorageTerminalBlock$TerminalPos
+      10: invokevirtual #247                // Method com/tom/storagemod/block/AbstractStorageTerminalBlock$TerminalPos.ordinal:()I
+      13: tableswitch   { // 0 to 2
+
+                     0: 40
+
+                     1: 107
+
+                     2: 111
+               default: 115
+          }
+      40: getstatic     #251                // Field com/tom/storagemod/block/AbstractStorageTerminalBlock$1.$SwitchMap$net$minecraft$core$Direction:[I
+      43: aload_1
+      44: getstatic     #77                 // Field FACING:Lnet/minecraft/world/level/block/state/properties/DirectionProperty;
+      47: invokevirtual #145                // Method net/minecraft/world/level/block/state/BlockState.getValue:(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;
+      50: checkcast     #82                 // class net/minecraft/core/Direction
+      53: invokevirtual #257                // Method net/minecraft/core/Direction.ordinal:()I
+      56: iaload
+      57: tableswitch   { // 1 to 4
+
+                     1: 88
+
+                     2: 92
+
+                     3: 96
+
+                     4: 100
+               default: 104
+          }
+      88: getstatic     #258                // Field SHAPE_N:Lnet/minecraft/world/phys/shapes/VoxelShape;
+      91: areturn
+      92: getstatic     #262                // Field SHAPE_S:Lnet/minecraft/world/phys/shapes/VoxelShape;
+      95: areturn
+      96: getstatic     #265                // Field SHAPE_E:Lnet/minecraft/world/phys/shapes/VoxelShape;
+      99: areturn
+     100: getstatic     #268                // Field SHAPE_W:Lnet/minecraft/world/phys/shapes/VoxelShape;
+     103: areturn
+     104: goto          115
+     107: getstatic     #271                // Field SHAPE_U:Lnet/minecraft/world/phys/shapes/VoxelShape;
+     110: areturn
+     111: getstatic     #274                // Field SHAPE_D:Lnet/minecraft/world/phys/shapes/VoxelShape;
+     114: areturn
+     115: getstatic     #258                // Field SHAPE_N:Lnet/minecraft/world/phys/shapes/VoxelShape;
+     118: areturn
+
+  public <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(net.minecraft.world.level.Level, net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.block.entity.BlockEntityType<T>);
+    Code:
+       0: aload_1
+       1: iconst_0
+       2: iconst_1
+       3: invokestatic  #277                // Method com/tom/storagemod/util/TickerUtil.createTicker:(Lnet/minecraft/world/level/Level;ZZ)Lnet/minecraft/world/level/block/entity/BlockEntityTicker;
+       6: areturn
+
+  public boolean canConnectFrom(net.minecraft.world.level.block.state.BlockState, net.minecraft.core.Direction);
+    Code:
+       0: aload_1
+       1: getstatic     #77                 // Field FACING:Lnet/minecraft/world/level/block/state/properties/DirectionProperty;
+       4: invokevirtual #145                // Method net/minecraft/world/level/block/state/BlockState.getValue:(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;
+       7: checkcast     #82                 // class net/minecraft/core/Direction
+      10: astore_3
+      11: aload_1
+      12: getstatic     #51                 // Field TERMINAL_POS:Lnet/minecraft/world/level/block/state/properties/EnumProperty;
+      15: invokevirtual #145                // Method net/minecraft/world/level/block/state/BlockState.getValue:(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;
+      18: checkcast     #56                 // class com/tom/storagemod/block/AbstractStorageTerminalBlock$TerminalPos
+      21: astore        4
+      23: aload         4
+      25: getstatic     #198                // Field com/tom/storagemod/block/AbstractStorageTerminalBlock$TerminalPos.UP:Lcom/tom/storagemod/block/AbstractStorageTerminalBlock$TerminalPos;
+      28: if_acmpne     35
+      31: getstatic     #195                // Field net/minecraft/core/Direction.UP:Lnet/minecraft/core/Direction;
+      34: astore_3
+      35: aload         4
+      37: getstatic     #203                // Field com/tom/storagemod/block/AbstractStorageTerminalBlock$TerminalPos.DOWN:Lcom/tom/storagemod/block/AbstractStorageTerminalBlock$TerminalPos;
+      40: if_acmpne     47
+      43: getstatic     #200                // Field net/minecraft/core/Direction.DOWN:Lnet/minecraft/core/Direction;
+      46: astore_3
+      47: aload_2
+      48: aload_3
+      49: if_acmpne     56
+      52: iconst_1
+      53: goto          57
+      56: iconst_0
+      57: ireturn
+
+  public java.util.List<com.tom.storagemod.util.BlockFace> nextScan(net.minecraft.world.level.Level, net.minecraft.world.level.block.state.BlockState, net.minecraft.core.BlockPos);
+    Code:
+       0: aload_2
+       1: getstatic     #77                 // Field FACING:Lnet/minecraft/world/level/block/state/properties/DirectionProperty;
+       4: invokevirtual #145                // Method net/minecraft/world/level/block/state/BlockState.getValue:(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;
+       7: checkcast     #82                 // class net/minecraft/core/Direction
+      10: astore        4
+      12: aload_2
+      13: getstatic     #51                 // Field TERMINAL_POS:Lnet/minecraft/world/level/block/state/properties/EnumProperty;
+      16: invokevirtual #145                // Method net/minecraft/world/level/block/state/BlockState.getValue:(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;
+      19: checkcast     #56                 // class com/tom/storagemod/block/AbstractStorageTerminalBlock$TerminalPos
+      22: astore        5
+      24: aload         5
+      26: getstatic     #198                // Field com/tom/storagemod/block/AbstractStorageTerminalBlock$TerminalPos.UP:Lcom/tom/storagemod/block/AbstractStorageTerminalBlock$TerminalPos;
+      29: if_acmpne     37
+      32: getstatic     #195                // Field net/minecraft/core/Direction.UP:Lnet/minecraft/core/Direction;
+      35: astore        4
+      37: aload         5
+      39: getstatic     #203                // Field com/tom/storagemod/block/AbstractStorageTerminalBlock$TerminalPos.DOWN:Lcom/tom/storagemod/block/AbstractStorageTerminalBlock$TerminalPos;
+      42: if_acmpne     50
+      45: getstatic     #200                // Field net/minecraft/core/Direction.DOWN:Lnet/minecraft/core/Direction;
+      48: astore        4
+      50: new           #283                // class com/tom/storagemod/util/BlockFace
+      53: dup
+      54: aload_3
+      55: aload         4
+      57: invokevirtual #285                // Method net/minecraft/core/BlockPos.relative:(Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos;
+      60: aload         4
+      62: invokevirtual #170                // Method net/minecraft/core/Direction.getOpposite:()Lnet/minecraft/core/Direction;
+      65: invokespecial #291                // Method com/tom/storagemod/util/BlockFace."<init>":(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;)V
+      68: invokestatic  #294                // Method java/util/Collections.singletonList:(Ljava/lang/Object;)Ljava/util/List;
+      71: areturn
+
+  private static int lambda$new$0(net.minecraft.world.level.block.state.BlockState);
+    Code:
+       0: bipush        6
+       2: ireturn
+
+  static {};
+    Code:
+       0: ldc_w         #300                // String pos
+       3: ldc           #56                 // class com/tom/storagemod/block/AbstractStorageTerminalBlock$TerminalPos
+       5: invokestatic  #302                // Method net/minecraft/world/level/block/state/properties/EnumProperty.create:(Ljava/lang/String;Ljava/lang/Class;)Lnet/minecraft/world/level/block/state/properties/EnumProperty;
+       8: putstatic     #51                 // Field TERMINAL_POS:Lnet/minecraft/world/level/block/state/properties/EnumProperty;
+      11: getstatic     #308                // Field net/minecraft/world/level/block/state/properties/BlockStateProperties.HORIZONTAL_FACING:Lnet/minecraft/world/level/block/state/properties/DirectionProperty;
+      14: putstatic     #77                 // Field FACING:Lnet/minecraft/world/level/block/state/properties/DirectionProperty;
+      17: getstatic     #313                // Field net/minecraft/world/level/block/state/properties/BlockStateProperties.WATERLOGGED:Lnet/minecraft/world/level/block/state/properties/BooleanProperty;
+      20: putstatic     #67                 // Field WATERLOGGED:Lnet/minecraft/world/level/block/state/properties/BooleanProperty;
+      23: dconst_0
+      24: dconst_0
+      25: dconst_0
+      26: ldc2_w        #314                // double 16.0d
+      29: ldc2_w        #314                // double 16.0d
+      32: ldc2_w        #316                // double 6.0d
+      35: invokestatic  #318                // Method net/minecraft/world/level/block/Block.box:(DDDDDD)Lnet/minecraft/world/phys/shapes/VoxelShape;
+      38: putstatic     #258                // Field SHAPE_N:Lnet/minecraft/world/phys/shapes/VoxelShape;
+      41: dconst_0
+      42: dconst_0
+      43: ldc2_w        #324                // double 10.0d
+      46: ldc2_w        #314                // double 16.0d
+      49: ldc2_w        #314                // double 16.0d
+      52: ldc2_w        #314                // double 16.0d
+      55: invokestatic  #318                // Method net/minecraft/world/level/block/Block.box:(DDDDDD)Lnet/minecraft/world/phys/shapes/VoxelShape;
+      58: putstatic     #262                // Field SHAPE_S:Lnet/minecraft/world/phys/shapes/VoxelShape;
+      61: ldc2_w        #324                // double 10.0d
+      64: dconst_0
+      65: dconst_0
+      66: ldc2_w        #314                // double 16.0d
+      69: ldc2_w        #314                // double 16.0d
+      72: ldc2_w        #314                // double 16.0d
+      75: invokestatic  #318                // Method net/minecraft/world/level/block/Block.box:(DDDDDD)Lnet/minecraft/world/phys/shapes/VoxelShape;
+      78: putstatic     #265                // Field SHAPE_E:Lnet/minecraft/world/phys/shapes/VoxelShape;
+      81: dconst_0
+      82: dconst_0
+      83: dconst_0
+      84: ldc2_w        #316                // double 6.0d
+      87: ldc2_w        #314                // double 16.0d
+      90: ldc2_w        #314                // double 16.0d
+      93: invokestatic  #318                // Method net/minecraft/world/level/block/Block.box:(DDDDDD)Lnet/minecraft/world/phys/shapes/VoxelShape;
+      96: putstatic     #268                // Field SHAPE_W:Lnet/minecraft/world/phys/shapes/VoxelShape;
+      99: dconst_0
+     100: ldc2_w        #324                // double 10.0d
+     103: dconst_0
+     104: ldc2_w        #314                // double 16.0d
+     107: ldc2_w        #314                // double 16.0d
+     110: ldc2_w        #314                // double 16.0d
+     113: invokestatic  #318                // Method net/minecraft/world/level/block/Block.box:(DDDDDD)Lnet/minecraft/world/phys/shapes/VoxelShape;
+     116: putstatic     #271                // Field SHAPE_U:Lnet/minecraft/world/phys/shapes/VoxelShape;
+     119: dconst_0
+     120: dconst_0
+     121: dconst_0
+     122: ldc2_w        #314                // double 16.0d
+     125: ldc2_w        #316                // double 6.0d
+     128: ldc2_w        #314                // double 16.0d
+     131: invokestatic  #318                // Method net/minecraft/world/level/block/Block.box:(DDDDDD)Lnet/minecraft/world/phys/shapes/VoxelShape;
+     134: putstatic     #274                // Field SHAPE_D:Lnet/minecraft/world/phys/shapes/VoxelShape;
+     137: return
+}
+Compiled from "CraftingTerminalBlock.java"
+public class com.tom.storagemod.block.CraftingTerminalBlock extends com.tom.storagemod.block.AbstractStorageTerminalBlock {
+  public static final com.mojang.serialization.MapCodec<com.tom.storagemod.block.CraftingTerminalBlock> CODEC;
+
+  public com.tom.storagemod.block.CraftingTerminalBlock();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method com/tom/storagemod/block/AbstractStorageTerminalBlock."<init>":()V
+       4: return
+
+  public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+    Code:
+       0: new           #7                  // class com/tom/storagemod/block/entity/CraftingTerminalBlockEntity
+       3: dup
+       4: aload_1
+       5: aload_2
+       6: invokespecial #9                  // Method com/tom/storagemod/block/entity/CraftingTerminalBlockEntity."<init>":(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V
+       9: areturn
+
+  public void appendHoverText(net.minecraft.world.item.ItemStack, net.minecraft.world.item.Item$TooltipContext, java.util.List<net.minecraft.network.chat.Component>, net.minecraft.world.item.TooltipFlag);
+    Code:
+       0: ldc           #12                 // String crafting_terminal
+       2: aload_3
+       3: iconst_0
+       4: anewarray     #14                 // class java/lang/Object
+       7: invokestatic  #16                 // Method com/tom/storagemod/client/ClientUtil.tooltip:(Ljava/lang/String;Ljava/util/List;[Ljava/lang/Object;)V
+      10: return
+
+  public void onRemove(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, boolean);
+    Code:
+       0: aload_1
+       1: aload         4
+       3: invokevirtual #22                 // Method net/minecraft/world/level/block/state/BlockState.getBlock:()Lnet/minecraft/world/level/block/Block;
+       6: invokevirtual #28                 // Method net/minecraft/world/level/block/state/BlockState.is:(Lnet/minecraft/world/level/block/Block;)Z
+       9: ifne          66
+      12: aload_2
+      13: aload_3
+      14: invokevirtual #32                 // Method net/minecraft/world/level/Level.getBlockEntity:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity;
+      17: astore        6
+      19: aload         6
+      21: instanceof    #7                  // class com/tom/storagemod/block/entity/CraftingTerminalBlockEntity
+      24: ifeq          55
+      27: aload         6
+      29: checkcast     #7                  // class com/tom/storagemod/block/entity/CraftingTerminalBlockEntity
+      32: astore        7
+      34: aload         7
+      36: invokevirtual #38                 // Method com/tom/storagemod/block/entity/CraftingTerminalBlockEntity.dropActiveCraftingContents:()V
+      39: aload_2
+      40: aload_3
+      41: aload         7
+      43: invokevirtual #41                 // Method com/tom/storagemod/block/entity/CraftingTerminalBlockEntity.getCraftingInv:()Lnet/minecraft/world/inventory/CraftingContainer;
+      46: invokestatic  #45                 // Method net/minecraft/world/Containers.dropContents:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/Container;)V
+      49: aload_2
+      50: aload_3
+      51: aload_0
+      52: invokevirtual #51                 // Method net/minecraft/world/level/Level.updateNeighbourForOutputSignal:(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Block;)V
+      55: aload_0
+      56: aload_1
+      57: aload_2
+      58: aload_3
+      59: aload         4
+      61: iload         5
+      63: invokespecial #55                 // Method com/tom/storagemod/block/AbstractStorageTerminalBlock.onRemove:(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Z)V
+      66: return
+
+  protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec();
+    Code:
+       0: getstatic     #59                 // Field CODEC:Lcom/mojang/serialization/MapCodec;
+       3: areturn
+
+  private static com.tom.storagemod.block.CraftingTerminalBlock lambda$static$0(net.minecraft.world.level.block.state.BlockBehaviour$Properties);
+    Code:
+       0: new           #60                 // class com/tom/storagemod/block/CraftingTerminalBlock
+       3: dup
+       4: invokespecial #65                 // Method "<init>":()V
+       7: areturn
+
+  static {};
+    Code:
+       0: invokedynamic #66,  0             // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+       5: invokestatic  #70                 // Method net/minecraft/world/level/block/ChestBlock.simpleCodec:(Ljava/util/function/Function;)Lcom/mojang/serialization/MapCodec;
+       8: putstatic     #59                 // Field CODEC:Lcom/mojang/serialization/MapCodec;
+      11: return
+}
+Compiled from "StorageTerminalBlock.java"
+public class com.tom.storagemod.block.StorageTerminalBlock extends com.tom.storagemod.block.AbstractStorageTerminalBlock {
+  public static final com.mojang.serialization.MapCodec<com.tom.storagemod.block.StorageTerminalBlock> CODEC;
+
+  public com.tom.storagemod.block.StorageTerminalBlock();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method com/tom/storagemod/block/AbstractStorageTerminalBlock."<init>":()V
+       4: return
+
+  public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+    Code:
+       0: new           #7                  // class com/tom/storagemod/block/entity/StorageTerminalBlockEntity
+       3: dup
+       4: aload_1
+       5: aload_2
+       6: invokespecial #9                  // Method com/tom/storagemod/block/entity/StorageTerminalBlockEntity."<init>":(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V
+       9: areturn
+
+  public void appendHoverText(net.minecraft.world.item.ItemStack, net.minecraft.world.item.Item$TooltipContext, java.util.List<net.minecraft.network.chat.Component>, net.minecraft.world.item.TooltipFlag);
+    Code:
+       0: ldc           #12                 // String storage_terminal
+       2: aload_3
+       3: iconst_0
+       4: anewarray     #14                 // class java/lang/Object
+       7: invokestatic  #16                 // Method com/tom/storagemod/client/ClientUtil.tooltip:(Ljava/lang/String;Ljava/util/List;[Ljava/lang/Object;)V
+      10: return
+
+  protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec();
+    Code:
+       0: getstatic     #22                 // Field CODEC:Lcom/mojang/serialization/MapCodec;
+       3: areturn
+
+  private static com.tom.storagemod.block.StorageTerminalBlock lambda$static$0(net.minecraft.world.level.block.state.BlockBehaviour$Properties);
+    Code:
+       0: new           #23                 // class com/tom/storagemod/block/StorageTerminalBlock
+       3: dup
+       4: invokespecial #28                 // Method "<init>":()V
+       7: areturn
+
+  static {};
+    Code:
+       0: invokedynamic #29,  0             // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+       5: invokestatic  #33                 // Method net/minecraft/world/level/block/ChestBlock.simpleCodec:(Ljava/util/function/Function;)Lcom/mojang/serialization/MapCodec;
+       8: putstatic     #22                 // Field CODEC:Lcom/mojang/serialization/MapCodec;
+      11: return
+}

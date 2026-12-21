@@ -1,0 +1,23 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "Internal development build"
+
+[[mods]]
+modId = "motiquies_wilderness_jei"
+version = "0.1.0-isolated"
+displayName = "Motiquies Wilderness JEI"
+description = "Displays the registered explorer map and suspicious stew recipes in JEI."
+
+[[dependencies.motiquies_wilderness_jei]]
+modId = "jei"
+type = "required"
+versionRange = "[19.44.0.403,20)"
+ordering = "AFTER"
+side = "CLIENT"
+
+[[dependencies.motiquies_wilderness_jei]]
+modId = "motiquies_wilderness"
+type = "required"
+versionRange = "[0.1.0,)"
+ordering = "AFTER"
+side = "CLIENT"

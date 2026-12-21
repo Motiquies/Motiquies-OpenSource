@@ -1,0 +1,65 @@
+#玩家注册或登录时的冻结时间（秒），期间玩家无法移动
+# Default: 60
+# Range: 10 ~ 300
+freezeDuration = 60
+#允许密码错误的最大次数（超过该次数将拒绝继续登录尝试）
+# Default: 3
+# Range: 0 ~ 10
+passwordError = 3
+#密码的最大长度限制（字符数）
+# Default: 32
+# Range: 4 ~ 64
+maxPasswordLength = 32
+#密码的最小长度限制（字符数）
+# Default: 4
+# Range: 1 ~ 32
+minPasswordLength = 4
+#额外登录指令别名。默认 /login 和 /lg 始终保留；这里不要写 /，也不要包含空格。
+loginAliases = []
+#额外注册指令别名。默认 /register 和 /reg 始终保留；这里不要写 /，也不要包含空格。
+registerAliases = []
+#Unauthenticated client view. INVENTORY_ONLY hides inventory only; FAKE_POSITION also sends fake coordinates; FLAT_CHUNK sends temporary flat fake chunks; VOID_UNLOADED sends fake coordinates and unloads nearby real chunks client-side.
+#Allowed Values: INVENTORY_ONLY, FAKE_POSITION, FLAT_CHUNK, VOID_UNLOADED
+authViewMode = "INVENTORY_ONLY"
+#未登录假视图坐标 X，仅 authViewMode 为 FAKE_POSITION 或 VOID_UNLOADED 时生效。
+# Default: 0.5
+# Range: -3.0E7 ~ 3.0E7
+fakePositionX = 0.5
+#未登录假视图坐标 Y，仅 authViewMode 为 FAKE_POSITION 或 VOID_UNLOADED 时生效。
+# Default: 80.0
+# Range: -2048.0 ~ 4096.0
+fakePositionY = 80.0
+#未登录假视图坐标 Z，仅 authViewMode 为 FAKE_POSITION 或 VOID_UNLOADED 时生效。
+# Default: 0.5
+# Range: -3.0E7 ~ 3.0E7
+fakePositionZ = 0.5
+#VOID_UNLOADED 模式下反复卸载玩家真实位置周围的客户端区块半径。数值越大越像虚空，但网络包更多。
+# Default: 3
+# Range: 0 ~ 10
+fakeChunkUnloadRadius = 3
+#FLAT_CHUNK mode fake chunk radius around the fake position. 0 sends one chunk, 1 sends 3x3 chunks.
+# Default: 1
+# Range: 0 ~ 4
+fakeFlatChunkRadius = 1
+#FLAT_CHUNK mode platform Y level. Keep it near fakePositionY so the client camera sees the flat view.
+# Default: 79
+# Range: -2048 ~ 4096
+fakeFlatPlatformY = 79
+#FLAT_CHUNK mode block id used for the fake flat layer. Unknown ids fall back to minecraft:bedrock.
+fakeFlatBlock = "minecraft:bedrock"
+#未登录/注册玩家是否无敌。开启后会取消服务器对这类玩家的所有伤害，并清理火焰和摔落距离。
+protectUnauthenticatedPlayers = true
+#未登录/注册玩家悬空时是否视为合法。开启后会在冻结期间禁用重力、清掉掉落距离，并重置服务端浮空踢出计数。
+legalizeUnauthenticatedFloating = true
+#启用同一用户名 + 同一 IP 在有效期内重进自动恢复登录会话。
+enableIpSession = false
+#Only auto-authenticate when the current TrueUUID callback reports status.isPremium()=true; never use historical names or migration flags.
+enableTrueUuidPremiumAutoLogin = true
+#IP 登录会话有效期（秒）。超过后重新进服仍需登录；设为 0 等同关闭。
+# Default: 300
+# Range: 0 ~ 86400
+ipSessionDurationSeconds = 300
+#Enable the /psforget chat command. It is disabled by default because vanilla command input is retained in client history.
+enablePasswordResetCommand = false
+#未登录/注册玩家是否施加失明效果。默认关闭以保持 EasyAuth 的可见世界行为。
+blindUnauthenticatedPlayers = false

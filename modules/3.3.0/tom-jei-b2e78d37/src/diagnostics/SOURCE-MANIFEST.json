@@ -1,0 +1,42 @@
+{
+  "sourceBaseCommit": "352b346ab0e1316f69aebd8a2728906c173b20f8",
+  "releaseEligible": false,
+  "compiledOrPackaged": false,
+  "preservedSources": [
+    {
+      "from": "src/main/java/org/motiquies/tomjei/TomJeiProbe.java",
+      "to": "src/diagnostics/java/org/motiquies/tomjei/TomJeiProbe.java",
+      "kind": "move",
+      "sha256": "f19d4b5bb4aa936b81df8ee8db57fb06103ea7d74089dbbf68fb03795dfbb705",
+      "originSha256Preserved": "f19d4b5bb4aa936b81df8ee8db57fb06103ea7d74089dbbf68fb03795dfbb705"
+    },
+    {
+      "from": "src/main/java/org/motiquies/tomjei/TomSearchProbeView.java",
+      "to": "src/diagnostics/java/org/motiquies/tomjei/TomSearchProbeView.java",
+      "kind": "move",
+      "sha256": "47ba00025721a7bc9a6fc3f1c5789940bf2444c7e9fb7d4856153aa5caca6748",
+      "originSha256Preserved": "47ba00025721a7bc9a6fc3f1c5789940bf2444c7e9fb7d4856153aa5caca6748"
+    },
+    {
+      "from": "tools/RuntimeTomJeiProbe.java",
+      "to": "src/diagnostics/tools/RuntimeTomJeiProbe.java",
+      "kind": "move",
+      "sha256": "dd12739c3730b627a7da31c2f12c65e3f554bc7d166f084676d44efdcab7afb1",
+      "originSha256Preserved": "dd12739c3730b627a7da31c2f12c65e3f554bc7d166f084676d44efdcab7afb1"
+    },
+    {
+      "from": "src/main/java/org/motiquies/tomjei/TomJeiIsolationMod.java",
+      "to": "src/diagnostics/java/org/motiquies/tomjei/TomJeiIsolationMod.java",
+      "kind": "archival-copy",
+      "sha256": "815cd3ccd5039a27ff11fa4ecd01d3d145447916db5e659b0769f04ba1003c99",
+      "originSha256Preserved": "815cd3ccd5039a27ff11fa4ecd01d3d145447916db5e659b0769f04ba1003c99"
+    },
+    {
+      "from": "src/main/java/org/motiquies/tomjei/mixin/TomTerminalSearchMixin.java",
+      "to": "src/diagnostics/java/org/motiquies/tomjei/mixin/TomTerminalSearchMixin.java",
+      "kind": "archival-copy",
+      "sha256": "50ddf5c6d965f41f547f2238732c5195b3b60f542a50a16c378e8e2b0a8f118c",
+      "originSha256Preserved": "3582d45e9c98adc813cf2b4b0146720282bde9d027d6967f3f6793ba50f1a0e9"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+package com.github.tartaricacid.touhoulittlemaid.entity.passive;import net.minecraft.core.BlockPos;public class EntityMaid{public BlockPos pos=new BlockPos(0,5,0),brain=pos;public float radius=64;public BlockPos getBrainSearchPos(){return brain;}public BlockPos blockPosition(){return pos;}public float getRestrictRadius(){return radius;}}

@@ -1,0 +1,139 @@
+package org.motiquies.client;
+
+import com.mapsyncer.client.AutoSyncManager;
+import com.mapsyncer.client.ClientHashManager;
+import com.mapsyncer.client.ClientSyncWriteQueue;
+import com.mapsyncer.client.MapPacketHandler;
+import com.mapsyncer.client.MapSyncerCommandLogic;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.PauseScreen;
+import net.minecraft.network.chat.Component;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.client.event.ClientChatReceivedEvent;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+/** Minecraft/MapSyncer adapter. All state changes and API calls run on the client thread. */
+final class MapDownloadClient {
+    private static final Logger LOG = LogManager.getLogger();
+    private final MapDownloadController controller = new MapDownloadController();
+    private final MapDownloadStartScheduler pendingStart = new MapDownloadStartScheduler();
+
+    MapDownloadClient() {
+        NeoForge.EVENT_BUS.addListener(this::screen);
+        NeoForge.EVENT_BUS.addListener(this::chat);
+        NeoForge.EVENT_BUS.addListener(this::tick);
+        NeoForge.EVENT_BUS.addListener(this::logout);
+    }
+
+    MapDownloadController controller() { return controller; }
+
+    private static long now() { return System.nanoTime() / 1_000_000L; }
+
+    private void screen(ScreenEvent.Init.Post event) {
+        if (!(event.getScreen() instanceof PauseScreen pause) || !pause.showsPauseMenu()) return;
+        Minecraft client = Minecraft.getInstance();
+        if (client.getConnection() == null || client.player == null || client.getSingleplayerServer() != null
+                || !ModList.get().isLoaded("mapsyncer")) return;
+        event.addListener(Button.builder(Component.literal("服务器地图下载"), button ->
+                client.setScreen(new MapDownloadScreen(pause, this)))
+                .bounds(Math.max(4, pause.width - 130), 6, 126, 20).build());
+    }
+
+    void request(MapDownloadController.Command action) {
+        Minecraft client = Minecraft.getInstance();
+        var connection = client.getConnection();
+        connection(connection);
+        if (client.player == null || connection == null || client.getSingleplayerServer() != null) return;
+        String command = controller.begin(connection, action, now());
+        if (command == null) return;
+        try {
+            // Selecting a new range also invalidates the previous in-flight async hash/write session.
+            // Completed native region receipts are on disk and are never removed here.
+            if (action != MapDownloadController.Command.STATUS) suspend();
+            connection.sendCommand(command);
+        } catch (RuntimeException | LinkageError failure) {
+            pendingStart.cancel();
+            controller.failed();
+            LOG.error("Motiquies map download request failed", failure);
+        }
+    }
+
+    private void chat(ClientChatReceivedEvent event) {
+        Minecraft client = Minecraft.getInstance();
+        var result = controller.receive(client.getConnection(), event.isSystem(), event.getMessage().getString(), now());
+        if (result.hidden()) event.setCanceled(true);
+        try {
+            if (result.stop()) suspend();
+            if (result.start()) {
+                // clearSyncData invalidates callbacks but does not stop old hash or disk work.
+                // Keep auto-sync off until a later tick can actually dispatch this one request.
+                AutoSyncManager.cancel();
+                pendingStart.arm(client.getConnection());
+            }
+        } catch (RuntimeException | LinkageError failure) {
+            pendingStart.cancel();
+            controller.failed();
+            AutoSyncManager.cancel();
+            LOG.error("Motiquies map download control failed", failure);
+        }
+    }
+
+    private void tick(ClientTickEvent.Post event) {
+        Minecraft client = Minecraft.getInstance();
+        var connection = client.getConnection();
+        connection(connection);
+        controller.tick(now());
+        if (!pendingStart.pending()) return;
+        try {
+            if (pendingStart.take(connection, controller.downloadAllowed(connection),
+                    ClientHashManager.isComputingMeta(), ClientSyncWriteQueue.hasPendingWrites(),
+                    client.player == null || MapPacketHandler.isSyncInProgress())) {
+                start();
+            }
+        } catch (RuntimeException | LinkageError failure) {
+            pendingStart.cancel();
+            controller.failed();
+            AutoSyncManager.cancel();
+            LOG.error("Motiquies deferred map download start failed", failure);
+        }
+    }
+
+    private void logout(ClientPlayerNetworkEvent.LoggingOut event) {
+        connection(null);
+    }
+
+    private void connection(Object connection) {
+        if (controller.connection() != connection) pendingStart.cancel();
+        controller.connection(connection);
+    }
+
+    private void suspend() {
+        pendingStart.cancel();
+        AutoSyncManager.cancel();
+        MapSyncerCommandLogic.setClientAutoSync(false);
+        MapPacketHandler.clearSyncData();
+    }
+
+    private void start() {
+        Minecraft client = Minecraft.getInstance();
+        var connection = client.getConnection();
+        if (!controller.downloadAllowed(connection)) return;
+        MapSyncerCommandLogic.setClientAutoSync(true);
+        MapSyncerCommandLogic.executeSyncAll(false);
+        AutoSyncManager.startTickPeriodicSync(() -> client.execute(() -> {
+            if (client.getConnection() == connection && client.player != null
+                    && pendingStart.canRunPeriodic(connection, controller.downloadAllowed(connection),
+                    ClientHashManager.isComputingMeta(), ClientSyncWriteQueue.hasPendingWrites(),
+                    MapPacketHandler.isSyncInProgress())) {
+                AutoSyncManager.markPeriodicSync();
+                MapSyncerCommandLogic.executeSyncAll(true);
+            }
+        }));
+    }
+}

@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "moe.yuchan.motiquies.wilderness.compat.minor",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "EnderPearlMomentumMixin",
+    "ArmadilloSubmersionMixin",
+    "ShieldToolPriorityMixin",
+    "VillagerCareerAccess",
+    "ActiveMerchantMenuAccess",
+    "VillagerTradeRefreshMixin"
+  ],
+  "injectors": {"defaultRequire": 1}
+}

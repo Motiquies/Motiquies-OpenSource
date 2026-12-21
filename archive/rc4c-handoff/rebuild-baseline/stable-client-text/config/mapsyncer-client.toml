@@ -1,0 +1,5 @@
+[client]
+hashThreads = 4
+mapRegionLoadIntervalTicks = 1
+autoSyncEnabled = false
+integratedHostSilentUpdates = true

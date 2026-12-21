@@ -1,0 +1,1 @@
+package com.mastermarisa.maid_restaurant.data;import net.minecraft.tags.TagKey;import net.minecraft.world.level.block.Block;public class TagBlock{public static final TagKey<Block> SIT_BLOCK=new TagKey<>();}

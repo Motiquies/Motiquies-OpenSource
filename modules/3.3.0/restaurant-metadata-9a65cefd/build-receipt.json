@@ -1,0 +1,1757 @@
+{
+  "source": "maid_restaurant-0.2.9.jar",
+  "source_url": "https://cdn.modrinth.com/data/RTiyYo0U/versions/vEgMAYm3/maid_restaurant-0.2.9.jar",
+  "source_sha256": "cc80278a000b3c7abb91ac923bfebacc60afc7cc7e605d0a63e6eb75373c98a0",
+  "candidate": "maid_restaurant-0.2.9+motiquies-metadata.1.jar",
+  "candidate_sha256": "abe85b3883185827d18a55e666692a19eb4f9d39ea899407bc61c84190176e36",
+  "mod_version": "0.2.9+motiquies.metadata.1",
+  "changed_entries": [
+    "META-INF/neoforge.mods.toml"
+  ],
+  "added_entries": [],
+  "removed_entries": [],
+  "substitutions": {
+    "${loader_version_range}": "[1,)",
+    "${neo_version}": "21.1.217",
+    "${minecraft_version_range}": "[1.21.1]",
+    "version=\"0.2.9\"": "version=\"0.2.9+motiquies.metadata.1\""
+  },
+  "entries": [
+    {
+      "path": "META-INF/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "META-INF/MANIFEST.MF",
+      "before_sha256": "566ad1a80220026d05099562645ce968ff0e7c36cde22634332605bb34cc3eff",
+      "after_sha256": "566ad1a80220026d05099562645ce968ff0e7c36cde22634332605bb34cc3eff",
+      "equal": true
+    },
+    {
+      "path": "com/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/MaidRestaurant.class",
+      "before_sha256": "bfeefda740e038ebfe6aeba78e32bd25c310556dcf2d4ecec3eb17305c92d877",
+      "after_sha256": "bfeefda740e038ebfe6aeba78e32bd25c310556dcf2d4ecec3eb17305c92d877",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/advancements/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/advancements/rewards/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/advancements/rewards/GivePatchouliBookConfigTrigger$Instance.class",
+      "before_sha256": "023f5c0774eb026d0e1f40e88962d67b357e74ce10e897ff9b358f4f126d95fb",
+      "after_sha256": "023f5c0774eb026d0e1f40e88962d67b357e74ce10e897ff9b358f4f126d95fb",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/advancements/rewards/GivePatchouliBookConfigTrigger.class",
+      "before_sha256": "665e6816ef7181510d326fefd035ae73c474957a24b850d9288bc5306052299c",
+      "after_sha256": "665e6816ef7181510d326fefd035ae73c474957a24b850d9288bc5306052299c",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/api/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/api/ICookTask.class",
+      "before_sha256": "c4e5a141e44001410ef03b6f3b4ea3449afc5b742f71f833f1d574acc0fe0962",
+      "after_sha256": "c4e5a141e44001410ef03b6f3b4ea3449afc5b742f71f833f1d574acc0fe0962",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/api/IMaidStorage.class",
+      "before_sha256": "d12d2a7592bf19f9c04804319d658c775f4c90670354b8c117e69b2e1e93e2b3",
+      "after_sha256": "d12d2a7592bf19f9c04804319d658c775f4c90670354b8c117e69b2e1e93e2b3",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/api/IStep.class",
+      "before_sha256": "002def250461c6ad30d1676f095bfac659087a28372159274f054e0444a2e4fa",
+      "after_sha256": "002def250461c6ad30d1676f095bfac659087a28372159274f054e0444a2e4fa",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/api/functional/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/api/functional/Instancer.class",
+      "before_sha256": "b597b624ffc30d225e5ed27c4d011ba8702c0c7b64c34c9e4b70a99a01c9c725",
+      "after_sha256": "b597b624ffc30d225e5ed27c4d011ba8702c0c7b64c34c9e4b70a99a01c9c725",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/api/gui/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/api/gui/IPageable.class",
+      "before_sha256": "1278c4fe99463f828d394fc8d0c3a5700c25af53452bede46352325b11c98b2e",
+      "after_sha256": "1278c4fe99463f828d394fc8d0c3a5700c25af53452bede46352325b11c98b2e",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/api/request/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/api/request/IRequest.class",
+      "before_sha256": "681122d60a3cfaf6f08ffb0b1baa0afcf85544868d92d1edd2c9eed93e24c238",
+      "after_sha256": "681122d60a3cfaf6f08ffb0b1baa0afcf85544868d92d1edd2c9eed93e24c238",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/api/request/RequestHandler.class",
+      "before_sha256": "ce9d292c3ef1cc007a90e90605e627f73e2291aa74b60f95fcbe64e84536e9e6",
+      "after_sha256": "ce9d292c3ef1cc007a90e90605e627f73e2291aa74b60f95fcbe64e84536e9e6",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/api/request/RequestSyncer.class",
+      "before_sha256": "dfc5e926577975fec730f2292e8ddd8301bbdf9e6590bd30d788c5564e825d82",
+      "after_sha256": "dfc5e926577975fec730f2292e8ddd8301bbdf9e6590bd30d788c5564e825d82",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/api/request/package-info.class",
+      "before_sha256": "65fcb1c1cf003b39da630cd75479df33ecaad31660bcbd4ce6255fdaa74a77d0",
+      "after_sha256": "65fcb1c1cf003b39da630cd75479df33ecaad31660bcbd4ce6255fdaa74a77d0",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/event/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/event/ClientSetup.class",
+      "before_sha256": "499326a6d98a2e2df2f2053bcdaead9eb8db2cf78880a045f01f7067b25332cd",
+      "after_sha256": "499326a6d98a2e2df2f2053bcdaead9eb8db2cf78880a045f01f7067b25332cd",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/event/OnRenderLevelStage.class",
+      "before_sha256": "07126025250db3c6b714e9a3db2399394815e67ecbaef7bfe4fe4dd132dd9c26",
+      "after_sha256": "07126025250db3c6b714e9a3db2399394815e67ecbaef7bfe4fe4dd132dd9c26",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/UIConst.class",
+      "before_sha256": "559cd01dc10e55eb6eea0de0f7bfc86656ef6810810114a40e454b3c74ec9ca9",
+      "after_sha256": "559cd01dc10e55eb6eea0de0f7bfc86656ef6810810114a40e454b3c74ec9ca9",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/base/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/base/ImageData.class",
+      "before_sha256": "51d7b297fd05410429cefd94572d735f7d2cb0acad54e7bea76662cac0c58589",
+      "after_sha256": "51d7b297fd05410429cefd94572d735f7d2cb0acad54e7bea76662cac0c58589",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/base/UIBox.class",
+      "before_sha256": "0504d2db165a6f92a1714031ff9d144606290790cbe67594a48dcfe35f669846",
+      "after_sha256": "0504d2db165a6f92a1714031ff9d144606290790cbe67594a48dcfe35f669846",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/base/UIButton.class",
+      "before_sha256": "09ba7791aff0a63dd6cdc713d3dd1912b65be6bc925614ddc9b9653194fbfe65",
+      "after_sha256": "09ba7791aff0a63dd6cdc713d3dd1912b65be6bc925614ddc9b9653194fbfe65",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/base/UIContainerHorizontal$ElementAlignment.class",
+      "before_sha256": "d461d98f797df6b7c14a8f62148a4234ef8528011e404ae8e85a08f13a42a225",
+      "after_sha256": "d461d98f797df6b7c14a8f62148a4234ef8528011e404ae8e85a08f13a42a225",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/base/UIContainerHorizontal.class",
+      "before_sha256": "705a7b9b839faab033014f3bba63b7868d5681e404a8a344aba47ce674ce22e8",
+      "after_sha256": "705a7b9b839faab033014f3bba63b7868d5681e404a8a344aba47ce674ce22e8",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/base/UIContainerVertical$ElementAlignment.class",
+      "before_sha256": "5706c7835c992770d78b027ea7b5e9dc3fc8033ad879cb889612aa3b8df16050",
+      "after_sha256": "5706c7835c992770d78b027ea7b5e9dc3fc8033ad879cb889612aa3b8df16050",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/base/UIContainerVertical.class",
+      "before_sha256": "f6604e1f07bb2c319011d539a8a869dbc3d2e8e295c414934a9f33a9782ecb06",
+      "after_sha256": "f6604e1f07bb2c319011d539a8a869dbc3d2e8e295c414934a9f33a9782ecb06",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/base/UIEditBox.class",
+      "before_sha256": "5a142fd549d7ade23fc950304ac855dde3da89a491cb14427d72bef64a212be5",
+      "after_sha256": "5a142fd549d7ade23fc950304ac855dde3da89a491cb14427d72bef64a212be5",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/base/UIElement.class",
+      "before_sha256": "38150153c434ace2c3f757fc6d86148954f008850fb14d77ccc1dfaf26fdd82f",
+      "after_sha256": "38150153c434ace2c3f757fc6d86148954f008850fb14d77ccc1dfaf26fdd82f",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/base/UIImage.class",
+      "before_sha256": "45c2aec84386438512a3d1f509e5ef4281e13fd725e1bcd7a8b0f4d6d1379137",
+      "after_sha256": "45c2aec84386438512a3d1f509e5ef4281e13fd725e1bcd7a8b0f4d6d1379137",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/base/UIItemStack.class",
+      "before_sha256": "c0f12256af5590b5bdc64d588fe57c0edf597109900dd33ee66eee483a1fbb28",
+      "after_sha256": "c0f12256af5590b5bdc64d588fe57c0edf597109900dd33ee66eee483a1fbb28",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/base/UIItemStackWithCount.class",
+      "before_sha256": "ed9819d3d1948e69d5ad3efd0fa3d96337125f87eba0c11b9b6d10172d369be7",
+      "after_sha256": "ed9819d3d1948e69d5ad3efd0fa3d96337125f87eba0c11b9b6d10172d369be7",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/base/UILabel$TextAlignment.class",
+      "before_sha256": "9b135b395fcc83ca0694b2bde0a2b026549f403710e72587a1623a0eb44d1a97",
+      "after_sha256": "9b135b395fcc83ca0694b2bde0a2b026549f403710e72587a1623a0eb44d1a97",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/base/UILabel.class",
+      "before_sha256": "637c0f1c405c2dbced82fc54dbeec79079ee086851a0c37c7ff1be612bf59886",
+      "after_sha256": "637c0f1c405c2dbced82fc54dbeec79079ee086851a0c37c7ff1be612bf59886",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/base/UIPageable.class",
+      "before_sha256": "68e2a0f9582f417e7f1f3611df4e58d98d6456ca964b71160e1210848d008602",
+      "after_sha256": "68e2a0f9582f417e7f1f3611df4e58d98d6456ca964b71160e1210848d008602",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/base/package-info.class",
+      "before_sha256": "3f1e03d1fdda574ba25646cfc17738342ae2039090b1b8e51f102de1508d2f0b",
+      "after_sha256": "3f1e03d1fdda574ba25646cfc17738342ae2039090b1b8e51f102de1508d2f0b",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/screen/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/screen/cook_request/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/screen/cook_request/CookRequestScreen.class",
+      "before_sha256": "b808a1ef3ca96667898382f07bfee2e067ff7e6010643378626ab9995bd2269f",
+      "after_sha256": "b808a1ef3ca96667898382f07bfee2e067ff7e6010643378626ab9995bd2269f",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/screen/cook_request/elements/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/screen/cook_request/elements/UICancelRequestButton.class",
+      "before_sha256": "8b02303bce1eb1ce09e6bfc7330e14da489bfadeee85e9c990ca42e5a8060509",
+      "after_sha256": "8b02303bce1eb1ce09e6bfc7330e14da489bfadeee85e9c990ca42e5a8060509",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/screen/cook_request/elements/UIChangeAcceptValueButton.class",
+      "before_sha256": "bc314003876810125fa51e220bfa21c3a7ba9aaa306c1ad802512fa7313a5e94",
+      "after_sha256": "bc314003876810125fa51e220bfa21c3a7ba9aaa306c1ad802512fa7313a5e94",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/screen/cook_request/elements/UICookRequest$UICycleAttribute.class",
+      "before_sha256": "05b426f801a45eb5eb722ce67a6db147e8e22ef6a0b8cd6fccb99f81392dc292",
+      "after_sha256": "05b426f801a45eb5eb722ce67a6db147e8e22ef6a0b8cd6fccb99f81392dc292",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/screen/cook_request/elements/UICookRequest$UIStockingModeButton.class",
+      "before_sha256": "e07b3acaf87d8cf5c36e131d073e2acc5f2abf405482bf82467a25d69033d76c",
+      "after_sha256": "e07b3acaf87d8cf5c36e131d073e2acc5f2abf405482bf82467a25d69033d76c",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/screen/cook_request/elements/UICookRequest.class",
+      "before_sha256": "9323a3afe8c9872471a4a454c5d3bd84046d935c42d50b79a5d5c9c4d2865741",
+      "after_sha256": "9323a3afe8c9872471a4a454c5d3bd84046d935c42d50b79a5d5c9c4d2865741",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/screen/ordering/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/screen/ordering/OrderingScreen$Order.class",
+      "before_sha256": "0e331f483ace675e0484e25cf1a224be6295e250f0602c8494ee5c049bb3fd7c",
+      "after_sha256": "0e331f483ace675e0484e25cf1a224be6295e250f0602c8494ee5c049bb3fd7c",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/screen/ordering/OrderingScreen.class",
+      "before_sha256": "a880db14d94c7fc4c8dc604b5cf9f76a5fcb362fee83525200cd328ba1459381",
+      "after_sha256": "a880db14d94c7fc4c8dc604b5cf9f76a5fcb362fee83525200cd328ba1459381",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/screen/ordering/elements/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/screen/ordering/elements/RecipePage.class",
+      "before_sha256": "bf22b9170c7748cf353fba1da9fe0520a9a8a716275c63e1d252e8fded96d0ba",
+      "after_sha256": "bf22b9170c7748cf353fba1da9fe0520a9a8a716275c63e1d252e8fded96d0ba",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/screen/ordering/elements/UICancelButton.class",
+      "before_sha256": "9283a091b9b96a0ce086817340767cc70cccf1a019b425378f33e50d770342a0",
+      "after_sha256": "9283a091b9b96a0ce086817340767cc70cccf1a019b425378f33e50d770342a0",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/screen/ordering/elements/UIConfirmTag$UIConfirmButton.class",
+      "before_sha256": "a53efdb8faedfc280e7a683666b903cc3a03d49a00aa213242c3b34105abaf2d",
+      "after_sha256": "a53efdb8faedfc280e7a683666b903cc3a03d49a00aa213242c3b34105abaf2d",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/screen/ordering/elements/UIConfirmTag$UICycleButton.class",
+      "before_sha256": "0c9a2fcf2aa66b883f42bd775a8c37c9d76643a3d5351898861300f755320106",
+      "after_sha256": "0c9a2fcf2aa66b883f42bd775a8c37c9d76643a3d5351898861300f755320106",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/screen/ordering/elements/UIConfirmTag$UIStockingModeButton.class",
+      "before_sha256": "cac0f71b1f8aea2b9a406f6c71b14a6740cede591fa03df3953abc2368ed90aa",
+      "after_sha256": "cac0f71b1f8aea2b9a406f6c71b14a6740cede591fa03df3953abc2368ed90aa",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/screen/ordering/elements/UIConfirmTag.class",
+      "before_sha256": "622a47e6286af2ad93560e6b404157f6d09b98f2f86fabd6aa243f6003976793",
+      "after_sha256": "622a47e6286af2ad93560e6b404157f6d09b98f2f86fabd6aa243f6003976793",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/screen/ordering/elements/UICookTypeSelector.class",
+      "before_sha256": "5e04427ba64a357f48fc625aedcb905a84fef325263be66915a5431dd119e9cd",
+      "after_sha256": "5e04427ba64a357f48fc625aedcb905a84fef325263be66915a5431dd119e9cd",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/screen/ordering/elements/UIOrderButton.class",
+      "before_sha256": "0afe29ca37217507626384c4ab489c9e74e68dd91ef49a7d19130e4092b50f22",
+      "after_sha256": "0afe29ca37217507626384c4ab489c9e74e68dd91ef49a7d19130e4092b50f22",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/screen/ordering/elements/UIOrderTag.class",
+      "before_sha256": "09eb1ee631571f07220371d386b7819614be66bc7e5a5c80f97b7f55f0737a21",
+      "after_sha256": "09eb1ee631571f07220371d386b7819614be66bc7e5a5c80f97b7f55f0737a21",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/screen/serve_request/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/screen/serve_request/ServeRequestScreen.class",
+      "before_sha256": "2af1f9065c7e1980d894095c0bc4680965613252c9c4c3b31dbc87b2052bdbd3",
+      "after_sha256": "2af1f9065c7e1980d894095c0bc4680965613252c9c4c3b31dbc87b2052bdbd3",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/screen/serve_request/elements/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/screen/serve_request/elements/UIServeRequest$UICancelRequestButton.class",
+      "before_sha256": "be38fd096c7ff338d95df2b1b9fe526cee0fb922d518af568cdc80148141f272",
+      "after_sha256": "be38fd096c7ff338d95df2b1b9fe526cee0fb922d518af568cdc80148141f272",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/gui/screen/serve_request/elements/UIServeRequest.class",
+      "before_sha256": "7b823a6bfa377003b3ae786ffcd6ad56db5c8a22aab51fa309100c0d9150ff32",
+      "after_sha256": "7b823a6bfa377003b3ae786ffcd6ad56db5c8a22aab51fa309100c0d9150ff32",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/render/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/render/EmptyRenderer.class",
+      "before_sha256": "fd49123f80dabe8aa0dbe74f4f97c7f13d6328500b309c46611c5ec889cc85cf",
+      "after_sha256": "fd49123f80dabe8aa0dbe74f4f97c7f13d6328500b309c46611c5ec889cc85cf",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/render/ShaderState.class",
+      "before_sha256": "ae933502224ef89ebef54e1d977781b21f0d7dd4eb9143d33b7d5b0b6712385e",
+      "after_sha256": "ae933502224ef89ebef54e1d977781b21f0d7dd4eb9143d33b7d5b0b6712385e",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/client/render/WorldItemRenderer.class",
+      "before_sha256": "4fc53bf020dede4c4ebfc1bd9f441626fbda6ada42ae9cd8fc7ddb4e1d7037a8",
+      "after_sha256": "4fc53bf020dede4c4ebfc1bd9f441626fbda6ada42ae9cd8fc7ddb4e1d7037a8",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/compat/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/compat/bakeries/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/compat/bakeries/BakeriesCompat.class",
+      "before_sha256": "f791ddd9761cd5a5e200dac828ff66cb44e22abd53edc5324a63f3213916823b",
+      "after_sha256": "f791ddd9761cd5a5e200dac828ff66cb44e22abd53edc5324a63f3213916823b",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/compat/bakeries/BlenderCookTask.class",
+      "before_sha256": "aab0e1f1e21ee1c15c9757b70000d38262a78a0105146958e0ee3bbb4631d0ee",
+      "after_sha256": "aab0e1f1e21ee1c15c9757b70000d38262a78a0105146958e0ee3bbb4631d0ee",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/compat/bakeries/GlassDrinkCupCookTask.class",
+      "before_sha256": "0d2f548a6a750f4f2b844a80415ab7f887895bc4917c73c33851142b5b9bbfb4",
+      "after_sha256": "0d2f548a6a750f4f2b844a80415ab7f887895bc4917c73c33851142b5b9bbfb4",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/compat/bakeries/OvenCookTask.class",
+      "before_sha256": "b27f985f974feec16ae3a9031c07b79c23c0c169327d4510c24ee9c235c67ae0",
+      "after_sha256": "b27f985f974feec16ae3a9031c07b79c23c0c169327d4510c24ee9c235c67ae0",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/compat/bakeries/ToasterCookTask.class",
+      "before_sha256": "868585fb4d793c590ace0b862b9c6ccb34737f3158b79a070c8d8153df84e725",
+      "after_sha256": "868585fb4d793c590ace0b862b9c6ccb34737f3158b79a070c8d8153df84e725",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/compat/farmersdelight/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/compat/farmersdelight/CookingPotCookTask.class",
+      "before_sha256": "e0187e933049cdd52f17fc8026ace7a2294da0e0cd0254094561cb03ce4bc7e6",
+      "after_sha256": "e0187e933049cdd52f17fc8026ace7a2294da0e0cd0254094561cb03ce4bc7e6",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/compat/farmersdelight/FarmersDelightCompat.class",
+      "before_sha256": "815edfe1ce092a7a89ab7ac37c648081d3ae1d1ec40d0238f3c744b34006481c",
+      "after_sha256": "815edfe1ce092a7a89ab7ac37c648081d3ae1d1ec40d0238f3c744b34006481c",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/config/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/config/RestaurantConfig$Server.class",
+      "before_sha256": "d750dae704584a07e3b1eb7d8b9429e6d1480b3848ef6af2fbeca553eadb6d3c",
+      "after_sha256": "d750dae704584a07e3b1eb7d8b9429e6d1480b3848ef6af2fbeca553eadb6d3c",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/config/RestaurantConfig.class",
+      "before_sha256": "781e5d210294e1a330b1596cb86a5a445934ce529e51b40736ea3221f2a3e6ba",
+      "after_sha256": "781e5d210294e1a330b1596cb86a5a445934ce529e51b40736ea3221f2a3e6ba",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/cooktask/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/cooktask/PotCookTask.class",
+      "before_sha256": "881fdfbe070b993d1ff6ee8f18e3742235bd931435c06eeb9ba8737f07542dac",
+      "after_sha256": "881fdfbe070b993d1ff6ee8f18e3742235bd931435c06eeb9ba8737f07542dac",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/cooktask/SteamerCookTask.class",
+      "before_sha256": "f207a79f2f1010bfe8536d557f427c97c190f2fff4d1cecc570722f1d89f0684",
+      "after_sha256": "f207a79f2f1010bfe8536d557f427c97c190f2fff4d1cecc570722f1d89f0684",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/cooktask/StockpotCookTask.class",
+      "before_sha256": "36579ddcc095cfef0fdf704a2e9ad10cef3175649c18873e7befd7de597a7f09",
+      "after_sha256": "36579ddcc095cfef0fdf704a2e9ad10cef3175649c18873e7befd7de597a7f09",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/data/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/data/DataGenerators.class",
+      "before_sha256": "6581e1fad8d7e64bc50813503ed9691f26aa26916089cbfb1ccd747de49d2e76",
+      "after_sha256": "6581e1fad8d7e64bc50813503ed9691f26aa26916089cbfb1ccd747de49d2e76",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/data/TagBlock.class",
+      "before_sha256": "030fafa8b973cb7a8e5412bc455d91a31c303a5a3f786bd13df825d251673ae3",
+      "after_sha256": "030fafa8b973cb7a8e5412bc455d91a31c303a5a3f786bd13df825d251673ae3",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/data/TagItem.class",
+      "before_sha256": "064b6c5388f730a0889ff49eff85b6146587ccf07eaffa4acc88f3bbe39b332c",
+      "after_sha256": "064b6c5388f730a0889ff49eff85b6146587ccf07eaffa4acc88f3bbe39b332c",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/entity/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/entity/SitEntity.class",
+      "before_sha256": "1b1880450c381792d894011b31f5a63f71d66f02f204e22ec5877b6b395f1509",
+      "after_sha256": "1b1880450c381792d894011b31f5a63f71d66f02f204e22ec5877b6b395f1509",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/event/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/event/BlockSelector.class",
+      "before_sha256": "1066706fb926fa8ec5f69c9c6c4cacfd96ef898e78753c5cf2b26350beb020ad",
+      "after_sha256": "1066706fb926fa8ec5f69c9c6c4cacfd96ef898e78753c5cf2b26350beb020ad",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/event/EnterServerEvent.class",
+      "before_sha256": "66d60002968c266c1cb3e9163b71f236ee3ee07ae77c8ec12185b2df1220c682",
+      "after_sha256": "66d60002968c266c1cb3e9163b71f236ee3ee07ae77c8ec12185b2df1220c682",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/event/MaidScreenOpening.class",
+      "before_sha256": "8498a36bc73944e90aab1b062508076107f9c14579c79cbff59d3726ea88b5c9",
+      "after_sha256": "8498a36bc73944e90aab1b062508076107f9c14579c79cbff59d3726ea88b5c9",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/event/MaidTracker.class",
+      "before_sha256": "005a19cd746571c2bbc5153969c3b018633b29675e116ce23be3e75c71bc071d",
+      "after_sha256": "005a19cd746571c2bbc5153969c3b018633b29675e116ce23be3e75c71bc071d",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/event/OnMaidTaskEnable.class",
+      "before_sha256": "21bb7358f484c9ce6e14d978e79c7b3342ab5c10fa313ba7e5e769b68e946939",
+      "after_sha256": "21bb7358f484c9ce6e14d978e79c7b3342ab5c10fa313ba7e5e769b68e946939",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/event/RequestDistributor.class",
+      "before_sha256": "c8c57d5b3997c7b5a9cc901002d679cf1ef1772d789a820374b4f546b25cd41f",
+      "after_sha256": "c8c57d5b3997c7b5a9cc901002d679cf1ef1772d789a820374b4f546b25cd41f",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/init/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/init/ModCompats.class",
+      "before_sha256": "5f7175b8598a581b8163d46972a15a3ca1b77f0bc4316b10e041af9e61d0f55e",
+      "after_sha256": "5f7175b8598a581b8163d46972a15a3ca1b77f0bc4316b10e041af9e61d0f55e",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/init/ModDataComponents.class",
+      "before_sha256": "bc7e3bd69c079ae4f48a745eb2a05cc5444a5ad5867d5ace189bf356bc677f7e",
+      "after_sha256": "bc7e3bd69c079ae4f48a745eb2a05cc5444a5ad5867d5ace189bf356bc677f7e",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/init/ModEntities.class",
+      "before_sha256": "35470a3ad7edddbbfe24c20df52806677ed0bafe8d2845ed3eb5086ed6561d4f",
+      "after_sha256": "35470a3ad7edddbbfe24c20df52806677ed0bafe8d2845ed3eb5086ed6561d4f",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/init/ModItems.class",
+      "before_sha256": "d389b481cacfbd4122f8c9bd6ec8bacb2e8d05bc1b52611255332aeac6fe4b4f",
+      "after_sha256": "d389b481cacfbd4122f8c9bd6ec8bacb2e8d05bc1b52611255332aeac6fe4b4f",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/init/ModTrigger.class",
+      "before_sha256": "9a0c9dc16b6fbee1662cd03cfc34427e052e7e51a3cf3bba39019d2fdd24aae8",
+      "after_sha256": "9a0c9dc16b6fbee1662cd03cfc34427e052e7e51a3cf3bba39019d2fdd24aae8",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/init/registry/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/init/registry/CommonRegistry.class",
+      "before_sha256": "dc94fc58d2c5ee01ba88d5a766252addadbee8a91a347cf732ca3eabb6dd8251",
+      "after_sha256": "dc94fc58d2c5ee01ba88d5a766252addadbee8a91a347cf732ca3eabb6dd8251",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/item/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/item/OrderItem.class",
+      "before_sha256": "cc8ba16b4e8203c8a212665fae7b8bd15b859f457f75c5cc84c2eb0033447bdb",
+      "after_sha256": "cc8ba16b4e8203c8a212665fae7b8bd15b859f457f75c5cc84c2eb0033447bdb",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/item/OrderMenuItem.class",
+      "before_sha256": "25b2bddfff89cfb42464f32b7c3b59a576b79bcac801d8488f97d5186ce16c29",
+      "after_sha256": "25b2bddfff89cfb42464f32b7c3b59a576b79bcac801d8488f97d5186ce16c29",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/item/package-info.class",
+      "before_sha256": "361c63e6f77db218be6bf6ee93216475b48e81dcbb93e0109858202205f60e6a",
+      "after_sha256": "361c63e6f77db218be6bf6ee93216475b48e81dcbb93e0109858202205f60e6a",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/maid/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/maid/TaskCook.class",
+      "before_sha256": "6d3d09074f979c2ea396b7dfb849b74be89e0bd282baaa629cd0704c3bd42b53",
+      "after_sha256": "6d3d09074f979c2ea396b7dfb849b74be89e0bd282baaa629cd0704c3bd42b53",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/maid/TaskWaiter.class",
+      "before_sha256": "12731fe5b9efee66e81cb771d6fc2672aedfc655d14a67bb6b9744505766d575",
+      "after_sha256": "12731fe5b9efee66e81cb771d6fc2672aedfc655d14a67bb6b9744505766d575",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/maid/package-info.class",
+      "before_sha256": "6717ce5dec4892b1458bda653db4cbffa1968ec99928bcee87cb988902fbf338",
+      "after_sha256": "6717ce5dec4892b1458bda653db4cbffa1968ec99928bcee87cb988902fbf338",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/maid/init/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/maid/init/MaidPlugin.class",
+      "before_sha256": "74ed1dcdac8ac24843edc4f67ce253c33214d20ef66d0aecf1fecb0ae5259b3e",
+      "after_sha256": "74ed1dcdac8ac24843edc4f67ce253c33214d20ef66d0aecf1fecb0ae5259b3e",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/maid/init/RestaurantMaidBrain.class",
+      "before_sha256": "3bf54fc717aee7d92f087f8a66ea2811d1d10535b18288a195457ba3ac6b5fe0",
+      "after_sha256": "3bf54fc717aee7d92f087f8a66ea2811d1d10535b18288a195457ba3ac6b5fe0",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/maid/task/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/maid/task/base/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/maid/task/base/MaidCheckRateTask.class",
+      "before_sha256": "43ce12300049b7f1ec355e86fc7e100b561cf5332cbcce892674dc4636590a7a",
+      "after_sha256": "43ce12300049b7f1ec355e86fc7e100b561cf5332cbcce892674dc4636590a7a",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/maid/task/base/MaidTickRateTask.class",
+      "before_sha256": "dd63b993c74c42f2453151b8f3f1d60da7d0f6ef7598d0975d33305ddeaa8f2d",
+      "after_sha256": "dd63b993c74c42f2453151b8f3f1d60da7d0f6ef7598d0975d33305ddeaa8f2d",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/maid/task/base/StepResult.class",
+      "before_sha256": "6a669af17c9c76a14a668f4b4250de50548294318b5ecf3e6864f2894e8212dd",
+      "after_sha256": "6a669af17c9c76a14a668f4b4250de50548294318b5ecf3e6864f2894e8212dd",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/maid/task/cook/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/maid/task/cook/MaidApproachCookBlockTask.class",
+      "before_sha256": "facf61e8164b1b12e3e7617e241434dcb974e21c2ee31acacf542edbf118ca81",
+      "after_sha256": "facf61e8164b1b12e3e7617e241434dcb974e21c2ee31acacf542edbf118ca81",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/maid/task/cook/MaidCookingTask.class",
+      "before_sha256": "3650842bb70f22a7e1f3ad7d48768dbc726e79fc3b80842adcb4166078980b78",
+      "after_sha256": "3650842bb70f22a7e1f3ad7d48768dbc726e79fc3b80842adcb4166078980b78",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/maid/task/cook/MaidGetFromStorageTask.class",
+      "before_sha256": "f65b1bad46aa85676ac9d8157f4ca8f9d204c9cbaab6776e3f38656536daee1e",
+      "after_sha256": "f65b1bad46aa85676ac9d8157f4ca8f9d204c9cbaab6776e3f38656536daee1e",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/maid/task/cook/MaidSearchCookBlockTask.class",
+      "before_sha256": "d5d55c77dc85328c09d456cb43bd82a704519d658afc798bb630e04bdac10356",
+      "after_sha256": "d5d55c77dc85328c09d456cb43bd82a704519d658afc798bb630e04bdac10356",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/maid/task/cook/package-info.class",
+      "before_sha256": "1a172be6f5d64550720bae33ddd8cc5db4474bf119bc063006cfc9938754b631",
+      "after_sha256": "1a172be6f5d64550720bae33ddd8cc5db4474bf119bc063006cfc9938754b631",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/maid/task/waiter/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/maid/task/waiter/MaidServeMealTask.class",
+      "before_sha256": "07edbeea10c5e747a650187dd1b89b40af0bfc83c53460273e1e6f86070666d1",
+      "after_sha256": "07edbeea10c5e747a650187dd1b89b40af0bfc83c53460273e1e6f86070666d1",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/maid/task/waiter/MaidTakeFromCookTask.class",
+      "before_sha256": "965fda074acdfd19ef648be1d26ccb41b449a464251f3575d4c2f73e209dc869",
+      "after_sha256": "965fda074acdfd19ef648be1d26ccb41b449a464251f3575d4c2f73e209dc869",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/maid/task/waiter/package-info.class",
+      "before_sha256": "039a4db4245070fa4d84107688bdbe1f2d432dafc76e561053775f57e79a412c",
+      "after_sha256": "039a4db4245070fa4d84107688bdbe1f2d432dafc76e561053775f57e79a412c",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/mixin/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/mixin/FruitBasketBlockEntityMixin.class",
+      "before_sha256": "c75f7e9a620d6902a1230d7ca3d75cb1ac31ca7d8736cacdc0350035338cd3b6",
+      "after_sha256": "c75f7e9a620d6902a1230d7ca3d75cb1ac31ca7d8736cacdc0350035338cd3b6",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/mixin/MaidStealEdibleMoveBlockTaskMixin.class",
+      "before_sha256": "5bcf1cb02233f606f2078d4615a02c3bb607bf69f36200f84d1a46e771ada670",
+      "after_sha256": "5bcf1cb02233f606f2078d4615a02c3bb607bf69f36200f84d1a46e771ada670",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/mixin/StockpotBlockEntityAccessor.class",
+      "before_sha256": "db677e1599faf849967cf7e1d9a13981424534c6772cad971cae31b7150c0ed5",
+      "after_sha256": "db677e1599faf849967cf7e1d9a13981424534c6772cad971cae31b7150c0ed5",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/mixin/TableBlockMixin.class",
+      "before_sha256": "4b0a8bdc7be5501fe18557cd8926d225eca34358b3d4fdee2cacdfe2c32085c0",
+      "after_sha256": "4b0a8bdc7be5501fe18557cd8926d225eca34358b3d4fdee2cacdfe2c32085c0",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/network/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/network/CancelRequestPayload.class",
+      "before_sha256": "dcbb36ae12be6139dfb6c8cbce3199905a1bd729133921717f50191dec13deb5",
+      "after_sha256": "dcbb36ae12be6139dfb6c8cbce3199905a1bd729133921717f50191dec13deb5",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/network/ChangeHandlerAcceptValuePayload.class",
+      "before_sha256": "3159eff0cfa3008dabaa504c7d4378b8ef7af6fe394663bafd43754ef68fce97",
+      "after_sha256": "3159eff0cfa3008dabaa504c7d4378b8ef7af6fe394663bafd43754ef68fce97",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/network/ModifyAttributePayload.class",
+      "before_sha256": "65283e54da5d4f0bbd2be39f87e00512300571d03a4e6bc7e3c117fc2dacf690",
+      "after_sha256": "65283e54da5d4f0bbd2be39f87e00512300571d03a4e6bc7e3c117fc2dacf690",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/network/NetworkHandler.class",
+      "before_sha256": "3874509c5124c844e6dc51aadb3097407b0918a1e227fe1fdda998a3c15b8664",
+      "after_sha256": "3874509c5124c844e6dc51aadb3097407b0918a1e227fe1fdda998a3c15b8664",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/network/OpenScreenPayload.class",
+      "before_sha256": "8cb845fc6a4c17949395c0678fc30ddd35322aed704a9401626be8941d84f32d",
+      "after_sha256": "8cb845fc6a4c17949395c0678fc30ddd35322aed704a9401626be8941d84f32d",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/network/SendOrderPayload.class",
+      "before_sha256": "0ab08d1b934c80a76c30d39c175c2ea596d91c3aa37dd26af21b1712de7d1acf",
+      "after_sha256": "0ab08d1b934c80a76c30d39c175c2ea596d91c3aa37dd26af21b1712de7d1acf",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/request/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/request/CookRequest$1.class",
+      "before_sha256": "0fb9a86f6a9193c7a5c633200f1ba915b5beb7d878aa90130130133a902624c7",
+      "after_sha256": "0fb9a86f6a9193c7a5c633200f1ba915b5beb7d878aa90130130133a902624c7",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/request/CookRequest$Attributes.class",
+      "before_sha256": "d72e4a1eaabd3e5f0e77759084e7b1d4dd2eb66e1340fe67beb2cb5811803e54",
+      "after_sha256": "d72e4a1eaabd3e5f0e77759084e7b1d4dd2eb66e1340fe67beb2cb5811803e54",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/request/CookRequest.class",
+      "before_sha256": "e65d99a7277169f46eb1a435099276545304a0c3b4218229561befccbb1a00fc",
+      "after_sha256": "e65d99a7277169f46eb1a435099276545304a0c3b4218229561befccbb1a00fc",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/request/CookRequestHandler.class",
+      "before_sha256": "7063642e4c4bc7753e3d8732b1356e9c102bb9a03b30c392e9c1647b243f6e3f",
+      "after_sha256": "7063642e4c4bc7753e3d8732b1356e9c102bb9a03b30c392e9c1647b243f6e3f",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/request/ServeRequest.class",
+      "before_sha256": "b3a8aa20bc229f6fa5b92a25d26411bcf286773bb4a4f827355f83f40c5acb73",
+      "after_sha256": "b3a8aa20bc229f6fa5b92a25d26411bcf286773bb4a4f827355f83f40c5acb73",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/request/ServeRequestHandler.class",
+      "before_sha256": "f26517b384986de6e5e34f7a327ccff000801dc7a130987bf62aa1b0097b6fff",
+      "after_sha256": "f26517b384986de6e5e34f7a327ccff000801dc7a130987bf62aa1b0097b6fff",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/request/StockingMode.class",
+      "before_sha256": "b86959c2e979a2eec6bc2e38bc5163301f651188ce7ba54dfa23444abe1e7c3b",
+      "after_sha256": "b86959c2e979a2eec6bc2e38bc5163301f651188ce7ba54dfa23444abe1e7c3b",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/request/package-info.class",
+      "before_sha256": "428449245c0c62f326298ab5f6bbe537c1f6143ac732aacca5a5e0ba3c260990",
+      "after_sha256": "428449245c0c62f326298ab5f6bbe537c1f6143ac732aacca5a5e0ba3c260990",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/request/world/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/request/world/WorldCookRequestHandler.class",
+      "before_sha256": "244c834848ed9a4c678b5db23d77b34e94803d07b57bb56cbcd2f81172faf9ff",
+      "after_sha256": "244c834848ed9a4c678b5db23d77b34e94803d07b57bb56cbcd2f81172faf9ff",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/request/world/WorldServeRequestHandler.class",
+      "before_sha256": "d5526854d0a10e822cb037485a60c03404ab6cec2dc82d4ab6ab70b1c8d58df5",
+      "after_sha256": "d5526854d0a10e822cb037485a60c03404ab6cec2dc82d4ab6ab70b1c8d58df5",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/request/world/package-info.class",
+      "before_sha256": "72687fe68ff5414300f8199b8a8ec35471c7134d007886ea17c1592b5c65c67b",
+      "after_sha256": "72687fe68ff5414300f8199b8a8ec35471c7134d007886ea17c1592b5c65c67b",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/storage/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/storage/CommonStorage.class",
+      "before_sha256": "1df6ddb52467a89dca72861b6120d1df1069e4f61f16c217d99f2074177f8f51",
+      "after_sha256": "1df6ddb52467a89dca72861b6120d1df1069e4f61f16c217d99f2074177f8f51",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/storage/FruitBasketStorage.class",
+      "before_sha256": "e29428f4d7b5b11feec71238e2a9484bcf26a7a0d007f668cc0eaffdafa019b8",
+      "after_sha256": "e29428f4d7b5b11feec71238e2a9484bcf26a7a0d007f668cc0eaffdafa019b8",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/storage/TableStorage.class",
+      "before_sha256": "fe7f207ef2890f9e5c7df3e0776197b21b1821f1152114e92dde40f3c0f5c201",
+      "after_sha256": "fe7f207ef2890f9e5c7df3e0776197b21b1821f1152114e92dde40f3c0f5c201",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/storage/package-info.class",
+      "before_sha256": "ac6748aeccef41e715c45976b91bf54edfdb121fd700c6d1f9954546e9c9e9c2",
+      "after_sha256": "ac6748aeccef41e715c45976b91bf54edfdb121fd700c6d1f9954546e9c9e9c2",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/utils/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/utils/BehaviorUtils.class",
+      "before_sha256": "c0269fa79c879d206464a51c587ca8ef23dd19299401583b0efd95d69dd4ca18",
+      "after_sha256": "c0269fa79c879d206464a51c587ca8ef23dd19299401583b0efd95d69dd4ca18",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/utils/BlockUsageManager.class",
+      "before_sha256": "458ba1e9425b6dd1fd225130b25c9c30d2a5397db09f40ecb39661692f12e2af",
+      "after_sha256": "458ba1e9425b6dd1fd225130b25c9c30d2a5397db09f40ecb39661692f12e2af",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/utils/CheckRateManager.class",
+      "before_sha256": "231b09d1b013375973ff11eab1a87fa5df0d2b8392bf15697766bb2b15cd0488",
+      "after_sha256": "231b09d1b013375973ff11eab1a87fa5df0d2b8392bf15697766bb2b15cd0488",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/utils/CookTasks.class",
+      "before_sha256": "4f920374a3f904528314a469dc544299da2a6e0d9c04618f5d6c4a4595fa5737",
+      "after_sha256": "4f920374a3f904528314a469dc544299da2a6e0d9c04618f5d6c4a4595fa5737",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/utils/Debug.class",
+      "before_sha256": "c7ac7d8e2ef766e8c6e06d078911c2fdd4408af4e98641c783d6784832df7495",
+      "after_sha256": "c7ac7d8e2ef766e8c6e06d078911c2fdd4408af4e98641c783d6784832df7495",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/utils/DirectionUtils.class",
+      "before_sha256": "3fa633e090d95c0d8bbc38eddbdcc59308154602b0991dc1b8a6b706ac9666fa",
+      "after_sha256": "3fa633e090d95c0d8bbc38eddbdcc59308154602b0991dc1b8a6b706ac9666fa",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/utils/EncodeUtils.class",
+      "before_sha256": "0a8c0113231a5e629312bc2fd40260e4097707dc14e6d4652d0d513f0b28b57d",
+      "after_sha256": "0a8c0113231a5e629312bc2fd40260e4097707dc14e6d4652d0d513f0b28b57d",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/utils/FakePlayerUtils.class",
+      "before_sha256": "dee6c6dfe28716f1f25146763cf7b1a823ff1bd793096eefad0420a52fa7c2d3",
+      "after_sha256": "dee6c6dfe28716f1f25146763cf7b1a823ff1bd793096eefad0420a52fa7c2d3",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/utils/ItemHandlerUtils.class",
+      "before_sha256": "b13fdcefb789928862da4f6bb93e7ef221ee5b428d906d621497c400692767f2",
+      "after_sha256": "b13fdcefb789928862da4f6bb93e7ef221ee5b428d906d621497c400692767f2",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/utils/MaidStateManager$CookState.class",
+      "before_sha256": "0eeed4aca2b92aadacb407cd80a90814e0d4e8022881c4b0e79c133ce605f46f",
+      "after_sha256": "0eeed4aca2b92aadacb407cd80a90814e0d4e8022881c4b0e79c133ce605f46f",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/utils/MaidStateManager$ServeState.class",
+      "before_sha256": "9f7b5d9200b629b286aa82e026b7f87762f376a3945f6ea36f9b5aea04b26cb9",
+      "after_sha256": "9f7b5d9200b629b286aa82e026b7f87762f376a3945f6ea36f9b5aea04b26cb9",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/utils/MaidStateManager.class",
+      "before_sha256": "3f673e32a8a80b868171b62a7947d8adf16ce80c66136a9f186c6778abf6e407",
+      "after_sha256": "3f673e32a8a80b868171b62a7947d8adf16ce80c66136a9f186c6778abf6e407",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/utils/MaidStorages.class",
+      "before_sha256": "e2dee128b22a768ac3c7e89f6b5efdf4dc5f9b898291d3753b63bca475c27c1c",
+      "after_sha256": "e2dee128b22a768ac3c7e89f6b5efdf4dc5f9b898291d3753b63bca475c27c1c",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/utils/RequestManager.class",
+      "before_sha256": "72bb3933ca2ce84fc79e2402f9a348b026089ed8b0970a96d65105010ce0f6c8",
+      "after_sha256": "72bb3933ca2ce84fc79e2402f9a348b026089ed8b0970a96d65105010ce0f6c8",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/utils/SearchUtils.class",
+      "before_sha256": "9908f1d7b39477cba7038c8b55ed5693827387363fa59f69907fe0365b88355e",
+      "after_sha256": "9908f1d7b39477cba7038c8b55ed5693827387363fa59f69907fe0365b88355e",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/utils/package-info.class",
+      "before_sha256": "f6c60f0b6f28e561d25d72058e6c38ceafa4329c79f584153b92227e539c099c",
+      "after_sha256": "f6c60f0b6f28e561d25d72058e6c38ceafa4329c79f584153b92227e539c099c",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/utils/component/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/utils/component/BlockSelection$Syncer.class",
+      "before_sha256": "5e0f9d0af2139bf4cf47a636043e7ec53e68bbe9d0af9d41a5c0428ac92841fc",
+      "after_sha256": "5e0f9d0af2139bf4cf47a636043e7ec53e68bbe9d0af9d41a5c0428ac92841fc",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/utils/component/BlockSelection.class",
+      "before_sha256": "b1ed49acb43bc37dd35d5a55c706bbcbd39f8fb5be465baecb818ed156f5ec47",
+      "after_sha256": "b1ed49acb43bc37dd35d5a55c706bbcbd39f8fb5be465baecb818ed156f5ec47",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/utils/component/Combined2.class",
+      "before_sha256": "582c622a39727e4155769206c0b7c82907f59ead3dcab1ccc7ba1c4d0e09fda0",
+      "after_sha256": "582c622a39727e4155769206c0b7c82907f59ead3dcab1ccc7ba1c4d0e09fda0",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/utils/component/RecipeData.class",
+      "before_sha256": "e90f166edc0596f7a90cd7b0e4509f251b76f69fa072e98b7d040afb8c001d5a",
+      "after_sha256": "e90f166edc0596f7a90cd7b0e4509f251b76f69fa072e98b7d040afb8c001d5a",
+      "equal": true
+    },
+    {
+      "path": "com/mastermarisa/maid_restaurant/utils/component/StackPredicate.class",
+      "before_sha256": "5355990e2ec5af3d395ba430e813ff4d0ade4b97bff9a9f24af3b9bb251ddbf7",
+      "after_sha256": "5355990e2ec5af3d395ba430e813ff4d0ade4b97bff9a9f24af3b9bb251ddbf7",
+      "equal": true
+    },
+    {
+      "path": "logo.png",
+      "before_sha256": "94e3d07aaaa30224a323b595a733d5602faa72afbf96faecb0f43e4154cb6ce7",
+      "after_sha256": "94e3d07aaaa30224a323b595a733d5602faa72afbf96faecb0f43e4154cb6ce7",
+      "equal": true
+    },
+    {
+      "path": "maid_restaurant.mixins.json",
+      "before_sha256": "ad475dd1c88c649739e8bb63d12951a102d007424e3ac6797d7fc455bbe30a65",
+      "after_sha256": "ad475dd1c88c649739e8bb63d12951a102d007424e3ac6797d7fc455bbe30a65",
+      "equal": true
+    },
+    {
+      "path": ".cache/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": ".cache/4ccfb3ea5f0876909d685f1974989d6064201732",
+      "before_sha256": "d408523804d9b49cbec03fce4bd770601382a7ae72c2c199a529bc7a7f80ffc4",
+      "after_sha256": "d408523804d9b49cbec03fce4bd770601382a7ae72c2c199a529bc7a7f80ffc4",
+      "equal": true
+    },
+    {
+      "path": ".cache/7b3be0f71ab0c0e836c3ec61e7df3b325b2feea0",
+      "before_sha256": "cf421110f080206c2cd844f5a6b7a7c7c9a98f7d881989d6916ca6fac8253e63",
+      "after_sha256": "cf421110f080206c2cd844f5a6b7a7c7c9a98f7d881989d6916ca6fac8253e63",
+      "equal": true
+    },
+    {
+      "path": "META-INF/accesstransformer.cfg",
+      "before_sha256": "06c9b9469eb0510f006edba0a9355ff97bfb4dc5d76cca14f003408b28d2ff20",
+      "after_sha256": "06c9b9469eb0510f006edba0a9355ff97bfb4dc5d76cca14f003408b28d2ff20",
+      "equal": true
+    },
+    {
+      "path": "META-INF/neoforge.mods.toml",
+      "before_sha256": "9b7751f174418e9f8d7f94693ed757efffbbb3b0f35fb576663b044c855ca906",
+      "after_sha256": "ad794be2a9294a0a0c14c8734bcbe7f7c32041db6272f21c4cc03d01f1204133",
+      "equal": false
+    },
+    {
+      "path": "assets/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/lang/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/lang/en_us.json",
+      "before_sha256": "3530db33e35ea04d9accc41f4819af9f9f7d8076e129e7de51479d188eee79b1",
+      "after_sha256": "3530db33e35ea04d9accc41f4819af9f9f7d8076e129e7de51479d188eee79b1",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/lang/zh_cn.json",
+      "before_sha256": "6d94fbe4d625eb52ba2f4c096397866dab52f5146361557067138855e593d96f",
+      "after_sha256": "6d94fbe4d625eb52ba2f4c096397866dab52f5146361557067138855e593d96f",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/models/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/models/item/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/models/item/order_item.json",
+      "before_sha256": "d9c8c5172bbfc52dbe4f2f3d505ebea4ff12f31a6097164e62e778de2425efaf",
+      "after_sha256": "d9c8c5172bbfc52dbe4f2f3d505ebea4ff12f31a6097164e62e778de2425efaf",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/models/item/order_item_has_requests.json",
+      "before_sha256": "3d5f310c33924f312947ad33b07890e716de76d8dd71d80bdcc8844bc5844bf2",
+      "after_sha256": "3d5f310c33924f312947ad33b07890e716de76d8dd71d80bdcc8844bc5844bf2",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/models/item/order_item_no_requests.json",
+      "before_sha256": "3b41376ee6612941c0ea5f5b970d1a13ecd917eba3c6bf9d2f14bcac435ee6f3",
+      "after_sha256": "3b41376ee6612941c0ea5f5b970d1a13ecd917eba3c6bf9d2f14bcac435ee6f3",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/models/item/order_menu.json",
+      "before_sha256": "6a5a0c2627092a7be46ed1d72e9116a767895fe0702a04a37d5876aeb0826555",
+      "after_sha256": "6a5a0c2627092a7be46ed1d72e9116a767895fe0702a04a37d5876aeb0826555",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/models/item/your_maid_serves.json",
+      "before_sha256": "c732745f3c4a1e1ad4d05d16c2fefaa44c76a64c8ae741e348c77409e1808bda",
+      "after_sha256": "c732745f3c4a1e1ad4d05d16c2fefaa44c76a64c8ae741e348c77409e1808bda",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/patchouli_books/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/patchouli_books/your_maid_serves/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/patchouli_books/your_maid_serves/en_us/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/patchouli_books/your_maid_serves/en_us/categories/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/patchouli_books/your_maid_serves/en_us/categories/basic_management.json",
+      "before_sha256": "300f122e07bbcab42dd090273d946f463b6839f730dde228d49e1dc5aed6311a",
+      "after_sha256": "300f122e07bbcab42dd090273d946f463b6839f730dde228d49e1dc5aed6311a",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/patchouli_books/your_maid_serves/en_us/categories/cooktasks.json",
+      "before_sha256": "142f8f3c6fd1023d849dc32d06ba3aed4ef345f83b03ed9ba1aa215e2d98f0bd",
+      "after_sha256": "142f8f3c6fd1023d849dc32d06ba3aed4ef345f83b03ed9ba1aa215e2d98f0bd",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/patchouli_books/your_maid_serves/en_us/entries/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/patchouli_books/your_maid_serves/en_us/entries/basic_management/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/patchouli_books/your_maid_serves/en_us/entries/basic_management/cook_maid.json",
+      "before_sha256": "819c1dcf9b0d7c71dea0f04d79b8df7694717cdb0d408d522cc13786864b79f5",
+      "after_sha256": "819c1dcf9b0d7c71dea0f04d79b8df7694717cdb0d408d522cc13786864b79f5",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/patchouli_books/your_maid_serves/en_us/entries/basic_management/maid_storage.json",
+      "before_sha256": "e1acdf749219c0efc41086ebb5d9b9526409a71b4fdd7c9e2232c1caaee7db07",
+      "after_sha256": "e1acdf749219c0efc41086ebb5d9b9526409a71b4fdd7c9e2232c1caaee7db07",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/patchouli_books/your_maid_serves/en_us/entries/basic_management/order_menu.json",
+      "before_sha256": "a2f742c18a70fbd1fff8116253d931d00198af993172072b2c7f8bd39e304fda",
+      "after_sha256": "a2f742c18a70fbd1fff8116253d931d00198af993172072b2c7f8bd39e304fda",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/patchouli_books/your_maid_serves/en_us/entries/basic_management/send_order.json",
+      "before_sha256": "d2a5137c429b227bf13efbbed70e295983fa2e2b22816c418c3bed442ca414ab",
+      "after_sha256": "d2a5137c429b227bf13efbbed70e295983fa2e2b22816c418c3bed442ca414ab",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/patchouli_books/your_maid_serves/en_us/entries/basic_management/waiter_maid.json",
+      "before_sha256": "00c6089bef174d2e5ec280b4095cc4e38287b28bbc7b53332b6edae5b55d8e13",
+      "after_sha256": "00c6089bef174d2e5ec280b4095cc4e38287b28bbc7b53332b6edae5b55d8e13",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/patchouli_books/your_maid_serves/en_us/entries/cooktasks/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/patchouli_books/your_maid_serves/en_us/entries/cooktasks/blender.json",
+      "before_sha256": "fb2094ba3ea9d658dba3c50d2de530f65b6e5526a88f01dd00a0386d469c4cc5",
+      "after_sha256": "fb2094ba3ea9d658dba3c50d2de530f65b6e5526a88f01dd00a0386d469c4cc5",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/patchouli_books/your_maid_serves/en_us/entries/cooktasks/cooking_pot.json",
+      "before_sha256": "0aea156f308e8a799bb7edc573d56f78a072f1d32b207b29ee54b482e11ec05a",
+      "after_sha256": "0aea156f308e8a799bb7edc573d56f78a072f1d32b207b29ee54b482e11ec05a",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/patchouli_books/your_maid_serves/en_us/entries/cooktasks/drink_cup.json",
+      "before_sha256": "6cf0e0d10d68fd5b4b8609e5a65341d30dc6ac5c29d114be75981475f2ee4520",
+      "after_sha256": "6cf0e0d10d68fd5b4b8609e5a65341d30dc6ac5c29d114be75981475f2ee4520",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/patchouli_books/your_maid_serves/en_us/entries/cooktasks/oven.json",
+      "before_sha256": "6ffe2ce226f16d4f82a60b5fe2f574f9166fd83b834b50336ef8449d5a44683b",
+      "after_sha256": "6ffe2ce226f16d4f82a60b5fe2f574f9166fd83b834b50336ef8449d5a44683b",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/patchouli_books/your_maid_serves/en_us/entries/cooktasks/pot.json",
+      "before_sha256": "ec5860fcb52bfba297d499530b667a94f5da1294d68c115801b2e6b019b6c376",
+      "after_sha256": "ec5860fcb52bfba297d499530b667a94f5da1294d68c115801b2e6b019b6c376",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/patchouli_books/your_maid_serves/en_us/entries/cooktasks/steamer.json",
+      "before_sha256": "100d0d87c93c63c00e559f05cdd998d87b096dc7ff1d0b9b3fe28d5bfc806409",
+      "after_sha256": "100d0d87c93c63c00e559f05cdd998d87b096dc7ff1d0b9b3fe28d5bfc806409",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/patchouli_books/your_maid_serves/en_us/entries/cooktasks/stockpot.json",
+      "before_sha256": "b69b7e3a9e2ede9b05cb2551ccc6e331c050bbcf3d14f8776f9e2d04204b8d2b",
+      "after_sha256": "b69b7e3a9e2ede9b05cb2551ccc6e331c050bbcf3d14f8776f9e2d04204b8d2b",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/patchouli_books/your_maid_serves/en_us/entries/cooktasks/toaster.json",
+      "before_sha256": "5a70de4d0a3ed0cf49aa20b5b6e7da36abaffcaae6adb4cc81e32a99e08b5cc8",
+      "after_sha256": "5a70de4d0a3ed0cf49aa20b5b6e7da36abaffcaae6adb4cc81e32a99e08b5cc8",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/textures/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/textures/gui/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/textures/gui/arrow_bright.png",
+      "before_sha256": "5d6d052f82134f3b2738add8c786f19c851931ad9976c73a29c1a9f6ba6214c6",
+      "after_sha256": "5d6d052f82134f3b2738add8c786f19c851931ad9976c73a29c1a9f6ba6214c6",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/textures/gui/band_1.png",
+      "before_sha256": "3ebdde0aff53f1aa2fdb9a7dccf83da545bb9442e7ebcf292073447ebd24ee64",
+      "after_sha256": "3ebdde0aff53f1aa2fdb9a7dccf83da545bb9442e7ebcf292073447ebd24ee64",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/textures/gui/band_2.png",
+      "before_sha256": "60d9327cb16c0f519aa1dc5cd03ab2105b9234931eb05d86d752b1f23f51880a",
+      "after_sha256": "60d9327cb16c0f519aa1dc5cd03ab2105b9234931eb05d86d752b1f23f51880a",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/textures/gui/basket_1.png",
+      "before_sha256": "021bc1bcc1e5ec722bf6dc6d4ac43ff29599b54a64504bdceeafd4d17f11b2d9",
+      "after_sha256": "021bc1bcc1e5ec722bf6dc6d4ac43ff29599b54a64504bdceeafd4d17f11b2d9",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/textures/gui/basket_2.png",
+      "before_sha256": "2bb11151db3a3eed3a468a5c6c0bfed9adac1eaab30c35989d143756a5cea565",
+      "after_sha256": "2bb11151db3a3eed3a468a5c6c0bfed9adac1eaab30c35989d143756a5cea565",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/textures/gui/basket_3.png",
+      "before_sha256": "b83603b19aa38c209b106f934b42d0f295b8c696eff8f77d45089931e1d4a557",
+      "after_sha256": "b83603b19aa38c209b106f934b42d0f295b8c696eff8f77d45089931e1d4a557",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/textures/gui/bubble.png",
+      "before_sha256": "990e7c1bf96d42197ccf49a8ccd735de02f234badf48e3fa193d08066e33b186",
+      "after_sha256": "990e7c1bf96d42197ccf49a8ccd735de02f234badf48e3fa193d08066e33b186",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/textures/gui/bubble_1.png",
+      "before_sha256": "b718dd2a334849ac62a0b6bd85ef48cc6aac1e61fef61fe5cac4db6c933547af",
+      "after_sha256": "b718dd2a334849ac62a0b6bd85ef48cc6aac1e61fef61fe5cac4db6c933547af",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/textures/gui/bubble_2.png",
+      "before_sha256": "06537eb11823683c1117693deafa20cbc7697f47035584c33f4de48764d1450a",
+      "after_sha256": "06537eb11823683c1117693deafa20cbc7697f47035584c33f4de48764d1450a",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/textures/gui/confirm.png",
+      "before_sha256": "56e959940bf6c18f14427dd6d27001ab3f9cb296f6e0901dfb6e0f662dc61a00",
+      "after_sha256": "56e959940bf6c18f14427dd6d27001ab3f9cb296f6e0901dfb6e0f662dc61a00",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/textures/gui/confirm_tag.png",
+      "before_sha256": "a45c44f2177ec41976ee5637d0a46ebd300baa45f8ebe294379c94602c7fefe7",
+      "after_sha256": "a45c44f2177ec41976ee5637d0a46ebd300baa45f8ebe294379c94602c7fefe7",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/textures/gui/cook_request.png",
+      "before_sha256": "296b71a7057418a5a2da01319cae183481573f751a61157625cfe086b31f3e4c",
+      "after_sha256": "296b71a7057418a5a2da01319cae183481573f751a61157625cfe086b31f3e4c",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/textures/gui/cross.png",
+      "before_sha256": "b927d98621c71dc9c5261288bd9c61e59803ebc142a2d5fec831d0d9035ca074",
+      "after_sha256": "b927d98621c71dc9c5261288bd9c61e59803ebc142a2d5fec831d0d9035ca074",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/textures/gui/cross_1.png",
+      "before_sha256": "39fbd13a84c8ffc967a2b6cd41c88e0b7c9487f95ffc22ed38fa627a96512ea8",
+      "after_sha256": "39fbd13a84c8ffc967a2b6cd41c88e0b7c9487f95ffc22ed38fa627a96512ea8",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/textures/gui/cycle_powered.png",
+      "before_sha256": "da7e31a5b96103aa487f21afce80e13f89913c5ad13147d2ae0b0d6c7834f4cd",
+      "after_sha256": "da7e31a5b96103aa487f21afce80e13f89913c5ad13147d2ae0b0d6c7834f4cd",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/textures/gui/cycle_unpowered.png",
+      "before_sha256": "d65cd9311ff085ee8fb3be071a749be2d25d1924211f89adb1bfd23c45c66af1",
+      "after_sha256": "d65cd9311ff085ee8fb3be071a749be2d25d1924211f89adb1bfd23c45c66af1",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/textures/gui/food_book.png",
+      "before_sha256": "270ae2a98cc0a5a285c9a0f6672d91bea71158701a14cf8efdded1627b62e949",
+      "after_sha256": "270ae2a98cc0a5a285c9a0f6672d91bea71158701a14cf8efdded1627b62e949",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/textures/gui/order_tag.png",
+      "before_sha256": "90ace42e4fcc0bb3e3b1c401a29d73b61c99d48006855f71edfc163108bc1997",
+      "after_sha256": "90ace42e4fcc0bb3e3b1c401a29d73b61c99d48006855f71edfc163108bc1997",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/textures/gui/request_queue.png",
+      "before_sha256": "fe6a45344c6393983dc3f65aad6f8bf1aa436d8aefc70ec4590e49c97577b62d",
+      "after_sha256": "fe6a45344c6393983dc3f65aad6f8bf1aa436d8aefc70ec4590e49c97577b62d",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/textures/gui/type_bubble.png",
+      "before_sha256": "8c945942ae3fcb141c369dea63b23da5559f79a2bcc426d3ac8e9d10fed10e14",
+      "after_sha256": "8c945942ae3fcb141c369dea63b23da5559f79a2bcc426d3ac8e9d10fed10e14",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/textures/item/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/textures/item/order_item_has_requests.png",
+      "before_sha256": "9ffe67134598ea6b0399325be016edd51c4bf05b1e5d7c84aba471482702c95f",
+      "after_sha256": "9ffe67134598ea6b0399325be016edd51c4bf05b1e5d7c84aba471482702c95f",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/textures/item/order_item_no_requests.png",
+      "before_sha256": "c8c138e07d259e61a7542af6033ed40ee79fdc917d8b66a270225787204d6618",
+      "after_sha256": "c8c138e07d259e61a7542af6033ed40ee79fdc917d8b66a270225787204d6618",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/textures/item/order_menu.png",
+      "before_sha256": "3ac79c5fb1e6a18a19f8f4f7c7ecb1877f4ff08961fd2c55d28c5c4e7acc36ec",
+      "after_sha256": "3ac79c5fb1e6a18a19f8f4f7c7ecb1877f4ff08961fd2c55d28c5c4e7acc36ec",
+      "equal": true
+    },
+    {
+      "path": "assets/maid_restaurant/textures/item/your_maid_serves.png",
+      "before_sha256": "8f4492a938c8222cd476c7d7e03c56a89fe0888874ecaf711da42495b59af55b",
+      "after_sha256": "8f4492a938c8222cd476c7d7e03c56a89fe0888874ecaf711da42495b59af55b",
+      "equal": true
+    },
+    {
+      "path": "data/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "data/kaleidoscope_cookery/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "data/kaleidoscope_cookery/recipe/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "data/kaleidoscope_cookery/recipe/braised_fish_universal.json",
+      "before_sha256": "bc2e7f163ec8289ace95c2c55581325992b085193d2ca9f5c756ab30ace6b1da",
+      "after_sha256": "bc2e7f163ec8289ace95c2c55581325992b085193d2ca9f5c756ab30ace6b1da",
+      "equal": true
+    },
+    {
+      "path": "data/kaleidoscope_cookery/recipe/braised_fish_universal_with_rice.json",
+      "before_sha256": "21ff79ae7299b15952b2edfee6ef9ca3b5c576978bee75bca97973aea99306d8",
+      "after_sha256": "21ff79ae7299b15952b2edfee6ef9ca3b5c576978bee75bca97973aea99306d8",
+      "equal": true
+    },
+    {
+      "path": "data/kaleidoscope_cookery/recipe/seafood_miso_soup_universal.json",
+      "before_sha256": "8f88faa3ada75585400643687d320780a1ed442c0a40f8cb4f18a351281b72e0",
+      "after_sha256": "8f88faa3ada75585400643687d320780a1ed442c0a40f8cb4f18a351281b72e0",
+      "equal": true
+    },
+    {
+      "path": "data/kaleidoscope_cookery/recipe/stargazy_pie_universal.json",
+      "before_sha256": "2eac9ae5855c3fee72d7ad5d1e438c7f19efc4b55fe7f2fd949e2df5fef7d2e2",
+      "after_sha256": "2eac9ae5855c3fee72d7ad5d1e438c7f19efc4b55fe7f2fd949e2df5fef7d2e2",
+      "equal": true
+    },
+    {
+      "path": "data/maid_restaurant/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "data/maid_restaurant/advancement/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "data/maid_restaurant/advancement/grant_patchouli_book.json",
+      "before_sha256": "979db9d504745c560bc61e942e4383f9b691a2a179085d03a3632462db5cb956",
+      "after_sha256": "979db9d504745c560bc61e942e4383f9b691a2a179085d03a3632462db5cb956",
+      "equal": true
+    },
+    {
+      "path": "data/maid_restaurant/loot_table/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "data/maid_restaurant/loot_table/grant_patchouli_book.json",
+      "before_sha256": "2d523beb7629ea3016dc8d186c4d8f2b908aac0e7f23c7455a73bc558d1ef9f3",
+      "after_sha256": "2d523beb7629ea3016dc8d186c4d8f2b908aac0e7f23c7455a73bc558d1ef9f3",
+      "equal": true
+    },
+    {
+      "path": "data/maid_restaurant/patchouli_books/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "data/maid_restaurant/patchouli_books/your_maid_serves/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "data/maid_restaurant/patchouli_books/your_maid_serves/book.json",
+      "before_sha256": "43dc848ffff2ae1b4543ea5fce722cdb65743db630215098ea4781a7e5121e7f",
+      "after_sha256": "43dc848ffff2ae1b4543ea5fce722cdb65743db630215098ea4781a7e5121e7f",
+      "equal": true
+    },
+    {
+      "path": "data/maid_restaurant/recipe/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "data/maid_restaurant/recipe/order_menu.json",
+      "before_sha256": "47f1e029acff783ec80c475f2af6bfe5445008ff316e2dfa4e8c82bb628e0671",
+      "after_sha256": "47f1e029acff783ec80c475f2af6bfe5445008ff316e2dfa4e8c82bb628e0671",
+      "equal": true
+    },
+    {
+      "path": "data/maid_restaurant/recipe/your_maid_serves.json",
+      "before_sha256": "2be4758f8c4c6f6ff3f093e091be31840cf6d3d5c6ef4fbe64b11600c7dbfb60",
+      "after_sha256": "2be4758f8c4c6f6ff3f093e091be31840cf6d3d5c6ef4fbe64b11600c7dbfb60",
+      "equal": true
+    },
+    {
+      "path": "data/maid_restaurant/tags/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "data/maid_restaurant/tags/block/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "data/maid_restaurant/tags/block/serve_blockmeal_block.json",
+      "before_sha256": "3709dbf0f265992966be132265e654b76ba4eaea056417567df3f4eacdf55a82",
+      "after_sha256": "3709dbf0f265992966be132265e654b76ba4eaea056417567df3f4eacdf55a82",
+      "equal": true
+    },
+    {
+      "path": "data/maid_restaurant/tags/block/sit_block.json",
+      "before_sha256": "14a716e7c5b9db6610a41cf257afa2f824a6ee73e819797d174b649b1d7456d9",
+      "after_sha256": "14a716e7c5b9db6610a41cf257afa2f824a6ee73e819797d174b649b1d7456d9",
+      "equal": true
+    },
+    {
+      "path": "data/maid_restaurant/tags/block/storage_block.json",
+      "before_sha256": "660ca586bd6fddd36d44a4b3395a466d78aa9c36ad1040eaaaf8d54f29fdb1fe",
+      "after_sha256": "660ca586bd6fddd36d44a4b3395a466d78aa9c36ad1040eaaaf8d54f29fdb1fe",
+      "equal": true
+    },
+    {
+      "path": "data/maid_restaurant/tags/item/",
+      "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "equal": true
+    },
+    {
+      "path": "data/maid_restaurant/tags/item/basket_blacklist.json",
+      "before_sha256": "e67d6a177a8407df1aeface169615c77a52502b1cc1fa158b5b6fcb0b188d24a",
+      "after_sha256": "e67d6a177a8407df1aeface169615c77a52502b1cc1fa158b5b6fcb0b188d24a",
+      "equal": true
+    },
+    {
+      "path": "data/maid_restaurant/tags/item/braised_fish_ingredient.json",
+      "before_sha256": "bba74cb1a442fd6a65e0a151f4adf5de05e104670fa0edc291937bf0162a54f8",
+      "after_sha256": "bba74cb1a442fd6a65e0a151f4adf5de05e104670fa0edc291937bf0162a54f8",
+      "equal": true
+    },
+    {
+      "path": "data/maid_restaurant/tags/item/table_blacklist.json",
+      "before_sha256": "e67d6a177a8407df1aeface169615c77a52502b1cc1fa158b5b6fcb0b188d24a",
+      "after_sha256": "e67d6a177a8407df1aeface169615c77a52502b1cc1fa158b5b6fcb0b188d24a",
+      "equal": true
+    }
+  ],
+  "crc_verified": true,
+  "runtime_verified": false
+}

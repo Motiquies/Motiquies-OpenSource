@@ -1,0 +1,1216 @@
+Compiled from "InventoryConnectorBlock.java"
+public class com.tom.storagemod.block.InventoryConnectorBlock extends net.minecraft.world.level.block.BaseEntityBlock implements com.tom.storagemod.block.IInventoryCable,com.tom.storagemod.block.NeoForgeBlock {
+  public static final com.mojang.serialization.MapCodec<com.tom.storagemod.block.InventoryConnectorBlock> CODEC;
+
+  public com.tom.storagemod.block.InventoryConnectorBlock();
+    Code:
+       0: aload_0
+       1: invokestatic  #1                  // Method net/minecraft/world/level/block/state/BlockBehaviour$Properties.of:()Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;
+       4: getstatic     #7                  // Field net/minecraft/world/level/material/MapColor.WOOD:Lnet/minecraft/world/level/material/MapColor;
+       7: invokevirtual #13                 // Method net/minecraft/world/level/block/state/BlockBehaviour$Properties.mapColor:(Lnet/minecraft/world/level/material/MapColor;)Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;
+      10: getstatic     #17                 // Field net/minecraft/world/level/block/SoundType.WOOD:Lnet/minecraft/world/level/block/SoundType;
+      13: invokevirtual #22                 // Method net/minecraft/world/level/block/state/BlockBehaviour$Properties.sound:(Lnet/minecraft/world/level/block/SoundType;)Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;
+      16: ldc           #26                 // float 3.0f
+      18: invokevirtual #27                 // Method net/minecraft/world/level/block/state/BlockBehaviour$Properties.strength:(F)Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;
+      21: invokespecial #31                 // Method net/minecraft/world/level/block/BaseEntityBlock."<init>":(Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;)V
+      24: return
+
+  public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+    Code:
+       0: new           #37                 // class com/tom/storagemod/block/entity/InventoryConnectorBlockEntity
+       3: dup
+       4: aload_1
+       5: aload_2
+       6: invokespecial #39                 // Method com/tom/storagemod/block/entity/InventoryConnectorBlockEntity."<init>":(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V
+       9: areturn
+
+  public <T extends net.minecraft.world.level.block.entity.BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(net.minecraft.world.level.Level, net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.block.entity.BlockEntityType<T>);
+    Code:
+       0: aload_1
+       1: iconst_0
+       2: iconst_1
+       3: invokestatic  #42                 // Method com/tom/storagemod/util/TickerUtil.createTicker:(Lnet/minecraft/world/level/Level;ZZ)Lnet/minecraft/world/level/block/entity/BlockEntityTicker;
+       6: areturn
+
+  public net.minecraft.world.level.block.RenderShape getRenderShape(net.minecraft.world.level.block.state.BlockState);
+    Code:
+       0: getstatic     #48                 // Field net/minecraft/world/level/block/RenderShape.MODEL:Lnet/minecraft/world/level/block/RenderShape;
+       3: areturn
+
+  public void appendHoverText(net.minecraft.world.item.ItemStack, net.minecraft.world.item.Item$TooltipContext, java.util.List<net.minecraft.network.chat.Component>, net.minecraft.world.item.TooltipFlag);
+    Code:
+       0: ldc           #54                 // String inventory_connector
+       2: aload_3
+       3: iconst_0
+       4: anewarray     #56                 // class java/lang/Object
+       7: invokestatic  #58                 // Method com/tom/storagemod/client/ClientUtil.tooltip:(Ljava/lang/String;Ljava/util/List;[Ljava/lang/Object;)V
+      10: return
+
+  protected net.minecraft.world.InteractionResult useWithoutItem(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.entity.player.Player, net.minecraft.world.phys.BlockHitResult);
+    Code:
+       0: aload_2
+       1: getfield      #64                 // Field net/minecraft/world/level/Level.isClientSide:Z
+       4: ifne          84
+       7: aload_2
+       8: aload_3
+       9: invokevirtual #70                 // Method net/minecraft/world/level/Level.getBlockEntity:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity;
+      12: astore        6
+      14: aload         6
+      16: instanceof    #37                 // class com/tom/storagemod/block/entity/InventoryConnectorBlockEntity
+      19: ifeq          84
+      22: aload         6
+      24: checkcast     #37                 // class com/tom/storagemod/block/entity/InventoryConnectorBlockEntity
+      27: astore        7
+      29: aload         7
+      31: invokevirtual #74                 // Method com/tom/storagemod/block/entity/InventoryConnectorBlockEntity.getUsage:()Lcom/tom/storagemod/block/entity/InventoryConnectorBlockEntity$UsageInfo;
+      34: astore        8
+      36: aload         4
+      38: ldc           #78                 // String chat.toms_storage.inventory_connector.free_slots
+      40: iconst_3
+      41: anewarray     #56                 // class java/lang/Object
+      44: dup
+      45: iconst_0
+      46: aload         8
+      48: invokevirtual #80                 // Method com/tom/storagemod/block/entity/InventoryConnectorBlockEntity$UsageInfo.free:()I
+      51: invokestatic  #86                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      54: aastore
+      55: dup
+      56: iconst_1
+      57: aload         8
+      59: invokevirtual #92                 // Method com/tom/storagemod/block/entity/InventoryConnectorBlockEntity$UsageInfo.all:()I
+      62: invokestatic  #86                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      65: aastore
+      66: dup
+      67: iconst_2
+      68: aload         8
+      70: invokevirtual #95                 // Method com/tom/storagemod/block/entity/InventoryConnectorBlockEntity$UsageInfo.blocks:()I
+      73: invokestatic  #86                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      76: aastore
+      77: invokestatic  #98                 // InterfaceMethod net/minecraft/network/chat/Component.translatable:(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;
+      80: iconst_1
+      81: invokevirtual #104                // Method net/minecraft/world/entity/player/Player.displayClientMessage:(Lnet/minecraft/network/chat/Component;Z)V
+      84: getstatic     #110                // Field net/minecraft/world/InteractionResult.SUCCESS:Lnet/minecraft/world/InteractionResult;
+      87: areturn
+
+  protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.BaseEntityBlock> codec();
+    Code:
+       0: getstatic     #116                // Field CODEC:Lcom/mojang/serialization/MapCodec;
+       3: areturn
+
+  public void destroy(net.minecraft.world.level.LevelAccessor, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+    Code:
+       0: aload_1
+       1: instanceof    #122                // class net/minecraft/server/level/ServerLevel
+       4: ifeq          22
+       7: aload_1
+       8: checkcast     #122                // class net/minecraft/server/level/ServerLevel
+      11: astore        4
+      13: aload         4
+      15: invokestatic  #124                // Method com/tom/storagemod/inventory/InventoryCableNetwork.getNetwork:(Lnet/minecraft/world/level/Level;)Lcom/tom/storagemod/inventory/InventoryCableNetwork;
+      18: aload_2
+      19: invokevirtual #130                // Method com/tom/storagemod/inventory/InventoryCableNetwork.markNodeInvalid:(Lnet/minecraft/core/BlockPos;)V
+      22: return
+
+  public void neighborChanged(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.level.block.Block, net.minecraft.core.BlockPos, boolean);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: aload         4
+       6: aload         5
+       8: iload         6
+      10: invokespecial #134                // Method net/minecraft/world/level/block/BaseEntityBlock.neighborChanged:(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Block;Lnet/minecraft/core/BlockPos;Z)V
+      13: aload_2
+      14: getfield      #64                 // Field net/minecraft/world/level/Level.isClientSide:Z
+      17: ifne          39
+      20: aload_2
+      21: invokestatic  #124                // Method com/tom/storagemod/inventory/InventoryCableNetwork.getNetwork:(Lnet/minecraft/world/level/Level;)Lcom/tom/storagemod/inventory/InventoryCableNetwork;
+      24: astore        7
+      26: aload         7
+      28: aload_3
+      29: invokevirtual #130                // Method com/tom/storagemod/inventory/InventoryCableNetwork.markNodeInvalid:(Lnet/minecraft/core/BlockPos;)V
+      32: aload         7
+      34: aload         5
+      36: invokevirtual #130                // Method com/tom/storagemod/inventory/InventoryCableNetwork.markNodeInvalid:(Lnet/minecraft/core/BlockPos;)V
+      39: return
+
+  public void onNeighborChange(net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.LevelReader, net.minecraft.core.BlockPos, net.minecraft.core.BlockPos);
+    Code:
+       0: aload_2
+       1: instanceof    #122                // class net/minecraft/server/level/ServerLevel
+       4: ifeq          33
+       7: aload_2
+       8: checkcast     #122                // class net/minecraft/server/level/ServerLevel
+      11: astore        5
+      13: aload         5
+      15: invokestatic  #124                // Method com/tom/storagemod/inventory/InventoryCableNetwork.getNetwork:(Lnet/minecraft/world/level/Level;)Lcom/tom/storagemod/inventory/InventoryCableNetwork;
+      18: astore        6
+      20: aload         6
+      22: aload_3
+      23: invokevirtual #130                // Method com/tom/storagemod/inventory/InventoryCableNetwork.markNodeInvalid:(Lnet/minecraft/core/BlockPos;)V
+      26: aload         6
+      28: aload         4
+      30: invokevirtual #130                // Method com/tom/storagemod/inventory/InventoryCableNetwork.markNodeInvalid:(Lnet/minecraft/core/BlockPos;)V
+      33: return
+
+  public java.util.List<com.tom.storagemod.util.BlockFace> nextScan(net.minecraft.world.level.Level, net.minecraft.world.level.block.state.BlockState, net.minecraft.core.BlockPos);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: aload_3
+       4: invokespecial #138                // InterfaceMethod com/tom/storagemod/block/IInventoryCable.nextScan:(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;)Ljava/util/List;
+       7: astore        4
+       9: aload_1
+      10: aload_3
+      11: invokevirtual #70                 // Method net/minecraft/world/level/Level.getBlockEntity:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity;
+      14: astore        6
+      16: aload         6
+      18: instanceof    #37                 // class com/tom/storagemod/block/entity/InventoryConnectorBlockEntity
+      21: ifeq          44
+      24: aload         6
+      26: checkcast     #37                 // class com/tom/storagemod/block/entity/InventoryConnectorBlockEntity
+      29: astore        5
+      31: aload         4
+      33: aload         5
+      35: invokevirtual #144                // Method com/tom/storagemod/block/entity/InventoryConnectorBlockEntity.getInterfaces:()Ljava/util/Set;
+      38: invokeinterface #148,  2          // InterfaceMethod java/util/List.addAll:(Ljava/util/Collection;)Z
+      43: pop
+      44: aload         4
+      46: areturn
+
+  private static com.tom.storagemod.block.InventoryConnectorBlock lambda$static$0(net.minecraft.world.level.block.state.BlockBehaviour$Properties);
+    Code:
+       0: new           #117                // class com/tom/storagemod/block/InventoryConnectorBlock
+       3: dup
+       4: invokespecial #154                // Method "<init>":()V
+       7: areturn
+
+  static {};
+    Code:
+       0: invokedynamic #157,  0            // InvokeDynamic #0:apply:()Ljava/util/function/Function;
+       5: invokestatic  #161                // Method net/minecraft/world/level/block/ChestBlock.simpleCodec:(Ljava/util/function/Function;)Lcom/mojang/serialization/MapCodec;
+       8: putstatic     #116                // Field CODEC:Lcom/mojang/serialization/MapCodec;
+      11: return
+}
+Compiled from "InventoryConnectorBlockEntity.java"
+public class com.tom.storagemod.block.entity.InventoryConnectorBlockEntity extends com.tom.storagemod.platform.PlatformBlockEntity implements com.tom.storagemod.util.TickerUtil$TickableServer,com.tom.storagemod.block.entity.IInventoryConnector,com.tom.storagemod.inventory.IInventoryAccess$IInventory,com.tom.storagemod.inventory.IInventoryConnectorReference {
+  private com.tom.storagemod.inventory.MultiInventoryAccess handler;
+
+  private java.util.Map<com.tom.storagemod.util.BlockFace, com.tom.storagemod.inventory.PlatformInventoryAccess$BlockInventoryAccess> invAccesses;
+
+  private java.util.Set<com.tom.storagemod.inventory.IInventoryAccess> connectedInvs;
+
+  private java.util.Set<com.tom.storagemod.block.entity.IInventoryConnector> linkedConnectors;
+
+  private java.util.Set<com.tom.storagemod.util.BlockFace> interfaces;
+
+  private int scanGeneration;
+
+  private com.tom.storagemod.block.entity.InventoryConnectorBlockEntity$NetworkTopologySnapshot lastBuildTopology;
+
+  private long topologyVersion;
+
+  private java.util.Set<com.tom.storagemod.block.entity.InventoryConnectorBlockEntity$InventoryEndpointTopology> localInventoryTopology;
+
+  private java.util.Set<com.tom.storagemod.util.BlockFace> localInterfaceTopology;
+
+  private java.util.Set<com.tom.storagemod.inventory.BlockFilter> activeFilters;
+
+  private java.util.Map<com.tom.storagemod.util.BlockFace, com.tom.storagemod.inventory.IInventoryAccess> endpointAccesses;
+
+  private static final int FULL_TOUCH_SCAN_EVERY;
+
+  public com.tom.storagemod.block.entity.InventoryConnectorBlockEntity(net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+    Code:
+       0: aload_0
+       1: getstatic     #1                  // Field com/tom/storagemod/Content.connectorBE:Lcom/tom/storagemod/platform/GameObject$GameObjectBlockEntity;
+       4: invokevirtual #7                  // Method com/tom/storagemod/platform/GameObject$GameObjectBlockEntity.get:()Ljava/lang/Object;
+       7: checkcast     #13                 // class net/minecraft/world/level/block/entity/BlockEntityType
+      10: aload_1
+      11: aload_2
+      12: invokespecial #15                 // Method com/tom/storagemod/platform/PlatformBlockEntity."<init>":(Lnet/minecraft/world/level/block/entity/BlockEntityType;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V
+      15: aload_0
+      16: new           #21                 // class com/tom/storagemod/inventory/PlatformMultiInventoryAccess
+      19: dup
+      20: invokespecial #23                 // Method com/tom/storagemod/inventory/PlatformMultiInventoryAccess."<init>":()V
+      23: putfield      #26                 // Field handler:Lcom/tom/storagemod/inventory/MultiInventoryAccess;
+      26: aload_0
+      27: new           #32                 // class java/util/HashMap
+      30: dup
+      31: invokespecial #34                 // Method java/util/HashMap."<init>":()V
+      34: putfield      #35                 // Field invAccesses:Ljava/util/Map;
+      37: aload_0
+      38: new           #39                 // class java/util/HashSet
+      41: dup
+      42: invokespecial #41                 // Method java/util/HashSet."<init>":()V
+      45: putfield      #42                 // Field connectedInvs:Ljava/util/Set;
+      48: aload_0
+      49: new           #39                 // class java/util/HashSet
+      52: dup
+      53: invokespecial #41                 // Method java/util/HashSet."<init>":()V
+      56: putfield      #46                 // Field linkedConnectors:Ljava/util/Set;
+      59: aload_0
+      60: new           #39                 // class java/util/HashSet
+      63: dup
+      64: invokespecial #41                 // Method java/util/HashSet."<init>":()V
+      67: putfield      #49                 // Field interfaces:Ljava/util/Set;
+      70: aload_0
+      71: invokestatic  #52                 // InterfaceMethod java/util/Set.of:()Ljava/util/Set;
+      74: putfield      #58                 // Field localInventoryTopology:Ljava/util/Set;
+      77: aload_0
+      78: invokestatic  #52                 // InterfaceMethod java/util/Set.of:()Ljava/util/Set;
+      81: putfield      #61                 // Field localInterfaceTopology:Ljava/util/Set;
+      84: aload_0
+      85: invokestatic  #52                 // InterfaceMethod java/util/Set.of:()Ljava/util/Set;
+      88: putfield      #64                 // Field activeFilters:Ljava/util/Set;
+      91: aload_0
+      92: invokestatic  #67                 // InterfaceMethod java/util/Map.of:()Ljava/util/Map;
+      95: putfield      #72                 // Field endpointAccesses:Ljava/util/Map;
+      98: return
+
+  public void updateServer();
+    Code:
+       0: aload_0
+       1: getfield      #75                 // Field level:Lnet/minecraft/world/level/Level;
+       4: invokevirtual #79                 // Method net/minecraft/world/level/Level.getGameTime:()J
+       7: lstore_1
+       8: lload_1
+       9: ldc2_w        #85                 // long 20l
+      12: lrem
+      13: aload_0
+      14: getfield      #87                 // Field worldPosition:Lnet/minecraft/core/BlockPos;
+      17: invokevirtual #91                 // Method net/minecraft/core/BlockPos.hashCode:()I
+      20: invokestatic  #97                 // Method java/lang/Math.abs:(I)I
+      23: bipush        20
+      25: irem
+      26: i2l
+      27: lcmp
+      28: ifne          144
+      31: aload_0
+      32: dup
+      33: getfield      #103                // Field scanGeneration:I
+      36: iconst_1
+      37: iadd
+      38: putfield      #103                // Field scanGeneration:I
+      41: aload_0
+      42: getfield      #64                 // Field activeFilters:Ljava/util/Set;
+      45: aload_0
+      46: invokedynamic #107,  0            // InvokeDynamic #0:accept:(Lcom/tom/storagemod/block/entity/InventoryConnectorBlockEntity;)Ljava/util/function/Consumer;
+      51: invokeinterface #111,  2          // InterfaceMethod java/util/Set.forEach:(Ljava/util/function/Consumer;)V
+      56: aload_0
+      57: getfield      #115                // Field lastBuildTopology:Lcom/tom/storagemod/block/entity/InventoryConnectorBlockEntity$NetworkTopologySnapshot;
+      60: ifnull        73
+      63: aload_0
+      64: getfield      #103                // Field scanGeneration:I
+      67: iconst_5
+      68: irem
+      69: iconst_1
+      70: if_icmpne     77
+      73: iconst_1
+      74: goto          78
+      77: iconst_0
+      78: istore_3
+      79: iload_3
+      80: ifeq          90
+      83: aload_0
+      84: invokevirtual #119                // Method detectTouchingInventories:()V
+      87: goto          94
+      90: aload_0
+      91: invokevirtual #122                // Method refreshLocalEndpointTopology:()V
+      94: aload_0
+      95: invokevirtual #125                // Method detectCableNetwork:()V
+      98: aload_0
+      99: invokevirtual #128                // Method computeNetworkTopology:()Lcom/tom/storagemod/block/entity/InventoryConnectorBlockEntity$NetworkTopologySnapshot;
+     102: astore        4
+     104: aload         4
+     106: aload_0
+     107: getfield      #115                // Field lastBuildTopology:Lcom/tom/storagemod/block/entity/InventoryConnectorBlockEntity$NetworkTopologySnapshot;
+     110: invokevirtual #132                // Method com/tom/storagemod/block/entity/InventoryConnectorBlockEntity$NetworkTopologySnapshot.equals:(Ljava/lang/Object;)Z
+     113: ifne          137
+     116: aload_0
+     117: getfield      #26                 // Field handler:Lcom/tom/storagemod/inventory/MultiInventoryAccess;
+     120: aload_0
+     121: aload_0
+     122: getfield      #46                 // Field linkedConnectors:Ljava/util/Set;
+     125: invokevirtual #138                // Method com/tom/storagemod/inventory/MultiInventoryAccess.build:(Lcom/tom/storagemod/block/entity/IInventoryConnector;Ljava/util/Collection;)V
+     128: aload_0
+     129: aload         4
+     131: putfield      #115                // Field lastBuildTopology:Lcom/tom/storagemod/block/entity/InventoryConnectorBlockEntity$NetworkTopologySnapshot;
+     134: goto          144
+     137: aload_0
+     138: getfield      #26                 // Field handler:Lcom/tom/storagemod/inventory/MultiInventoryAccess;
+     141: invokevirtual #144                // Method com/tom/storagemod/inventory/MultiInventoryAccess.refreshShape:()V
+     144: return
+
+  private com.tom.storagemod.block.entity.InventoryConnectorBlockEntity$NetworkTopologySnapshot computeNetworkTopology();
+    Code:
+       0: new           #147                // class java/util/ArrayDeque
+       3: dup
+       4: invokespecial #149                // Method java/util/ArrayDeque."<init>":()V
+       7: astore_1
+       8: aload_1
+       9: aload_0
+      10: invokeinterface #150,  2          // InterfaceMethod java/util/Queue.add:(Ljava/lang/Object;)Z
+      15: pop
+      16: aload_1
+      17: aload_0
+      18: getfield      #46                 // Field linkedConnectors:Ljava/util/Set;
+      21: invokeinterface #155,  2          // InterfaceMethod java/util/Queue.addAll:(Ljava/util/Collection;)Z
+      26: pop
+      27: new           #159                // class java/util/IdentityHashMap
+      30: dup
+      31: invokespecial #161                // Method java/util/IdentityHashMap."<init>":()V
+      34: invokestatic  #162                // Method java/util/Collections.newSetFromMap:(Ljava/util/Map;)Ljava/util/Set;
+      37: astore_2
+      38: new           #39                 // class java/util/HashSet
+      41: dup
+      42: invokespecial #41                 // Method java/util/HashSet."<init>":()V
+      45: astore_3
+      46: aload_1
+      47: invokeinterface #168,  1          // InterfaceMethod java/util/Queue.isEmpty:()Z
+      52: ifne          238
+      55: aload_1
+      56: invokeinterface #172,  1          // InterfaceMethod java/util/Queue.poll:()Ljava/lang/Object;
+      61: checkcast     #175                // class com/tom/storagemod/block/entity/IInventoryConnector
+      64: astore        4
+      66: aload_2
+      67: aload         4
+      69: invokeinterface #177,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+      74: ifne          80
+      77: goto          46
+      80: aload_1
+      81: aload         4
+      83: invokeinterface #178,  1          // InterfaceMethod com/tom/storagemod/block/entity/IInventoryConnector.getConnectedConnectors:()Ljava/util/Collection;
+      88: invokeinterface #155,  2          // InterfaceMethod java/util/Queue.addAll:(Ljava/util/Collection;)Z
+      93: pop
+      94: aload         4
+      96: instanceof    #27                 // class com/tom/storagemod/block/entity/InventoryConnectorBlockEntity
+      99: ifeq          136
+     102: aload         4
+     104: checkcast     #27                 // class com/tom/storagemod/block/entity/InventoryConnectorBlockEntity
+     107: astore        5
+     109: aload_3
+     110: new           #182                // class com/tom/storagemod/block/entity/InventoryConnectorBlockEntity$ConnectorTopology
+     113: dup
+     114: aload         4
+     116: aload         5
+     118: getfield      #184                // Field topologyVersion:J
+     121: invokestatic  #52                 // InterfaceMethod java/util/Set.of:()Ljava/util/Set;
+     124: invokespecial #188                // Method com/tom/storagemod/block/entity/InventoryConnectorBlockEntity$ConnectorTopology."<init>":(Lcom/tom/storagemod/block/entity/IInventoryConnector;JLjava/util/Set;)V
+     127: invokeinterface #177,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+     132: pop
+     133: goto          235
+     136: new           #39                 // class java/util/HashSet
+     139: dup
+     140: invokespecial #41                 // Method java/util/HashSet."<init>":()V
+     143: astore        6
+     145: aload         4
+     147: invokeinterface #191,  1          // InterfaceMethod com/tom/storagemod/block/entity/IInventoryConnector.getConnectedInventories:()Ljava/util/Collection;
+     152: invokeinterface #194,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+     157: astore        7
+     159: aload         7
+     161: invokeinterface #200,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     166: ifeq          213
+     169: aload         7
+     171: invokeinterface #205,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     176: checkcast     #208                // class com/tom/storagemod/inventory/IInventoryAccess
+     179: astore        8
+     181: aload         6
+     183: new           #210                // class com/tom/storagemod/block/entity/InventoryConnectorBlockEntity$AccessTopology
+     186: dup
+     187: aload         8
+     189: aload         8
+     191: invokeinterface #212,  1          // InterfaceMethod com/tom/storagemod/inventory/IInventoryAccess.getTopologyKey:()Ljava/lang/Object;
+     196: aload         8
+     198: invokestatic  #215                // InterfaceMethod com/tom/storagemod/util/Priority$IPriority.get:(Ljava/lang/Object;)Lcom/tom/storagemod/util/Priority;
+     201: invokespecial #220                // Method com/tom/storagemod/block/entity/InventoryConnectorBlockEntity$AccessTopology."<init>":(Lcom/tom/storagemod/inventory/IInventoryAccess;Ljava/lang/Object;Lcom/tom/storagemod/util/Priority;)V
+     204: invokeinterface #177,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+     209: pop
+     210: goto          159
+     213: aload_3
+     214: new           #182                // class com/tom/storagemod/block/entity/InventoryConnectorBlockEntity$ConnectorTopology
+     217: dup
+     218: aload         4
+     220: lconst_0
+     221: aload         6
+     223: invokestatic  #223                // InterfaceMethod java/util/Set.copyOf:(Ljava/util/Collection;)Ljava/util/Set;
+     226: invokespecial #188                // Method com/tom/storagemod/block/entity/InventoryConnectorBlockEntity$ConnectorTopology."<init>":(Lcom/tom/storagemod/block/entity/IInventoryConnector;JLjava/util/Set;)V
+     229: invokeinterface #177,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+     234: pop
+     235: goto          46
+     238: new           #133                // class com/tom/storagemod/block/entity/InventoryConnectorBlockEntity$NetworkTopologySnapshot
+     241: dup
+     242: aload_3
+     243: invokestatic  #223                // InterfaceMethod java/util/Set.copyOf:(Ljava/util/Collection;)Ljava/util/Set;
+     246: invokespecial #227                // Method com/tom/storagemod/block/entity/InventoryConnectorBlockEntity$NetworkTopologySnapshot."<init>":(Ljava/util/Set;)V
+     249: areturn
+
+  long getTopologyVersion();
+    Code:
+       0: aload_0
+       1: getfield      #184                // Field topologyVersion:J
+       4: lreturn
+
+  private void refreshLocalEndpointTopology();
+    Code:
+       0: aload_0
+       1: getfield      #58                 // Field localInventoryTopology:Ljava/util/Set;
+       4: invokeinterface #230,  1          // InterfaceMethod java/util/Set.isEmpty:()Z
+       9: ifeq          13
+      12: return
+      13: new           #39                 // class java/util/HashSet
+      16: dup
+      17: invokespecial #41                 // Method java/util/HashSet."<init>":()V
+      20: astore_1
+      21: aload_0
+      22: getfield      #58                 // Field localInventoryTopology:Ljava/util/Set;
+      25: invokeinterface #231,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      30: astore_2
+      31: aload_2
+      32: invokeinterface #200,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      37: ifeq          113
+      40: aload_2
+      41: invokeinterface #205,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      46: checkcast     #232                // class com/tom/storagemod/block/entity/InventoryConnectorBlockEntity$InventoryEndpointTopology
+      49: astore_3
+      50: aload_0
+      51: getfield      #72                 // Field endpointAccesses:Ljava/util/Map;
+      54: aload_3
+      55: invokevirtual #234                // Method com/tom/storagemod/block/entity/InventoryConnectorBlockEntity$InventoryEndpointTopology.face:()Lcom/tom/storagemod/util/BlockFace;
+      58: invokeinterface #238,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      63: checkcast     #208                // class com/tom/storagemod/inventory/IInventoryAccess
+      66: astore        4
+      68: aload         4
+      70: ifnonnull     76
+      73: goto          31
+      76: aload_1
+      77: new           #232                // class com/tom/storagemod/block/entity/InventoryConnectorBlockEntity$InventoryEndpointTopology
+      80: dup
+      81: aload_3
+      82: invokevirtual #234                // Method com/tom/storagemod/block/entity/InventoryConnectorBlockEntity$InventoryEndpointTopology.face:()Lcom/tom/storagemod/util/BlockFace;
+      85: aload_3
+      86: invokevirtual #241                // Method com/tom/storagemod/block/entity/InventoryConnectorBlockEntity$InventoryEndpointTopology.access:()Lcom/tom/storagemod/inventory/PlatformInventoryAccess$BlockInventoryAccess;
+      89: aload         4
+      91: invokeinterface #212,  1          // InterfaceMethod com/tom/storagemod/inventory/IInventoryAccess.getTopologyKey:()Ljava/lang/Object;
+      96: aload         4
+      98: invokestatic  #215                // InterfaceMethod com/tom/storagemod/util/Priority$IPriority.get:(Ljava/lang/Object;)Lcom/tom/storagemod/util/Priority;
+     101: invokespecial #245                // Method com/tom/storagemod/block/entity/InventoryConnectorBlockEntity$InventoryEndpointTopology."<init>":(Lcom/tom/storagemod/util/BlockFace;Lcom/tom/storagemod/inventory/PlatformInventoryAccess$BlockInventoryAccess;Ljava/lang/Object;Lcom/tom/storagemod/util/Priority;)V
+     104: invokeinterface #177,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+     109: pop
+     110: goto          31
+     113: aload_1
+     114: invokestatic  #223                // InterfaceMethod java/util/Set.copyOf:(Ljava/util/Collection;)Ljava/util/Set;
+     117: astore_2
+     118: aload_2
+     119: aload_0
+     120: getfield      #58                 // Field localInventoryTopology:Ljava/util/Set;
+     123: invokeinterface #248,  2          // InterfaceMethod java/util/Set.equals:(Ljava/lang/Object;)Z
+     128: ifne          146
+     131: aload_0
+     132: aload_2
+     133: putfield      #58                 // Field localInventoryTopology:Ljava/util/Set;
+     136: aload_0
+     137: dup
+     138: getfield      #184                // Field topologyVersion:J
+     141: lconst_1
+     142: ladd
+     143: putfield      #184                // Field topologyVersion:J
+     146: return
+
+  private void detectCableNetwork();
+    Code:
+       0: aload_0
+       1: getfield      #46                 // Field linkedConnectors:Ljava/util/Set;
+       4: invokeinterface #249,  1          // InterfaceMethod java/util/Set.clear:()V
+       9: aload_0
+      10: getfield      #75                 // Field level:Lnet/minecraft/world/level/Level;
+      13: invokestatic  #252                // Method com/tom/storagemod/inventory/InventoryCableNetwork.getNetwork:(Lnet/minecraft/world/level/Level;)Lcom/tom/storagemod/inventory/InventoryCableNetwork;
+      16: aload_0
+      17: getfield      #87                 // Field worldPosition:Lnet/minecraft/core/BlockPos;
+      20: invokevirtual #258                // Method com/tom/storagemod/inventory/InventoryCableNetwork.getNetworkNodes:(Lnet/minecraft/core/BlockPos;)Ljava/util/Collection;
+      23: astore_1
+      24: aload_1
+      25: invokeinterface #194,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+      30: astore_2
+      31: aload_2
+      32: invokeinterface #200,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+      37: ifeq          113
+      40: aload_2
+      41: invokeinterface #205,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      46: checkcast     #92                 // class net/minecraft/core/BlockPos
+      49: astore_3
+      50: aload_0
+      51: getfield      #75                 // Field level:Lnet/minecraft/world/level/Level;
+      54: aload_3
+      55: invokevirtual #262                // Method net/minecraft/world/level/Level.isLoaded:(Lnet/minecraft/core/BlockPos;)Z
+      58: ifne          64
+      61: goto          31
+      64: aload_0
+      65: getfield      #75                 // Field level:Lnet/minecraft/world/level/Level;
+      68: aload_3
+      69: invokevirtual #266                // Method net/minecraft/world/level/Level.getBlockEntity:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity;
+      72: astore        4
+      74: aload         4
+      76: aload_0
+      77: if_acmpne     83
+      80: goto          31
+      83: aload         4
+      85: instanceof    #175                // class com/tom/storagemod/block/entity/IInventoryConnector
+      88: ifeq          110
+      91: aload         4
+      93: checkcast     #175                // class com/tom/storagemod/block/entity/IInventoryConnector
+      96: astore        5
+      98: aload_0
+      99: getfield      #46                 // Field linkedConnectors:Ljava/util/Set;
+     102: aload         5
+     104: invokeinterface #177,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+     109: pop
+     110: goto          31
+     113: return
+
+  private void detectTouchingInventories();
+    Code:
+       0: aload_0
+       1: getfield      #75                 // Field level:Lnet/minecraft/world/level/Level;
+       4: aload_0
+       5: getfield      #87                 // Field worldPosition:Lnet/minecraft/core/BlockPos;
+       8: invokestatic  #270                // Method com/tom/storagemod/inventory/BlockFilter.getFilterAt:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Lcom/tom/storagemod/inventory/BlockFilter;
+      11: astore_1
+      12: aload_1
+      13: ifnull        26
+      16: aload_0
+      17: aload_1
+      18: invokedynamic #276,  0            // InvokeDynamic #1:apply:(Lcom/tom/storagemod/block/entity/InventoryConnectorBlockEntity;Lcom/tom/storagemod/inventory/BlockFilter;)Ljava/util/function/UnaryOperator;
+      23: goto          29
+      26: invokestatic  #280                // InterfaceMethod java/util/function/UnaryOperator.identity:()Ljava/util/function/UnaryOperator;
+      29: astore_2
+      30: aload_0
+      31: getfield      #42                 // Field connectedInvs:Ljava/util/Set;
+      34: invokeinterface #249,  1          // InterfaceMethod java/util/Set.clear:()V
+      39: new           #32                 // class java/util/HashMap
+      42: dup
+      43: invokespecial #34                 // Method java/util/HashMap."<init>":()V
+      46: astore_3
+      47: new           #39                 // class java/util/HashSet
+      50: dup
+      51: invokespecial #41                 // Method java/util/HashSet."<init>":()V
+      54: astore        4
+      56: new           #39                 // class java/util/HashSet
+      59: dup
+      60: invokespecial #41                 // Method java/util/HashSet."<init>":()V
+      63: astore        5
+      65: new           #39                 // class java/util/HashSet
+      68: dup
+      69: invokespecial #41                 // Method java/util/HashSet."<init>":()V
+      72: astore        6
+      74: new           #32                 // class java/util/HashMap
+      77: dup
+      78: invokespecial #34                 // Method java/util/HashMap."<init>":()V
+      81: astore        7
+      83: new           #286                // class java/util/Stack
+      86: dup
+      87: invokespecial #288                // Method java/util/Stack."<init>":()V
+      90: astore        8
+      92: new           #39                 // class java/util/HashSet
+      95: dup
+      96: invokespecial #41                 // Method java/util/HashSet."<init>":()V
+      99: astore        9
+     101: aload         8
+     103: aload_0
+     104: getfield      #87                 // Field worldPosition:Lnet/minecraft/core/BlockPos;
+     107: invokevirtual #289                // Method java/util/Stack.add:(Ljava/lang/Object;)Z
+     110: pop
+     111: aload         9
+     113: aload_0
+     114: getfield      #87                 // Field worldPosition:Lnet/minecraft/core/BlockPos;
+     117: invokeinterface #177,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+     122: pop
+     123: invokestatic  #290                // Method com/tom/storagemod/Config.get:()Lcom/tom/storagemod/Config;
+     126: getfield      #295                // Field com/tom/storagemod/Config.invConnectorScanRange:I
+     129: istore        10
+     131: iload         10
+     133: iload         10
+     135: imul
+     136: istore        10
+     138: invokestatic  #290                // Method com/tom/storagemod/Config.get:()Lcom/tom/storagemod/Config;
+     141: getfield      #298                // Field com/tom/storagemod/Config.onlyTrims:Z
+     144: istore        11
+     146: aload_0
+     147: aload         4
+     149: iload         11
+     151: aload         8
+     153: aload         9
+     155: invokedynamic #302,  0            // InvokeDynamic #2:accept:(Lcom/tom/storagemod/block/entity/InventoryConnectorBlockEntity;Ljava/util/Set;ZLjava/util/Stack;Ljava/util/Set;)Ljava/util/function/Consumer;
+     160: astore        12
+     162: aload         8
+     164: invokevirtual #305                // Method java/util/Stack.isEmpty:()Z
+     167: ifne          457
+     170: aload         8
+     172: invokevirtual #306                // Method java/util/Stack.pop:()Ljava/lang/Object;
+     175: checkcast     #92                 // class net/minecraft/core/BlockPos
+     178: astore        13
+     180: invokestatic  #309                // Method net/minecraft/core/Direction.values:()[Lnet/minecraft/core/Direction;
+     183: astore        14
+     185: aload         14
+     187: arraylength
+     188: istore        15
+     190: iconst_0
+     191: istore        16
+     193: iload         16
+     195: iload         15
+     197: if_icmpge     454
+     200: aload         14
+     202: iload         16
+     204: aaload
+     205: astore        17
+     207: aload         13
+     209: aload         17
+     211: invokevirtual #315                // Method net/minecraft/core/BlockPos.relative:(Lnet/minecraft/core/Direction;)Lnet/minecraft/core/BlockPos;
+     214: astore        18
+     216: aload         9
+     218: aload         18
+     220: invokeinterface #319,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+     225: ifne          448
+     228: aload         18
+     230: aload_0
+     231: getfield      #87                 // Field worldPosition:Lnet/minecraft/core/BlockPos;
+     234: invokevirtual #322                // Method net/minecraft/core/BlockPos.distSqr:(Lnet/minecraft/core/Vec3i;)D
+     237: iload         10
+     239: i2d
+     240: dcmpg
+     241: ifge          448
+     244: aload         9
+     246: aload         18
+     248: invokeinterface #177,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+     253: pop
+     254: aload_0
+     255: getfield      #75                 // Field level:Lnet/minecraft/world/level/Level;
+     258: aload         18
+     260: invokevirtual #262                // Method net/minecraft/world/level/Level.isLoaded:(Lnet/minecraft/core/BlockPos;)Z
+     263: ifne          269
+     266: goto          448
+     269: aload_0
+     270: getfield      #75                 // Field level:Lnet/minecraft/world/level/Level;
+     273: aload         18
+     275: invokevirtual #326                // Method net/minecraft/world/level/Level.getBlockState:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;
+     278: astore        19
+     280: aload         19
+     282: getstatic     #330                // Field com/tom/storagemod/StorageTags.TRIMS:Lnet/minecraft/tags/TagKey;
+     285: invokevirtual #336                // Method net/minecraft/world/level/block/state/BlockState.is:(Lnet/minecraft/tags/TagKey;)Z
+     288: ifeq          302
+     291: aload         8
+     293: aload         18
+     295: invokevirtual #289                // Method java/util/Stack.add:(Ljava/lang/Object;)Z
+     298: pop
+     299: goto          448
+     302: aload         19
+     304: invokevirtual #342                // Method net/minecraft/world/level/block/state/BlockState.getBlock:()Lnet/minecraft/world/level/block/Block;
+     307: instanceof    #346                // class com/tom/storagemod/block/IInventoryNode
+     310: ifeq          344
+     313: aload         5
+     315: new           #348                // class com/tom/storagemod/util/BlockFace
+     318: dup
+     319: aload         18
+     321: getstatic     #350                // Field net/minecraft/core/Direction.DOWN:Lnet/minecraft/core/Direction;
+     324: invokespecial #354                // Method com/tom/storagemod/util/BlockFace."<init>":(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;)V
+     327: invokeinterface #177,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+     332: pop
+     333: aload         8
+     335: aload         18
+     337: invokevirtual #289                // Method java/util/Stack.add:(Ljava/lang/Object;)Z
+     340: pop
+     341: goto          448
+     344: aload         19
+     346: invokestatic  #357                // Method com/tom/storagemod/util/InventoryConnectorConfigUtil.canConnect:(Lnet/minecraft/world/level/block/state/BlockState;)Z
+     349: ifeq          448
+     352: aload_0
+     353: getfield      #75                 // Field level:Lnet/minecraft/world/level/Level;
+     356: aload         18
+     358: aload         19
+     360: aload         17
+     362: invokevirtual #363                // Method net/minecraft/core/Direction.getOpposite:()Lnet/minecraft/core/Direction;
+     365: invokestatic  #367                // Method com/tom/storagemod/inventory/PlatformInventoryAccess$BlockInventoryAccess.hasInventoryAt:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;)Z
+     368: ifeq          448
+     371: aload_0
+     372: getfield      #75                 // Field level:Lnet/minecraft/world/level/Level;
+     375: aload         18
+     377: invokestatic  #270                // Method com/tom/storagemod/inventory/BlockFilter.getFilterAt:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Lcom/tom/storagemod/inventory/BlockFilter;
+     380: astore        20
+     382: aload         20
+     384: ifnull        397
+     387: aload         4
+     389: aload         20
+     391: invokeinterface #177,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+     396: pop
+     397: aload_3
+     398: aload         18
+     400: aload         17
+     402: invokevirtual #363                // Method net/minecraft/core/Direction.getOpposite:()Lnet/minecraft/core/Direction;
+     405: invokeinterface #373,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     410: pop
+     411: iload         11
+     413: ifne          424
+     416: aload         8
+     418: aload         18
+     420: invokevirtual #289                // Method java/util/Stack.add:(Ljava/lang/Object;)Z
+     423: pop
+     424: getstatic     #377                // Field com/tom/storagemod/api/MultiblockInventoryAPI.EVENT:Lcom/tom/storagemod/api/EventHandler;
+     427: invokevirtual #383                // Method com/tom/storagemod/api/EventHandler.invoker:()Ljava/lang/Object;
+     430: checkcast     #388                // class com/tom/storagemod/api/MultiblockInventoryAPI$MultiblockDetector
+     433: aload_0
+     434: getfield      #75                 // Field level:Lnet/minecraft/world/level/Level;
+     437: aload         18
+     439: aload         19
+     441: aload         12
+     443: invokeinterface #390,  5          // InterfaceMethod com/tom/storagemod/api/MultiblockInventoryAPI$MultiblockDetector.detectMultiblocks:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Ljava/util/function/Consumer;)V
+     448: iinc          16, 1
+     451: goto          193
+     454: goto          162
+     457: aload         4
+     459: aload_3
+     460: invokedynamic #394,  0            // InvokeDynamic #3:accept:(Ljava/util/Map;)Ljava/util/function/Consumer;
+     465: invokeinterface #111,  2          // InterfaceMethod java/util/Set.forEach:(Ljava/util/function/Consumer;)V
+     470: new           #32                 // class java/util/HashMap
+     473: dup
+     474: invokespecial #34                 // Method java/util/HashMap."<init>":()V
+     477: astore        13
+     479: aload_3
+     480: aload_0
+     481: aload         13
+     483: aload_2
+     484: aload         7
+     486: aload         6
+     488: invokedynamic #397,  0            // InvokeDynamic #4:accept:(Lcom/tom/storagemod/block/entity/InventoryConnectorBlockEntity;Ljava/util/Map;Ljava/util/function/UnaryOperator;Ljava/util/Map;Ljava/util/Set;)Ljava/util/function/BiConsumer;
+     493: invokeinterface #400,  2          // InterfaceMethod java/util/Map.forEach:(Ljava/util/function/BiConsumer;)V
+     498: aload         4
+     500: aload_0
+     501: aload         13
+     503: aload_2
+     504: aload         7
+     506: aload         6
+     508: invokedynamic #403,  0            // InvokeDynamic #5:accept:(Lcom/tom/storagemod/block/entity/InventoryConnectorBlockEntity;Ljava/util/Map;Ljava/util/function/UnaryOperator;Ljava/util/Map;Ljava/util/Set;)Ljava/util/function/Consumer;
+     513: invokeinterface #111,  2          // InterfaceMethod java/util/Set.forEach:(Ljava/util/function/Consumer;)V
+     518: aload_0
+     519: getfield      #35                 // Field invAccesses:Ljava/util/Map;
+     522: invokeinterface #406,  1          // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+     527: invokedynamic #408,  0            // InvokeDynamic #6:accept:()Ljava/util/function/Consumer;
+     532: invokeinterface #411,  2          // InterfaceMethod java/util/Collection.forEach:(Ljava/util/function/Consumer;)V
+     537: aload_0
+     538: getfield      #35                 // Field invAccesses:Ljava/util/Map;
+     541: invokeinterface #412,  1          // InterfaceMethod java/util/Map.clear:()V
+     546: aload_0
+     547: aload         13
+     549: putfield      #35                 // Field invAccesses:Ljava/util/Map;
+     552: aload_0
+     553: getfield      #49                 // Field interfaces:Ljava/util/Set;
+     556: aload         5
+     558: invokeinterface #248,  2          // InterfaceMethod java/util/Set.equals:(Ljava/lang/Object;)Z
+     563: ifne          611
+     566: aload_0
+     567: getfield      #75                 // Field level:Lnet/minecraft/world/level/Level;
+     570: invokestatic  #252                // Method com/tom/storagemod/inventory/InventoryCableNetwork.getNetwork:(Lnet/minecraft/world/level/Level;)Lcom/tom/storagemod/inventory/InventoryCableNetwork;
+     573: astore        14
+     575: aload_0
+     576: getfield      #49                 // Field interfaces:Ljava/util/Set;
+     579: aload         14
+     581: dup
+     582: invokestatic  #413                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+     585: pop
+     586: invokedynamic #418,  0            // InvokeDynamic #7:accept:(Lcom/tom/storagemod/inventory/InventoryCableNetwork;)Ljava/util/function/Consumer;
+     591: invokeinterface #111,  2          // InterfaceMethod java/util/Set.forEach:(Ljava/util/function/Consumer;)V
+     596: aload_0
+     597: aload         5
+     599: putfield      #49                 // Field interfaces:Ljava/util/Set;
+     602: aload         14
+     604: aload_0
+     605: getfield      #87                 // Field worldPosition:Lnet/minecraft/core/BlockPos;
+     608: invokevirtual #421                // Method com/tom/storagemod/inventory/InventoryCableNetwork.markNodeInvalid:(Lnet/minecraft/core/BlockPos;)V
+     611: aload_0
+     612: getfield      #49                 // Field interfaces:Ljava/util/Set;
+     615: invokeinterface #231,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     620: astore        14
+     622: aload         14
+     624: invokeinterface #200,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+     629: ifeq          682
+     632: aload         14
+     634: invokeinterface #205,  1          // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     639: checkcast     #348                // class com/tom/storagemod/util/BlockFace
+     642: astore        15
+     644: aload_0
+     645: getfield      #75                 // Field level:Lnet/minecraft/world/level/Level;
+     648: aload         15
+     650: invokevirtual #425                // Method com/tom/storagemod/util/BlockFace.pos:()Lnet/minecraft/core/BlockPos;
+     653: invokevirtual #266                // Method net/minecraft/world/level/Level.getBlockEntity:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity;
+     656: astore        17
+     658: aload         17
+     660: instanceof    #429                // class com/tom/storagemod/block/entity/InventoryInterfaceBlockEntity
+     663: ifeq          679
+     666: aload         17
+     668: checkcast     #429                // class com/tom/storagemod/block/entity/InventoryInterfaceBlockEntity
+     671: astore        16
+     673: aload         16
+     675: aload_0
+     676: invokevirtual #431                // Method com/tom/storagemod/block/entity/InventoryInterfaceBlockEntity.setConnectorAccess:(Lcom/tom/storagemod/block/entity/IInventoryConnector;)V
+     679: goto          622
+     682: aload         6
+     684: invokestatic  #223                // InterfaceMethod java/util/Set.copyOf:(Ljava/util/Collection;)Ljava/util/Set;
+     687: astore        14
+     689: aload         5
+     691: invokestatic  #223                // InterfaceMethod java/util/Set.copyOf:(Ljava/util/Collection;)Ljava/util/Set;
+     694: astore        15
+     696: aload_0
+     697: aload         7
+     699: invokestatic  #435                // InterfaceMethod java/util/Map.copyOf:(Ljava/util/Map;)Ljava/util/Map;
+     702: putfield      #72                 // Field endpointAccesses:Ljava/util/Map;
+     705: aload         14
+     707: aload_0
+     708: getfield      #58                 // Field localInventoryTopology:Ljava/util/Set;
+     711: invokeinterface #248,  2          // InterfaceMethod java/util/Set.equals:(Ljava/lang/Object;)Z
+     716: ifeq          733
+     719: aload         15
+     721: aload_0
+     722: getfield      #61                 // Field localInterfaceTopology:Ljava/util/Set;
+     725: invokeinterface #248,  2          // InterfaceMethod java/util/Set.equals:(Ljava/lang/Object;)Z
+     730: ifne          755
+     733: aload_0
+     734: dup
+     735: getfield      #184                // Field topologyVersion:J
+     738: lconst_1
+     739: ladd
+     740: putfield      #184                // Field topologyVersion:J
+     743: aload_0
+     744: aload         14
+     746: putfield      #58                 // Field localInventoryTopology:Ljava/util/Set;
+     749: aload_0
+     750: aload         15
+     752: putfield      #61                 // Field localInterfaceTopology:Ljava/util/Set;
+     755: new           #39                 // class java/util/HashSet
+     758: dup
+     759: aload         4
+     761: invokespecial #438                // Method java/util/HashSet."<init>":(Ljava/util/Collection;)V
+     764: astore        16
+     766: aload_1
+     767: ifnull        779
+     770: aload         16
+     772: aload_1
+     773: invokeinterface #177,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+     778: pop
+     779: aload_0
+     780: aload         16
+     782: invokestatic  #223                // InterfaceMethod java/util/Set.copyOf:(Ljava/util/Collection;)Ljava/util/Set;
+     785: putfield      #64                 // Field activeFilters:Ljava/util/Set;
+     788: return
+
+  public void setRemoved();
+    Code:
+       0: aload_0
+       1: invokespecial #441                // Method com/tom/storagemod/platform/PlatformBlockEntity.setRemoved:()V
+       4: aload_0
+       5: getfield      #35                 // Field invAccesses:Ljava/util/Map;
+       8: invokeinterface #412,  1          // InterfaceMethod java/util/Map.clear:()V
+      13: aload_0
+      14: getfield      #26                 // Field handler:Lcom/tom/storagemod/inventory/MultiInventoryAccess;
+      17: invokevirtual #444                // Method com/tom/storagemod/inventory/MultiInventoryAccess.clear:()V
+      20: aload_0
+      21: aconst_null
+      22: putfield      #115                // Field lastBuildTopology:Lcom/tom/storagemod/block/entity/InventoryConnectorBlockEntity$NetworkTopologySnapshot;
+      25: aload_0
+      26: invokestatic  #52                 // InterfaceMethod java/util/Set.of:()Ljava/util/Set;
+      29: putfield      #58                 // Field localInventoryTopology:Ljava/util/Set;
+      32: aload_0
+      33: invokestatic  #52                 // InterfaceMethod java/util/Set.of:()Ljava/util/Set;
+      36: putfield      #61                 // Field localInterfaceTopology:Ljava/util/Set;
+      39: aload_0
+      40: invokestatic  #52                 // InterfaceMethod java/util/Set.of:()Ljava/util/Set;
+      43: putfield      #64                 // Field activeFilters:Ljava/util/Set;
+      46: aload_0
+      47: invokestatic  #67                 // InterfaceMethod java/util/Map.of:()Ljava/util/Map;
+      50: putfield      #72                 // Field endpointAccesses:Ljava/util/Map;
+      53: return
+
+  public com.tom.storagemod.block.entity.InventoryConnectorBlockEntity$UsageInfo getUsage();
+    Code:
+       0: new           #445                // class com/tom/storagemod/block/entity/InventoryConnectorBlockEntity$UsageInfo
+       3: dup
+       4: aload_0
+       5: getfield      #26                 // Field handler:Lcom/tom/storagemod/inventory/MultiInventoryAccess;
+       8: invokevirtual #447                // Method com/tom/storagemod/inventory/MultiInventoryAccess.getInventoryCount:()I
+      11: aload_0
+      12: getfield      #26                 // Field handler:Lcom/tom/storagemod/inventory/MultiInventoryAccess;
+      15: invokevirtual #450                // Method com/tom/storagemod/inventory/MultiInventoryAccess.getSlotCount:()I
+      18: aload_0
+      19: getfield      #26                 // Field handler:Lcom/tom/storagemod/inventory/MultiInventoryAccess;
+      22: invokevirtual #453                // Method com/tom/storagemod/inventory/MultiInventoryAccess.getFreeSlotCount:()I
+      25: invokespecial #456                // Method com/tom/storagemod/block/entity/InventoryConnectorBlockEntity$UsageInfo."<init>":(III)V
+      28: areturn
+
+  public com.tom.storagemod.inventory.IInventoryAccess getMergedHandler();
+    Code:
+       0: aload_0
+       1: getfield      #26                 // Field handler:Lcom/tom/storagemod/inventory/MultiInventoryAccess;
+       4: areturn
+
+  public java.util.Set<com.tom.storagemod.inventory.IInventoryAccess> getConnectedInventories();
+    Code:
+       0: aload_0
+       1: getfield      #42                 // Field connectedInvs:Ljava/util/Set;
+       4: areturn
+
+  public java.util.Set<com.tom.storagemod.util.BlockFace> getInterfaces();
+    Code:
+       0: aload_0
+       1: getfield      #49                 // Field interfaces:Ljava/util/Set;
+       4: areturn
+
+  public boolean hasConnectedInventories();
+    Code:
+       0: aload_0
+       1: invokevirtual #459                // Method isRemoved:()Z
+       4: ifne          11
+       7: iconst_1
+       8: goto          12
+      11: iconst_0
+      12: ireturn
+
+  public com.tom.storagemod.inventory.IInventoryAccess getInventoryAccess();
+    Code:
+       0: aload_0
+       1: getfield      #26                 // Field handler:Lcom/tom/storagemod/inventory/MultiInventoryAccess;
+       4: areturn
+
+  public java.util.List<net.minecraft.core.BlockPos> getConnectedBlocks();
+    Code:
+       0: aload_0
+       1: getfield      #35                 // Field invAccesses:Ljava/util/Map;
+       4: invokeinterface #462,  1          // InterfaceMethod java/util/Map.keySet:()Ljava/util/Set;
+       9: invokeinterface #465,  1          // InterfaceMethod java/util/Set.stream:()Ljava/util/stream/Stream;
+      14: invokedynamic #469,  0            // InvokeDynamic #8:apply:()Ljava/util/function/Function;
+      19: invokeinterface #472,  2          // InterfaceMethod java/util/stream/Stream.map:(Ljava/util/function/Function;)Ljava/util/stream/Stream;
+      24: invokeinterface #478,  1          // InterfaceMethod java/util/stream/Stream.toList:()Ljava/util/List;
+      29: areturn
+
+  public java.util.Collection<com.tom.storagemod.block.entity.IInventoryConnector> getConnectedConnectors();
+    Code:
+       0: aload_0
+       1: getfield      #46                 // Field linkedConnectors:Ljava/util/Set;
+       4: areturn
+
+  public com.tom.storagemod.block.entity.IInventoryConnector getConnectorRef();
+    Code:
+       0: aload_0
+       1: areturn
+
+  public java.util.Collection getConnectedInventories();
+    Code:
+       0: aload_0
+       1: invokevirtual #482                // Method getConnectedInventories:()Ljava/util/Set;
+       4: areturn
+
+  private static net.minecraft.core.BlockPos lambda$getConnectedBlocks$6(com.tom.storagemod.util.BlockFace);
+    Code:
+       0: aload_0
+       1: invokevirtual #425                // Method com/tom/storagemod/util/BlockFace.pos:()Lnet/minecraft/core/BlockPos;
+       4: areturn
+
+  private void lambda$detectTouchingInventories$5(java.util.Map, java.util.function.UnaryOperator, java.util.Map, java.util.Set, com.tom.storagemod.inventory.BlockFilter);
+    Code:
+       0: aload         5
+       2: invokevirtual #484                // Method com/tom/storagemod/inventory/BlockFilter.skip:()Z
+       5: ifeq          9
+       8: return
+       9: new           #348                // class com/tom/storagemod/util/BlockFace
+      12: dup
+      13: aload         5
+      15: invokevirtual #487                // Method com/tom/storagemod/inventory/BlockFilter.getMainPos:()Lnet/minecraft/core/BlockPos;
+      18: aload         5
+      20: invokevirtual #490                // Method com/tom/storagemod/inventory/BlockFilter.getSide:()Lnet/minecraft/core/Direction;
+      23: invokespecial #354                // Method com/tom/storagemod/util/BlockFace."<init>":(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;)V
+      26: astore        6
+      28: aload_0
+      29: getfield      #35                 // Field invAccesses:Ljava/util/Map;
+      32: aload         6
+      34: invokeinterface #493,  2          // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+      39: checkcast     #368                // class com/tom/storagemod/inventory/PlatformInventoryAccess$BlockInventoryAccess
+      42: astore        7
+      44: aload         7
+      46: ifnonnull     78
+      49: new           #368                // class com/tom/storagemod/inventory/PlatformInventoryAccess$BlockInventoryAccess
+      52: dup
+      53: invokespecial #496                // Method com/tom/storagemod/inventory/PlatformInventoryAccess$BlockInventoryAccess."<init>":()V
+      56: astore        7
+      58: aload         7
+      60: aload_0
+      61: getfield      #75                 // Field level:Lnet/minecraft/world/level/Level;
+      64: aload         5
+      66: invokevirtual #487                // Method com/tom/storagemod/inventory/BlockFilter.getMainPos:()Lnet/minecraft/core/BlockPos;
+      69: aload         5
+      71: invokevirtual #490                // Method com/tom/storagemod/inventory/BlockFilter.getSide:()Lnet/minecraft/core/Direction;
+      74: aload_0
+      75: invokevirtual #497                // Method com/tom/storagemod/inventory/PlatformInventoryAccess$BlockInventoryAccess.onLoad:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;Lcom/tom/storagemod/util/IValidInfo;)V
+      78: aload_1
+      79: aload         6
+      81: aload         7
+      83: invokeinterface #373,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      88: pop
+      89: aload_2
+      90: aload         5
+      92: aload_0
+      93: getfield      #75                 // Field level:Lnet/minecraft/world/level/Level;
+      96: aload         7
+      98: invokevirtual #501                // Method com/tom/storagemod/inventory/BlockFilter.wrap:(Lnet/minecraft/world/level/Level;Lcom/tom/storagemod/inventory/IInventoryAccess;)Lcom/tom/storagemod/inventory/IInventoryAccess;
+     101: invokeinterface #505,  2          // InterfaceMethod java/util/function/UnaryOperator.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+     106: checkcast     #208                // class com/tom/storagemod/inventory/IInventoryAccess
+     109: astore        8
+     111: aload_0
+     112: getfield      #42                 // Field connectedInvs:Ljava/util/Set;
+     115: aload         8
+     117: invokeinterface #177,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+     122: pop
+     123: aload_3
+     124: aload         6
+     126: aload         8
+     128: invokeinterface #373,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     133: pop
+     134: aload         4
+     136: new           #232                // class com/tom/storagemod/block/entity/InventoryConnectorBlockEntity$InventoryEndpointTopology
+     139: dup
+     140: aload         6
+     142: aload         7
+     144: aload         8
+     146: invokeinterface #212,  1          // InterfaceMethod com/tom/storagemod/inventory/IInventoryAccess.getTopologyKey:()Ljava/lang/Object;
+     151: aload         8
+     153: invokestatic  #215                // InterfaceMethod com/tom/storagemod/util/Priority$IPriority.get:(Ljava/lang/Object;)Lcom/tom/storagemod/util/Priority;
+     156: invokespecial #245                // Method com/tom/storagemod/block/entity/InventoryConnectorBlockEntity$InventoryEndpointTopology."<init>":(Lcom/tom/storagemod/util/BlockFace;Lcom/tom/storagemod/inventory/PlatformInventoryAccess$BlockInventoryAccess;Ljava/lang/Object;Lcom/tom/storagemod/util/Priority;)V
+     159: invokeinterface #177,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+     164: pop
+     165: return
+
+  private void lambda$detectTouchingInventories$4(java.util.Map, java.util.function.UnaryOperator, java.util.Map, java.util.Set, net.minecraft.core.BlockPos, net.minecraft.core.Direction);
+    Code:
+       0: new           #348                // class com/tom/storagemod/util/BlockFace
+       3: dup
+       4: aload         5
+       6: aload         6
+       8: invokespecial #354                // Method com/tom/storagemod/util/BlockFace."<init>":(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;)V
+      11: astore        7
+      13: aload_0
+      14: getfield      #35                 // Field invAccesses:Ljava/util/Map;
+      17: aload         7
+      19: invokeinterface #493,  2          // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+      24: checkcast     #368                // class com/tom/storagemod/inventory/PlatformInventoryAccess$BlockInventoryAccess
+      27: astore        8
+      29: aload         8
+      31: ifnonnull     57
+      34: new           #368                // class com/tom/storagemod/inventory/PlatformInventoryAccess$BlockInventoryAccess
+      37: dup
+      38: invokespecial #496                // Method com/tom/storagemod/inventory/PlatformInventoryAccess$BlockInventoryAccess."<init>":()V
+      41: astore        8
+      43: aload         8
+      45: aload_0
+      46: getfield      #75                 // Field level:Lnet/minecraft/world/level/Level;
+      49: aload         5
+      51: aload         6
+      53: aload_0
+      54: invokevirtual #497                // Method com/tom/storagemod/inventory/PlatformInventoryAccess$BlockInventoryAccess.onLoad:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;Lcom/tom/storagemod/util/IValidInfo;)V
+      57: aload_1
+      58: aload         7
+      60: aload         8
+      62: invokeinterface #373,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      67: pop
+      68: aload_2
+      69: aload         8
+      71: invokeinterface #505,  2          // InterfaceMethod java/util/function/UnaryOperator.apply:(Ljava/lang/Object;)Ljava/lang/Object;
+      76: checkcast     #208                // class com/tom/storagemod/inventory/IInventoryAccess
+      79: astore        9
+      81: aload_0
+      82: getfield      #42                 // Field connectedInvs:Ljava/util/Set;
+      85: aload         9
+      87: invokeinterface #177,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+      92: pop
+      93: aload_3
+      94: aload         7
+      96: aload         9
+      98: invokeinterface #373,  3          // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     103: pop
+     104: aload         4
+     106: new           #232                // class com/tom/storagemod/block/entity/InventoryConnectorBlockEntity$InventoryEndpointTopology
+     109: dup
+     110: aload         7
+     112: aload         8
+     114: aload         9
+     116: invokeinterface #212,  1          // InterfaceMethod com/tom/storagemod/inventory/IInventoryAccess.getTopologyKey:()Ljava/lang/Object;
+     121: aload         9
+     123: invokestatic  #215                // InterfaceMethod com/tom/storagemod/util/Priority$IPriority.get:(Ljava/lang/Object;)Lcom/tom/storagemod/util/Priority;
+     126: invokespecial #245                // Method com/tom/storagemod/block/entity/InventoryConnectorBlockEntity$InventoryEndpointTopology."<init>":(Lcom/tom/storagemod/util/BlockFace;Lcom/tom/storagemod/inventory/PlatformInventoryAccess$BlockInventoryAccess;Ljava/lang/Object;Lcom/tom/storagemod/util/Priority;)V
+     129: invokeinterface #177,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+     134: pop
+     135: return
+
+  private static void lambda$detectTouchingInventories$3(java.util.Map, com.tom.storagemod.inventory.BlockFilter);
+    Code:
+       0: aload_1
+       1: invokevirtual #507                // Method com/tom/storagemod/inventory/BlockFilter.getConnectedBlocks:()Ljava/util/Set;
+       4: aload_0
+       5: dup
+       6: invokestatic  #413                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+       9: pop
+      10: invokedynamic #510,  0            // InvokeDynamic #9:accept:(Ljava/util/Map;)Ljava/util/function/Consumer;
+      15: invokeinterface #111,  2          // InterfaceMethod java/util/Set.forEach:(Ljava/util/function/Consumer;)V
+      20: return
+
+  private void lambda$detectTouchingInventories$2(java.util.Set, boolean, java.util.Stack, java.util.Set, net.minecraft.core.BlockPos);
+    Code:
+       0: aload_0
+       1: getfield      #75                 // Field level:Lnet/minecraft/world/level/Level;
+       4: aload         5
+       6: invokevirtual #262                // Method net/minecraft/world/level/Level.isLoaded:(Lnet/minecraft/core/BlockPos;)Z
+       9: ifne          13
+      12: return
+      13: aload_0
+      14: getfield      #75                 // Field level:Lnet/minecraft/world/level/Level;
+      17: aload         5
+      19: invokestatic  #270                // Method com/tom/storagemod/inventory/BlockFilter.getFilterAt:(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Lcom/tom/storagemod/inventory/BlockFilter;
+      22: astore        6
+      24: aload         6
+      26: ifnull        38
+      29: aload_1
+      30: aload         6
+      32: invokeinterface #177,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+      37: pop
+      38: iload_2
+      39: ifne          49
+      42: aload_3
+      43: aload         5
+      45: invokevirtual #289                // Method java/util/Stack.add:(Ljava/lang/Object;)Z
+      48: pop
+      49: aload         4
+      51: aload         5
+      53: invokeinterface #177,  2          // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+      58: pop
+      59: return
+
+  private com.tom.storagemod.inventory.IInventoryAccess lambda$detectTouchingInventories$1(com.tom.storagemod.inventory.BlockFilter, com.tom.storagemod.inventory.IInventoryAccess);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: getfield      #75                 // Field level:Lnet/minecraft/world/level/Level;
+       5: aload_2
+       6: invokevirtual #501                // Method com/tom/storagemod/inventory/BlockFilter.wrap:(Lnet/minecraft/world/level/Level;Lcom/tom/storagemod/inventory/IInventoryAccess;)Lcom/tom/storagemod/inventory/IInventoryAccess;
+       9: areturn
+
+  private void lambda$updateServer$0(com.tom.storagemod.inventory.BlockFilter);
+    Code:
+       0: aload_0
+       1: getfield      #75                 // Field level:Lnet/minecraft/world/level/Level;
+       4: aload_1
+       5: invokevirtual #487                // Method com/tom/storagemod/inventory/BlockFilter.getMainPos:()Lnet/minecraft/core/BlockPos;
+       8: invokevirtual #262                // Method net/minecraft/world/level/Level.isLoaded:(Lnet/minecraft/core/BlockPos;)Z
+      11: ifeq          22
+      14: aload_1
+      15: aload_0
+      16: getfield      #75                 // Field level:Lnet/minecraft/world/level/Level;
+      19: invokevirtual #511                // Method com/tom/storagemod/inventory/BlockFilter.refresh:(Lnet/minecraft/world/level/Level;)V
+      22: return
+}

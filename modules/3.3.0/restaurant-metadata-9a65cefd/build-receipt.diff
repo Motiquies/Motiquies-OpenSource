@@ -1,0 +1,33 @@
+--- official/META-INF/neoforge.mods.toml
++++ motiquies/META-INF/neoforge.mods.toml
+@@ -1,11 +1,11 @@
+ modLoader="javafml"
+-loaderVersion="${loader_version_range}"
++loaderVersion="[1,)"
+ license="BSD 3-Clause"
+ 
+ [[mods]]
+ 
+ modId="maid_restaurant"
+-version="0.2.9"
++version="0.2.9+motiquies.metadata.1"
+ displayName="Maid Restaurant"
+ logoFile="logo.png"
+ authors="摸里傻"
+@@ -23,14 +23,14 @@
+ [[dependencies."maid_restaurant"]]
+     modId="neoforge"
+     type="required"
+-    versionRange="[${neo_version},)"
++    versionRange="[21.1.217,)"
+     ordering="NONE"
+     side="BOTH"
+ 
+ [[dependencies."maid_restaurant"]]
+     modId="minecraft"
+     type="required"
+-    versionRange="${minecraft_version_range}"
++    versionRange="[1.21.1]"
+     ordering="NONE"
+     side="BOTH"
+ 

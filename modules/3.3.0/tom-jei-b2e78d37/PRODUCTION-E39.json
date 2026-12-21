@@ -1,0 +1,20 @@
+{
+  "version": "1.0.3-production",
+  "candidate": "motiquies-tom-jei-isolation-1.0.3-production.jar",
+  "sha256": "9514bd39d0641ee3ead5f4abf00d34b2b5e12d67a95bfe14f9a1fa9f53208b37",
+  "bytes": 6111,
+  "releaseEligible": false,
+  "actualGameExecuted": false,
+  "diagnosticClassesBundled": false,
+  "retainedRuntimeMethodBodiesIdentical": 13,
+  "removedDiagnosticMethods": 4,
+  "isolationChecksPassed": 15,
+  "exactTargetMixinWeavingPassed": true,
+  "focusLifecycleDisplayContractsPassed": true,
+  "frozenReviewedLegacySha256": "8c27f6ae3b2b93964314714b101a9672fdaddd211d0547c58652be79c0234ae4",
+  "originalTomSha256": "35851f83707f11afa52113f8424e3c99c1d67ebc1e2f76b8ea938dc7be6ab740",
+  "jeiSha256": "31890ccbaf93cf90e2816b8f7cfb5a1340fe20bd8a1680a84e0050f7e07769bd",
+  "independentReview": "pending",
+  "actualCleanArtifactGameAcceptance": "pending",
+  "buildSource": "canonical module src/main/java only"
+}

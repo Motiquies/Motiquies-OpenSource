@@ -1,0 +1,1 @@
+package net.minecraft.server.level;import java.util.*;import net.minecraft.world.level.chunk.LevelChunk;public class ServerChunkCache{public final Set<String> unloaded=new HashSet<>();public int checks;public LevelChunk getChunkNow(int x,int z){checks++;return unloaded.contains(x+","+z)?null:new LevelChunk();}}

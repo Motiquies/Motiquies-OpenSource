@@ -1,0 +1,26 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "Internal development build"
+
+[[mods]]
+modId = "motiquies_sable_portal_compat"
+version = "0.1.0-isolated"
+displayName = "Motiquies Sable Portal Compatibility"
+description = "Resolves available Sable portal exits for spectator portal interaction."
+
+[[mixins]]
+config = "motiquies_sable_portals.mixins.json"
+
+[[dependencies.motiquies_sable_portal_compat]]
+modId = "sable"
+type = "required"
+versionRange = "[1.2.2,1.2.3)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.motiquies_sable_portal_compat]]
+modId = "motiquies_wilderness"
+type = "required"
+versionRange = "[0.1.0-isolated,0.2)"
+ordering = "AFTER"
+side = "BOTH"

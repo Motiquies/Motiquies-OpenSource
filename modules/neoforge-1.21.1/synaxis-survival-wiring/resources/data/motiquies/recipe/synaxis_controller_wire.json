@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": ["BWB", " E "],
+  "key": {
+    "B": {"item": "create:brass_sheet"},
+    "W": {"item": "drivebywire:wire"},
+    "E": {"item": "create:electron_tube"}
+  },
+  "result": {"id": "synaxis:controller_wire_cable", "count": 1}
+}

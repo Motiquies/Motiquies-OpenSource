@@ -1,0 +1,81 @@
+Compiled from "JEIHandler.java"
+public class com.tom.storagemod.jei.JEIHandler implements mezz.jei.api.IModPlugin {
+  private static mezz.jei.api.runtime.IJeiRuntime jeiRuntime;
+
+  public com.tom.storagemod.jei.JEIHandler();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public net.minecraft.resources.ResourceLocation getPluginUid();
+    Code:
+       0: ldc           #9                  // String toms_storage
+       2: ldc           #11                 // String jei
+       4: invokestatic  #13                 // Method net/minecraft/resources/ResourceLocation.tryBuild:(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;
+       7: areturn
+
+  public void registerGuiHandlers(mezz.jei.api.registration.IGuiHandlerRegistration);
+    Code:
+       0: aload_1
+       1: ldc           #19                 // class com/tom/storagemod/screen/CraftingTerminalScreen
+       3: new           #21                 // class com/tom/storagemod/jei/JEIHandler$1
+       6: dup
+       7: aload_0
+       8: invokespecial #23                 // Method com/tom/storagemod/jei/JEIHandler$1."<init>":(Lcom/tom/storagemod/jei/JEIHandler;)V
+      11: invokeinterface #26,  3           // InterfaceMethod mezz/jei/api/registration/IGuiHandlerRegistration.addGuiContainerHandler:(Ljava/lang/Class;Lmezz/jei/api/gui/handlers/IGuiContainerHandler;)V
+      16: aload_1
+      17: ldc           #32                 // class com/tom/storagemod/screen/AbstractFilteredScreen
+      19: new           #34                 // class com/tom/storagemod/jei/JeiGhostIngredientHandler
+      22: dup
+      23: invokespecial #36                 // Method com/tom/storagemod/jei/JeiGhostIngredientHandler."<init>":()V
+      26: invokeinterface #37,  3           // InterfaceMethod mezz/jei/api/registration/IGuiHandlerRegistration.addGhostIngredientHandler:(Ljava/lang/Class;Lmezz/jei/api/gui/handlers/IGhostIngredientHandler;)V
+      31: aload_1
+      32: ldc           #41                 // class com/tom/storagemod/screen/PlatformContainerScreen
+      34: new           #43                 // class com/tom/storagemod/jei/JEIHandler$2
+      37: dup
+      38: aload_0
+      39: invokespecial #45                 // Method com/tom/storagemod/jei/JEIHandler$2."<init>":(Lcom/tom/storagemod/jei/JEIHandler;)V
+      42: invokeinterface #46,  3           // InterfaceMethod mezz/jei/api/registration/IGuiHandlerRegistration.addGenericGuiContainerHandler:(Ljava/lang/Class;Lmezz/jei/api/gui/handlers/IGuiContainerHandler;)V
+      47: return
+
+  public void registerRecipeTransferHandlers(mezz.jei.api.registration.IRecipeTransferRegistration);
+    Code:
+       0: aload_1
+       1: invokestatic  #49                 // Method com/tom/storagemod/jei/CraftingTerminalTransferHandler.registerTransferHandlers:(Lmezz/jei/api/registration/IRecipeTransferRegistration;)V
+       4: return
+
+  public void registerRecipeCatalysts(mezz.jei.api.registration.IRecipeCatalystRegistration);
+    Code:
+       0: aload_1
+       1: new           #55                 // class net/minecraft/world/item/ItemStack
+       4: dup
+       5: getstatic     #57                 // Field com/tom/storagemod/Content.craftingTerminal:Lcom/tom/storagemod/platform/GameObject;
+       8: invokevirtual #63                 // Method com/tom/storagemod/platform/GameObject.get:()Ljava/lang/Object;
+      11: checkcast     #69                 // class net/minecraft/world/level/ItemLike
+      14: invokespecial #71                 // Method net/minecraft/world/item/ItemStack."<init>":(Lnet/minecraft/world/level/ItemLike;)V
+      17: iconst_1
+      18: anewarray     #74                 // class mezz/jei/api/recipe/RecipeType
+      21: dup
+      22: iconst_0
+      23: getstatic     #76                 // Field mezz/jei/api/constants/RecipeTypes.CRAFTING:Lmezz/jei/api/recipe/RecipeType;
+      26: aastore
+      27: invokeinterface #82,  3           // InterfaceMethod mezz/jei/api/registration/IRecipeCatalystRegistration.addRecipeCatalyst:(Lnet/minecraft/world/item/ItemStack;[Lmezz/jei/api/recipe/RecipeType;)V
+      32: return
+
+  public void onRuntimeAvailable(mezz.jei.api.runtime.IJeiRuntime);
+    Code:
+       0: aload_1
+       1: putstatic     #88                 // Field jeiRuntime:Lmezz/jei/api/runtime/IJeiRuntime;
+       4: return
+
+  static {};
+    Code:
+       0: getstatic     #94                 // Field com/tom/storagemod/util/IAutoFillTerminal.updateSearch:Ljava/util/List;
+       3: new           #100                // class com/tom/storagemod/jei/JEIHandler$3
+       6: dup
+       7: invokespecial #102                // Method com/tom/storagemod/jei/JEIHandler$3."<init>":()V
+      10: invokeinterface #103,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      15: pop
+      16: return
+}

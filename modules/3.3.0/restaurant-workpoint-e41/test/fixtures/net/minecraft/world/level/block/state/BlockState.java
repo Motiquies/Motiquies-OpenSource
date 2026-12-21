@@ -1,0 +1,1 @@
+package net.minecraft.world.level.block.state;import net.minecraft.tags.TagKey;public class BlockState{private final boolean sit;public BlockState(boolean s){sit=s;}public boolean is(TagKey<?> tag){return sit;}}

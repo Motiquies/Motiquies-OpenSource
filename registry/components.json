@@ -715,6 +715,487 @@
       "sourceStatus": "reviewed-source-export",
       "buildStatus": "deterministic-resource-build",
       "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/cart-replant",
+      "role": "mirrored-private-source-module",
+      "license": "Original private compatibility module; third-party dependencies excluded",
+      "runtimeComparison": "verified-sha256; private registry artifact SHA-256 82115d3a5fbd683cb05d36996772b372a8c448b985d81aacad50f6876d40114d",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "passed",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/cctweaked-startup-shutdown-guard--main",
+      "role": "mirrored-private-source-module",
+      "license": "no root license file; inspect source declarations before redistribution",
+      "runtimeComparison": "not-verified",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "not-rebuilt-in-monorepo",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/create-carriage-orientation-guard--main",
+      "role": "mirrored-private-source-module",
+      "license": "no root license file; inspect source declarations before redistribution",
+      "runtimeComparison": "not-verified",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "not-rebuilt-in-monorepo",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/create-chute-unload-guard--main",
+      "role": "mirrored-private-source-module",
+      "license": "no root license file; inspect source declarations before redistribution",
+      "runtimeComparison": "not-verified",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "not-rebuilt-in-monorepo",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/deferred-content-protection--main",
+      "role": "mirrored-private-source-module",
+      "license": "no root license file; inspect source declarations before redistribution",
+      "runtimeComparison": "not-verified",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "not-rebuilt-in-monorepo",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/dnd-legacy-core",
+      "role": "mirrored-private-source-module",
+      "license": "MIT for original module; dependencies excluded",
+      "runtimeComparison": "not-deployed; private registry artifact SHA-256 28497d829c4b109707fe153bce76eddc548c8c56b21fe7749d58a129363bfed0",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "passed",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/dnd-zh",
+      "role": "mirrored-private-source-module",
+      "license": "MIT for original translation and compatibility source; upstream inputs excluded",
+      "runtimeComparison": "not-verified; private registry artifact SHA-256 82391c71c2941d0949ad842f0f2029e8a882e34132150607947484518171f245",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "passed",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/frame-meter",
+      "role": "mirrored-private-source-module",
+      "license": "Historical mod metadata declares MIT; separate attribution review pending",
+      "runtimeComparison": "not-verified; private registry artifact SHA-256 16b839b2ba5d4c58f63d027c94b2dec0ecc87d69f24aac4b616764524d80f180",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "passed",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/frame-pacing",
+      "role": "mirrored-private-source-module",
+      "license": "Check individual attribution before export",
+      "runtimeComparison": "not-verified; private registry artifact SHA-256 2c5e5c6ff650bcf4fe2326852243482e99b701638f74b81024831af08fd470a5",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "passed",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/heightmap-384-to-544-compat--main",
+      "role": "mirrored-private-source-module",
+      "license": "no root license file; inspect source declarations before redistribution",
+      "runtimeComparison": "not-verified",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "not-rebuilt-in-monorepo",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/immersive-paintings-original-colors",
+      "role": "mirrored-private-source-module",
+      "license": "GPL-3.0-only source patch; retain upstream and third-party notices",
+      "runtimeComparison": "isolation-candidate; private registry artifact SHA-256 f0bd9e6eb3ee53cc64aed43a0fbf0a4c863ba9312e904d1c6b6664a1b957636d",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "passed",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/immersivepaintings--1.21.1-neoforge",
+      "role": "mirrored-private-source-module",
+      "license": "original files retained; exact obligations require review",
+      "runtimeComparison": "not-verified",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "not-rebuilt-in-monorepo",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/kaleidoscope-cookery-scarecrow-compat--main",
+      "role": "mirrored-private-source-module",
+      "license": "no root license file; inspect source declarations before redistribution",
+      "runtimeComparison": "not-verified",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "not-rebuilt-in-monorepo",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/kaleidoscope-nether-backport--main",
+      "role": "mirrored-private-source-module",
+      "license": "no root license file; inspect source declarations before redistribution",
+      "runtimeComparison": "not-verified",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "not-rebuilt-in-monorepo",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/migration-resource-error-overlay--main",
+      "role": "mirrored-private-source-module",
+      "license": "no root license file; inspect source declarations before redistribution",
+      "runtimeComparison": "not-verified",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "not-rebuilt-in-monorepo",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/mishanguc-pale-oak-equivalence--main",
+      "role": "mirrored-private-source-module",
+      "license": "no root license file; inspect source declarations before redistribution",
+      "runtimeComparison": "not-verified",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "not-rebuilt-in-monorepo",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/mobile-lite",
+      "role": "mirrored-private-source-module",
+      "license": "MIT for original module; dependencies excluded",
+      "runtimeComparison": "not-deployed",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "rebuilt-java21",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/motiquies-wilderness",
+      "role": "mirrored-private-source-module",
+      "license": "Internal development build; provenance and release rights review pending",
+      "runtimeComparison": "isolation-candidate; private registry artifact SHA-256 c2a68903e7bc48d716587c589d07abf8f63c0f743de6d0e6401d80c453972a1e",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "passed",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/patchouli-flagged-icons--main",
+      "role": "mirrored-private-source-module",
+      "license": "MIT first-party compatibility source; upstream JAR/assets excluded",
+      "runtimeComparison": "not-installed",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "pinned-library-build; exact-mixin-weaving and callback-contract tests passed; game QA pending",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/patchouli-jei-keys--main",
+      "role": "mirrored-private-source-module",
+      "license": "MIT first-party compatibility source; upstream JAR/assets excluded",
+      "runtimeComparison": "not-installed-in-production",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "pinned-library-build; exact-mixin-weaving, original RED, runtime-key contracts and independent rebuild passed; game QA pending",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/potted-farms-1.21.1-equivalence--main",
+      "role": "mirrored-private-source-module",
+      "license": "no root license file; inspect source declarations before redistribution",
+      "runtimeComparison": "not-verified",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "not-rebuilt-in-monorepo",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/railways-atlas-compat",
+      "role": "mirrored-private-source-module",
+      "license": "Independent Motiquies compatibility source",
+      "runtimeComparison": "isolation-candidate; private registry artifact SHA-256 f294af3ae3b2bfe00fd37371d6cd9f88627c75983e3dd1174a5cdcb0ec0b35a6",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "passed",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/rc3-historical-compat",
+      "role": "mirrored-private-source-module",
+      "license": "Original restricted metadata retained. Operator host excluded.",
+      "runtimeComparison": "RC3 reference only",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "rebuilt-java21",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/synaxis-panel-owner",
+      "role": "mirrored-private-source-module",
+      "license": "Original Motiquies MIT source; upstream SDK external",
+      "runtimeComparison": "production-exact-artifact-member-rebuild; private registry artifact SHA-256 b975570ad020a11fb778c1a88ff42ac168dac9194313fda24bb5bc8feb745c6b",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "passed",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/synaxis-survival-wiring",
+      "role": "mirrored-private-source-module",
+      "license": "Original Motiquies MIT source; upstream SDK external",
+      "runtimeComparison": "production-exact-artifact-rebuild; private registry artifact SHA-256 f9d641499ad1aca5689dc5a62ab3ea69a3cac1851fda210e03314f64e9a0efa7",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "passed",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/tom-storage-performance-runtime-source",
+      "role": "mirrored-private-source-module",
+      "license": "MIT original Tom author and owner-authorized reconstruction; notices and original/new provenance retained",
+      "runtimeComparison": "279 raw class exact;11 debug-only; no resource or whole-mod equality",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "not-rebuilt-in-private-canonical; public snapshot has two complete compile-only builds",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/toms-storage--port_neoforge-1.21.1",
+      "role": "mirrored-private-source-module",
+      "license": "original files retained; exact obligations require review",
+      "runtimeComparison": "not-verified",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "not-rebuilt-in-monorepo",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/waypoint-fire-equivalence--main",
+      "role": "mirrored-private-source-module",
+      "license": "no root license file; inspect source declarations before redistribution",
+      "runtimeComparison": "not-verified",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "not-rebuilt-in-monorepo",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/wilderness-dynamic-jei",
+      "role": "mirrored-private-source-module",
+      "license": "Independent Motiquies compatibility source",
+      "runtimeComparison": "isolation-candidate; private registry artifact SHA-256 450aaf6dbc73c167b3f7253c217cf929d37416690b30dfe37eb0e49431aa0f46",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "passed",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/wilderness-sable-portal-compat",
+      "role": "mirrored-private-source-module",
+      "license": "Independent Motiquies compatibility source",
+      "runtimeComparison": "isolation-candidate; private registry artifact SHA-256 c5fc95b8bb220f01394d421aed4b3d899626f3cbffc3c5ebc0dfe30827fbcf02",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "passed",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/worldedit-direction-property-fix--main",
+      "role": "mirrored-private-source-module",
+      "license": "no root license file; inspect source declarations before redistribution",
+      "runtimeComparison": "not-verified",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "not-rebuilt-in-monorepo",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/zstdnet-frame-compat--codex_initial-release",
+      "role": "mirrored-private-source-module",
+      "license": "original files retained; exact obligations require review",
+      "runtimeComparison": "not-verified",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "not-rebuilt-in-monorepo",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/3.3.0/client-project-413b1faf",
+      "role": "mirrored-private-source-module",
+      "license": "declared license only; locate full terms before consolidation",
+      "runtimeComparison": "not-verified",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "not-rebuilt-in-monorepo",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/3.3.0/restaurant-metadata-9a65cefd",
+      "role": "mirrored-private-source-module",
+      "license": "unknown; no license inferred",
+      "runtimeComparison": "not-verified",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "not-rebuilt-in-monorepo",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/3.3.0/restaurant-workpoint-e41",
+      "role": "mirrored-private-source-module",
+      "license": "All Rights Reserved declared by first-party mod metadata; no MIT license inferred; upstream JARs excluded",
+      "runtimeComparison": "not-installed-in-production",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "SDK-env portable; pinned original RED, real Mixin weave and83 headless selector checks passed; actual game PENDING",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/3.3.0/shader-followups-b94f5039",
+      "role": "mirrored-private-source-module",
+      "license": "license file present; exact obligations require review",
+      "runtimeComparison": "not-verified",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "not-rebuilt-in-monorepo",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/3.3.0/tom-jei-b2e78d37",
+      "role": "mirrored-private-source-module",
+      "license": "declared license only; locate full terms before consolidation",
+      "runtimeComparison": "not-verified",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "pinned-library-build 1.0.3-production; diagnostic sources archived with origins retained; exact artifact contracts passed; game QA pending",
+      "gameReleaseApproval": false
     }
   ],
   "upstreamPack": {
