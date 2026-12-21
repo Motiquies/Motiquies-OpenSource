@@ -68,6 +68,20 @@ python -B tools/apply_341_client_overlay.py <stage>/client \
 
 `--external-cache` 需要包含 2 张 PNG 和 4 个 ZIP，共 6 个由清单锁定的外部覆盖文件；缺少时脚本会列出路径并失败（加 `--require-external`）。
 
+## 正式版元数据与未修改的上游 JAR
+
+从上游 staging 独立生成正式版时，先应用上一步的文本覆盖，然后执行：
+
+```sh
+python -B rebuild/stable-3.4.1/finalize.py --staging <stage> \
+  --upstream-dir <作者发布附件目录> --upstream-dir <固定依赖缓存> \
+  --require-upstream
+```
+
+脚本校正更新通道标记与窗口标题，校正结果必须匹配 3.4.1 发布摘要。未修改的第三方 JAR 根据模组来源索引中标记的作者发布来源取得，使用逐端 SHA-256 核对。不需要重新编译第三方原件，也不需要从 Motiquies 正式整合包提取这两份元数据和已锁定的上游 JAR。作者文件名与部署名不同时可按同一哈希匹配。发布附件目录应只放通过作者或官方平台取得的原件；Modrinth、CurseForge 等固定文件可按现有 `rebuild/from-upstream/fetch.py` 取得。脚本只补原件类别，并报告尚未找到的上游文件，改过的模组仍需各自的构建或补丁。
+
+省略 `--require-upstream` 可查看尚未满足的上游输入。已有且摘要不同的 JAR 会被拒绝，维护者需核对后再处理。启动器需另外按清单下载梦想与欲望，标准 ZIP 的 `overrides/` 不含该文件。
+
 ## 步骤四：分端构建与打包
 
 - MapSyncer 服务端目录扫描修复：`tools/releases/mapsync-server-directory-scan/build.py`
@@ -79,7 +93,7 @@ python -B tools/apply_341_client_overlay.py <stage>/client \
 
 `registry/release-3.4.1-mod-source-index.csv` 逐项登记全部 331 个模组文件名的来源类别、可编辑源码/补丁配方或上游锁。3.4.1 新增/私有 QA 模组若不能由上游构建器直接产出，可从正式 3.4.1 客户端包取得对应客户端 JAR，服务端从操作者自己的已核验部署快照取得，来源记录见该索引。Nostalgia 私有兼容源码不随公库分发。
 
-`rebuild/from-upstream` 的目标表为历史 RC3；3.4.1 的版本标识文件（`.motiquies-update/current` = `3.4.0-RC9`、`kubejs/config/client.json` = 3.4.1 版本字段）及 3.4.1 新增/更新的模组由 `build-motiquies-3.4.1.py` 的打包流程或正式 3.4.1 客户端包内对应文件更新。`registry/release-3.4.1-client-manifest.json` 锁定这些文件的 3.4.1 SHA-256；未运行打包脚本时，可从操作者合法取得的正式 3.4.1 客户端包中取出并以清单摘要核对。服务端对应文件同样来自操作者的已核验部署快照或分端构建入口。
+`rebuild/from-upstream` 的目标表为历史 RC3。应用稳定客户端覆盖后，`rebuild/stable-3.4.1/finalize.py` 将 `.motiquies-update/current` 更新为 `3.4.0-RC9`，并将 `kubejs/config/client.json` 的窗口标题更新为 `Motiquies 3.4.1`。`registry/release-3.4.1-client-manifest.json` 锁定这些文件的 3.4.1 SHA-256；未运行打包脚本时，可从操作者合法取得的正式 3.4.1 客户端包中取出并以清单摘要核对。服务端对应文件同样来自操作者的已核验部署快照或分端构建入口。
 
 ## 步骤五：逐文件对账
 
