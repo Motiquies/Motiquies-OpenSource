@@ -19,7 +19,7 @@
 
 生产游戏容器在无人时正常停服，核对世界恢复点的 48,404 个文件及关键文件 SHA-256 后，加入两个与客户端逐字节相同的模组。重启后服务响应在线查询，原重启策略恢复。3.4.1 正式包、校验文件和独立更新器包已发布。现行 3.4.0 更新器对正式签名清单的实际升级已通过。
 
-[3.4.1 正式发布](https://github.com/Motiquies/Motiquies-web/releases/tag/v3.4.1)
+[3.4.1 正式发布（官网）](https://github.com/Motiquies/Motiquies-web/releases/tag/v3.4.1) · [3.4.1 客户端包镜像（公开源码仓库 Release）](https://github.com/Motiquies/Motiquies-OpenSource/releases/tag/modpack-3.4.1)
 
 ## 历史客户端的更新器迁移
 
