@@ -1,6 +1,6 @@
 # Motiquies 3.4.0-RC3 · 组件与复编
 
-[官网更新日志](https://motiquies.yuchan.moe/server-download.html#release-3-4-0-rc3) · [全部模组](https://motiquies.yuchan.moe/server-mods.html#all-mods) · [安装教程](https://motiquies.yuchan.moe/help/launcher-import.html) · [网站源码](https://github.com/YU322142/Motiquies-web) · [复现范围](../../docs/REPRODUCTION-GAPS.md)
+[官网更新日志](https://motiquies.yuchan.moe/server-download.html#release-3-4-0-rc3) · [全部模组](https://motiquies.yuchan.moe/server-mods.html#all-mods) · [安装教程](https://motiquies.yuchan.moe/help/launcher-import.html) · [网站源码](https://github.com/Motiquies/Motiquies-web) · [复现范围](../../docs/REPRODUCTION-GAPS.md)
 
 [重建发行文件和隔离服模组目录](../../rebuild/rc3/) · [电脑帧时间对比](../../rebuild/rc3/desktop.md)
 
@@ -40,7 +40,7 @@
 
 关联项目包括[标识系统源码](https://github.com/Motiquies/Motiquies-Sign-System)、[历史移植项目说明](../../docs/MIGRATION-REPO-INTEGRATION.md)及[网页说明](https://motiquies.yuchan.moe/server-help.html?article=common-questions#rc3-update)。
 
-另见 [MapSyncer](../mapsync-hybrid-server/)、[汤姆存储](../server-mods/tom-storage-performance/)、[女仆餐厅](../restaurant-workpoint/)、[服务端保护](../server-guards/)、[资源与兼容补丁](../server-overlays/)、[安卓渲染器](../krypton-android/) 与 [MineAstr](https://github.com/YU322142/MineAstr/tree/minecraft-neoforge-1.21.1)。
+另见 [MapSyncer](../mapsync-hybrid-server/)、[汤姆存储](../server-mods/tom-storage-performance/)、[女仆餐厅](../restaurant-workpoint/)、[服务端保护](../server-guards/)、[资源与兼容补丁](../server-overlays/)、[安卓渲染器](../krypton-android/) 与 [MineAstr](https://github.com/Motiquies/MineAstr/tree/minecraft-neoforge-1.21.1)。
 
 ## 重编 19 个组件
 

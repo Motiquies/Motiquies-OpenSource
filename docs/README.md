@@ -10,6 +10,7 @@
 | --- | --- |
 | [项目结构](PROJECT-STRUCTURE.md) | 目录地图、3.4.1 数据流、模块分类、锁文件作用、注释约定与修改流程 |
 | [迁移协作仓库整合说明](MIGRATION-REPO-INTEGRATION.md) | 原 migration-collab-repo 整合位置、锁定 PNG 资产、历史配置查找与构建用法 |
+| [仓库总览与归档说明](LEGACY-REPOSITORIES.md) | 继续独立维护的仓库、归档仓库与公开源码位置、历史 Release 和旧内容查找 |
 | [全部定制复现标准](COMPLETE-REPRODUCTION.md) | 各项修复与工具的验收闭环、权利边界和数据保护要求 |
 | [复现缺口清单](REPRODUCTION-GAPS.md) | 当前未关闭的源码、输入、授权和运行态缺口 |
 | [3.4.1 构建与验收](RELEASE-3.4.1.md) | 3.4.1 版本构成、打包入口、升级说明、上线回执和容量基线 |
@@ -36,9 +37,10 @@ Motiquies 的定制修复、兼容层、数据迁移和构建工具。目标是�
 - [3.4.0-RC3 与 RC2 的区别、19 个新增公开组件及复编记录](../modules/rc3/)
 - 官网：<https://motiquies.yuchan.moe/>
 - 安装与更新：<https://motiquies.yuchan.moe/server-download.html>
-- 网站源码：<https://github.com/YU322142/Motiquies-web>
+- 网站源码：<https://github.com/Motiquies/Motiquies-web>
 - [组件登记](../registry/components.json)
-- [Motiquies Krypton Android](../modules/krypton-android/)：Zalith 渲染器插件的补丁、依赖锁和构建指引；签名 APK 在[渲染器发布页](https://github.com/YU322142/Motiquies-OpenSource/releases/tag/krypton-android-v1.0.0)提供。
+- [仓库总览与归档说明](LEGACY-REPOSITORIES.md)
+- [Motiquies Krypton Android](../modules/krypton-android/)：Zalith 渲染器插件的补丁、依赖锁和构建指引；签名 APK 在[渲染器发布页](https://github.com/Motiquies/Motiquies-OpenSource/releases/tag/krypton-android-v1.0.0)提供。
 
 ## 版本与重建入口
 
@@ -60,6 +62,10 @@ Motiquies 的定制修复、兼容层、数据迁移和构建工具。目标是�
 - 仓库仍不存放第三方 JAR、ZIP、PNG、`.so`、世界、玩家数据或密钥；所有第三方/上游输入由使用者在仓库外按 README 和锁文件提供。Mechanomania KubeJS 文本不重新分发，由 `apply_stable_client_text.py --upstream-cache` 从合法上游包按 SHA-256 读取。
 - `rebuild/from-upstream/` 及其 `modules/rc3/` 源模块仍是 3.4.1 重建引擎的一部分，因此保留；已整理并移除不参与 3.4.1 重建的重复模块副本、旧 Tom 移植快照、RC3 审计快照和迁移归档里未引用的配置副本。
 - 逐文件说明与辅助模块地图见 [rebuild/from-upstream/MODULES.md](../rebuild/from-upstream/MODULES.md)；服务端 TrueUUID 补丁归档在 `archive/rc4c-handoff/next52/auth.patch`，分端构建摘要见 `registry/release-3.4.1-split-builds.json`。
+
+## 2026-12-22 新增源码模块与仓库归档
+
+- [TLM Patchouli balance-preserving fix](../modules/neoforge-1.21.1/tlm-patchouli-spawn-box-balance--main/README.md)、[Yuushya 2.3.0 Patchouli Safety](../modules/neoforge-1.21.1/yuushya-2.3.0-patchouli-safety--main/README.md) 与 [Hardcore Revival death-message fix](../modules/legacy/hardcore-revival-death-message-fix/README.md)：从原单项目仓库导出到公开单仓，源码、历史和 Release 仍可追溯；仓库去向见[仓库总览与归档说明](LEGACY-REPOSITORIES.md)。
 
 ## 2026-12-21 新增源码模块
 

@@ -2,7 +2,7 @@
 
 **QA-only; non-production; releaseEligible=false.** Logs recipe identifiers, namespace counts and a deterministic hash for controlled QA comparisons. It is not a production customization.
 
-Original source: [YU322142/Recipe-Set-Diagnostic](https://github.com/YU322142/Recipe-Set-Diagnostic) at `546ad65b35c6f24618ab4aef6972250aa0b6e984`. Original source bytes and “Migration audit” author credit are preserved; see `PROVENANCE.json` and `UPSTREAM_README.md`. This module adds an owner-authorized complete MIT LICENSE and a direct compiler build, without changing the Java implementation.
+Original source: [YU322142/Recipe-Set-Diagnostic](https://github.com/Motiquies/Recipe-Set-Diagnostic) at `546ad65b35c6f24618ab4aef6972250aa0b6e984`. Original source bytes and “Migration audit” author credit are preserved; see `PROVENANCE.json` and `UPSTREAM_README.md`. This module adds an owner-authorized complete MIT LICENSE and a direct compiler build, without changing the Java implementation.
 
 ## Verified offline build
 

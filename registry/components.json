@@ -1160,6 +1160,45 @@
       "sourceStatus": "private-canonical-source-mirror",
       "buildStatus": "pinned-library-build 1.0.3-production; diagnostic sources archived with origins retained; exact artifact contracts passed; game QA pending",
       "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/tlm-patchouli-spawn-box-balance--main",
+      "role": "mirrored-private-source-module",
+      "license": "no root license file; TLM book entries derived from external TLM JAR and Mechanomania pack text, inspect notices before redistribution",
+      "runtimeComparison": "not-verified",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "not-rebuilt-in-monorepo",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/neoforge-1.21.1/yuushya-2.3.0-patchouli-safety--main",
+      "role": "mirrored-private-source-module",
+      "license": "MIT for patch scripts; Yuushya guidebook resources and Patchouli retain upstream terms",
+      "runtimeComparison": "not-verified",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "not-rebuilt-in-monorepo",
+      "gameReleaseApproval": false
+    },
+    {
+      "path": "modules/legacy/hardcore-revival-death-message-fix",
+      "role": "legacy-diagnostic-not-default-production",
+      "license": "no root license file; inspect source declarations before redistribution",
+      "runtimeComparison": "not-verified",
+      "knownGaps": [
+        "Mirrored for 3.4.1 rebuild; independent public-source release approval is tracked separately",
+        "External dependencies and third-party inputs are supplied by the operator"
+      ],
+      "sourceStatus": "private-canonical-source-mirror",
+      "buildStatus": "not-rebuilt-in-monorepo",
+      "gameReleaseApproval": false
     }
   ],
   "upstreamPack": {

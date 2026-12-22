@@ -1,6 +1,6 @@
 {
   "repository": "YU322142/Create-SavedData-Probe",
-  "sourceUrl": "https://github.com/YU322142/Create-SavedData-Probe",
+  "sourceUrl": "https://github.com/Motiquies/Create-SavedData-Probe",
   "commit": "ab54f95987bd67b383f493f0011229514ab4a1db",
   "originalAuthorDeclaration": "Migration audit",
   "originalLicenseDeclarations": [
@@ -40,7 +40,7 @@
   "ownerAuthorization": "User explicitly authorized open-sourcing their original customizations under MIT on 2026-11-16; external dependencies retain their original terms.",
   "sourceReview": "No copied/vendored third-party implementation, assets or conflicting source license headers found in these seven files. Original public commit and author history retained in preserved mirror/bundle.",
   "originalRelease": {
-    "originalUrl": "https://github.com/YU322142/Create-SavedData-Probe/releases/download/v1.0.0/create-saveddata-probe-1.0.0%2Bmc1.21.1.jar",
+    "originalUrl": "https://github.com/Motiquies/Create-SavedData-Probe/releases/download/v1.0.0/create-saveddata-probe-1.0.0%2Bmc1.21.1.jar",
     "assetId": 546691066,
     "size": 5779,
     "sha256": "e5532fe8088cafc1c0a8c50d912d959e563f6e1efc0a2fa6b3d365055fbe3e9c"

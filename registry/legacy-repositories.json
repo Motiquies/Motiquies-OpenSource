@@ -1,0 +1,442 @@
+{
+  "schema": 1,
+  "organization": "Motiquies",
+  "openSourceRepository": "https://github.com/Motiquies/Motiquies-OpenSource",
+  "migrationArchive": {
+    "repository": "Motiquies/migration-collab-repo",
+    "commit": "354bf6af8d186d7b154c8423cbafa3e9a28a7349"
+  },
+  "legacyOverview": "https://github.com/Motiquies/Motiquies-OpenSource/blob/main/docs/LEGACY-REPOSITORIES.md",
+  "repositories": [
+    {
+      "name": "astrbot-disk-sentinel",
+      "disposition": "maintained",
+      "kind": "independent-project",
+      "archived": false,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/blob/main/docs/LEGACY-REPOSITORIES.md",
+      "publicPath": null,
+      "publicUrl": null,
+      "note": "继续作为独立项目维护。"
+    },
+    {
+      "name": "CCTweaked-Startup-Shutdown-Guard",
+      "disposition": "archived",
+      "kind": "component",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/server-guards/cctweaked-startup-shutdown-guard",
+      "publicPath": "modules/server-guards/cctweaked-startup-shutdown-guard",
+      "publicUrl": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/server-guards/cctweaked-startup-shutdown-guard",
+      "note": "源码与维护已并入 Motiquies-OpenSource 单仓；历史提交与 Release 保留。"
+    },
+    {
+      "name": "Chest-Colorizer-NeoForge",
+      "disposition": "maintained",
+      "kind": "independent-project",
+      "archived": false,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/blob/main/docs/LEGACY-REPOSITORIES.md",
+      "publicPath": null,
+      "publicUrl": null,
+      "note": "继续作为独立项目维护。"
+    },
+    {
+      "name": "Create-Carriage-Orientation-Guard",
+      "disposition": "archived",
+      "kind": "component",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/server-guards/create-carriage-orientation-guard",
+      "publicPath": "modules/server-guards/create-carriage-orientation-guard",
+      "publicUrl": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/server-guards/create-carriage-orientation-guard",
+      "note": "源码与维护已并入 Motiquies-OpenSource 单仓；历史提交与 Release 保留。"
+    },
+    {
+      "name": "Create-Chute-Unload-Guard",
+      "disposition": "archived",
+      "kind": "component",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/server-guards/create-chute-unload-guard",
+      "publicPath": "modules/server-guards/create-chute-unload-guard",
+      "publicUrl": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/server-guards/create-chute-unload-guard",
+      "note": "源码与维护已并入 Motiquies-OpenSource 单仓；历史提交与 Release 保留。"
+    },
+    {
+      "name": "Create-Dynamic-Blocking",
+      "disposition": "maintained",
+      "kind": "independent-project",
+      "archived": false,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/blob/main/docs/LEGACY-REPOSITORIES.md",
+      "publicPath": null,
+      "publicUrl": null,
+      "note": "继续作为独立项目维护。"
+    },
+    {
+      "name": "Create-Fly",
+      "disposition": "archived",
+      "kind": "private-snapshot",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/blob/main/docs/LEGACY-REPOSITORIES.md",
+      "publicPath": null,
+      "publicUrl": null,
+      "note": "已归档的私有历史快照。"
+    },
+    {
+      "name": "Create-SavedData-Probe",
+      "disposition": "archived",
+      "kind": "component",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/legacy/create-saveddata-probe",
+      "publicPath": "modules/legacy/create-saveddata-probe",
+      "publicUrl": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/legacy/create-saveddata-probe",
+      "note": "源码与维护已并入 Motiquies-OpenSource 单仓；历史提交与 Release 保留。"
+    },
+    {
+      "name": "CreateDragonsPlus",
+      "disposition": "archived",
+      "kind": "historical-fabric-port",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/blob/main/docs/LEGACY-REPOSITORIES.md",
+      "publicPath": null,
+      "publicUrl": null,
+      "note": "已归档；Fabric 1.21.11 历史适配。"
+    },
+    {
+      "name": "CreateEnchantmentIndustry",
+      "disposition": "archived",
+      "kind": "historical-fabric-port",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/blob/main/docs/LEGACY-REPOSITORIES.md",
+      "publicPath": null,
+      "publicUrl": null,
+      "note": "已归档；Fabric 1.21.11 历史适配。"
+    },
+    {
+      "name": "Deferred-Content-Protection",
+      "disposition": "archived",
+      "kind": "component",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/server-guards/deferred-content-protection",
+      "publicPath": "modules/server-guards/deferred-content-protection",
+      "publicUrl": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/server-guards/deferred-content-protection",
+      "note": "源码与维护已并入 Motiquies-OpenSource 单仓；历史提交与 Release 保留。"
+    },
+    {
+      "name": "Hardcore-Revival-Death-Message-Fix",
+      "disposition": "archived",
+      "kind": "component",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/legacy/hardcore-revival-death-message-fix",
+      "publicPath": "modules/legacy/hardcore-revival-death-message-fix",
+      "publicUrl": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/legacy/hardcore-revival-death-message-fix",
+      "note": "源码与维护已并入 Motiquies-OpenSource 单仓；历史提交与 Release 保留。"
+    },
+    {
+      "name": "Heightmap-384-to-544-Compat",
+      "disposition": "archived",
+      "kind": "component",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/server-guards/heightmap-384-to-544-compat",
+      "publicPath": "modules/server-guards/heightmap-384-to-544-compat",
+      "publicUrl": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/server-guards/heightmap-384-to-544-compat",
+      "note": "源码与维护已并入 Motiquies-OpenSource 单仓；历史提交与 Release 保留。"
+    },
+    {
+      "name": "ImmersivePaintings",
+      "disposition": "maintained",
+      "kind": "independent-project",
+      "archived": false,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/blob/main/docs/LEGACY-REPOSITORIES.md",
+      "publicPath": null,
+      "publicUrl": null,
+      "note": "继续作为独立项目维护；公开单仓保留对应 F7/原色与 NeoForge 适配源码。"
+    },
+    {
+      "name": "Kaleidoscope-Cookery-Scarecrow-Compat",
+      "disposition": "archived",
+      "kind": "component",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/server-guards/kaleidoscope-cookery-scarecrow-compat",
+      "publicPath": "modules/server-guards/kaleidoscope-cookery-scarecrow-compat",
+      "publicUrl": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/server-guards/kaleidoscope-cookery-scarecrow-compat",
+      "note": "源码与维护已并入 Motiquies-OpenSource 单仓；历史提交与 Release 保留。"
+    },
+    {
+      "name": "Kaleidoscope-Nether-Backport",
+      "disposition": "archived",
+      "kind": "component",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/neoforge-1.21.1/kaleidoscope-nether-backport--main",
+      "publicPath": "modules/neoforge-1.21.1/kaleidoscope-nether-backport--main",
+      "publicUrl": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/neoforge-1.21.1/kaleidoscope-nether-backport--main",
+      "note": "源码与维护已并入 Motiquies-OpenSource 单仓；历史提交与 Release 保留。"
+    },
+    {
+      "name": "KaleidoscopeTavern-Refabricated",
+      "disposition": "archived",
+      "kind": "historical-fabric-port",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/blob/main/docs/LEGACY-REPOSITORIES.md",
+      "publicPath": null,
+      "publicUrl": null,
+      "note": "已归档；Fabric 历史适配。"
+    },
+    {
+      "name": "MCSync",
+      "disposition": "archived",
+      "kind": "sync-tool-archive",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/blob/main/docs/LEGACY-REPOSITORIES.md",
+      "publicPath": null,
+      "publicUrl": null,
+      "note": "已归档；新的无缝更新方案已取代它。"
+    },
+    {
+      "name": "migration-collab-repo",
+      "disposition": "archived",
+      "kind": "migration-archive",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/blob/main/docs/MIGRATION-REPO-INTEGRATION.md",
+      "publicPath": null,
+      "publicUrl": null,
+      "note": "迁移协作总仓，已归档；固定提交 354bf6af8d186d7b154c8423cbafa3e9a28a7349。"
+    },
+    {
+      "name": "Migration-Resource-Error-Overlay",
+      "disposition": "archived",
+      "kind": "component",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/neoforge-1.21.1/migration-resource-error-overlay--main",
+      "publicPath": "modules/neoforge-1.21.1/migration-resource-error-overlay--main",
+      "publicUrl": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/neoforge-1.21.1/migration-resource-error-overlay--main",
+      "note": "源码与维护已并入 Motiquies-OpenSource 单仓；历史提交与 Release 保留。"
+    },
+    {
+      "name": "MineAstr",
+      "disposition": "maintained",
+      "kind": "independent-project",
+      "archived": false,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/blob/main/docs/LEGACY-REPOSITORIES.md",
+      "publicPath": null,
+      "publicUrl": null,
+      "note": "继续作为独立项目维护；3.4.1 使用 minecraft-neoforge-1.21.1 分支。"
+    },
+    {
+      "name": "MishangUC-Pale-Oak-Equivalence",
+      "disposition": "archived",
+      "kind": "component",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/neoforge-1.21.1/mishanguc-pale-oak-equivalence--main",
+      "publicPath": "modules/neoforge-1.21.1/mishanguc-pale-oak-equivalence--main",
+      "publicUrl": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/neoforge-1.21.1/mishanguc-pale-oak-equivalence--main",
+      "note": "源码与维护已并入 Motiquies-OpenSource 单仓；历史提交与 Release 保留。"
+    },
+    {
+      "name": "Motiquies-Customizations",
+      "disposition": "maintained",
+      "kind": "private-monorepo",
+      "archived": false,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/blob/main/docs/LEGACY-REPOSITORIES.md",
+      "publicPath": null,
+      "publicUrl": null,
+      "note": "闭源维护总仓；继续作为独立项目维护。"
+    },
+    {
+      "name": "Motiquies-OpenSource",
+      "disposition": "maintained",
+      "kind": "public-monorepo",
+      "archived": false,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/blob/main/docs/README.md",
+      "publicPath": null,
+      "publicUrl": null,
+      "note": "Motiquies 公开源码单仓；继续作为独立项目维护。"
+    },
+    {
+      "name": "Motiquies-Sign-System",
+      "disposition": "maintained",
+      "kind": "sign-website",
+      "archived": false,
+      "homepage": "https://sign.motiquies.yuchan.moe/",
+      "publicPath": null,
+      "publicUrl": null,
+      "note": "轨道交通标识编辑器；继续作为独立项目维护。"
+    },
+    {
+      "name": "Motiquies-web",
+      "disposition": "maintained",
+      "kind": "website",
+      "archived": false,
+      "homepage": "https://motiquies.yuchan.moe/",
+      "publicPath": null,
+      "publicUrl": null,
+      "note": "官网；继续作为独立项目维护。"
+    },
+    {
+      "name": "nbt-inventory-splice",
+      "disposition": "maintained",
+      "kind": "independent-project",
+      "archived": false,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/blob/main/docs/LEGACY-REPOSITORIES.md",
+      "publicPath": null,
+      "publicUrl": null,
+      "note": "继续作为独立项目维护。"
+    },
+    {
+      "name": "POI-Migration-Diagnostic",
+      "disposition": "archived",
+      "kind": "component",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/legacy/poi-migration-diagnostic",
+      "publicPath": "modules/legacy/poi-migration-diagnostic",
+      "publicUrl": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/legacy/poi-migration-diagnostic",
+      "note": "源码与维护已并入 Motiquies-OpenSource 单仓；历史提交与 Release 保留。"
+    },
+    {
+      "name": "Potted-Farms-1.21.1-Equivalence",
+      "disposition": "archived",
+      "kind": "component",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/neoforge-1.21.1/potted-farms-1.21.1-equivalence--main",
+      "publicPath": "modules/neoforge-1.21.1/potted-farms-1.21.1-equivalence--main",
+      "publicUrl": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/neoforge-1.21.1/potted-farms-1.21.1-equivalence--main",
+      "note": "源码与维护已并入 Motiquies-OpenSource 单仓；历史提交与 Release 保留。"
+    },
+    {
+      "name": "Recipe-Set-Diagnostic",
+      "disposition": "archived",
+      "kind": "component",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/legacy/recipe-set-diagnostic",
+      "publicPath": "modules/legacy/recipe-set-diagnostic",
+      "publicUrl": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/legacy/recipe-set-diagnostic",
+      "note": "源码与维护已并入 Motiquies-OpenSource 单仓；历史提交与 Release 保留。"
+    },
+    {
+      "name": "release-assets",
+      "disposition": "maintained",
+      "kind": "release-assets",
+      "archived": false,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/blob/main/docs/MIGRATION-REPO-INTEGRATION.md",
+      "publicPath": null,
+      "publicUrl": null,
+      "note": "组织发布资产镜像；继续维护以承载锁定素材与历史快照。"
+    },
+    {
+      "name": "sable",
+      "disposition": "archived",
+      "kind": "private-snapshot",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/blob/main/docs/LEGACY-REPOSITORIES.md",
+      "publicPath": null,
+      "publicUrl": null,
+      "note": "已归档的私有历史快照。"
+    },
+    {
+      "name": "sable-companion",
+      "disposition": "archived",
+      "kind": "private-snapshot",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/blob/main/docs/LEGACY-REPOSITORIES.md",
+      "publicPath": null,
+      "publicUrl": null,
+      "note": "已归档的私有历史快照。"
+    },
+    {
+      "name": "Simulated-Aeronautics-private-functional",
+      "disposition": "archived",
+      "kind": "private-snapshot",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/blob/main/docs/LEGACY-REPOSITORIES.md",
+      "publicPath": null,
+      "publicUrl": null,
+      "note": "已归档的私有历史快照；含 ARR 素材，不公开再分发。"
+    },
+    {
+      "name": "Simulated-Project",
+      "disposition": "archived",
+      "kind": "private-snapshot",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/blob/main/docs/LEGACY-REPOSITORIES.md",
+      "publicPath": null,
+      "publicUrl": null,
+      "note": "已归档的私有历史快照。"
+    },
+    {
+      "name": "TLM-Patchouli-Spawn-Box-Balance",
+      "disposition": "archived",
+      "kind": "component",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/neoforge-1.21.1/tlm-patchouli-spawn-box-balance--main",
+      "publicPath": "modules/neoforge-1.21.1/tlm-patchouli-spawn-box-balance--main",
+      "publicUrl": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/neoforge-1.21.1/tlm-patchouli-spawn-box-balance--main",
+      "note": "源码与维护已并入 Motiquies-OpenSource 单仓；历史提交与 Release 保留。"
+    },
+    {
+      "name": "Toms-Storage",
+      "disposition": "maintained",
+      "kind": "independent-project",
+      "archived": false,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/blob/main/docs/LEGACY-REPOSITORIES.md",
+      "publicPath": null,
+      "publicUrl": null,
+      "note": "继续作为独立项目维护；公开单仓保留对应兼容源码。"
+    },
+    {
+      "name": "Veil",
+      "disposition": "archived",
+      "kind": "private-snapshot",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/blob/main/docs/LEGACY-REPOSITORIES.md",
+      "publicPath": null,
+      "publicUrl": null,
+      "note": "已归档的私有历史快照。"
+    },
+    {
+      "name": "Waypoint-Fire-Equivalence",
+      "disposition": "archived",
+      "kind": "component",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/server-guards/waypoint-fire-equivalence",
+      "publicPath": "modules/server-guards/waypoint-fire-equivalence",
+      "publicUrl": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/server-guards/waypoint-fire-equivalence",
+      "note": "源码与维护已并入 Motiquies-OpenSource 单仓；历史提交与 Release 保留。"
+    },
+    {
+      "name": "WorldEdit-Direction-Property-Fix",
+      "disposition": "archived",
+      "kind": "component",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/neoforge-1.21.1/worldedit-direction-property-fix--main",
+      "publicPath": "modules/neoforge-1.21.1/worldedit-direction-property-fix--main",
+      "publicUrl": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/neoforge-1.21.1/worldedit-direction-property-fix--main",
+      "note": "源码与维护已并入 Motiquies-OpenSource 单仓；历史提交与 Release 保留。"
+    },
+    {
+      "name": "XiyusLogin-Auto-Session-OTA",
+      "disposition": "maintained",
+      "kind": "independent-project",
+      "archived": false,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/blob/main/docs/LEGACY-REPOSITORIES.md",
+      "publicPath": null,
+      "publicUrl": null,
+      "note": "继续作为独立项目维护。"
+    },
+    {
+      "name": "Yuushya-2.3.0-Patchouli-Safety",
+      "disposition": "archived",
+      "kind": "component",
+      "archived": true,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/neoforge-1.21.1/yuushya-2.3.0-patchouli-safety--main",
+      "publicPath": "modules/neoforge-1.21.1/yuushya-2.3.0-patchouli-safety--main",
+      "publicUrl": "https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/neoforge-1.21.1/yuushya-2.3.0-patchouli-safety--main",
+      "note": "源码与维护已并入 Motiquies-OpenSource 单仓；历史提交与 Release 保留。"
+    },
+    {
+      "name": "zstdnet-frame-compat",
+      "disposition": "maintained",
+      "kind": "independent-project",
+      "archived": false,
+      "homepage": "https://github.com/Motiquies/Motiquies-OpenSource/blob/main/docs/LEGACY-REPOSITORIES.md",
+      "publicPath": null,
+      "publicUrl": null,
+      "note": "继续作为独立项目维护；公开单仓保留对应生产修订源码。"
+    }
+  ]
+}

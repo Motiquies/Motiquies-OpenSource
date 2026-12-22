@@ -1,6 +1,6 @@
 # 从 RC2 重建 Motiquies 3.4.0-RC3
 
-[客户端发行页](https://github.com/YU322142/Motiquies-web/releases/tag/v3.4.0-RC3) · [官网说明](https://motiquies.yuchan.moe/server-download.html#release-3-4-0-rc3) · [模块与许可](../../modules/rc3/) · [复现范围](../../docs/REPRODUCTION-GAPS.md) · [电脑帧时间](desktop.md)
+[客户端发行页](https://github.com/Motiquies/Motiquies-web/releases/tag/v3.4.0-RC3) · [官网说明](https://motiquies.yuchan.moe/server-download.html#release-3-4-0-rc3) · [模块与许可](../../modules/rc3/) · [复现范围](../../docs/REPRODUCTION-GAPS.md) · [电脑帧时间](desktop.md)
 
 ## 复现结果
 
@@ -16,9 +16,9 @@
 
 ## 准备外部输入
 
-1. 下载 [RC2 标准 ZIP 和可选的 PCL2 便携版](https://github.com/YU322142/Motiquies-web/releases/tag/v3.4.0-RC2)。使用原始发行文件。网站拼装的 Local 版、解压重压的文件和游玩目录会被拒绝。原始 SHA-256 见锁文件中的 base。
+1. 下载 [RC2 标准 ZIP 和可选的 PCL2 便携版](https://github.com/Motiquies/Motiquies-web/releases/tag/v3.4.0-RC2)。使用原始发行文件。网站拼装的 Local 版、解压重压的文件和游玩目录会被拒绝。原始 SHA-256 见锁文件中的 base。
 2. 使用 Temurin 21.0.10+7 和 Windows CPython 3.14.6，压缩库报告为 `1.3.1.zlib-ng`。压缩器与写入分块会影响字节结果。其他系统尚未验证。
-3. 取得 [Immersive Paintings 的固定提交](https://github.com/YU322142/ImmersivePaintings/tree/0d407af721a4ebbe1beb115c594ac0709741fa51)。脚本读取 585 个锁定输入，在外部构建目录合入三个 Java 源、四份语言改动和一份修改记录，重建随 JAR 提供的 GPL 对应源码。网页背景、游戏资源与菜单图像沿用本地合法输入。
+3. 取得 [Immersive Paintings 的固定提交](https://github.com/Motiquies/ImmersivePaintings/tree/0d407af721a4ebbe1beb115c594ac0709741fa51)。脚本读取 585 个锁定输入，在外部构建目录合入三个 Java 源、四份语言改动和一份修改记录，重建随 JAR 提供的 GPL 对应源码。网页背景、游戏资源与菜单图像沿用本地合法输入。
 4. 依照[模块说明](../../modules/rc3/)把依赖放入仓库外的平铺 SDK 目录。下表列出完整测试使用的 23 个外部编译输入。其余依赖取自原包或本轮重建的菜单。游戏和 NeoForge 库请由本机启动器安装，内嵌依赖从本地原件获得。
 5. 生成服务端升级包需另备「梦想与欲望」原件，CurseForge 项目 864781，文件 8037481。请从[作者渠道](https://www.curseforge.com/minecraft/mc-mods/create-dreams-desires/files/8037481)按许可取得，脚本会核对摘要。要组装服务端模组与玩法目录，还需要下列 18 个对应版本的外部文件。部分为既有服务端特定构建，不能假定同名上游文件可替换。
 

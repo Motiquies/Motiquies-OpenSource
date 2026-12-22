@@ -2,7 +2,7 @@
 
 Two fresh GitHub-hosted Windows jobs completed the pinned NeoForge 21.1.241 recipe at commit `75ac46fe0a2796735aad641f9850a0b4161c11bd`.
 
-[Actual run](https://github.com/YU322142/Motiquies-OpenSource/actions/runs/43985056034) · [Reviewed source PR](https://github.com/YU322142/Motiquies-OpenSource/pull/8)
+[Actual run](https://github.com/Motiquies/Motiquies-OpenSource/actions/runs/43985056034) · [Reviewed source PR](https://github.com/Motiquies/Motiquies-OpenSource/pull/8)
 
 Each job authenticated 136 initial objects through 139 transport legs (including three JDK asset redirects), executed the original 14 processor steps, and matched all seven frozen raw targets: six derived SDK parents and the official universal JAR. The 43,425 ZIP entry records, including 27,382 class entries, also match between jobs.
 

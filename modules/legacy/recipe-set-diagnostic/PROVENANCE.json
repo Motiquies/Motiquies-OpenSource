@@ -1,6 +1,6 @@
 {
   "repository": "YU322142/Recipe-Set-Diagnostic",
-  "sourceUrl": "https://github.com/YU322142/Recipe-Set-Diagnostic",
+  "sourceUrl": "https://github.com/Motiquies/Recipe-Set-Diagnostic",
   "commit": "546ad65b35c6f24618ab4aef6972250aa0b6e984",
   "originalAuthorDeclaration": "Migration audit",
   "originalLicenseDeclarations": [
@@ -40,7 +40,7 @@
   "ownerAuthorization": "User explicitly authorized open-sourcing their original customizations under MIT on 2026-11-16; external dependencies retain their original terms.",
   "sourceReview": "No copied/vendored third-party implementation, assets or conflicting source license headers found in these seven files. Original public commit and author history retained in preserved mirror/bundle.",
   "originalRelease": {
-    "originalUrl": "https://github.com/YU322142/Recipe-Set-Diagnostic/releases/download/v1.0.0/recipe-set-diagnostic-1.0.0%2Bmc1.21.1.jar",
+    "originalUrl": "https://github.com/Motiquies/Recipe-Set-Diagnostic/releases/download/v1.0.0/recipe-set-diagnostic-1.0.0%2Bmc1.21.1.jar",
     "assetId": 546691186,
     "size": 4728,
     "sha256": "a82cef8d4a0fef6ad9187338e69767cc2e9914e6320486a7ee60599d92c126e4"

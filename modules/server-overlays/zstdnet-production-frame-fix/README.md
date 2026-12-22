@@ -1,6 +1,6 @@
 # ZstdNet production frame delta: source candidate
 
-Proposed module: `server-overlays/zstdnet-production-frame-fix`. This source-only candidate preserves the two MIT Java files from [zstdnet-frame-compat](https://github.com/YU322142/zstdnet-frame-compat/tree/5ec97007f09f9de357c2aa7404c6ceb12f6c716d), upstream/fork authors and complete MIT notices. It reproduces the observed executable frame delta closely, but is **not the recovered historical producer or an exact historical production JAR**. No binary publication is approved by this source tree.
+Proposed module: `server-overlays/zstdnet-production-frame-fix`. This source-only candidate preserves the two MIT Java files from [zstdnet-frame-compat](https://github.com/Motiquies/zstdnet-frame-compat/tree/5ec97007f09f9de357c2aa7404c6ceb12f6c716d), upstream/fork authors and complete MIT notices. It reproduces the observed executable frame delta closely, but is **not the recovered historical producer or an exact historical production JAR**. No binary publication is approved by this source tree.
 
 ## Offline build
 

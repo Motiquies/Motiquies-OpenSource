@@ -6,9 +6,9 @@ This repository is a community-maintained NeoForge port of [Luke100000/Immersive
 
 ## Forks and project URLs
 
-- Maintained community fork: [YU322142/ImmersivePaintings](https://github.com/YU322142/ImmersivePaintings), branch `1.21.1-neoforge`.
+- Maintained community fork: [YU322142/ImmersivePaintings](https://github.com/Motiquies/ImmersivePaintings), branch `1.21.1-neoforge`.
 - Original upstream: [Luke100000/ImmersivePaintings](https://github.com/Luke100000/ImmersivePaintings).
-- MineAstr integration fork: [YU322142/MineAstr](https://github.com/YU322142/MineAstr), branch `minecraft-neoforge-1.21.1`.
+- MineAstr integration fork: [YU322142/MineAstr](https://github.com/Motiquies/MineAstr), branch `minecraft-neoforge-1.21.1`.
 
 The image-translation integration is maintained by these two community forks. It is not an official feature supplied by either upstream project. Report integration issues to the corresponding fork.
 

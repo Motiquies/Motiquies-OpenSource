@@ -2,7 +2,7 @@
 
 **QA-only; non-production; releaseEligible=false.** Inspects POI/villager state. This is **not read-only**: it can write diagnostic NBT, load chunks, create/load entities and spawn raw entities. Never run these commands on production worlds.
 
-Original source: [YU322142/POI-Migration-Diagnostic](https://github.com/YU322142/POI-Migration-Diagnostic) at `66403b50508284692d054093a53a744bf51e2bfd`. Original source bytes and “Migration audit” author credit are preserved; see `PROVENANCE.json` and `UPSTREAM_README.md`. This module adds an owner-authorized complete MIT LICENSE and a direct compiler build, without changing the Java implementation.
+Original source: [YU322142/POI-Migration-Diagnostic](https://github.com/Motiquies/POI-Migration-Diagnostic) at `66403b50508284692d054093a53a744bf51e2bfd`. Original source bytes and “Migration audit” author credit are preserved; see `PROVENANCE.json` and `UPSTREAM_README.md`. This module adds an owner-authorized complete MIT LICENSE and a direct compiler build, without changing the Java implementation.
 
 ## Verified offline build
 

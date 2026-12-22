@@ -30,7 +30,7 @@
 
 新增[旧主线和航空学分支的复建路径](../rebuild/from-upstream/#旧版主线与航空学分支)。本地自备 1.1.11.1 和航空学 0.0.8 的情况下，直接匹配 47 个客户端文件及两个服务端模组。另从上游模板生成五项配置，从公开源码构建 DH 与 Iris 兼容层。航空学原件的公开下载渠道尚待确认。如果只有主线输入，不能照用上述数字。
 
-[女仆餐厅工作点 1.1.0](../modules/restaurant-workpoint/rc3/)覆盖汤锅和炒锅，三个类及双端完整 JAR 已从源码复建。额外补齐的客户端 [MineAstr 0.8](https://github.com/YU322142/MineAstr/releases/tag/v0.8) 使用公开发行件，已验证 SHA-256 和 SHA-512。
+[女仆餐厅工作点 1.1.0](../modules/restaurant-workpoint/rc3/)覆盖汤锅和炒锅，三个类及双端完整 JAR 已从源码复建。额外补齐的客户端 [MineAstr 0.8](https://github.com/Motiquies/MineAstr/releases/tag/v0.8) 使用公开发行件，已验证 SHA-256 和 SHA-512。
 
 本轮新增六份作者渠道原件，完成五个双端模组和服务端专用的 SMSN 版本核对。新增九份配置，其中八份由脚本按原值生成，C2ME 取自锁定的旧上游包。女仆餐厅只调整四个元数据字段，建筑之杖只替换一个处理类。二者均从官方文件重建并核验双端摘要。另补齐资源包初始记录和 KubeJS 自动生成的示例入口。两份玩法配方后来由公开生成器补齐。另核验 [Veil 4.1.3](https://maven.blamejared.com/foundry/veil/veil-neoforge-1.21.1/4.1.3/) 的双端运行库。万象酒馆有同名但内部不同的版本，仍需按摘要区分。
 

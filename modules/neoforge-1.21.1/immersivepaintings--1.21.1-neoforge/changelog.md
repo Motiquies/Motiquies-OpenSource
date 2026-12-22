@@ -1,6 +1,6 @@
 [中文](changelog.zh-CN.md)
 
-Community fork: [YU322142/ImmersivePaintings](https://github.com/YU322142/ImmersivePaintings) · Upstream: [Luke100000/ImmersivePaintings](https://github.com/Luke100000/ImmersivePaintings) · MineAstr fork: [YU322142/MineAstr](https://github.com/YU322142/MineAstr)
+Community fork: [YU322142/ImmersivePaintings](https://github.com/Motiquies/ImmersivePaintings) · Upstream: [Luke100000/ImmersivePaintings](https://github.com/Luke100000/ImmersivePaintings) · MineAstr fork: [YU322142/MineAstr](https://github.com/Motiquies/MineAstr)
 
 # 0.7.15+1.21.1 (MineAstr target-HUD integration)
 

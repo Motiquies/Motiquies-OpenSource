@@ -8,7 +8,8 @@
 
 | 文件 | 内容与用途 |
 | --- | --- |
-| `components.json` | 93 个组件的机器可读登记：路径、角色、许可、来源状态、构建状态、比较结论和已知缺口；`serverReproductionComplete` 目前为 `false` |
+| `components.json` | 96 个组件的机器可读登记：路径、角色、许可、来源状态、构建状态、比较结论和已知缺口；`serverReproductionComplete` 目前为 `false` |
+| `legacy-repositories.json` | Motiquies 组织下 43 个相关仓库的去向：独立维护/归档、规范公开路径与 Homepage；说明见 [docs/LEGACY-REPOSITORIES.md](../docs/LEGACY-REPOSITORIES.md) |
 | `release-3.4.1-client-manifest.json` | 3.4.1 客户端 `overrides/` 4,870 项目标：每个路径的字节数、SHA-256 与生成约束 |
 | `release-3.4.1-server-manifest.json` | 3.4.1 服务端 3,902 项目标（3,897 项可逐字节核对；5 项为盘点后推进的运行态/已移除临时文件） |
 | `release-3.4.1-gap-closure.csv` | 890 项 3.4.1 基线缺口的逐项处置：类别、来源、是否可用源码/外部输入/发布归档补齐、构建配方 |

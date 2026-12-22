@@ -2,7 +2,7 @@
   "scope": "182 actual MIT runtime Java files; no runtime resources or artwork. Source ranges are provenance, never a historical manuscript claim.",
   "archiveSnapshot": "Archived dirty performance-source snapshot, base dbfbce1a5d53ca422a29a418728fbc205fbc58ca; base commit alone is insufficient.",
   "upstream": "https://github.com/tom5454/Toms-Storage",
-  "fork": "https://github.com/YU322142/Toms-Storage",
+  "fork": "https://github.com/Motiquies/Toms-Storage",
   "newContextAuthor": "Motiquies maintainers, 2026-11-16",
   "files": [
     {
