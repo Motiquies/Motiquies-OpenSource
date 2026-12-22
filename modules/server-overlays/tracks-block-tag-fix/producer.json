@@ -4,7 +4,7 @@
   "productionSha256": "3119fa84955907fd734ef77f2296ec2e546f4442bc3ae13b04046c5d71f61ccf",
   "artifact": "tracks-neoforge-1.21.1-1.0.1-block-tag-fix.1.jar",
   "sourceSha256": {
-    "build.py": "1e2e372640335770b3aa00ce21bea5f0f18dd6a54081ccc269a09b3bae1e1b0b"
+    "build.py": "8121a2d8fd1ce975841a85e3cd411dc95f92e1ed74dc43a572207f6835743b75"
   },
   "tagEntries": [
     "data/create/tags/block/safe_nbt.json",

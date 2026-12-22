@@ -13,7 +13,7 @@
     "data/create_dragons_plus/data_maps/block/fragile_fluid_tank/water.json"
   ],
   "sourceSha256": {
-    "build.py": "3a129eb925d2e457187c334a6b78d19acd7871c4615ed0734ddfd786746bdd59"
+    "build.py": "68b12591d17ca0f84e5bdcfb5f0d32a2bf1d58eb3f9f777699b1b6b3c5d4f573"
   },
   "upstreamBinaryRedistributionCleared": false,
   "condition": "Historical dedicated server lacks optional simulated mod; exactly the six listed data-map resources are removed."

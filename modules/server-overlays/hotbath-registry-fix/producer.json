@@ -56,7 +56,7 @@
     }
   },
   "ownSourceSha256": {
-    "build.py": "3a0436d8daa142df6aa0c053aa82200d26b023f9e3c79e3c957144b797423def"
+    "build.py": "8c92f8edc90cfbd67bdc3f6a20da9ed62d5d5ce492f13a9b8506b9ccade6252b"
   },
   "expectedChangedEntries": {
     "com/crabmod/hotbath/registers/ExtraEventsRegister.class": "c8c7948b4143f1a42af3a0fdcf1ce74a1c087da5dd83c0aabeebf95396d0d0f5",

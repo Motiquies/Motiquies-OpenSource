@@ -5,7 +5,7 @@
   "artifact": "worldedit-mod-7.3.8-direction-property-fix.1.jar",
   "sourceSha256": {
     "source/NeoForgeTransmogrifier.java": "a457e1a08890c515f8942a554fd940b3a293b935262401f9c91879cf55401f79",
-    "build.py": "1e2e372640335770b3aa00ce21bea5f0f18dd6a54081ccc269a09b3bae1e1b0b"
+    "build.py": "8121a2d8fd1ce975841a85e3cd411dc95f92e1ed74dc43a572207f6835743b75"
   },
   "expectedChangedEntries": {
     "com/sk89q/worldedit/neoforge/internal/NeoForgeTransmogrifier$1.class": "6b2d9dccf3bc4a099e9134202e231f711e3d3eeab0e53db91f518408466504b2",
