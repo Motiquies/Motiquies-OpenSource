@@ -63,7 +63,7 @@
     "cn/tohsaka/factory/zstdnet/core/transport/BoundedVanillaFrame.class": "5b102bdd2ec0601ca707b8b0d33562f970fbd3abd94515109d605650ef67b2bf"
   },
   "sourceSha256": {
-    "build.py": "2ea7e1a64f3f875b8459f7b923bb95816ebed5a68c7c7463defcce8bc7a7c458",
+    "build.py": "b44bd652c6a74606b34ac6edb87e2bf013c534dd0f281745c6888e747c49008c",
     "LICENSE.txt": "f16479f9690b989cb04d18d91521e4014ad91ce8f35129a322266ae2c7ee405a",
     "README.md": "51352af506ab994be219baf9ec292c9ed8910240b80475f6048baab268fe618f",
     "src/main/java/cn/tohsaka/factory/zstdnet/core/transport/BoundedVanillaFrame.java": "3e5cba4b44436d2456b9260a1f1887bf8c23271c46f580965ce8df6058ad4f20",

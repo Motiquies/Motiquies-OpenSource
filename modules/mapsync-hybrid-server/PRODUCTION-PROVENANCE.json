@@ -52,8 +52,8 @@
     "rateLimit": "November 21 archived Motiquies download controller and rate-profile fixture. The compiled controller change consists of two class entries."
   },
   "sourceFilesSha256": {
-    "build_mapsync.py": "b323412cbd89d9aafbfa57159f55e1cc3f87616c6c139ca7a9da30bd29c05592",
-    "build_production.py": "dc089b48a1d85ad715af9c221268de73c94b1ae5e12f26764bd732a8f7109b39",
+    "build_mapsync.py": "14cf9bc24e9063cf83171612708367fa3b1ddf2203394d58e8e91a192a0e467f",
+    "build_production.py": "178f3d7606bd6e4017a9908413bc4bcd5606257a43a510a3be0bfef19db1d108",
     "production-src/DownloadController.java": "b5663c31de75c816e2a3b208c0f25eeb06eb6fda111b438ceceb38c80d0d1628",
     "production-src/MapSyncerCommandLogic.java": "b27709b6a1af306def61350a65ed03689b06d6554ec8b1ccd24a9fac17a9869c",
     "production-src/ServerSyncHandlerLogic.java": "6cb073135605e67875f5fc7c0e232fe8d26f210f450070b785dfc14a443dc922",
