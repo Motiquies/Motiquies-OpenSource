@@ -59,10 +59,10 @@
 
 19. [女仆餐厅工作点 1.1.0](../../modules/restaurant-workpoint/rc3/)的八个依赖中，六个来自 --sdk，另两个是第 17 项生成的女仆餐厅和上游 8061852 的东方女仆原件。提供 --java-home 后，工具从源码编译汤锅、炒锅与注册入口，逐个核对三个类，再比对两端完整 JAR。请同时保留 notices/restaurant-workpoint 下的许可和署名文件。旧版 1.0.0 的独立入口不变。
 
-20. 客户端使用 [MineAstr v0.8](https://github.com/YU322142/MineAstr/releases/tag/v0.8) 的 mineastr-neoforge-1.21.1-0.8.jar。下载器仅接受该附件的一次指定跳转。下载失败时，可从发行页手动取得原件并放进缓存。不要用其他版本或源码包替代。这项是使用公开发行件复建客户端，未验证从 MineAstr 源码重新编译。
+20. 客户端使用 [MineAstr v0.8](https://github.com/Motiquies/MineAstr/releases/tag/v0.8) 的 mineastr-neoforge-1.21.1-0.8.jar。下载器仅接受该附件的一次指定跳转。下载失败时，可从发行页手动取得原件并放进缓存。不要用其他版本或源码包替代。这项是使用公开发行件复建客户端，未验证从 MineAstr 源码重新编译。
 
 21. 如要对照旧版的九份菜单主题，把 [FancyMenu 3.9.10 NeoForge](https://modrinth.com/mod/fancymenu/version/3.9.10-1.21.1-neoforge) 原件放在仓库外，指定 `--theme-source ../fancymenu_neoforge_3.9.10_MC_1.21.1.jar`，同时提供 `--java-home` 与 `--sdk`。由[导出程序](menu_themes.py)核对原件、MC 开发库、Brigadier、Gson 和 Log4j API 的 SHA-256，随后在临时目录调用原版主题序列化接口。缺省时保留九个缺口。只复原 RC3 旧配置，不将 FancyMenu 加入运行模组，也不分发作者主题。
-22. 需要还原早期迁移组件时，检出 [migration-collab-repo 固定版本](https://github.com/YU322142/migration-collab-repo/tree/354bf6af8d186d7b154c8423cbafa3e9a28a7349)，把根目录传给 `--migration-sources`，配合 `--sdk`、`--guard-sdk` 和 `--java-home`。工具读取 [迁移输入锁](migration-inputs.json) 指定的文件，校验后从源码编译复活视角、快乐恶魂和万象下界兼容组件，并重建 Create Nerfad 与 Potted Farms。每个 JAR 都需同时命中两端的锁定摘要。没有 `--guard-sdk` 时跳过快乐恶魂和万象下界。原作者及资源许可沿用对应项目，外部输入留在本机。
+22. 需要还原早期迁移组件时，使用已整合进公开仓库的迁移快照：把 `archive/migration-baseline` 传给 `--migration-sources`，配合 `--sdk`、`--guard-sdk` 和 `--java-home`。工具读取 [迁移输入锁](migration-inputs.json) 指定的文件，校验后从源码编译复活视角、快乐恶魂和万象下界兼容组件，并重建 Create Nerfad 与 Potted Farms。每个 JAR 都需同时命中两端的锁定摘要。没有 `--guard-sdk` 时跳过快乐恶魂和万象下界。4 个锁定 PNG 由 [迁移资产清单](migration-assets.json) 登记，可用 `python -B rebuild/from-upstream/fetch.py <cache-dir>` 下载，或把已有文件放进任一 `--cache` 目录；`migration_inputs.source()` 会按 SHA-256 查找。原作者及资源许可沿用对应项目，外部输入留在本机。完整快照、历史配置和其他未复制文本的查找方式见 [迁移仓库整合说明](../../docs/MIGRATION-REPO-INTEGRATION.md)。
 23. 上述迁移源也用于生成三份 RC3 客户端历史默认设置。它们只用于发行件比对，不能拿来覆盖正在运行的认证配置。TaCZ 四份设置由锁定的 1.2.0-hotfix 原件和历史选项生成。两份语音设置使用 [Simple Voice Chat 2.6.21](https://modrinth.com/mod/simple-voice-chat/version/dbzBkplC) 的配置说明。该原件只作为编译输入，不会被加入成品。所有配置均逐文件核对目标 SHA-256。
 
 

@@ -9,6 +9,7 @@
 | 文档 | 内容 |
 | --- | --- |
 | [项目结构](PROJECT-STRUCTURE.md) | 目录地图、3.4.1 数据流、模块分类、锁文件作用、注释约定与修改流程 |
+| [迁移协作仓库整合说明](MIGRATION-REPO-INTEGRATION.md) | 原 migration-collab-repo 整合位置、锁定 PNG 资产、历史配置查找与构建用法 |
 | [全部定制复现标准](COMPLETE-REPRODUCTION.md) | 各项修复与工具的验收闭环、权利边界和数据保护要求 |
 | [复现缺口清单](REPRODUCTION-GAPS.md) | 当前未关闭的源码、输入、授权和运行态缺口 |
 | [3.4.1 构建与验收](RELEASE-3.4.1.md) | 3.4.1 版本构成、打包入口、升级说明、上线回执和容量基线 |

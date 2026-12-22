@@ -22,18 +22,16 @@
 
 ### `migration-baseline/`
 
-迁移基线的公开子集：
+原 `migration-collab-repo` 固定提交 `354bf6af8d186d7b154c8423cbafa3e9a28a7349`
+的公开整合子集，包含 3.4.1 重建锁定的文本源文件、相关端口许可证/说明、迁移文档、
+工具、补丁、制品索引和资源错误覆盖层。4 个锁定 PNG 由
+`rebuild/from-upstream/migration-assets.json` 登记并从组织资产仓库
+`Motiquies/release-assets` 的 `migration-354bf6af` Release 获取；完整历史快照见
+同一 Release 的 `migration-collab-repo-354bf6af.zip` 或闭源仓库
+`Motiquies-Customizations/archive/migration-baseline/`。
 
-- `pack/`：少量从上游模板生成的客户端/服务端配置（当前只保留重建引用的
-  `buildguide.cfg`、chunky 任务属性与 `overworld.json` 维度类型）。
-- `outputs/projects/resource-error-overlay-1.21.1/`：资源错误覆盖层的源码、构建
-  脚本和审计记录（纯文本资源，无 JAR）。
-
-迁移源码的完整公开版本位于固定提交的 `YU322142/migration-collab-repo`
-（`354bf6af8d186d7b154c8423cbafa3e9a28a7349`）；本目录只保留重建流程需要归档的
-少量文本。部分更大体量的迁移端口（如 TrueUUID、XiyusLogin 源码）不复制进本
-仓库，按 `rebuild/from-upstream/README.md` 和 `migration-inputs.json` 从该固定
-提交取得。
+完整说明与历史配置查找方式见 [迁移仓库整合说明](../docs/MIGRATION-REPO-INTEGRATION.md)
+和[本目录 README](migration-baseline/README.md)。
 
 ## 维护说明
 

@@ -1,5 +1,11 @@
-"""Build historical compatibility components from a pinned public migration checkout."""
-from pathlib import Path
+"""Build historical compatibility components from a pinned public migration checkout.
+
+The public tree keeps the text inputs required by the locked builders under
+archive/migration-baseline; binary PNG inputs are supplied through --cache or
+fetch.py's release-asset mirror. Passing a complete pinned checkout as
+--migration-sources remains supported.
+"""
+from pathlib import Path, PurePosixPath
 from hashlib import sha256
 import json
 import os
@@ -9,27 +15,59 @@ import subprocess
 from guards import deflate, pack
 
 LOCK = json.loads(Path(__file__).with_name('migration-inputs.json').read_bytes())
+ASSETS = json.loads(Path(__file__).with_name('migration-assets.json').read_bytes())
+BINARY_SUFFIXES = {'.png', '.jpg', '.ogg'}
 
 
-def source(checkout, key, expected):
-    """Read a source file inside the pinned checkout, normalizing text line endings and verifying its digest."""
+def source(checkout, key, expected, caches=()):
+    """Read one locked migration input, falling back to SHA-256 matched cache files.
+
+    Text inputs from the checkout normalize CRLF to LF before hashing; binary
+    assets are kept byte-exact. A missing PNG entry such as icon.png or
+    trueuuid-banner.png is located by digest in the --cache directories.
+    """
     root = (checkout / 'projects/ports').resolve(strict=True)
-    path = (root / key).resolve(strict=True)
-    if not path.is_relative_to(root):
-        raise ValueError('migration input outside source directory')
-    data = path.read_bytes()
-    if path.suffix.lower() not in {'.png', '.jpg', '.ogg'}:
+    name = PurePosixPath(key)
+    path = (root / key).resolve(strict=True) if (root / key).exists() else None
+    if path is not None:
+        if not path.is_relative_to(root):
+            raise ValueError('migration input outside source directory')
+        data = path.read_bytes()
+        binary = path.suffix.lower() in BINARY_SUFFIXES
+    else:
+        if '..' in name.parts or name.is_absolute() or '\\' in key or ':' in key:
+            raise ValueError('migration input outside source directory')
+        binary = name.suffix.lower() in BINARY_SUFFIXES
+        data = None
+        for folder in caches:
+            folder = Path(folder)
+            if not folder.is_dir():
+                continue
+            for candidate in sorted(folder.rglob('*')):
+                if not candidate.is_file() or candidate.is_symlink():
+                    continue
+                raw = candidate.read_bytes()
+                normalized = raw if binary else raw.replace(b'\r\n', b'\n')
+                if sha256(normalized).hexdigest() == expected:
+                    data = normalized
+                    break
+            if data is not None:
+                break
+        if data is None:
+            raise FileNotFoundError(
+                'missing migration input: ' + key + ' (provide the locked file in --cache; see migration-assets.json)')
+    if not binary:
         data = data.replace(b'\r\n', b'\n')
     if sha256(data).hexdigest() != expected:
         raise ValueError('migration input mismatch: ' + key)
     return data
 
 
-def client_templates(checkout, client):
+def client_templates(checkout, client, caches=()):
     """Only historical client defaults. No runtime or server config is read."""
     outputs = {}
     for name, spec in LOCK['clientTemplates'].items():
-        text = source(checkout, spec['source'], spec['sha256']).decode()
+        text = source(checkout, spec['source'], spec['sha256'], caches).decode()
         lines = []
         for line in spec['lines']:
             if isinstance(line, str):
@@ -66,7 +104,7 @@ def pitch(args, root, client, server, digest):
     inputs = {}
     sources = []
     for key, expected in spec['sources'].items():
-        data = source(args.migration_sources, key, expected)
+        data = source(args.migration_sources, key, expected, getattr(args, 'cache', ()))
         rel = key.removeprefix('respawn-pitch-compat/')
         if rel.endswith('.java'):
             path = stage / Path(rel).name

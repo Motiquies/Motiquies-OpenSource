@@ -549,7 +549,7 @@ def assemble(args, historical, templates):
         from profile_templates import materialize
         edits.update(materialize(available, FILES))
         if args.migration_sources:
-            edits.update(migration_inputs.client_templates(args.migration_sources, FILES))
+            edits.update(migration_inputs.client_templates(args.migration_sources, FILES, args.cache))
         import menu_themes
         import archived_menu
         import storage_defaults
@@ -688,7 +688,8 @@ if __name__ == '__main__':
     cli.add_argument('--book-sdk', type=Path, help='SDK root for both Patchouli integrations')
     cli.add_argument('--dummy-sdk', type=Path, help='Locked server dummy and Sponge Mixin directory')
     cli.add_argument('--guard-sdk', type=Path, help='Additional locked dependencies for five shared guards')
-    cli.add_argument('--migration-sources', type=Path, help='Optional pinned public migration-collab-repo checkout')
+    cli.add_argument('--migration-sources', type=Path,
+                     help='Optional migration source root; use archive/migration-baseline for the in-repository snapshot')
     cli.add_argument('--protocol-jdk', type=Path, help='JDK 17 home to enable TrueUUID release reconstruction')
     cli.add_argument('--uuid-sdk', type=Path, help='Additional locked TrueUUID compiler dependencies')
     cli.add_argument('--carrier-client', type=Path, help='Local Java 1.21.11 client JAR for the legacy carrier only')

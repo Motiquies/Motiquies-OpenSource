@@ -82,7 +82,7 @@ def build(args, root, client, server, digest):
         stage.mkdir()
         files, sources = {}, []
         for key, checksum in spec['inputs'].items():
-            raw = source(args.migration_sources, spec['base'] + '/' + key, checksum)
+            raw = source(args.migration_sources, spec['base'] + '/' + key, checksum, getattr(args, 'cache', ()))
             if key.endswith('.java'):
                 path = stage / Path(key).name
                 with path.open('xb') as out:

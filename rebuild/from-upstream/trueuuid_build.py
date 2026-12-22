@@ -53,7 +53,7 @@ def build(args, root, client, digest):
     if client['overrides/mods/' + name][0] != LOCK['sha256']:
         raise ValueError('wrong TrueUUID release')
     libs = classpath([args.sdk, args.guard_sdk, args.codec_sdk, args.uuid_sdk], digest)
-    inputs = {k: source(args.migration_sources, BASE + k, v) for k, v in LOCK['inputs'].items()}
+    inputs = {k: source(args.migration_sources, BASE + k, v, getattr(args, 'cache', ())) for k, v in LOCK['inputs'].items()}
     work = root / 'trueuuid'
     work.mkdir()
     classes = work / 'classes'

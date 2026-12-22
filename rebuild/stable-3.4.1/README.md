@@ -11,7 +11,7 @@
 
 1. 官方 Mechanomania 1.1.13.1 与 1.1.12.0 原包（及可选的 1.1.11.1、航空学 0.0.8 历史包）。从正规发布渠道取得。
 2. 按 `rebuild/from-upstream/README.md` 与 `inputs.json` 准备的 Modrinth/CurseForge 等原件缓存，以及 JDK 21、JDK 17（TrueUUID 协议层）和可选的 JDK `javac`、WinRAR 7.22。
-3. 各可选组件的开发依赖目录：`--sdk`、`--guard-sdk`、`--book-sdk`、`--dummy-sdk`、`--map-sdk`、`--map-source`、`--map-base`、`--migration-sdk`、`--pass-sdk`、`--painting-source`、`--painting-sdk`、`--shared-sdk`、`--codec-sdk`、`--uuid-sdk`，以及公开迁移仓库 `YU322142/migration-collab-repo` 的固定提交 `354bf6af8d186d7b154c8423cbafa3e9a28a7349`。这些路径均在本仓库外。
+3. 各可选组件的开发依赖目录：`--sdk`、`--guard-sdk`、`--book-sdk`、`--dummy-sdk`、`--map-sdk`、`--map-source`、`--map-base`、`--migration-sdk`、`--pass-sdk`、`--painting-source`、`--painting-sdk`、`--shared-sdk`、`--codec-sdk`、`--uuid-sdk`（这些路径均在本仓库外）。迁移源码已整合进 `archive/migration-baseline`；4 个锁定 PNG 可从 `Motiquies/release-assets` 下载（`python -B rebuild/from-upstream/fetch.py <cache-dir>`），构建时通过 `--cache` 提供。
 4. 3.4.1 客户端覆盖层缓存：`archive/rc4c-handoff/rebuild-baseline/release-3.4.1-client-overlay/manifest.json` 锁定 28 项覆盖文件；其中 22 份文本已归档，2 张上游 UI PNG（`default.png`、`neko.png`）与 4 个资源包/光影 ZIP 由 `--external-cache` 提供（可从正式 3.4.1 客户端包 `overrides/` 提取，文件名不限，按 SHA-256 查找）。
 5. 服务端配置与运行数据由操作者从自己的生产只读快照或运维恢复流程提供；`registry/release-3.4.1-gap-closure.csv` 区分了默认配置、共享客户端配置、生产独有配置与运行生成数据。
 
@@ -30,7 +30,7 @@ python -B rebuild/from-upstream/build.py \
   --map-base <mapsyncer-1.0.4beta2-neoforge-1.21.jar> --migration-sdk <migration-sdk> \
   --painting-source <ImmersivePaintings-checkout> --painting-sdk <paint-sdk> \
   --server-resources --shared-sdk <shared-sdk> --hotbath-source <ExtraEventsRegister.java> \
-  --codec-sdk <codec-sdk> --migration-sources <migration-collab-repo> \
+  --codec-sdk <codec-sdk> --migration-sources archive/migration-baseline \
   --protocol-jdk <jdk17> --uuid-sdk <uuid-sdk> \
   --carrier-client <minecraft-1.21.11.jar> \
   --vanilla <client-1.21.1-20240808.144430-extra.jar> \

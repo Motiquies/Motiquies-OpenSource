@@ -9,7 +9,7 @@
 | Yuushya | 先做 Patchouli 兼容，再运行公开复建器的 `--yuushya-winrar` 语言步骤 | [Patchouli 资源构建](../../../modules/server-overlays/yuushya-patchouli-safe/README.md)，保留作者原版中英文声明 |
 | Tom Storage | 锁定的 3.4.1 客户端基线和[规范性能源码](../../../modules/neoforge-1.21.1/tom-storage-performance-runtime-source/README.md) | `build-tom-341-server.py` 应用 `tom-production-cache.patch`，仅重编 `PlatformInventoryAccess` 及其内部类 |
 | TrueUUID | [公开复建入口](../../../rebuild/from-upstream/README.md)的 `--protocol-jdk` 及 `--uuid-sdk` | `build-trueuuid-341-server.py` 应用 `archive/rc4c-handoff/next52/auth.patch` |
-| XiyusLogin | 锁定的迁移版客户端基线和固定提交 `YU322142/migration-collab-repo@354bf6af8d186d7b154c8423cbafa3e9a28a7349` 的 `projects/ports/xiyuslogin-migration` 源码（操作者外部检出） | [登录提醒构建](../../../archive/rc4c-handoff/premium-reminder/build.py)，`--jdk` 传 JDK 的 bin 目录 |
+| XiyusLogin | 锁定的迁移版客户端基线和公开归档 `archive/migration-baseline/projects/ports/xiyuslogin-migration` 源码 | [登录提醒构建](../../../archive/rc4c-handoff/premium-reminder/build.py)，`--jdk` 传 JDK 的 bin 目录 |
 
 Tom 的 `--source` 指向规范性能源码里的 `src/main/java/com/tom/storagemod/inventory/PlatformInventoryAccess.java`。`--sdk` 使用 NeoForge 21.1.248 的平铺编译依赖，加载已应用 NeoForge 的 `neoforge-21.1.248-client.jar`，SHA-256 为 `01ba27020f208050884661ff393be3c392e02853d91825f9d5f1bb694282e83b`。用 `--patch tom-production-cache.patch` 和 Temurin 21.0.10+7 的 `javac` 构建。
 

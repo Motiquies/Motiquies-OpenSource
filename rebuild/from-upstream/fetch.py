@@ -1,4 +1,4 @@
-"""Opt-in download of fixed public artifacts to a local cache. No redistribution."""
+"""Opt-in download of fixed public artifacts and locked migration assets to a local cache."""
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import quote, urlsplit
 from urllib.request import build_opener, HTTPRedirectHandler, Request
@@ -10,7 +10,8 @@ import re
 
 SOURCES = json.loads(Path(__file__).with_name('inputs.json').read_bytes())
 LOCK = SOURCES['modrinth'] | SOURCES['curseforge'] | SOURCES['ftb'] | SOURCES['veil'] | SOURCES['mineastr']
-MINEASTR = 'https://github.com/YU322142/MineAstr/releases/download/v0.8/mineastr-neoforge-1.21.1-0.8.jar'
+MIGRATION_ASSETS = json.loads(Path(__file__).with_name('migration-assets.json').read_bytes())['assets']
+MINEASTR = 'https://github.com/Motiquies/MineAstr/releases/download/v0.8/mineastr-neoforge-1.21.1-0.8.jar'
 MINEASTR_CDN = ('https://release-assets.githubusercontent.com/github-production-release-asset/'
                 '1314608752/5244fec5-de3e-4366-9ea1-35d66259edc5')
 
@@ -99,16 +100,36 @@ def fetch(root, key):
             dst.write(data)
 
 
+def fetch_migration_asset(root, key, entry):
+    """Download one mirrored PNG from Motiquies/release-assets and verify size and SHA-256."""
+    target = root / entry['asset']
+    expected = entry['sha256']
+    if target.is_file():
+        data = target.read_bytes()
+    else:
+        request = Request(entry['url'], headers={'User-Agent': 'Motiquies/Motiquies-OpenSource/rc3-rebuild'})
+        with build_opener().open(request, timeout=55) as response:
+            data = response.read(8 * 1024 * 1024)
+    if len(data) != entry['bytes'] or hashlib.sha256(data).hexdigest() != expected:
+        raise ValueError('migration asset verification failed: ' + key)
+    if not target.exists():
+        with target.open('xb') as dst:
+            dst.write(data)
+
+
 def main(root):
-    """Fetch every locked artifact concurrently and return nonzero if any failed."""
+    """Fetch every locked artifact and migration asset concurrently and report failures."""
     root.mkdir(parents=True, exist_ok=True)
     failed = 0
+    total = len(LOCK) + len(MIGRATION_ASSETS)
     with ThreadPoolExecutor(3) as workers:
-        for key, task in [(k, workers.submit(fetch, root, k)) for k in LOCK]:
+        tasks = [(k, workers.submit(fetch, root, k)) for k in LOCK]
+        tasks += [(k, workers.submit(fetch_migration_asset, root, k, v)) for k, v in MIGRATION_ASSETS.items()]
+        for key, task in tasks:
             if task.exception():
                 failed += 1
                 print('unavailable', key, type(task.exception()).__name__, flush=True)
-    print('verified', len(LOCK) - failed, 'unavailable', failed)
+    print('verified', total - failed, 'unavailable', failed)
     return int(bool(failed))
 
 

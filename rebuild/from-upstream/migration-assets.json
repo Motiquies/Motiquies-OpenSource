@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "release": "https://github.com/Motiquies/release-assets/releases/tag/migration-354bf6af",
+  "fullSnapshot": {
+    "asset": "migration-collab-repo-354bf6af.zip",
+    "url": "https://github.com/Motiquies/release-assets/releases/download/migration-354bf6af/migration-collab-repo-354bf6af.zip",
+    "bytes": 112056288,
+    "sha256": "0b39619a13f899f75da520845b486a5d2f758e60b3bfb1d74da7c1dc35749c05"
+  },
+  "assets": {
+    "create-nerfad-1.21.1-neoforge/icon.png": {
+      "asset": "create-nerfad-icon.png",
+      "url": "https://github.com/Motiquies/release-assets/releases/download/migration-354bf6af/create-nerfad-icon.png",
+      "bytes": 3008,
+      "sha256": "913c53a04c05e10f17851816402ed4a1b2d2cf5e3dcdd523c820373720d37814"
+    },
+    "potted-farms-1.21.1-equivalence-full/unpacked/pack.png": {
+      "asset": "potted-farms-pack.png",
+      "url": "https://github.com/Motiquies/release-assets/releases/download/migration-354bf6af/potted-farms-pack.png",
+      "bytes": 322442,
+      "sha256": "defddd14fdb19fdc2862c6cb093d61b2a4c1b37d4dbe9ffced1199a772c2c3fe"
+    },
+    "potted-farms-1.21.1-equivalence-full/unpacked/potted-farms_pack.png": {
+      "asset": "potted-farms_pack.png",
+      "url": "https://github.com/Motiquies/release-assets/releases/download/migration-354bf6af/potted-farms_pack.png",
+      "bytes": 322442,
+      "sha256": "defddd14fdb19fdc2862c6cb093d61b2a4c1b37d4dbe9ffced1199a772c2c3fe"
+    },
+    "trueuuid-login-proxy-fix/platform/neoforge/1.21.1/src/main/resources/trueuuid-banner.png": {
+      "asset": "trueuuid-banner.png",
+      "url": "https://github.com/Motiquies/release-assets/releases/download/migration-354bf6af/trueuuid-banner.png",
+      "upstreamUrl": "https://raw.githubusercontent.com/YuWan-030/TrueUUID/main/platform/neoforge/1.21.1/src/main/resources/trueuuid-banner.png",
+      "bytes": 46,
+      "sha256": "6fe03e95333c56656c890b0d9af48ed98719ced49bbcc190728cb572e224a2e2"
+    }
+  }
+}
