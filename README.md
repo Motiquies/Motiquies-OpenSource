@@ -1,5 +1,8 @@
 # Motiquies Open Source
 
+> **独立维护 / Independently maintained:** 本仓库是 Motiquies 的公开源码单仓，继续作为独立项目维护。其他 Motiquies 相关仓库的去向（独立维护或已归档）见[仓库总览与归档说明](docs/LEGACY-REPOSITORIES.md)。  
+> This is the public Motiquies source monorepo and continues to be maintained independently. See the [repository overview and archive index](docs/LEGACY-REPOSITORIES.md) for related repositories.
+
 Motiquies 的定制修复、兼容层、数据迁移和构建工具。目标是让服务器的全部定制修改可以从公开源码和明确的上游依赖复现，并遵守每个组件的许可证。
 
 - **上游来源**：服务器的大量内容来自 **[Mechanomania（MoePus）](https://www.curseforge.com/minecraft/modpacks/mechanomania)**。上游整合包、自带修改和 Motiquies 新增补丁分别追溯，不能因文件位于服务器或本仓库就认定为 Motiquies 原创。详见[上游归属与许可边界](docs/UPSTREAM-MECHANOMANIA.md)。
