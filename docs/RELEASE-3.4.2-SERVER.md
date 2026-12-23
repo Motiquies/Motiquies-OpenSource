@@ -31,3 +31,10 @@
 1. `printf 'list\n' | sudo -u mcconsole /home/mcconsole/rcon-connect.sh` 确认无人。
 2. `sudo /home/opencode/scripts/motiquies-rollback-mod.sh --backup /srv/motiquies/backups/release-20261223T064710Z`（或当前 `latest`）。
 3. 脚本会恢复 `changed-mods/gammazone-1.0.0.jar`、移除新 JAR、启动服务并校验 RCON、FRP 与端口。
+
+## 发布核对
+
+- GitHub Release [`v3.4.2`](https://github.com/Motiquies/Motiquies-web/releases/tag/v3.4.2) 的 6 个资产（标准包、便携包、更新器包及各自 SHA-256）已发布，API 摘要与本地一致。
+- 中国线路镜像 `/对外/独家资源/MC服务器客户端/` 已补充两个 ZIP 与校验文件；从公开 `322142.xyz` 链接完整下载两个 ZIP，SHA-256 分别与发布值一致。
+- 官网提交 `578c7d3188ba3c6982f4b2c5f9cc3d7ae344ba10` 已由 GitHub Actions 部署成功；`motiquies.yuchan.moe` 与 `mc.yzstu.top` 均返回该提交的 `deploy-version.txt`，下载页、首页统计、页脚版本、模组目录和语音问答均已核对为 3.4.2。
+- 官网 `/downloads/` 的 `Motiquies-3.4.2-CurseForge.zip`（增量载体）与两份 3.4.2 更新清单已在两个域名完成字节范围或全文回读。
