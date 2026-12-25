@@ -1,8 +1,8 @@
 # 文档中心
 
 这里汇总项目的背景、版本状态、构建方式与各目录入口。第一次阅读建议先看
-[项目结构](PROJECT-STRUCTURE.md)，要重建 3.4.2 直接看
-[3.4.2 双端重建入口](../rebuild/stable-3.4.2/README.md)。
+[项目结构](PROJECT-STRUCTURE.md)，要重建 3.4.3 直接看
+[3.4.3 双端重建入口](../rebuild/stable-3.4.3/README.md)。
 
 ## 文档导航
 
@@ -13,6 +13,9 @@
 | [仓库总览与归档说明](LEGACY-REPOSITORIES.md) | 继续独立维护的仓库、归档仓库与公开源码位置、历史 Release 和旧内容查找 |
 | [全部定制复现标准](COMPLETE-REPRODUCTION.md) | 各项修复与工具的验收闭环、权利边界和数据保护要求 |
 | [复现缺口清单](REPRODUCTION-GAPS.md) | 当前未关闭的源码、输入、授权和运行态缺口 |
+| [3.4.3 构建与验收](RELEASE-3.4.3.md) | 3.4.3 版本构成、Gamma Zone 1.2.0、更新链与上线回执 |
+| [3.4.3 来源核对](RELEASE-3.4.3-SOURCES.md) | 3.4.3 Gamma Zone 1.2.0、许可证、菜单来源与隔离验收 |
+| [3.4.3 服务端部署](RELEASE-3.4.3-SERVER.md) | 3.4.3 生产备份、部署、健康检查和回滚记录 |
 | [3.4.2 构建与验收](RELEASE-3.4.2.md) | 3.4.2 版本构成、打包入口、升级说明与上线回执 |
 | [3.4.2 来源核对](RELEASE-3.4.2-SOURCES.md) | 3.4.2 新增/更新模组、许可证、默认配置与更新链来源 |
 | [3.4.2 服务端部署](RELEASE-3.4.2-SERVER.md) | 3.4.2 生产备份、部署、健康检查和回滚记录 |
@@ -47,7 +50,7 @@ Motiquies 的定制修复、兼容层、数据迁移和构建工具。目标是�
 
 ## 版本与重建入口
 
-- **3.4.2 当前版本**：按[3.4.2 双端重建入口](../rebuild/stable-3.4.2/README.md)在 3.4.1 正式包基础上更新 Gamma Zone、加入 Simple Voice Chat 并生成更新器载体；发布记录见[3.4.2 构建与验收](RELEASE-3.4.2.md)。
+- **3.4.3 当前版本**：按[3.4.3 双端重建入口](../rebuild/stable-3.4.3/README.md)在 3.4.2 正式双包基础上更新 Gamma Zone 至 1.2.0、重编菜单并生成更新载体；发布记录见[3.4.3 构建与验收](RELEASE-3.4.3.md)。
 - **3.4.1 基线重建**：按[3.4.1 双端重建入口](../rebuild/stable-3.4.1/README.md)准备外部输入并重建客户端/服务端；发布记录见[3.4.1 构建与验收](RELEASE-3.4.1.md)。
 - **从 Mechanomania 原包重建 RC3**：[rebuild/from-upstream](../rebuild/from-upstream/)不需要旧版 Motiquies，目前可生成部分文件，文档列出了实际验证结果与尚缺内容。
 - **已有 RC2 时重建 RC3 标准包、便携包和服务端升级包**：[rebuild/rc3](../rebuild/rc3/)；电脑实测对照见 [desktop.md](../rebuild/rc3/desktop.md)。

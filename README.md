@@ -14,11 +14,11 @@ Motiquies 的定制修复、兼容层、数据迁移和构建工具。目标是�
 | --- | --- |
 | 第一次了解项目、版本状态和全部文档 | [文档中心](docs/README.md) |
 | 了解目录地图与阅读顺序 | [项目结构](docs/PROJECT-STRUCTURE.md) |
-| 重建 3.4.2 客户端与服务端 | [3.4.2 双端重建入口](rebuild/stable-3.4.2/README.md) |
+| 重建 3.4.3 客户端与服务端 | [3.4.3 双端重建入口](rebuild/stable-3.4.3/README.md) |
 | 查找组件源码、许可和构建方法 | [组件索引](modules/README.md) · [组件登记](registry/components.json) |
 | 查看当前缺口与验收标准 | [缺口清单](docs/REPRODUCTION-GAPS.md) · [全部定制复现标准](docs/COMPLETE-REPRODUCTION.md) |
 | 查工具、清单、归档和测试 | [tools](tools/README.md) · [registry](registry/README.md) · [archive](archive/README.md) · [tests](tests/README.md) |
-| 查看 3.4.2 发布记录、来源核对与部署记录 | [构建与验收](docs/RELEASE-3.4.2.md) · [来源核对](docs/RELEASE-3.4.2-SOURCES.md) · [服务端部署](docs/RELEASE-3.4.2-SERVER.md) |
+| 查看 3.4.3 发布记录、来源核对与部署记录 | [构建与验收](docs/RELEASE-3.4.3.md) · [来源核对](docs/RELEASE-3.4.3-SOURCES.md) · [服务端部署](docs/RELEASE-3.4.3-SERVER.md) |
 | 查历史 RC3/RC2、RC4 与 Android 组件 | [RC3 组件与复编](modules/rc3/README.md) · [从上游重建 RC3](rebuild/from-upstream/README.md) · [RC4 经典机械](modules/rc4/dnd-legacy-core/) · [RC4 性能实验版](modules/rc4/performance/) · [Krypton Android](modules/krypton-android/) |
 
 ## 当前状态（摘要）
