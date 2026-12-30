@@ -26,10 +26,14 @@ JAR/SDK 由维护者在仓库外准备；GPL-3.0 许可与说明见该目录 REA
 | `build-trueuuid-341-server.py` | 在锁定客户端基线源码上应用 `archive/rc4c-handoff/next52/auth.patch`，编译服务端登录兼容类 |
 | `tom-production-cache.patch` | Tom Storage 服务端缓存覆盖补丁 |
 
+## `bridge-350/`
+
+[3.5.0 自动更新过渡版](bridge-350/README.md) 提供进度显示、退出后替换引导程序、失败重试和回退检查。只用两份已发布的标准客户端加平铺 SDK 即可在仓库外复现玩家文件。签名计划验收另需受控的外部输入。
+
 ## `updater-bootstrap-migration/`
 
 3.4.1 更新器启动组件从旧版迁移到 `3.4.0-RC10` 的构建、发布计划与验证工具；
 目录内 [README](updater-bootstrap-migration/README.md) 说明每个脚本。
 
-使用前先准备外部输入；每个脚本都支持 `--help`。修改脚本时遵循
+使用前请阅读各目录说明并准备外部输入。修改脚本时遵循
 [Tools 说明](../README.md)和[项目结构](../../docs/PROJECT-STRUCTURE.md)的边界约定。
