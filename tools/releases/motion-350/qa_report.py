@@ -111,6 +111,120 @@ def layout(page, name):
     page.screenshot(path=str(out / (name + ".png")), full_page=True)
 
 
+def conditions(page):
+    raw = samples()
+    stamp = "1751321375000"
+    stem = "bench-" + stamp
+    durations = [int(line["frame_ns"]) for line in csv.DictReader(io.StringIO(raw.decode("utf-8-sig")))]
+    n = len(durations)
+    seconds = sum(durations) / 1e9
+    over = sum(t > 33333333 for t in durations)
+    # Raw header and driver text must not enter HTML or the copyable summary.
+    secret = "not-a-real-user-90"
+    header = "\r\n".join(
+        [
+            "FPS 54.57",
+            "2560x1600 render=8 sim=6 vsync=false fpsLimit=120 heapMiB=6400",
+            "dh_shader=true transforms=false placement=false textures=false ambient=false map=false radar=false map_progress=false combat=true roster=false dh_render=off",
+            f"java=21.0.10+7-LTS arch=amd64 cores=9 player={secret} shaders=false",
+            f'gpu=<input value="{secret}">',
+            f"start_epoch_ms={stamp} spark_local_requested=false",
+            f"frames={n} seconds={seconds} slow_count={(n + 99) // 100} over_33ms={over}",
+            "source=" + secret,
+        ]
+    ).encode("utf-8-sig")
+
+    def obj(value=header, name=stem + ".txt"):
+        return {"name": name, "mimeType": "text/plain", "buffer": value}
+
+    source = {"name": stem + ".csv", "mimeType": "text/csv", "buffer": raw}
+
+    def select(ix, files, first="open"):
+        page.locator(f"#{first}{ix}").set_input_files(files)
+        page.wait_for_function(
+            "i=>!document.getElementById('msg'+i).innerText.includes('正在核对')", arg=ix
+        )
+
+    select(0, [source, obj()])
+    assert page.evaluate("sets[0].env.slice(0,9)") == [
+        "关",
+        "关",
+        "2560 × 1600",
+        "8 区块",
+        "6 区块",
+        "关",
+        "120 FPS",
+        "6400 MiB",
+        "关",
+    ]
+    verify(page, 0, test_frame_times(raw))
+    select(1, [source])
+    assert (
+        page.locator("#later1").is_visible() and "尚未核对" in page.locator("#envNote").inner_text()
+    )
+    select(1, obj(header.replace(b"shaders=false", b"shaders=true")), "side")
+    assert "光影 关 → 开" in page.locator("#envNote").inner_text()
+    assert "远景绘制 关 → 开" not in page.locator("#envNote").inner_text()
+    assert page.locator("#later1").is_hidden()
+    page.locator("#env0 summary").click()
+    page.locator("#env1 summary").click()
+    for width in [320, 390, 768, 1536]:
+        page.set_viewport_size(dict(width=width, height=906))
+        layout(page, "settings-" + str(width))
+    with page.expect_download() as download:
+        page.locator("#export").click()
+    export = out / "with-settings.txt"
+    download.value.save_as(export)
+    text = export.read_text("utf-8-sig")
+    assert "光影 关 → 开" in text and "录制设置" in text
+    assert all(part not in text for part in [secret, stamp, "gpu=", "player=", "<input", "bench-"])
+    assert secret not in page.locator("body").inner_text()
+    select(1, [obj(), source])
+    assert "已读取的设置一致" in page.locator("#envNote").inner_text()
+    assert "逐帧时间完全相同" in page.locator("#envNote").inner_text()
+    select(1, [obj(header.replace(b"shaders=false", b"shaders=unknown")), source])
+    assert (
+        "光影" in page.locator("#envNote").inner_text()
+        and "无法核对" in page.locator("#envNote").inner_text()
+    )
+    assert page.evaluate("sets[1].env[0]") == "未记录"
+    select(
+        1,
+        [
+            source,
+            obj(header.replace(b"shaders=false", b"shaders=true").replace(b"sim=6", b"sim=12")),
+        ],
+    )
+    assert "多项设置" in page.locator("#envNote").inner_text()
+    for invalid in [
+        obj(name="another.txt"),
+        obj(b""),
+        obj(header.replace(b"frames=4221", b"frames=4220")),
+        obj(header.replace(stamp.encode(), b"1751321370000")),
+        obj(header.replace(b"seconds=", b"seconds=8")),
+        obj(header.replace(b"slow_count=43", b"slow_count=21")),
+        obj(header.replace(b"vsync=false", b"vsync=<tag>")),
+        obj(b"!" * (1024**2 + 1)),
+    ]:
+        select(1, [source, invalid])
+        assert "TXT 未载入" in page.locator("#msg1").inner_text()
+        assert page.locator("#env1").is_hidden() and page.locator("#later1").is_visible()
+        verify(page, 1, test_frame_times(raw))
+    select(1, obj(), "side")
+    assert page.locator("#env1").is_visible()
+    select(0, [source])
+    assert page.locator("#env0").is_hidden()
+    assert "尚未核对" in page.locator("#envNote").inner_text()
+    page.locator("#clear0").click()
+    page.locator("#clear1").click()
+    assert page.locator("#results").is_hidden() and page.locator("#envNote").is_hidden()
+    assert page.locator("#env1").text_content() == ""
+    print(
+        "PASS optional settings, separate selection, mismatch, privacy, 4 extra widths and reset.",
+        flush=True,
+    )
+
+
 def suite():
     remote = []
     errors = []
@@ -207,6 +321,7 @@ def suite():
             "PASS synthetic checks for 1, 99, 100, 101, 4221 and 32768 frames. 8 layouts. A/B graphs, privacy, invalid formats, reset, export.",
             flush=True,
         )
+        conditions(page)
         assert not remote and not errors, (remote, errors)
         context.close()
         browser.close()

@@ -77,22 +77,33 @@ footer{color:var(--muted);font-size:.87rem;margin-top:1.4rem}
  .controls button{padding:.5rem .75rem}.panel h2{font-size:1.22rem}canvas{height:186px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+.filebtn.secondary{color:var(--c);background:#edf3f6;font-size:.9rem}
+.conditions{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:16px}
+.pill{font-size:.86rem;padding:3px 10px;border-radius:6px;background:#edf4f5;color:#1b454e;font-variant-numeric:tabular-nums}
+.conditions details{width:100%;margin:4px 0 0;text-align:left;font-size:.91rem}
+.conditions summary{font-weight:550;color:var(--c);cursor:pointer}
+.conditions dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:10px 0 0}
+.conditions dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.conditions dt{color:var(--muted)}
+#envNote{background:var(--soft);color:#035453;padding:.75rem 1rem;margin:16px 0;border-radius:12px;font-size:.95rem}
+#envNote.warn{background:#fff0db;color:#79340f}
 </style>
 </head>
 <body>
 <main>
 <header><div class="brand">Motiquies <span class="mini">游戏性能诊断</span></div><div class="off">本地读取，数据不会上传</div></header>
 <h1>走起来，帧率变了吗？</h1>
-<p class="sub">用同一段记录看静止、走动和转头的区别。还可以选第二份记录，对照改设置前后的变化。</p>
+<p class="sub">用同一段记录看静止、走动和转头的区别。选 CSV 就能看帧率。加上同名 TXT，还能核对光影、视距等设置。</p>
 <div class="files">
 <section id="slot0"><h2><span class="letter">A</span>第一次记录</h2>
 <p id="msg0" aria-live="polite">选择本次游戏生成的 bench-*.csv 文件。</p>
-<div class="line"><label class="filebtn"><span id="pick0">选择 CSV 文件</span><input type="file" accept=".csv" id="open0" aria-label="选择第一次记录"></label><button class="plain" hidden id="clear0" type="button">移除记录 A</button></div></section>
+<div class="line"><label class="filebtn"><span id="pick0">选择 CSV 文件</span><input type="file" accept=".csv,.txt" multiple id="open0" aria-label="选择第一次记录"></label><label class="filebtn secondary" hidden id="later0">补选同名 TXT<input type="file" accept=".txt" id="side0" aria-label="补选记录 A 的 TXT"></label><button class="plain" hidden id="clear0" type="button">移除记录 A</button></div><div class="conditions" id="env0" hidden></div></section>
 <section id="slot1"><h2><span class="letter">B</span>第二次记录 <span class="mini">选填</span></h2>
 <p id="msg1" aria-live="polite">只改一项设置，按相同路线再走一次。</p>
-<div class="line"><label class="filebtn"><span id="pick1">选择对照文件</span><input type="file" accept=".csv" id="open1" aria-label="选择第二次记录"></label><button class="plain" hidden id="clear1" type="button">移除记录 B</button></div></section>
+<div class="line"><label class="filebtn"><span id="pick1">选择对照文件</span><input type="file" accept=".csv,.txt" multiple id="open1" aria-label="选择第二次记录"></label><label class="filebtn secondary" hidden id="later1">补选同名 TXT<input type="file" accept=".txt" id="side1" aria-label="补选记录 B 的 TXT"></label><button class="plain" hidden id="clear1" type="button">移除记录 B</button></div><div class="conditions" id="env1" hidden></div></section>
 </div>
 <noscript>请用支持 JavaScript 的浏览器打开此文件。无需联网或安装软件。</noscript>
+<p id="envNote" aria-live="polite" hidden></p>
 <div id="results" hidden>
 <div class="line" id="summary"><h2>每种动作的表现</h2><button id="export" type="button">保存文字摘要</button></div>
 <div id="summaryCards" class="grad"></div>
@@ -127,16 +138,16 @@ footer{color:var(--muted);font-size:.87rem;margin-top:1.4rem}
 </ol>
 <div class="rail"><span>开始至 15 秒<b>站着不动</b></span><span>15 至 30 秒<b>原地转视角</b></span><span>30 至 45 秒<b>直走再返回</b></span><span>45 至 60 秒<b>边走边看</b></span></div>
 <ol start="3">
-<li>等游戏提示已保存。从启动器打开这个实例的游戏目录，进入 <code>motiquies-bench</code>，按修改时间找到刚生成的 <code>bench-数字.csv</code>。选 CSV 即可，不用上传整包或发账号信息。</li>
+<li>等游戏提示已保存。从启动器打开这个实例的游戏目录，进入 <code>motiquies-bench</code>，按修改时间找到刚生成的 <code>bench-数字.csv</code>。可以按住 Ctrl 同时选同名的 CSV 和 TXT，也可以先选 CSV 再补选 TXT。不要上传压缩包或账号信息。</li>
 <li>回到本页选择文件。要确认变化，请在同一台设备、同一区域，用相同分辨率、视距、手持物和帧率上限，再走一遍。首次进入新区域的记录要和复走时的分开比较。</li>
 </ol>
 <details><summary>读懂这份结果</summary>
 <p>按客户端速度和视角变化分组。每刻水平速度大于 0.01 格记为移动，相邻采样的水平、垂直视角变化绝对值之和大于 0.1° 记为转头。乘车、滑行和非常慢的转头可能影响分组。平均帧率由总帧数除以总耗时得到。每组按帧耗时从长到短排列，最慢 1% 的平均耗时取倒数得到 1% 低帧。P99 按客户端报告的排序规则计算。少于 5 秒或 100 帧的组只供观察。</p>
 <p>渲染线程 CPU 时间不含阻塞等待，GPU 跨度只覆盖游戏画面渲染，可能包含等待提交。两者都不能换算成整机利用率。窗口事件与交换画面可能包含等待。帧数上限和垂直同步会影响两次结果的可比性。</p>
-<p>页面只读取你选择的 CSV，不发送网络请求，不存储文件。导出的摘要省略文件名、绝对时间、位置和账号。原始数据仍留在自己的实例里。关闭本页即可清空分析。</p>
+<p>页面在本机读取你选择的 CSV 和可选的同名 TXT，不发送网络请求，不存储文件。摘要只列出已核对的标准设置和统计，省略文件名、绝对时间、位置、硬件名称、原文和账号。原始数据仍留在自己的实例里。关闭本页即可清空分析。</p>
 </details>
 </section>
-<footer>Motiquies 3.5.0 · 读取内置性能诊断 CSV <span>离线工具</span></footer>
+<footer>Motiquies 3.5.0 · 性能诊断 CSV 与可选 TXT <span>离线工具</span></footer>
 </main>
 <script>
 "use strict";
@@ -222,36 +233,141 @@ function labels(i){
   $("pick"+i).textContent=s?"换一份记录":(i?"选择对照文件":"选择 CSV 文件");
   $("clear"+i).hidden=!s;
 }
-async function read(i,file){
-  if(!file)return;
-  const token=++versions[i];
-  const info=$("msg"+i);
+// Read only the known fields of the 3.5.0 diagnostic header. Do not expose free text.
+const perfKeys=[
+  ["transforms","模型变换"],["placement","放置辅助"],["textures","动态贴图"],
+  ["ambient","环境动画"],["map","本地地图"],["radar","雷达"]
+];
+const envNames=["光影","远景绘制","画面尺寸","渲染距离","模拟距离","垂直同步",
+  "帧率上限","Java 最大堆","请求联合采样",...perfKeys.map(pair=>pair[1])];
+function readConditions(text,data){
+  const bad="TXT 格式不符。请选性能诊断生成的原始文件。";
+  const mismatch="两份文件的记录信息不一致。请选同一次生成的文件。";
+  const lines=text.replace(/^\ufeff/,"").split(/\r?\n/,8);
+  check(lines.length>=7&&lines.slice(0,7).every(s=>s.length<=4096),bad);
+  const screen=/^(\d{1,5})x(\d{1,5}) render=(\d{1,3}) sim=(\d{1,3}) vsync=(true|false) fpsLimit=(\d{1,5}) heapMiB=(\d{1,7})$/.exec(lines[1]);
+  const session=/^start_epoch_ms=(\d{10,15}) spark_local_requested=(true|false)$/.exec(lines[5]);
+  const sum=/^frames=(\d{1,5}) seconds=([0-9.]{1,22}(?:[eE][+-]?\d{1,3})?) slow_count=(\d{1,5}) over_33ms=(\d{1,5})$/.exec(lines[6]);
+  check(screen&&session&&sum&&lines[3].startsWith("java="),bad);
+  const s=data.summary[4],stamped=/^bench-(\d{10,15})$/.exec(data.stem);
+  const lag=data.frames[0][13]-Number(session[1]);
+  check(s.n===Number(sum[1])&&Math.abs(s.seconds-Number(sum[2]))<1e-7&&
+    s.slow.length===Number(sum[3])&&s.over===Number(sum[4])&&
+    (!stamped||stamped[1]===session[1])&&lag>=0&&lag<=180000,mismatch);
+  check([1,2,3,4,6,7].every(i=>Number(screen[i])>0),bad);
+  function toggle(v){
+    if(v==="true"||v==="on")return "开";
+    if(v==="false"||v==="off")return "关";
+    return "未记录";
+  }
+  function flag(line,key){
+    const tokens=line.split(/\s+/).filter(tok=>tok.startsWith(key+"="));
+    return tokens.length===1?toggle(tokens[0].slice(key.length+1)):"未记录";
+  }
+  // dh_shader is the DH compatibility switch, not the active Iris shader.
+  return [flag(lines[3],"shaders"),flag(lines[2],"dh_render"),
+    Number(screen[1])+" × "+Number(screen[2]),Number(screen[3])+" 区块",
+    Number(screen[4])+" 区块",toggle(screen[5]),Number(screen[6])+" FPS",
+    Number(screen[7])+" MiB",toggle(session[2]),...perfKeys.map(([k])=>flag(lines[2],k))];
+}
+function conditionNote(){
+  const [a,b]=sets.map(data=>data?.env);
+  if(!sets[0]||!sets[1])return "";
+  if(!a||!b)return "两次设置尚未核对。可以分别补选同名 TXT。";
+  const diffs=[],missing=[];
+  envNames.forEach((name,i)=>{
+    if([a[i],b[i]].includes("未记录"))missing.push(name);
+    else if(a[i]!==b[i])diffs.push(name+" "+a[i]+" → "+b[i]);
+  });
+  if(diffs.length){
+    return "设置有变化（A → B）　"+diffs.join("，")+"。"+
+      (diffs.length>1?"多项设置同时变化，无法单独判断哪项有影响。":"请确认这就是本次要比较的设置。")+
+      (missing.length?" 另有 "+missing.join("、")+" 无法核对。":"");
+  }
+  return (missing.length?"以下项目无法核对　"+missing.join("、")+"。其余已读取的设置一致。":"已读取的设置一致。")+
+    "还要自行核对路线、手持物品和光影预设。";
+}
+function duplicateNote(){
+  if(!sets[0]||!sets[1])return "";
+  const [a,b]=sets.map(data=>data.frames);
+  if(a.length!==b.length||a[0][13]!==b[0][13]||a.at(-1)[13]!==b.at(-1)[13])return "";
+  if(!a.every((row,i)=>row[0]===b[i][0]&&row[13]===b[i][13]))return "";
+  return "两份记录的逐帧时间完全相同。请检查是否重复选择了同一次测试。";
+}
+function paintConditions(){
+  for(let i=0;i<2;i++){
+    const env=sets[i]?.env,box=$("env"+i);
+    box.replaceChildren();box.hidden=!env;
+    $("later"+i).hidden=!sets[i]||Boolean(env);
+    if(!env)continue;
+    for(const n of [0,1,2])node(box,"span",envNames[n]+" "+env[n],"pill");
+    const more=node(box,"details");
+    node(more,"summary","查看其余录制设置");
+    const list=node(more,"dl");
+    env.slice(3).forEach((value,n)=>{
+      node(list,"dt",envNames[n+3]);node(list,"dd",value);
+    });
+  }
+  const note=$("envNote"),msg=[duplicateNote(),conditionNote()].filter(Boolean).join(" ");
+  note.textContent=msg;note.hidden=!msg;
+  note.classList.toggle("warn",msg.startsWith("设置有变化")||msg.startsWith("两份记录"));
+}
+async function read(i,files,append=false){
+  if(!files.length)return;
+  const token=++versions[i], info=$("msg"+i);
+  const csv=files.filter(f=>/\.csv$/i.test(f.name));
+  const txt=files.filter(f=>/\.txt$/i.test(f.name));
+  const supplement=(append||(!csv.length&&txt.length>0))&&Boolean(sets[i]);
   info.classList.remove("err");
   info.textContent="正在核对数据…";
+  let data=null;
   try{
-    check(/\.csv$/i.test(file.name),"只需同名的 CSV 文件。压缩包、TXT 和 Spark 文件请留在本机。");
-    check(file.size>0 && file.size<=16*1024*1024,"文件为空或超过 16 MB，请选择单次游戏诊断生成的 CSV。");
-    const data=parse(await file.text());
+    check(files.length<=2&&files.length===csv.length+txt.length&&csv.length<=1&&txt.length<=1&&
+          (supplement?csv.length===0:csv.length===1),
+      "一次选一个 CSV，可同时选同名 TXT。请勿选择压缩包、游戏日志或 Spark 文件。");
+    if(supplement)data=sets[i];
+    else{
+      const file=csv[0];
+      check(file.size>0 && file.size<=16*1024*1024,"文件为空或超过 16 MB，请选择单次游戏诊断生成的 CSV。");
+      data=parse(await file.text());
+      data.stem=file.name.slice(0,-4).toLowerCase();
+    }
     if(versions[i]!==token)return;
+    if(txt.length){
+      check(txt[0].name.slice(0,-4).toLowerCase()===data.stem,
+        "请选和 CSV 同名的 TXT。");
+      check(txt[0].size>0&&txt[0].size<=1024*1024,"TXT 为空或超过 1 MB。");
+      const env=readConditions(await txt[0].text(),data);
+      if(versions[i]!==token)return;
+      data.env=env;
+    }
     sets[i]=data;chosen=i;category=4;
     labels(i);render();
   }catch(e){
     if(versions[i]!==token)return;
-    sets[i]=null;
+    if(!supplement)sets[i]=data;
+    if(data&&!supplement){chosen=i;category=4;}
     labels(i);render();
     info.classList.add("err");
-    info.textContent="未载入。"+(e instanceof DOMException?"无法读取文件，请重试。":e.message);
+    info.textContent=(sets[i]?"已保留记录，TXT 未载入。":"未载入。")+
+      (e instanceof DOMException?"无法读取文件，请重试。":e.message);
   }
 }
 for(const i of [0,1]){
   const area=$("slot"+i);
-  $("open"+i).onchange=e=>{const f=e.target.files[0];e.target.value="";read(i,f);};
+  for(const kind of ["open","side"]){
+    $(kind+i).onchange=e=>{
+      const files=Array.from(e.target.files);
+      e.target.value="";read(i,files,kind==="side");
+    };
+  }
   $("clear"+i).onclick=()=>{versions[i]++;sets[i]=null;labels(i);render();};
   area.ondragover=e=>{e.preventDefault();area.classList.add("over");};
   area.ondragleave=()=>area.classList.remove("over");
-  area.ondrop=e=>{e.preventDefault();area.classList.remove("over");read(i,e.dataTransfer.files[0]);};
+  area.ondrop=e=>{e.preventDefault();area.classList.remove("over");read(i,Array.from(e.dataTransfer.files));};
 }
 function render(){
+  paintConditions();
   const has=sets.filter(Boolean).length;
   $("results").hidden=!has;
   if(!has){$("summaryCards").replaceChildren();$("detail").textContent="";peaks=[];return;}
@@ -431,6 +547,9 @@ function report(){
   const lines=["Motiquies · 行走帧率记录","仅汇总有效游戏帧。两次结果需要分辨率、视距、上限、地点与操作一致才便于比较。"];
   for(let i=0;i<2;i++)if(sets[i]){
     lines.push("","记录 "+keys[i]);
+    const env=sets[i].env;
+    if(env)lines.push("录制设置　"+env.map((value,j)=>envNames[j]+" "+value).join("，"));
+    else lines.push("录制设置未核对（未附同名 TXT）。");
     for(const k of [4,0,1,2,3]){
       const s=sets[i].summary[k];
       if(!s)continue;
@@ -445,6 +564,8 @@ function report(){
       lines.push("  "+values.slice(-2).map(v=>v.name+" 慢帧均值 "+ms(v.slow)+"（"+v.coverage+"/"+s.slow.length+"）").join("，"));
     }
   }
+  if(duplicateNote())lines.push("",duplicateNote());
+  if(conditionNote())lines.push("",conditionNote());
   lines.push("","阶段存在嵌套。请勿累加，也不能把 GPU 跨度当作使用率。");
   return lines.join("\r\n")+"\r\n";
 }
