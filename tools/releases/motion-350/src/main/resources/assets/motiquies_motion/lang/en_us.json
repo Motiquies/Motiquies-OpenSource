@@ -1,0 +1,12 @@
+{
+  "motiquies.motion.map": "Check local maps in smaller batches",
+  "motiquies.motion.map.help": "Verify changed map tiles on save without making map readers wait for disk writes. Map detail and sync settings stay the same.",
+  "motiquies.motion.idle": "Rest idle local service",
+  "motiquies.motion.idle.help": "Let the KubeJS web worker rest while idle. Reduces CPU and allocation overhead. Local web requests may wait about one additional millisecond.",
+  "motiquies.motion.radar": "Reuse radar equipment check",
+  "motiquies.motion.radar.help": "Check your invisibility ring once per minimap scan. The result expires after that scan. Entity updates are unchanged.",
+  "motiquies.motion.rules": "Reuse held item matches",
+  "motiquies.motion.rules.help": "Reuse identical rule and item ID comparisons made by Punchy. New item IDs and rules are checked as usual. Hand animation timing stays the same.",
+  "motiquies.motion.workbench": "TaCZ visibility check (experimental)",
+  "motiquies.motion.workbench.help": "Skip distant stock TaCZ benches and targets only when completely outside the view. Inactive with shader packs. Keep off for custom oversized models."
+}

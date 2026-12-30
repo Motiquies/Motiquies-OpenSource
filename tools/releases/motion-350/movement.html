@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>行走时的帧率 · Motiquies</title>
+<style>
+:root{--paper:#f5f8f8;--ink:#112e35;--muted:#46636a;--thin:#d6e4e4;--teal:#006c68;--blue:#3157b5;--soft:#e6f5f2;--ochre:#994216;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.72 "HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}
+main{width:min(1110px,92%);margin:auto;padding:0 0 40px}
+h1,h2,h3,p,ol,ul{margin:0}h1{font-size:max(1.55rem,min(8.6vw,clamp(2rem,5vw,3.7rem)));letter-spacing:-.045em;text-wrap:balance;line-height:1.22}
+h2{font-size:1.38rem;letter-spacing:-.02em}h3{font-size:1.07rem}strong,b{font-weight:650}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{height:auto;padding:20px 0;border-bottom:1px solid var(--thin);margin-bottom:2rem}
+.brand{font-size:1.1rem;letter-spacing:.03em;display:flex;align-items:center;gap:10px;font-weight:740}
+.brand:before{content:"";width:32px;height:25px;background:repeating-linear-gradient(122deg,#009b9a 0 5px,transparent 5px 10px);border-radius:4px}
+.off{font-size:.84rem;color:var(--teal);display:inline-flex;align-items:center;gap:9px}.off:before{content:"";background:var(--teal);width:8px;height:8px;border-radius:50%}
+.sub{font-size:1.03rem;color:var(--muted);margin-top:.75rem}
+.files,.grad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:23px}
+.files section,.panel{background:white;padding:clamp(18px,3vw,30px);border:1px solid var(--thin);border-radius:16px;box-shadow:0 8px 18px #143f4905}
+.files section{position:relative;padding-top:20px;border-top:4px solid var(--c)}
+#slot0{--c:var(--teal)}#slot1{--c:var(--blue)}
+.files h2{font-size:1.14rem;display:flex;align-items:center;gap:.7rem}
+.letter{font:700 .84rem/1.7rem system-ui;display:inline-block;text-align:center;color:white;background:var(--c);width:1.7rem;border-radius:7px}
+.files p{font-size:.94rem;color:var(--muted);margin:.7rem 0 1rem;overflow-wrap:anywhere}
+.filebtn,button,select{font:inherit;border:none;cursor:pointer;padding:.56rem 1rem;color:var(--ink);background:#eef3f4;border-radius:9px;font-weight:600;line-height:1.55;min-height:44px}
+.filebtn{display:inline-flex;align-items:center;justify-content:center;background:var(--c);color:#fff;position:relative}
+.filebtn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+button:hover,.filebtn:hover{filter:brightness(.94)}
+:focus-visible,.filebtn:focus-within{outline:3px solid #f5b442;outline-offset:4px}
+button.plain{background:transparent;color:var(--muted);font-size:.91rem;padding:.45rem .6rem}
+button.active{background:var(--ink);color:white}
+[id^=msg].err{color:#9c3b0d}
+.files section.over{background:#e6f5f2;outline:2px dashed var(--c)}
+.panel{margin-top:20px}.panel>p,.muted,.hint{font-size:.9375rem;color:var(--muted)}.panel>p{margin-top:8px}
+ol{padding-left:1.55em;margin:.8rem 0 0}li{padding-left:.3rem;margin:.58rem 0}li::marker{color:var(--teal);font-weight:750}
+code{font:.96em "Cascadia Mono",Consolas,monospace;background:#eaf2f2;border:1px solid #d4e5e4;border-radius:5px;padding:.08em .35em;overflow-wrap:anywhere}
+.mini{font-size:.83rem;color:var(--muted)}
+.rail{display:flex;margin-top:1.3rem;border-radius:10px;overflow:hidden;background:#fbfbfb}
+.rail span{flex:1;background:#e2f2ef;padding:.65rem;text-align:center;color:#14534f;font-size:.91rem}.rail span:nth-child(even){background:#e5edff;color:#224272}
+.rail b{display:block}
+.scroll{width:100%;max-width:100%;overflow-x:auto;margin-top:1.1rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.97rem}
+td,th{text-align:right;padding:.76rem .62rem;border-bottom:1px solid #e4ecec}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font-size:.84rem;color:var(--muted)}tbody th{font-weight:600}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:none}
+tbody tr:hover{background:#f2faf8}td em{font-style:normal;font-weight:730;color:var(--teal)}
+.up{color:var(--teal)}.down{color:var(--ochre)}.tag{font-weight:700;display:inline-block;color:var(--teal);margin-right:.62rem}.tag.b{color:var(--blue)}
+.stat{display:flex;flex-flow:column;align-items:stretch;padding:16px;background:var(--soft);border-radius:12px;gap:.3rem}
+.stat.b{background:#f0f3fd}.stat h3{color:var(--teal)}.stat.b h3{color:var(--blue)}
+.stat b{font-size:clamp(1.3rem,3.6vw,1.85rem);letter-spacing:-.02em}
+.grad.one{grid-template-columns:1fr}
+.controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:1rem 0 .5rem}
+.controls button{font-size:.92rem;padding:.45rem .8rem}
+canvas{width:100%;height:218px;display:block;touch-action:pan-y}
+#detail{min-height:1.6em;padding:.4rem .7rem;color:var(--ink);border-radius:6px;background:var(--paper);font-size:.93rem;font-variant-numeric:tabular-nums}
+#focus{width:100%;accent-color:var(--teal);margin:.7rem 0;cursor:pointer}
+.insight{border-left:4px solid var(--teal);padding:.2rem 0 .2rem 1rem;margin:.85rem 0 1.25rem}.insight p{margin:.2rem 0}.insight strong{color:var(--ink)}
+#signal{line-height:1.6;color:var(--ink);padding:1em 1.1em;background:#eff6fa;border-radius:10px}
+#compare .controls{margin:0}#summary{margin-top:26px}
+details{margin-top:18px;padding:.7rem 0;border-top:1px solid var(--thin)}
+details p{margin-top:.6rem;color:var(--muted);font-size:.95rem}
+summary{font-weight:650;cursor:pointer;color:var(--teal)}
+footer{color:var(--muted);font-size:.87rem;margin-top:1.4rem}
+@media(max-width:720px){
+ body{font-size:15px}main{width:93%}header{margin-bottom:1.4rem;padding:15px 0;gap:8px}
+ .files,.grad{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:15px}
+ .files section,.panel{padding:17px 15px}.line{gap:9px}.filebtn,button{font-size:.96rem}
+ .rail{display:grid;grid-template-columns:1fr 1fr}.rail span{padding:.6rem .3rem}
+ .rail span:nth-child(3){background:#e5edff;color:#224272}.rail span:nth-child(4){background:var(--soft);color:var(--teal)}
+ th:first-child,td:first-child{position:sticky;left:0;background:white;padding-right:.65rem;box-shadow:2px 0 #eef2f2}
+ td,th{padding:.58rem .43rem}table{font-size:.89rem}thead th{font-size:.8rem}
+ .controls button{padding:.5rem .75rem}.panel h2{font-size:1.22rem}canvas{height:186px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">Motiquies <span class="mini">游戏性能诊断</span></div><div class="off">本地读取，数据不会上传</div></header>
+<h1>走起来，帧率变了吗？</h1>
+<p class="sub">用同一段记录看静止、走动和转头的区别。还可以选第二份记录，对照改设置前后的变化。</p>
+<div class="files">
+<section id="slot0"><h2><span class="letter">A</span>第一次记录</h2>
+<p id="msg0" aria-live="polite">选择本次游戏生成的 bench-*.csv 文件。</p>
+<div class="line"><label class="filebtn"><span id="pick0">选择 CSV 文件</span><input type="file" accept=".csv" id="open0" aria-label="选择第一次记录"></label><button class="plain" hidden id="clear0" type="button">移除记录 A</button></div></section>
+<section id="slot1"><h2><span class="letter">B</span>第二次记录 <span class="mini">选填</span></h2>
+<p id="msg1" aria-live="polite">只改一项设置，按相同路线再走一次。</p>
+<div class="line"><label class="filebtn"><span id="pick1">选择对照文件</span><input type="file" accept=".csv" id="open1" aria-label="选择第二次记录"></label><button class="plain" hidden id="clear1" type="button">移除记录 B</button></div></section>
+</div>
+<noscript>请用支持 JavaScript 的浏览器打开此文件。无需联网或安装软件。</noscript>
+<div id="results" hidden>
+<div class="line" id="summary"><h2>每种动作的表现</h2><button id="export" type="button">保存文字摘要</button></div>
+<div id="summaryCards" class="grad"></div>
+<section class="panel">
+<h2>哪种动作更容易卡？</h2>
+<p>1% 低帧反映最慢一批画面的表现，越高越顺。P99 是观察帧耗时的一个界限，越小越好。样本过短时，建议再录一次。</p>
+<div class="scroll" tabindex="0" aria-label="各动作帧率表，可横向滚动"><table id="metrics"></table></div>
+<p class="mini" id="differences"></p>
+</section>
+<section class="panel" id="compare">
+<div class="line"><h2>找到卡的那一刻</h2><div id="pickRun" class="controls"></div></div>
+<p>每列显示这一小段内最慢的一帧。点按图中的高峰，或拖动滑块查看单帧。紫色表示超过约 33 毫秒。</p>
+<canvas id="chart" aria-label="各时间段最慢帧的耗时，下面的滑块和文字显示详细数值"></canvas>
+<input id="focus" type="range" min="0" max="1" value="0" aria-label="逐帧查看">
+<div id="detail" aria-live="polite"></div>
+<div class="line" style="margin-top:14px"><button type="button" id="worst">定位最慢帧</button><span class="mini" id="timebase"></span></div>
+</section>
+<section class="panel">
+<h2>慢帧里，哪一项多花了时间？</h2>
+<div class="controls" id="groups"></div>
+<p id="signal"></p>
+<div class="insight" id="clues" aria-live="polite"></div>
+<div class="scroll" tabindex="0" aria-label="当前动作的分项耗时表，可横向滚动"><table id="phases"></table></div>
+<p>同一种动作内，单独取最慢的 1% 与其余帧对照。部分阶段互相包含，请勿相加。未采到的 CPU / GPU 数值标为「—」。表里的差值是排查线索，无法单凭它判定某个模组有问题。</p>
+</section>
+</div>
+<section id="guide" class="panel">
+<h2>还没有记录？在游戏里走一圈</h2>
+<ol>
+<li>进服后找个安全、能来回走的地方。先等地形加载好，再按 <code>Esc</code> 打开菜单，点「性能诊断」。</li>
+<li>选择「仅记录慢帧」即可。要提交排查材料，也可以用「联合记录」。等 3 秒预热后，依次试试下面四种动作。沿路有障碍时先停下。</li>
+</ol>
+<div class="rail"><span>开始至 15 秒<b>站着不动</b></span><span>15 至 30 秒<b>原地转视角</b></span><span>30 至 45 秒<b>直走再返回</b></span><span>45 至 60 秒<b>边走边看</b></span></div>
+<ol start="3">
+<li>等游戏提示已保存。从启动器打开这个实例的游戏目录，进入 <code>motiquies-bench</code>，按修改时间找到刚生成的 <code>bench-数字.csv</code>。选 CSV 即可，不用上传整包或发账号信息。</li>
+<li>回到本页选择文件。要确认变化，请在同一台设备、同一区域，用相同分辨率、视距、手持物和帧率上限，再走一遍。首次进入新区域的记录要和复走时的分开比较。</li>
+</ol>
+<details><summary>读懂这份结果</summary>
+<p>按客户端速度和视角变化分组。每刻水平速度大于 0.01 格记为移动，相邻采样的水平、垂直视角变化绝对值之和大于 0.1° 记为转头。乘车、滑行和非常慢的转头可能影响分组。平均帧率由总帧数除以总耗时得到。每组按帧耗时从长到短排列，最慢 1% 的平均耗时取倒数得到 1% 低帧。P99 按客户端报告的排序规则计算。少于 5 秒或 100 帧的组只供观察。</p>
+<p>渲染线程 CPU 时间不含阻塞等待，GPU 跨度只覆盖游戏画面渲染，可能包含等待提交。两者都不能换算成整机利用率。窗口事件与交换画面可能包含等待。帧数上限和垂直同步会影响两次结果的可比性。</p>
+<p>页面只读取你选择的 CSV，不发送网络请求，不存储文件。导出的摘要省略文件名、绝对时间、位置和账号。原始数据仍留在自己的实例里。关闭本页即可清空分析。</p>
+</details>
+</section>
+<footer>Motiquies 3.5.0 · 读取内置性能诊断 CSV <span>离线工具</span></footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const base = ["frame","tick","world","block_draw","hud","poll","swap","block_tick","entities","player","particles","textures","input"];
+const header = [...base.map(s=>s+"_ns"),"epoch_ms","end_us","moving","turning","slot_change","swinging","entities_loaded","heap_used_mib","render_thread_cpu_ns","gpu_render_span_ns","frame_index","slowest_1pct"];
+const metrics = ["整帧","客户端逻辑","世界渲染","方块实体绘制","游戏界面","窗口事件","交换画面","方块实体更新","实体更新","本地玩家","粒子","动态贴图","输入处理"];
+const names = ["静止","原地转头","行走","边走边转头","全部"];
+const keys = ["A","B"];
+const sets = [null, null], versions=[0,0];
+let chosen=0, category=4, cursor=0, peaks=[], graphStart=0, graphWidth=1;
+const n2 = v => Number.isFinite(v) ? v.toFixed(2) : "—";
+const ms = v => Number.isFinite(v)?n2(v)+" ms":"—";
+const delta = v => Number.isFinite(v)? (v>0.005?"+":"")+n2(v):"—";
+function check(ok, msg){ if(!ok)throw new Error(msg); }
+function el(tag, text, cl){
+  const item=document.createElement(tag);
+  if(text!=null)item.textContent=text;
+  if(cl)item.className=cl;
+  return item;
+}
+function node(parent, tag, text, cl){
+  const item=el(tag,text,cl);
+  parent.append(item);
+  return item;
+}
+function action(parent, label, active, event){
+  const b=node(parent,"button",label,active?"active":"");
+  b.type="button";
+  b.setAttribute("aria-pressed",String(active));
+  b.onclick=event;
+}
+function classify(row){return 2*row[15]+row[16];}
+function evaluate(rows){
+  if(!rows.length)return null;
+  const byTime=rows.slice().sort((a,b)=>b[0]-a[0]);
+  const n=rows.length, tail=Math.ceil(n/100);
+  const slow=byTime.slice(0,tail), rest=byTime.slice(tail);
+  const elapsed=part=>part.reduce((s,r)=>s+r[0],0)/1e9;
+  const seconds=elapsed(rows);
+  return {n,seconds,slow,rest,
+    fps:n/seconds,low:tail/elapsed(slow),p99:byTime[Math.floor(n/100)][0]/1e6,
+    over:rows.reduce((s,r)=>s+(r[0]>33333333),0),
+    valid:n>=100&&seconds>=5,
+    coarseCPU:rows.some(r=>r[21]>=0)&&!rows.some(r=>r[21]>0&&r[21]<4000000)};
+}
+function parse(text){
+  const lines=text.replace(/^\ufeff/,"").trim().split(/\r?\n/);
+  check(lines[0]===header.join(","),"请选择游戏生成的 bench-数字.csv，保持原文件格式。");
+  check(lines.length>1&&lines.length<=32769,"没有有效帧，或帧数超出客户端记录范围。");
+  let previous=-1;
+  const groups=[[],[],[],[],[]];
+  for(let i=1;i<lines.length;i++){
+    const values=lines[i].split(",");
+    const err="第 "+(i+1)+" 行不完整。请重新选择游戏生成的原始 CSV。";
+    check(values.length===header.length,err);
+    const row=values.map((v,j)=>{
+      check(/^-?[0-9]{1,16}$/.test(v),err);
+      const x=Number(v);
+      check(Number.isSafeInteger(x) && x>=((j===21||j===22)?-1:0),err);
+      return x;
+    });
+    check(row[0]>0&&row[23]===i-1&&[15,16,17,18,24].every(k=>row[k]===0||row[k]===1),err);
+    check(row[14]>=previous,err);
+    previous=row[14];
+    groups[classify(row)].push(row);
+    groups[4].push(row);
+  }
+  return {frames:groups[4],summary:groups.map(evaluate)};
+}
+function buildTable(id, head){
+  const table=$(id);
+  table.replaceChildren();
+  const tr=node(node(table,"thead"),"tr");
+  for(const s of head)node(tr,"th",s).scope="col";
+  return node(table,"tbody");
+}
+function labels(i){
+  const info=$("msg"+i);
+  info.classList.remove("err");
+  const s=sets[i]?.summary[4];
+  info.textContent=s?(s.n+" 帧 · "+n2(s.seconds)+" 秒有效画面"):(i===0?"选择本次游戏生成的 bench-*.csv 文件。":"只改一项设置，按相同路线再走一次。");
+  $("pick"+i).textContent=s?"换一份记录":(i?"选择对照文件":"选择 CSV 文件");
+  $("clear"+i).hidden=!s;
+}
+async function read(i,file){
+  if(!file)return;
+  const token=++versions[i];
+  const info=$("msg"+i);
+  info.classList.remove("err");
+  info.textContent="正在核对数据…";
+  try{
+    check(/\.csv$/i.test(file.name),"只需同名的 CSV 文件。压缩包、TXT 和 Spark 文件请留在本机。");
+    check(file.size>0 && file.size<=16*1024*1024,"文件为空或超过 16 MB，请选择单次游戏诊断生成的 CSV。");
+    const data=parse(await file.text());
+    if(versions[i]!==token)return;
+    sets[i]=data;chosen=i;category=4;
+    labels(i);render();
+  }catch(e){
+    if(versions[i]!==token)return;
+    sets[i]=null;
+    labels(i);render();
+    info.classList.add("err");
+    info.textContent="未载入。"+(e instanceof DOMException?"无法读取文件，请重试。":e.message);
+  }
+}
+for(const i of [0,1]){
+  const area=$("slot"+i);
+  $("open"+i).onchange=e=>{const f=e.target.files[0];e.target.value="";read(i,f);};
+  $("clear"+i).onclick=()=>{versions[i]++;sets[i]=null;labels(i);render();};
+  area.ondragover=e=>{e.preventDefault();area.classList.add("over");};
+  area.ondragleave=()=>area.classList.remove("over");
+  area.ondrop=e=>{e.preventDefault();area.classList.remove("over");read(i,e.dataTransfer.files[0]);};
+}
+function render(){
+  const has=sets.filter(Boolean).length;
+  $("results").hidden=!has;
+  if(!has){$("summaryCards").replaceChildren();$("detail").textContent="";peaks=[];return;}
+  if(!sets[chosen])chosen=chosen?0:1;
+  const cards=$("summaryCards");
+  cards.classList.toggle("one",has===1);
+  cards.replaceChildren();
+  $("pickRun").replaceChildren();
+  const table=buildTable("metrics",["动作","秒数","平均 FPS","1% 低帧","P99 耗时","超过 33.3 ms","帧数"]);
+  for(let i=0;i<2;i++)if(sets[i]){
+    const groups=sets[i].summary;
+    const card=node(cards,"div",null,i?"stat b":"stat");
+    const still=groups[0];
+    const lowest=[1,2,3].filter(k=>groups[k]?.valid).sort((a,b)=>groups[a].low-groups[b].low)[0];
+    node(card,"h3","记录 "+keys[i]+" · "+(lowest?names[lowest]+"时低帧最低":"全部动作"));
+    node(card,"b",n2(groups[lowest||4].low)+" FPS","reading");
+    node(card,"span",lowest&&still?.valid?
+      "同一份记录的静止低帧为 "+n2(still.low)+" FPS，差值 "+delta(groups[lowest].low-still.low)+" FPS。":
+      "建议静止和每种动作分别录满 5 秒、至少 100 帧。");
+    if(has>1)action($("pickRun"),"记录 "+keys[i],chosen===i,()=>{chosen=i;render();});
+  }
+  for(const g of [4,0,1,2,3]){
+    for(let i=0;i<2;i++)if(sets[i]){
+      const s=sets[i].summary[g], row=node(table,"tr"), h=node(row,"th");
+      h.scope="row";
+      node(h,"span",keys[i],i?"tag b":"tag");
+      h.append(names[g]+(s&&!s.valid?" *":""));
+      node(row,"td",s?n2(s.seconds):"—");
+      node(row,"td",n2(s?.fps));
+      node(node(row,"td"),"em",n2(s?.low));
+      node(row,"td",ms(s?.p99));
+      node(row,"td",s?s.over+" 帧":"—");
+      node(row,"td",s?s.n:"—");
+    }
+  }
+  const diffs=[];
+  if(has===2)for(const k of [0,1,2,3]){
+    const a=sets[0].summary[k], b=sets[1].summary[k];
+    if(a?.valid&&b?.valid)diffs.push(names[k]+" "+delta(b.low-a.low));
+  }
+  $("differences").textContent=(diffs.length?"B 相对 A 的 1% 低帧变化（FPS）  "+diffs.join("，")+"。":"")+" * 记录少于 5 秒或 100 帧，— 表示没有数据。";
+  const data=sets[chosen];
+  if(!data.summary[category])category=4;
+  $("focus").max=String(data.frames.length-1);
+  $("timebase").textContent="记录 "+keys[chosen]+" · 按实际经过时间排列，切后台时可能有空白";
+  selectFrame(data.summary[4].slow[0][23]); stages();
+}
+function avg(part,k){
+  let total=0,num=0;
+  for(const r of part)if(r[k]>=0){total+=r[k];num++;}
+  return {value:num?total/num/1e6:null,num};
+}
+function signals(s){
+  return Array.from({length:12},(_,j)=>j+1).concat([21,22]).map(k=>{
+    const slow=avg(s.slow,k),normal=avg(s.rest,k);
+    const usable=slow.value!==null&&normal.value!==null;
+    return {k,name:k===21?"渲染线程 CPU":k===22?"GPU 渲染跨度":metrics[k],
+      normal:normal.value,slow:slow.value,delta:usable?slow.value-normal.value:null,coverage:slow.num};
+  });
+}
+function checks(s,top){
+  const rows=s.slow.concat(s.rest);
+  const counts=[1,2,5,6].map(k=>rows.reduce((n,r)=>n+Number(r[k]>=10000000&&r[0]>33333333),0));
+  const windows=rows.reduce((n,r)=>n+Number(r[5]>=10000000),0);
+  const overlaps=s.over?("超过 33.3 ms 的 "+s.over+" 帧里，至少耗时 10 ms 的有"+["客户端逻辑","世界渲染","窗口事件","交换画面"].map((n,j)=>n+" "+counts[j]+" 帧").join("、")+"。同一帧可能涉及多项。"):"本组没有超过 33.3 ms 的帧。";
+  const keys=[
+    "",
+    "找一处实体少的空地走同样长的路。若只有工厂里慢，可用联合记录查方块实体更新和玩家事件。",
+    "分开记录第一次经过和原路返回。第一次更慢时，先查区块准备和上传。两次都慢时，再对比面对和背对同一建筑。",
+    "站在同一位置，分别面向机器和转身背对机器。对比方块实体绘制，记录附近有没有满载传送带。",
+    "只改一个界面开关，例如小地图，再录相同动作。不要一口气关掉全部界面。",
+    "在相同位置静止再录一次，留意窗口事件是否仍出现尖峰。仅凭这份文件无法确定是哪种设备或系统消息，请保留系统服务设置。",
+    "核对两次测试的帧率上限、垂直同步和窗口模式。画面交换可能包含等待，不能直接当成显卡负载。",
+    "分别在工厂和空地走同样长的路，用联合记录查机器更新和区块载入。",
+    "保持视角和手持物品不变，在实体密集处和空地各录一次。人多时请另记大致人数。",
+    "在同一路线分别空手和拿着常用工具移动，对比本地玩家耗时，注明是否在冲刺。",
+    "在同一位置，分别记录粒子密集活动开始前和进行中的画面。",
+    "保持材质包不变，只切换一次动画相关的优化，沿相同路线复测。",
+    "分开录制原地慢转、快速转头和直走，记下使用鼠标还是触屏。"
+  ];
+  const next=(!s.valid||s.slow.length<3)?"请多做一会儿这个动作，或重复录制。":(windows>=3&&counts[2]>=Math.max(2,s.over*.3))?keys[5]:(top.delta>0.5?keys[top.k]:"先固定视角和路线再测一轮。数据差异很小时，保留自己习惯的设置即可。");
+  return [overlaps,next];
+}
+function stages(){
+  const parts=sets[chosen].summary;
+  $("groups").replaceChildren();
+  for(const k of [4,0,1,2,3])if(parts[k])
+    action($("groups"),names[k],category===k,()=>{category=k;stages();selectFrame(parts[k].slow[0][23]);});
+  const s=parts[category];
+  const amounts=signals(s);
+  const ordered=amounts.slice(0,12).sort((a,b)=>(b.delta??-Infinity)-(a.delta??-Infinity));
+  const first=ordered[0], count=s.slow.length;
+  const enough=s.valid&&count>=3;
+  const pre="记录 "+keys[chosen]+" · "+names[category]+"，最慢的 "+count+" 帧。";
+  const desc=(!enough?"样本偏少，请增加这类动作的时长。":first.delta>0.05?
+    "增幅最大的是"+first.name+"，平均多用 "+n2(first.delta)+" 毫秒。":"暂时没有明显集中的耗时增长。");
+  const missing=amounts.slice(-2).filter(a=>a.coverage<count*.8).map(a=>a.name);
+  const coarse=s.coarseCPU?" CPU 计时精度较低，只参考多帧均值。":"";
+  $("signal").textContent=pre+desc+coarse+(missing.length?" "+missing.join("、")+"的慢帧采样不足，暂不判断这一项。":"");
+  const [overlap,next]=checks(s,first);
+  $("clues").replaceChildren();
+  node($("clues"),"p",overlap);
+  node($("clues"),"strong","下一次怎么测");
+  node($("clues"),"p",next);
+  const table=buildTable("phases",["项目","其余帧均值","慢帧均值","差值（毫秒）","慢帧有效样本"]);
+  for(const a of [...ordered,...amounts.slice(-2)]){
+    const row=node(table,"tr");
+    node(row,"th",a.name).scope="row";node(row,"td",ms(a.normal));node(row,"td",ms(a.slow));
+    node(row,"td",delta(a.delta),a.delta>0.1?"down":"");
+    node(row,"td",a.coverage+" / "+count);
+  }
+}
+function plot(){
+  if($("results").hidden)return;
+  const set=sets[chosen], frames=set.frames;
+  const canvas=$("chart");
+  const rect=canvas.getBoundingClientRect(), factor=Math.min(2,window.devicePixelRatio||1);
+  const w=Math.max(1,rect.width),h=Math.max(1,rect.height);
+  canvas.width=Math.floor(w*factor);canvas.height=Math.floor(h*factor);
+  const ctx=canvas.getContext("2d");
+  ctx.scale(factor,factor);
+  graphStart=55;graphWidth=Math.max(1,Math.floor(w-graphStart-10));
+  const bottom=h-28, top=18, height=bottom-top, length=Math.max(1,frames[frames.length-1][14]);
+  const high=Math.max(50,Math.ceil(set.summary[4].slow[0][0]/1e7)*10);
+  const x=r=>Math.round(r[14]/length*(graphWidth-1));
+  const y=t=>bottom-height*t/high;
+  peaks=new Array(graphWidth).fill(-1);
+  for(let i=0;i<frames.length;i++){
+    const j=x(frames[i]);
+    if(peaks[j]<0||frames[peaks[j]][0]<frames[i][0])peaks[j]=i;
+  }
+  ctx.font="12px system-ui";ctx.textAlign="right";ctx.textBaseline="middle";
+  const marks=high<=90?[0,1000/60,1000/30,high]:[0,high*.25,high*.5,high*.75,high];
+  for(const t of marks){
+    ctx.fillStyle="#46636a";
+    ctx.fillText(t===0?"0 ms":String(+t.toFixed(1)),graphStart-8,y(t));
+    ctx.fillStyle="#e3ebec";ctx.fillRect(graphStart,y(t),graphWidth,1);
+  }
+  for(let i=0;i<graphWidth;i++)if(peaks[i]>=0){
+    const t=frames[peaks[i]][0]/1e6;
+    ctx.fillStyle=t>1000/30?"#8b4588":(chosen?"#365fad":"#008d84");
+    ctx.fillRect(graphStart+i,y(t),1.2,bottom-y(t));
+  }
+  for(let i=0;i<=4;i++){
+    ctx.fillStyle="#46636a";ctx.textAlign=i===4?"right":i?"center":"left";
+    ctx.fillText((length*i/4e6).toFixed(1)+" s",graphStart+graphWidth*i/4,bottom+16);
+  }
+  ctx.fillStyle="#182f36";
+  const bar=graphStart+x(frames[cursor]);
+  ctx.fillRect(bar-1,top,2,height);
+  ctx.beginPath();ctx.arc(bar,y(frames[cursor][0]/1e6),4,0,2*Math.PI);ctx.fill();
+}
+function selected(r){return r<0?"—":ms(r/1e6);}
+function selectFrame(index){
+  cursor=index;
+  const row=sets[chosen].frames[cursor];
+  const desc=["第 "+(cursor+1)+" 帧",n2(row[14]/1e6)+" 秒",names[classify(row)],"整帧 "+selected(row[0]),"逻辑 "+selected(row[1]),"世界 "+selected(row[2]),"窗口事件 "+selected(row[5]),"交换画面 "+selected(row[6]),sets[chosen].summary[4].coarseCPU?"CPU 仅看均值":"CPU "+selected(row[21]),"GPU "+selected(row[22])];
+  if(row[17])desc.push("切换物品");
+  if(row[18])desc.push("挥手");
+  $("focus").value=String(cursor);
+  $("detail").textContent=desc.join("  ·  ");
+  $("focus").setAttribute("aria-valuetext",desc.slice(0,4).join("，"));
+  plot();
+}
+$("focus").oninput=e=>selectFrame(Number(e.target.value));
+$("chart").onclick=e=>{
+  if(!peaks.length)return;
+  const pixel=Math.min(peaks.length-1,Math.max(0,Math.round(e.clientX-$("chart").getBoundingClientRect().left-graphStart)));
+  for(let d=0;d<peaks.length;d++){
+    const nearby=[peaks[pixel-d],peaks[pixel+d]].filter(i=>i>=0);
+    if(nearby.length){selectFrame(nearby[0]);break;}
+  }
+};
+$("worst").onclick=()=>selectFrame(sets[chosen].summary[4].slow[0][23]);
+window.addEventListener("resize",plot);
+function report(){
+  const lines=["Motiquies · 行走帧率记录","仅汇总有效游戏帧。两次结果需要分辨率、视距、上限、地点与操作一致才便于比较。"];
+  for(let i=0;i<2;i++)if(sets[i]){
+    lines.push("","记录 "+keys[i]);
+    for(const k of [4,0,1,2,3]){
+      const s=sets[i].summary[k];
+      if(!s)continue;
+      lines.push(names[k]+"  "+s.n+" 帧  "+n2(s.seconds)+" 秒  平均 "+n2(s.fps)+" FPS  1% 低帧 "+n2(s.low)+" FPS  P99 "+ms(s.p99)+"  超过 33.3 ms 共 "+s.over+" 帧"+(s.valid?"":"（样本较少）"));
+      if(!s.valid||s.slow.length<3)continue;
+      const values=signals(s);
+      const [overlap,next]=checks(s,values.slice(0,12).sort((a,b)=>b.delta-a.delta)[0]);
+      lines.push("  "+overlap,"  复测建议　"+next);
+      const top=values.slice(0,12).filter(v=>v.delta>0.05).sort((a,b)=>b.delta-a.delta).slice(0,3);
+      if(top.length)lines.push("  慢帧相对其余帧  "+top.map(v=>v.name+" "+delta(v.delta)+" ms").join("，"));
+      if(s.coarseCPU)lines.push("  CPU 计时精度较低，只参考多帧均值。");
+      lines.push("  "+values.slice(-2).map(v=>v.name+" 慢帧均值 "+ms(v.slow)+"（"+v.coverage+"/"+s.slow.length+"）").join("，"));
+    }
+  }
+  lines.push("","阶段存在嵌套。请勿累加，也不能把 GPU 跨度当作使用率。");
+  return lines.join("\r\n")+"\r\n";
+}
+$("export").onclick=()=>{
+  const blob=new Blob(["\ufeff"+report()],{type:"text/plain;charset=utf-8"});
+  const link=el("a");
+  const url=URL.createObjectURL(blob);
+  link.href=url;link.download="Motiquies-帧率对比.txt";
+  document.body.append(link);link.click();link.remove();
+  window.setTimeout(()=>URL.revokeObjectURL(url),30000);
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "motiquies.motion.map": "分段校验本地地图",
+  "motiquies.motion.map.help": "保存时只核对有新记录的地图块，避免读取地图时等待磁盘写入。保留地图精度和同步设置。",
+  "motiquies.motion.idle": "本地网页服务空闲等待",
+  "motiquies.motion.idle.help": "KubeJS 本地服务没有新请求时短暂让出处理器。减少空转和内存分配，新的本地网页请求可能多等约一毫秒。",
+  "motiquies.motion.radar": "雷达复用饰品检查",
+  "motiquies.motion.radar.help": "在同一次小地图扫描中，只检查一次玩家是否佩戴隐身戒指。下次扫描重新判断，不延后实体更新。",
+  "motiquies.motion.rules": "复用手持物品规则",
+  "motiquies.motion.rules.help": "Punchy 检查手持物品时，复用相同规则和物品标识的匹配结果。切换物品或修改规则时依然重新判断，不改变手部动作。",
+  "motiquies.motion.workbench": "枪械工作台视野检查（实验）",
+  "motiquies.motion.workbench.help": "仅跳过完全在画面外的远处 TaCZ 标准工作台和靶子。光影开启时停用。使用自定义模型时建议关闭，避免超大模型在屏幕边缘消失。"
+}

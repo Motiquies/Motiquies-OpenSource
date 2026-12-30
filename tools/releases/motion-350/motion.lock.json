@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "releaseEligible": false,
+  "modules": {
+    "motiquies_client_migration": "motiquies-client-migration-0.3.27.jar",
+    "motiquies_frame_pacing": "motiquies-frame-pacing-0.1.5.jar",
+    "xaeroworldmap": "xaeroworldmap-neoforge-1.21.1-1.45.0.jar",
+    "xaerominimap": "xaerominimap-neoforge-1.21.1-26.4.2.jar",
+    "irons_spellbooks": "irons_spellbooks-1.21.1-3.16.3.jar",
+    "sodium": "[钠] sodium-neoforge-0.8.13-beta.2+mc1.21.1.jar",
+    "kubejs": "kubejs-neoforge-2101.7.2-build.368.jar",
+    "punchy": "punchy-3.2b-neoforge-1.21.1.jar",
+    "tacz": "tacz-neoforge-1.21.1-1.2.0-hotfix.jar",
+    "iris": "iris-neoforge-1.8.13-snapshot+mc1.21.1-local.jar"
+  },
+  "files": {
+    "motiquies-client-migration-0.3.27.jar": "3ae52b6d209c911870e4576c973fffed1845ab2274df82c66b63953358006457",
+    "motiquies-frame-pacing-0.1.5.jar": "57fb8b1eaa01abe267e459d11903cef5d0c89d979d5afb1f10c6f5c89635f2f4",
+    "xaeroworldmap-neoforge-1.21.1-1.45.0.jar": "d60899112e84616ba52a993c1722fd891872acc4779bfac34d9b170001451c6f",
+    "xaerominimap-neoforge-1.21.1-26.4.2.jar": "b722bcf794288f0ed51165cd1f057fc4505e20abbc723b2e17e900426e443603",
+    "irons_spellbooks-1.21.1-3.16.3.jar": "13d644474ddba4f8478b4ce68294687fd509c994b3f344a224142b102dbe6f73",
+    "[钠] sodium-neoforge-0.8.13-beta.2+mc1.21.1.jar": "72eb00f2a0bd9d21e9b7b0e4abc8f4a399287fc0ce5dced75968a3e2461e8919",
+    "kubejs-neoforge-2101.7.2-build.368.jar": "28867299e7a9f02cfd74e34745fdbbb073fe4887fddbc98fd6c1ed2e87b01482",
+    "punchy-3.2b-neoforge-1.21.1.jar": "05c8258943d9cbd9aec4c929b78d00a4d42eb6126fbed761dc2f4bef3affdbbd",
+    "tacz-neoforge-1.21.1-1.2.0-hotfix.jar": "f07dc9cab8c3baa27bbbb740e38c30512cae38972d5d4792a3c0d21bc82ad601",
+    "iris-neoforge-1.8.13-snapshot+mc1.21.1-local.jar": "b90dbbe951f074df7a299d61f0aebe6a897924e56250e94c80231c6ae117b254"
+  },
+  "embedded": {
+    "sodium": {
+      "container": "[钠] sodium-neoforge-0.8.13-beta.2+mc1.21.1.jar",
+      "path": [
+        "META-INF/jarjar/net.caffeinemc.sodium-neoforge-0.8.13-beta.2+mc1.21.1-mod.jar"
+      ],
+      "sha256": "07492ffbb19f5b9098554935609d12f1e555afd53e60b00e73986fbb64ff6bbe"
+    },
+    "tiny": {
+      "container": "kubejs-neoforge-2101.7.2-build.368.jar",
+      "path": [
+        "META-INF/jarjar/tiny-java-server-1.0.0-build.33.jar"
+      ],
+      "sha256": "e5eb5d6dd6444cf99ecbbda7db0345e13d619b1e7ca87db7561ddf605d68b6bc"
+    }
+  },
+  "source": {
+    "LocalMapObservations.java": {
+      "old": "00cd60bfe5cf0c43c72e8d52449589f897703cabec923bf251b8df8640d0602a",
+      "new": "d9b1b600520acd5eb5f169e050b7aa430426e472e4810be89d7da7e028da3462"
+    },
+    "NativeMapMemory.java": {
+      "old": "dd8b7d0c0d18d2ad8c64e3ce3d4292bbf185c48d574ce5bb75f9e1cc6a2bc47c",
+      "new": "3d6a7d492a90d767c742a06c4eaf5e5f326a512a396c6f5acc945e68b9a3a6c3"
+    }
+  },
+  "classes": [
+    "org/motiquies/client/LocalMapObservations$Seen.class",
+    "org/motiquies/client/LocalMapObservations.class",
+    "org/motiquies/client/NativeMapMemory.class"
+  ],
+  "outputs": {
+    "motiquies-client-migration-0.3.27.jar": "5ddd68ae9b27c7c60add8fa16b411cc8d1e388d13193b60e4556c6d000a10779",
+    "motiquies-motion.jar": "42222f2e739b4f7e8d079651acd04e4d21f073592d4b53c07c23a3d6aeb4ce64"
+  }
+}
