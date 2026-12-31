@@ -10,12 +10,16 @@ Motiquies 的定制修复、兼容层、数据迁移和构建工具。目标是�
 
 ## 从这里开始
 
+当前客户端是 **Motiquies 3.5.1**，基于 Minecraft 1.21.1、NeoForge 21.1.248 和 Java 21。安装包、增量更新和双端重建各有不同的输入与验收范围。[3.5.1 版本说明](docs/RELEASE-3.5.1.md)汇总文件校验、源码位置和验证范围。
+
 | 我想… | 入口 |
 | --- | --- |
 | 第一次了解项目、版本状态和全部文档 | [文档中心](docs/README.md) |
 | 修改视频或导出教程字幕 | [视频工作室](tools/video-studio/README.md) · [素材与授权边界](tools/video-studio/PROVENANCE.md) |
 | 了解目录地图与阅读顺序 | [项目结构](docs/PROJECT-STRUCTURE.md) |
-| 重建 3.4.3 客户端与服务端 | [3.4.3 双端重建入口](rebuild/stable-3.4.3/README.md) |
+| 构建 3.5.1 客户端和增量 | [构建步骤与版本锁](tools/releases/release-351/README.md) · [升级与恢复](tools/releases/retry-350/README.md) |
+| 查看 3.5.1 使用的聊天翻译和独立项目 | [MineAstr 对接说明](docs/RELEASE-3.5.1.md#聊天翻译) · [MineAstr](https://github.com/Motiquies/MineAstr) |
+| 重建历史 3.4.3 客户端与服务端 | [3.4.3 双端重建入口](rebuild/stable-3.4.3/README.md) |
 | 查找组件源码、许可和构建方法 | [组件索引](modules/README.md) · [组件登记](registry/components.json) |
 | 查看当前缺口与验收标准 | [缺口清单](docs/REPRODUCTION-GAPS.md) · [全部定制复现标准](docs/COMPLETE-REPRODUCTION.md) |
 | 查工具、清单、归档和测试 | [tools](tools/README.md) · [registry](registry/README.md) · [archive](archive/README.md) · [tests](tests/README.md) |
@@ -26,6 +30,7 @@ Motiquies 的定制修复、兼容层、数据迁移和构建工具。目标是�
 
 | 项目 | 状态 | 详情 |
 | --- | --- | --- |
+| 3.5.1 客户端 | 标准包与 PCL2 便携包已从锁定的外部输入复编核对。安装后清单含 313 个模组文件。 | [来源和验证范围](docs/RELEASE-3.5.1.md) |
 | 3.4.1 客户端重建 | **4,870 / 4,870** 逐字节一致 | [目标清单](registry/release-3.4.1-client-manifest.json) · [重建入口](rebuild/stable-3.4.1/README.md) |
 | 3.4.1 服务端重建 | **3,897 / 3,902** 逐字节一致；余 5 项为运行态文件或已移除临时文件 | [目标清单](registry/release-3.4.1-server-manifest.json) · [缺口清单](docs/REPRODUCTION-GAPS.md) |
 | 3.4.1 模组来源 | 331 个模组文件名；330 项可追溯到源码、补丁配方或锁定上游原件 | [来源索引](registry/release-3.4.1-mod-source-index.csv) · [缺口处置](registry/release-3.4.1-gap-closure.csv) |

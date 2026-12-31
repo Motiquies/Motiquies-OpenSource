@@ -12,7 +12,11 @@ TrueUUID 协议层另需 JDK 17。部分脚本会从仓库根目录读取锁文�
 
 [视频工作室](video-studio/README.md) 包含入门教程、Never Say Goodbye V23、海滨 V8 和 Spell 剪辑程序。视频工具使用独立的 Python 3.12 环境。素材、音乐和字体由制作方在库外保管。
 
-## 3.4.1 主流程
+## 当前客户端
+
+3.5.1 使用 [release-351](releases/release-351/README.md) 复编修改的组件并打包。按[版本说明](../docs/RELEASE-3.5.1.md)核对输入、输出和运行边界。旧包恢复与增量迁移分见 [retry-350](releases/retry-350/README.md) 和 [bridge-350](releases/bridge-350/README.md)。
+
+## 3.4.1 历史流程
 
 | 脚本 | 作用 |
 | --- | --- |

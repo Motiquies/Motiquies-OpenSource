@@ -1,13 +1,14 @@
 # 文档中心
 
 这里汇总项目的背景、版本状态、构建方式与各目录入口。第一次阅读建议先看
-[项目结构](PROJECT-STRUCTURE.md)，要重建 3.4.3 直接看
-[3.4.3 双端重建入口](../rebuild/stable-3.4.3/README.md)。
+[项目结构](PROJECT-STRUCTURE.md)。当前客户端从 [3.5.1 说明](RELEASE-3.5.1.md)开始。
+[3.4.3 双端重建入口](../rebuild/stable-3.4.3/README.md)保留当时的客户端、服务端与外部依赖记录。
 
 ## 文档导航
 
 | 文档 | 内容 |
 | --- | --- |
+| [3.5.1 客户端](RELEASE-3.5.1.md) | 构建版本锁、两种安装包、更新器、兼容组件、MineAstr、验证范围 |
 | [项目结构](PROJECT-STRUCTURE.md) | 目录地图、3.4.1 数据流、模块分类、锁文件作用、注释约定与修改流程 |
 | [迁移协作仓库整合说明](MIGRATION-REPO-INTEGRATION.md) | 原 migration-collab-repo 整合位置、锁定 PNG 资产、历史配置查找与构建用法 |
 | [仓库总览与归档说明](LEGACY-REPOSITORIES.md) | 继续独立维护的仓库、归档仓库与公开源码位置、历史 Release 和旧内容查找 |
