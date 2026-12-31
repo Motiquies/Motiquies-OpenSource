@@ -23,7 +23,7 @@ class VideoSourceTests(unittest.TestCase):
         self.assertEqual(mark.MASTER_SHA256, entry["sha256"])
         with tempfile.TemporaryDirectory() as tmp, patch.dict("os.environ", {}, clear=True):
             out = Path(tmp)
-            for page in ("offline.html", "practice.html"):
+            for page in ("offline.html", "practice.html", "trail_offline.html"):
                 source = (STUDIO / "guide" / page).read_text("utf8")
                 self.assertEqual(source.count(mark.PLACEHOLDER), 1)
                 self.assertNotIn("M4 29V10", source)
@@ -40,7 +40,7 @@ class VideoSourceTests(unittest.TestCase):
             with patch.dict("os.environ", {"MQ_LOGO_MOV": str(wrong)}), patch.object(
                 mark, "render", return_value=(b"sequence", b"still")
             ):
-                for page in ("offline.html", "practice.html"):
+                for page in ("offline.html", "practice.html", "trail_offline.html"):
                     markup = mark.brand((STUDIO / "guide" / page).read_text("utf8"), out)
                     self.assertEqual(markup.count("Motiquies-motion.png"), 1)
                     self.assertEqual(markup.count("Motiquies.png"), 1)

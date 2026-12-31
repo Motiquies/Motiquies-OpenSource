@@ -4118,10 +4118,10 @@
     "tools/releases/cookery-quality-350/src/main/java/org/motiquies/foodcompat/QualityCompat.java": "5509845928dc9ebeef4935aab216230d3f13767aef86305c4c16550bb13eb189",
     "tools/releases/cookery-quality-350/src/main/resources/META-INF/neoforge.mods.toml": "0a52803aca8d4cfb91402d636e2897067dd093becfa2fb90a0c9e5458fae44d0",
     "tools/releases/cookery-quality-350/src/main/resources/motiquies_nether_quality.mixins.json": "433ed4fcf92a3f1484f94ca06a8b8e7e523e43f2666837fb3bc0c7c586a1f891",
-    "tests/test_video_studio.py": "a4e10accaf3e7f61362e25964b26c0fa92df1f20dd41b72db52cd0d248ed73d2",
+    "tests/test_video_studio.py": "6f2364288e4bf308c65382c28d4f6aa9e3cb40449af3272cd6bcbf3a2602e4c3",
     "tools/video-studio/LICENSE": "1722c4b0a93e994dabcec06517126ddd68c83f430ccee2b87511bb0bbd78b5d4",
     "tools/video-studio/PROVENANCE.md": "2fb29bafd723d7287f15e6c2b3c4d8e16779ccd7a0f2b918e337a76730eb9758",
-    "tools/video-studio/README.md": "97a0d749a643e68f0aceb448a2efe88944c49c6ef4447b4506456e72b86cf3fc",
+    "tools/video-studio/README.md": "30465ca4a0e09e4988d9e608c9a842ea91aebf72c63ccabdec2e5ea60a628a00",
     "tools/video-studio/guide-checks.json": "b32107de2011f187ddaa5dabe615e73d0a8eaad784e87d5dff8db2b6e188a531",
     "tools/video-studio/guide-inputs.json": "7b216e5ea718503025d613d6eafd40212101d27beff5ce17a591ff5966a6e654",
     "tools/video-studio/guide/arrange.py": "180eb7133097eb1dad4b8921db64bed62c35b55e6f54a363fb5b4950b74e77ae",
@@ -4232,7 +4232,7 @@
     "tools/video-studio/spell/export.py": "74c2c4d6e79380fb148793d1db190237d27c0805fb3f240019ad6d23a28efbeb",
     "tools/video-studio/spell/render-inputs.json": "cc1d1441e84da76ad83b0d643300c9c9484b24c3bde17a01f940e0a4d838090f",
     "tools/video-studio/spell/test_timeline.py": "e84df46c430046e42f4eb62c93d99b331421f08cb5d75d116e0fde6153c6f29d",
-    "tools/video-studio/videokit.py": "10261191a7394c567c596e7469704c17cdc2c282dec229436e216102a7929fbe",
+    "tools/video-studio/videokit.py": "83580eed2ebaa0feb440bbcd997ebc0ef5573717a9e1d686ac9c7ff0930cca55",
     "tools/video-studio/guide/wordmark.py": "c81b9a4724f2b9f00d97ab281915e8e7d1a7c39554dcf5267c18a007d722acf8",
     "tools/releases/release-351/README.md": "f6680a7309147317548ea97e3099335563442c0da9a40a9a2a58d765cc77d742",
     "tools/releases/release-351/CHANGELOG.md": "8b1bc802dc2f2f1df9d55847d113ce67e071da2a3c55e2f92e9b2777c274e056",
@@ -4279,7 +4279,14 @@
     "tools/video-studio/guide/trail_plan.py": "408b8c9632451a066977efc6826683245734d360b7bf440d91c61be526f2e61f",
     "tools/video-studio/guide/trail_story.py": "7d92a2d32090f7cf2694094d4ac65e3db89551bccd1b51ee33fa7f62e646e04c",
     "tools/video-studio/guide/test_trails.py": "cb570845f7e2ac86bcdf767a0b9186deaae1828b48d3b4f899c60002aa1031bd",
-    "docs/RELEASE-3.5.1.md": "3ef8575699e0a6cb5bce13c81016c611d7ea8452e48705d619e7920f6978c199"
+    "docs/RELEASE-3.5.1.md": "3ef8575699e0a6cb5bce13c81016c611d7ea8452e48705d619e7920f6978c199",
+    "tools/video-studio/TRAILS.md": "e9246c8a2b1fe595d9b603886040d4fd07b558ec4530049e53f4ff3f01cbffa8",
+    "tools/video-studio/guide/test_trail_delivery.py": "ff7f0612ba6bdb2a6633f0be2e0e272189e68a648ed537cde8e9dda50b171135",
+    "tools/video-studio/guide/trail_mix.py": "b9446732845b093b4e499d7a9fc5f218f0ffde4c9bc8c69c0937bfa95a1563fc",
+    "tools/video-studio/guide/trail_viewer.py": "57418cf808b15814e9629083a944a0a33e204d416872b61da5ad7ef5c840e1e5",
+    "tools/video-studio/guide/trail_offline.html": "7ba9f07868c7df909c6bf3d6aa8bcc8dab1de83ed6fb4eeee5b8fcf630566cf2",
+    "tools/video-studio/guide/trail_credits.py": "29a85fdffd1e0d757c5b17af838ee44d4640860059ff875d68318e2cd2c91d50",
+    "tools/video-studio/guide/check_trail_playback.py": "22d5274fcdbf6a41fe1b0c85baf4e00bfe2c1d64b113a9aea3c7adaa0d955363"
   },
   "upstreamPackAttributionReviewComplete": false
 }
