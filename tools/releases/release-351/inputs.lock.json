@@ -1,0 +1,32 @@
+{
+  "game": "1.21.1/21.1.248",
+  "standard350": "33414ee8f4fab6dda9049482af91b93fadacbfd37120ba7579632e06d38afacc",
+  "portable350": "5eea8bbe6c4153ff34b795f984023ef7bfd23afcb83c3bff0f2941c4bf034cd6",
+  "menu350": "ffe340585ebe1d8693dc792dc95bf25c4477e135f409c0e9c3867d6ef42c41bf",
+  "config350": "c6d4186de8f18b51140d1982e0b787be151893d066731dc0650e68390666d701",
+  "bootstrap": "aa46e8ff685ef8f53f9cb33f9a1ab7a109d85fc1f69089149931ea44408c65d5",
+  "recovery": "672494c0fe957f48aa7cf802097cc568f30fd2b7bdca845663b536b744b4866f",
+  "external": {
+    "DnDesires-1.21.1-2.3a-BETA.jar": [
+      864781,
+      8037481,
+      1249099,
+      "d3f7f2384e8327c81671f2d48df15a0bba98ef04b727a430079cfc9145a7a379"
+    ],
+    "kaleidoscopedoll-1.4.2-neoforge+mc1.21.1.jar": [
+      1233277,
+      9019449,
+      3744886,
+      "f802743a879892b7d62210e43a1f25f46e7f4f94852ff1b531d8affb23da2951"
+    ]
+  },
+  "motiquies-menus-0.2.11.jar": "13af9b90b8674a56e2396317d873b5e405a0bc2e9046f2189e488f60cbc1258c",
+  "motiquies-nether-quality-0.1.0.jar": "d2c9b31071cbb0afeaf901693aedac0aa23c8dcfbf65720f694826d499e87358",
+  "standard351": "622d3f9f961adac806892b264f67ba1ada0da86141fb5982f6862d4263be90c8",
+  "portable351": "d228f4e47af1c91334841a7246d1324c2c8d20df7a7c31c839771518fb2e2dc8",
+  "unsigned": {
+    "Motiquies-3.5.1-CurseForge.zip": "c794badfea6b78bad3cdc5972073c68e40cd431a3025ac55b7f729c673b287c9",
+    "3.5.0.unsigned": "b161ab58855bc3f8621ce196d8edb436bd8acc53ea092aa94d8e5c6b06bd1acd",
+    "3.5.1.unsigned": "8ddd4a10fad000dbefa2c6b8cef7614db372a1b5fafdd409083c87796dad9827"
+  }
+}

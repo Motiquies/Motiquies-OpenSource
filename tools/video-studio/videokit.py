@@ -202,6 +202,7 @@ def check_guide(dest):
     if current != expected:
         raise ValueError(f"Timeline changed. Inspect subtitles and chapters in {focus}")
     run(focus, ["test_mouse.py"], plan=True)
+    run(focus, ["test_trails.py"], plan=True)
     print(
         f"Verified {len(current['srt'])} scripts at {current['frame_rate']} fps, "
         f"{current['frames']} frames, {current['chapters']} chapters, {current['subtitles']} cues"

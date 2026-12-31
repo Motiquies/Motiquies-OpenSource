@@ -143,3 +143,22 @@ $edit = Read-Host "Spell V45 英文片段目录"
 视频依赖使用上面验证过的 Python 3.12。从仓库根目录运行 `py -3.12 -B -m unittest discover -s tests -p test_video_studio.py` 可单独检查视频代码。全仓测试使用与 CI 一致的 Python 3.14，运行 `py -3.14 -B -m unittest discover -s tests`。Windows 下 Python 3.12 的 Gzip 标头会使另一个组件的游戏配置摘要不同，请保留原来的文件锁。请保留每段素材的授权记录，检查画面中的姓名、验证码、聊天和本地路径。只提交审阅后的源码与文本清单，经人工核对后更新发布清单。变更时间线时，请比对字幕与章节差异，重新抽检转场后再认可新基线。
 
 **English.** Source only. Run `videokit.py check` without private inputs or `preview --out <external.mp4>` for a silent mouse animation. `prepare` validates and copies separately licensed inputs into a new folder outside Git. See [rights and reproducibility](PROVENANCE.md) before sharing renders.
+
+## 按人群分册的跟做版
+
+在单独的素材工作区按前述 prepare 命令准备同一批经校验的输入。跟做版沿用旧版的单镜头录屏，目录和分册另行组织。请在新建的 v2/focus 目录中执行，避免覆盖旧分集。00 的开场沿用团队核对的动态字标，后面的导航在原有电脑和手机所在的位置展开。
+
+```powershell
+& $python -X utf8 -B quiet.py test_trails.py
+& $python -X utf8 -B quiet.py render.py open
+& $python -X utf8 -B quiet.py trail_story.py 00
+& $python -X utf8 -B quiet.py trail_story.py 01 02 03 04 06 07 08 09
+& $python -X utf8 -B quiet.py trail_story.py 10 10A 10B 10C
+& $python -X utf8 -B quiet.py trail_story.py 11 11A 11B 12 12A 12B 12C 13 13A 01A 02B
+```
+
+- 电脑新手可先练习 01，再用 02 的 Windows 便携包。已有 PCL2 或 HMCL 分别查 03、04。安卓新手从 06 开始。两条路线都在 07 会合，再按需看 08 和 09。
+- 老玩家先看 10。10A 排查回退，10B 从旧实例导入资料，10C 对照确认后清理副本。
+- 遇到拦截、文件校验和防火墙分别看 11、11A、11B。下载整包失败看 12，启动器补齐依赖失败看 12A。12B 对应安卓启动退出，12C 对应连接与登录。13 收集反馈，13A 只讲性能记录。
+- 01A 和 02B 独立于正常安装路线。清理附加软件和保留现有环境安装的用途不同。只发布确有操作证据的内容。公开代码不含软件安装程序、原始录屏、私人对话、成曲或音效素材。
+- 修改分集时从 guide/trail_plan.py 的 ROUTES 开始。test_trails.py 检查 24 个分集的时长、章节界限、跳转和关键措辞。画面由 trail_story.py 和 trail_map.py 处理，基础镜头时钟保持不变。输出为含章节的无声 MP4 及独立中文字幕，配乐留在有使用权限的本地工作区。

@@ -204,8 +204,8 @@ def desk_part(c, idx, t, L, feeds):
         hand(c, "第一次安装", x, 265, 59, t / 0.73, 540, mat.deep, "l", show, "Bold")
         signal(c, x, 302, 529, m, t - 0.1)
         nugget(c, x, 350, "02", "Windows 新手", m, t, 0.17, 527)
-        nugget(c, x, 461, "03–05", "已有启动器", m, t, 0.52, 527)
-        ins(c, x + 12, 587, "PCL2  ·  HMCL  ·  Prism", mat.slate, t, 0.88, 494)
+        nugget(c, x, 461, globals().get("DESKTOP_RANGE", "03–05"), "已有启动器", m, t, 0.52, 527)
+        ins(c, x + 12, 587, globals().get("DESKTOP_APPS", "PCL2  ·  HMCL  ·  Prism"), mat.slate, t, 0.88, 494)
         nugget(c, x, 661, "06", "安卓手机", mat.sea, t, 3.86, 527)
         if t < 3.27:
             leg(c, [(929, 331), (1010, 331, 1130, 380, 1261, 380)], t, 0.81, m, 5, 0.17, 2.09)
@@ -231,7 +231,7 @@ def walk(c, idx, t, L, world):
         head = "想回到原来的世界"
         accent = mat.accents[11]
         phrases = [
-            ("10", "更新或换设备", "备份和迁移"),
+            globals().get("RETURN_STEP", ("10", "更新或换设备", "备份和迁移")),
             ("11", "遇到安全提示", "检查文件和来源"),
             ("12–13", "卡住或闪退", "排查和反馈"),
         ]
@@ -431,7 +431,9 @@ class Overview:
         idx = max(1, bisect.bisect_right(SLOTS, fr) - 1)
         t = (fr - SLOTS[idx]) / 60
         L = (SLOTS[idx + 1] - SLOTS[idx]) / 60
-        if idx <= 2:
+        if idx == 1 and globals().get("ROUTE_MAP"):
+            ROUTE_MAP(c, t, L, self.calls)
+        elif idx <= 2:
             desk_part(c, idx, t, L, self.calls[:3])
         elif idx <= 4:
             walk(c, idx, t, L, self.calls[3])

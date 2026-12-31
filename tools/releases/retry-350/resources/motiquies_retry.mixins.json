@@ -1,0 +1,9 @@
+{
+    "required": false,
+    "minVersion": "0.8",
+    "package": "org.motiquies.retry.mixin",
+    "compatibilityLevel": "JAVA_21",
+    "plugin": "org.motiquies.retry.mixin.EarlyTrace",
+    "client": ["BridgeWatch", "UsePackMenu"],
+    "injectors": {"defaultRequire": 0}
+}

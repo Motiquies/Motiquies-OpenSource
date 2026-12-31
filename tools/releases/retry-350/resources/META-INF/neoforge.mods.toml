@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[4,5)"
+license="MIT"
+
+[[mods]]
+modId="motiquies_retry"
+version="1.0.0"
+displayName="Motiquies Update Recovery"
+authors="Motiquies"
+description="Local update failure guidance, privacy-safe startup checkpoints and explicit recovery."
+
+[[dependencies.motiquies_retry]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.248,21.2)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.motiquies_retry]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="CLIENT"
+
+[[mixins]]
+config="motiquies_retry.mixins.json"
