@@ -13,6 +13,9 @@ def proof():
     return q
 
 
+import choreography as _motion
+
+
 def realcopy(pl, c, fr):
     i = pl.i
     t = fr / 60
@@ -39,13 +42,15 @@ def realcopy(pl, c, fr):
     tail = gate(u, d - 1.68, d - 1.09) if j else 0
     x0 = 1115
     w = 729
+    _motion.group(c, _motion.arrive(t, 0, 0.54), x=17, y=23)
     mat.card(c, x0, 171, w, 674, 32)
-    tx(c, "教学实例  /  复制校验记录", x0 + 47, 243, 36, th, "Medium")
+    _motion.words(c, tx, t, "教学实例  /  复制校验记录", x0 + 47, 243, 36, th, "Medium", wait=0.08)
     line(c, (x0 + 47, 275), (x0 + w - 47, 275), 0xFFE0ECF0, 3)
+    _motion.group(c, _motion.arrive(t, 0.16, 0.4), x=-9, y=7)
     tx(c, "原件", x0 + 50, 355, 33, mat.slate, "Medium")
     tx(c, "MC-demo", x0 + 202, 360, 49, mat.deep, "Bold")
     tx(c, f"{count:,} 个文件", x0 + 203, 422, 35, mat.deep, "Medium")
-    pos = (300, 426)
+    c.restore()
     path0 = [
         (x0 + 111, 388),
         (x0 + 111, 447, x0 + 124, 481, x0 + 185, 481),
@@ -54,6 +59,7 @@ def realcopy(pl, c, fr):
     ]
     curve(c, path0, 0xFFD8E6ED, 8, gate(t, 0.22, 1.32))
     curve(c, path0, th, 8, r)
+    _motion.group(c, _motion.arrive(t, 0.34, 0.43), x=12, y=8)
     tx(c, "副本", x0 + 50, 593, 33, mat.slate, "Medium")
     tx(c, "备份目录  /  MC-demo", x0 + 202, 595, 38, mat.deep, "Bold", "l", 454)
     tx(
@@ -65,6 +71,8 @@ def realcopy(pl, c, fr):
         th,
         "Medium",
     )
+    c.restore()
+    _motion.group(c, _motion.arrive(t, 0.41, 0.43), y=13)
     box(c, x0 + 48, 711, 632, 92, 22, mat.pair(th, white, 0.918))
     if tail > 0:
         checkmark(c, x0 + 100, 757, 20, tail, th, 6)
@@ -82,6 +90,8 @@ def realcopy(pl, c, fr):
         "Bold",
         552,
     )
+    c.restore()
+    c.restore()
     mat.head(
         c,
         i,
@@ -131,14 +141,30 @@ def tree(pl, c, fr, rows=None, folder=None, groups=None, notes=None, tag="位置
     y = 156
     w = 1084
     h = 696
+    _motion.group(c, _motion.arrive(t, 0, 0.47), x=-19, y=12)
     mat.card(c, x, y, w, h, 31)
     tx(c, "目录示意", x + 53, y + 88, 37, th, "Medium", "l", 257)
-    tx(c, folder, x + 286, y + 91, 52, mat.deep, "Bold", "l", w - 354)
+    _motion.words(
+        c,
+        tx,
+        t,
+        folder,
+        x + 286,
+        y + 91,
+        52,
+        mat.deep,
+        "Bold",
+        "l",
+        w - 354,
+        wait=0.09,
+        dx=9,
+        lift=4,
+    )
     n = len(rows)
     gap = 487 / n
     y0 = y + 157 + gap * 0.5
     for m, (name, desc) in enumerate(rows):
-        q = gate(t, 0.12 + 0.20 * m, 0.74 + 0.20 * m)
+        q = _motion.arrive(t, 0.12 + 0.20 * m, 0.62)
         a = y0 + gap * m
         hot = 0.0
         for idx in range(j + 1):
@@ -173,7 +199,24 @@ def tree(pl, c, fr, rows=None, folder=None, groups=None, notes=None, tag="位置
             alpha(mat.pair(th, white, 0.966 - 0.086 * hot), q),
         )
         tx(c, name, l + 27, a + 14, 42, color, "Bold", "l", 452, q)
-        tx(c, desc, x + w - 70, a + 13, 36, mat.deep, "Medium", "r", 318, q)
+        _motion.words(
+            c,
+            tx,
+            t,
+            desc,
+            x + w - 70,
+            a + 13,
+            36,
+            mat.deep,
+            "Medium",
+            "r",
+            318,
+            op=q,
+            wait=0.21 + 0.20 * m,
+            lift=4,
+            dx=5,
+        )
+    c.restore()
     from sequences import layout_note, A
 
     layout_note(c, i, u, A(None, *notes[j]), d)

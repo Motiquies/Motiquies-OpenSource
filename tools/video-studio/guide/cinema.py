@@ -170,8 +170,12 @@ def projected(pl, fr, scene):
     return pose, box0, op, age - when
 
 
+import choreography as _motion
+
+
 def proof_card(c, k, age):
     # Two half-lines make the whole digest readable even on a mobile player.
+    _motion.group(c, _motion.arrive(age, 0, 0.37), y=14)
     mat.card(c, 187, 708, 1546, 157, 23, white)
     tx(c, "3.5.0   /   PCL2 便携版", 220, 759, 34, mat.deep, "Bold", "l", 471)
     tx(c, "SHA-256   ·   64 位", 220, 816, 28, mat.slate, "Medium")
@@ -189,9 +193,11 @@ def proof_card(c, k, age):
                 "Bold",
                 "l",
                 218,
+                _motion.arrive(age, 0.024 * (4 * r + n), 0.27),
             )
-            q = gate(age, 0.25 + 0.45 * (4 * r + n), 0.71 + 0.45 * (4 * r + n))
+            q = _motion.action(age, 0.25 + 0.45 * (4 * r + n), 0.71 + 0.45 * (4 * r + n))
             mat.rule(c, 704 + 253 * n, 779 + 57 * r, 188, alpha(mat.sea, 0.6), q, 3.5)
+    c.restore()
 
 
 def take_scene(pl, c, fr):
@@ -208,8 +214,18 @@ def take_scene(pl, c, fr):
             atom(c, *r, a, op, 0xFF00A299)
     if pl.k in ((3, 19), (3, 20)):
         if pl.k == (3, 19) and fr < i.local[1] and v.time(age) < 21.95:
+            _motion.group(c, _motion.arrive(t, 0, 0.36), y=13)
             mat.card(c, 496, 738, 928, 100, 24, white)
-            centered(c, "等到 Hash 下方出现一长串数字和字母", 960, 787, 40, mat.deep)
+            centered(
+                c,
+                "等到 Hash 下方出现一长串数字和字母",
+                960,
+                787,
+                40,
+                mat.deep,
+                op=_motion.arrive(t, 0.08, 0.32),
+            )
+            c.restore()
         else:
             proof_card(c, pl.k, t if pl.k == (3, 20) else max(0, t - 4.52))
     if pl.k in HOWKEYS:
@@ -233,7 +249,39 @@ def take_scene(pl, c, fr):
     mat.head(c, i, i.heading, v.title, i.role, a, t, 0, t * 60 / i.frames)
 
 
+# Keep the emulator performance strip and the baked-in 3 px shadowed
+# title/footer clear of the viewer. These are viewports in the ORIGINAL
+# 1600 x 900 recordings, not retouched labels or replacement UI.
+MOBILE_VIEWS = {
+    (10, 12): (
+        (14, 107, 1572, 643),
+        (241, 103, 1350, 554),
+        (277, 104, 1316, 550),
+        (229, 103, 1363, 557),
+    ),
+    (10, 13): (
+        (51, 119, 1498, 622),
+        (140, 152, 1320, 499),
+        (180, 204, 1240, 506),
+        (679, 319, 799, 342),
+    ),
+}
+
+
+def mobile_view(f, index, slot):
+    if f.key not in MOBILE_VIEWS:
+        return None
+    assert (f.width, f.height) == (1600, 900), "Recheck Android capture dimensions"
+    views = MOBILE_VIEWS[f.key]
+    assert len(views) == 1 + len(f.focus)
+    if index is None:
+        return camera(f.width, f.height, None, views[0], slot)
+    return camera(f.width, f.height, f.focus[index], views[1:][index], slot)
+
+
 def startpose(f, slot=S):
+    if f.key in MOBILE_VIEWS:
+        return mobile_view(f, None, slot)
     w, h = f.width, f.height
     # Long browser pages can never be shown whole at a useful scale.
     if f.site or h > 1.26 * w:
@@ -242,6 +290,8 @@ def startpose(f, slot=S):
 
 
 def endpose(f, k, slot=S):
+    if f.key in MOBILE_VIEWS:
+        return mobile_view(f, k, slot)
     w, h = f.width, f.height
     if not f.marks:
         return camera(w, h, None, f.src, slot)
@@ -442,12 +492,13 @@ def hotbar(c, k, j, age):
     ]
     w = max(565, sum(widths) + 124 + 88 * (len(widths) - 1))
     x0 = 960 - w * 0.5
-    y = 796
-    mat.card(c, x0, y - 64, w, 128, 24, white)
+    rail = _motion.arrive(age, 0, 0.32)
+    y = 796 + 14 * (1 - rail)
+    mat.card(c, x0, y - 64, w, 128, 24, white, rail)
     x = 960 - (sum(widths) + 88 * (len(widths) - 1)) * 0.5
     for h, ((key, word), width) in enumerate(zip(entries, widths)):
         kw = measure(key, 42, "Bold") + 70
-        q = gate(age, 0.16 + h * 0.41, 0.54 + h * 0.41)
+        q = _motion.arrive(age, 0.16 + h * 0.41, 0.41)
         dy = 3 * (
             gate(age, 0.95 + h * 0.6, 1.04 + h * 0.6) - gate(age, 1.14 + h * 0.6, 1.35 + h * 0.6)
         )
@@ -487,7 +538,7 @@ def new_chapter(pl, c, fr):
     raw = v((a + t * min(1, (v.n - 2 - v.fps * a) / (v.fps * L))) * v.fps)
     zoom = 1 + 0.026 * herm(t / L)
     of(c, raw, -960 * (zoom - 1), -540 * (zoom - 1), 1920 * zoom, 1080 * zoom)
-    peak = gate(t, 0.30, 0.97)
+    peak = _motion.action(t, 0.30, 0.97)
     theme = mat.accents[ch]
     h = 354 if ch != 5 else 544
     x = 105.0 - 39 * (1 - out((t - 0.25) / 1.0))
@@ -515,11 +566,11 @@ def new_chapter(pl, c, fr):
     )
     if ch == 5:
         for j, (n, label) in enumerate([(2, "PCL2"), (4, "HMCL"), (11, "Prism")]):
-            u = gate(t, 1.63 + j * 0.21, 2.31 + j * 0.21)
+            u = _motion.arrive(t, 1.63 + j * 0.21, 0.68)
             r = m + j * 257
             box(c, r, y + 347 + 23 * (1 - u), 229, 148, 22, alpha(mat.pair(theme, white, 0.916), u))
-            centered(c, label, r + 114.5, y + 394, 34, mat.deep, "Medium", 207, u)
-            centered(c, pl.when(n), r + 114.5, y + 452, 47, theme, "Bold", 207, u)
+            centered(c, label, r + 114.5, y + 394 + 23 * (1 - u), 34, mat.deep, "Medium", 207, u)
+            centered(c, pl.when(n), r + 114.5, y + 452 + 23 * (1 - u), 47, theme, "Bold", 207, u)
     path0 = [
         (x + w - 3, y + h - 69),
         (x + w + 127, y + h - 69, 1095, 721, 1365, 738),

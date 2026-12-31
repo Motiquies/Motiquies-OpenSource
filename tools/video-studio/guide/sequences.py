@@ -4,6 +4,7 @@ This module draws editorial notes. A device screenshot, if shown, always comes f
 
 from cinema import *
 from takes import M, P, G
+import choreography as _motion
 from dataclasses import dataclass
 
 
@@ -32,28 +33,65 @@ def layout_note(c, i, t, key, duration):
         if item.tag not in ("请留意", "先停一下", "不要发送", "隐私提示")
         else mat.orange
     )
-    t0 = gate(t, 0.04, 0.55)
+    t0 = _motion.arrive(t, 0.0, 0.49)
+    if t0 <= 0.001:
+        return
     x = 1240 + 32 * (1 - t0)
     w = 612
     y = 190 + 28 * (1 - t0)
     mat.card(c, x, y, w, 623, 30, white, t0)
-    tx(c, item.title, x + 47, y + 86, 37, theme, "Medium", "l", 505, t0)
+    _motion.words(
+        c,
+        tx,
+        t,
+        item.title,
+        x + 47,
+        y + 86,
+        37,
+        theme,
+        "Medium",
+        "l",
+        505,
+        op=t0,
+        wait=0.045,
+        lift=8,
+        dx=8,
+    )
     mat.rule(c, x + 47, y + 120, 514, 0xFFE3EDF2, gate(t, 0.06, 0.78), 3)
     mat.rule(c, x + 47, y + 118, 113, theme, gate(t, 0.08, 0.79), 6)
     start = 0.28
     hand(c, item.label, x + 46, y + 229, 62, (t - start) / 0.91, 525, mat.deep, "l", t0, "Bold")
     if item.fraction:
-        fill = gate(t, 0.88, 1.94)
-        box(c, x + 49, y + 285, 509, 31, 15, mat.pair(theme, white, 0.847))
+        fill = _motion.action(t, 0.88, 1.94)
+        rail = _motion.arrive(t, 0.39, 0.49)
+        if rail:
+            box(c, x + 49, y + 285, 509 * rail, 31, 15, alpha(mat.pair(theme, white, 0.847), rail))
         if fill:
             box(c, x + 49, y + 285, 509 * item.fraction * fill, 31, 15, theme)
-        tx(c, "给游戏", x + 49, y + 363, 30, theme, "Medium")
-        tx(c, "留给系统等使用", x + 556, y + 363, 29, mat.slate, "Medium", "r", 292)
+        _motion.words(
+            c, tx, t, "给游戏", x + 49, y + 363, 30, theme, "Medium", wait=0.62, op=rail, lift=7
+        )
+        _motion.words(
+            c,
+            tx,
+            t,
+            "留给系统等使用",
+            x + 556,
+            y + 363,
+            29,
+            mat.slate,
+            "Medium",
+            "r",
+            292,
+            wait=0.70,
+            op=rail,
+            lift=7,
+        )
     n = len(item.lines)
     top = 432 if item.fraction else 331
     room = 131 if item.fraction else 211
     for p, word in enumerate(item.lines):
-        q = gate(t, 0.72 + 0.21 * p, 1.23 + 0.21 * p)
+        q = _motion.arrive(t, 0.66 + 0.18 * p, 0.54)
         iy = y + top + p * min(86, room / max(1, n - 1)) + (1 - q) * 18
         tx(
             c,
@@ -68,7 +106,7 @@ def layout_note(c, i, t, key, duration):
             q,
         )
     if t > 1.34:
-        e = gate(t, 1.38, min(duration * 0.86, 2.35))
+        e = _motion.action(t, 1.38, max(1.50, min(duration * 0.86, 2.35)))
         mat.rule(c, x + 50, y + 583, 121, theme, e, 5.4)
 
 

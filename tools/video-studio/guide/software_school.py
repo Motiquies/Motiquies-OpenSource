@@ -439,7 +439,7 @@ def handout(dest):
 @media print{body{background:white;font-size:10.7pt;line-height:1.55}main{padding:0}h1{font-size:26pt}header{padding:0 0 6pt}h2{font-size:17pt;margin:15pt 0 7pt}nav{display:none}ol{grid-template-columns:1fr 1fr;gap:8pt}li{padding:9pt}li p{font-size:10.6pt}#choose,#verify{break-before:page}.choice-board{display:block;margin:0}.choice-board .tool-card{display:block;box-shadow:none;padding:7pt 10pt;margin:7pt 0}.choice-board .tool-card h3{font-size:13pt}.choice-board .tool-card p,.practice-set details p,.practice-set details summary,.choice-board .learn-links a{font-size:10.1pt;line-height:1.5}.choice-board .learn-links{padding-top:2pt}.choice-board .tool-card:nth-child(5){break-before:page}.practice-set{gap:6pt}.practice-set details summary{padding:6pt 0}.practice-set details[open] p{padding:0 0 6pt}a{color:inherit}aside{padding:8pt 12pt}small{font-size:9pt}}
 </style><main><header><strong>Motiquies　/　01A　电脑实用课</strong><h1>电脑里这么多软件，留哪个？</h1><p>电脑能直接完成的事，少装一款就少维护一款。先用这张表处理一个困扰，再自己做六个判断。</p><nav>"""
         + index
-        + """</nav></header><h2 id="start">备份 → 卸载 → 重启 → 按需安装</h2><ol>"""
+        + """<a href="01A-实拍找按钮.html">在实拍上找按钮</a></nav></header><h2 id="start">备份 → 卸载 → 重启 → 按需安装</h2><ol>"""
         + cards
         + """</ol><aside>出现「请付款」「提供验证码」「远程控制」或不认识的权限请求，先停下来。写下遇到的情况和时间。不要把密码、个人目录、更新令牌或完整书签发到群里。</aside>
 <p>拿不准时先核对<a href=\""""

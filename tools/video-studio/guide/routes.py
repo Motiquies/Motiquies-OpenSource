@@ -7,6 +7,7 @@ from assemble import timeline
 from cut import tc, stamp
 import copy
 from lesson_ids import tag
+from care import revise
 
 ITEMS, G, TOTAL = timeline()
 assert TOTAL == 218483
@@ -281,6 +282,7 @@ register(ITEMS, G, T)
 for no, film in enumerate(T):
     film.no = no
     film.key = tag(no)
+    film.premise = revise(film.key, film.premise)
     film.name = film.key + "-" + film.title
     film.file = OUT / (film.name + ".mp4")
     film.sub = SUB / (film.name + ".zh-CN.srt")
@@ -352,7 +354,9 @@ def scaled(item, no):
         i.keys[0] = "下一步看第 07 集"
     if k == (10, 14):
         i.keys = ["本地地图能单独用", "想补齐地图时再选"]
-    return byfilm(i, no)
+    i = byfilm(i, no)
+    i.sub = [revise(tag(no), s) for s in i.sub]
+    return i
 
 
 if __name__ == "__main__":

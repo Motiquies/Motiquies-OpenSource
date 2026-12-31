@@ -7,6 +7,7 @@ from caption import hand, band
 from shore import Rush
 from studiofilm import of, leg
 import folio as mat
+import choreography as _motion
 
 
 def bed(c, movie, film, t, dur, back=False):
@@ -35,9 +36,9 @@ def bed(c, movie, film, t, dur, back=False):
 
 
 def signal(c, x, y, w, color, u):
-    q = gate(u, 0.06, 1.11)
+    q = _motion.action(u, 0.06, 1.11)
     mat.rule(c, x, y, w, mat.pair(color, white, 0.78), q, 3)
-    mat.rule(c, x, y - 1, min(191, w * 0.4), color, gate(u, 0.21, 1.1), 6)
+    mat.rule(c, x, y - 1, min(191, w * 0.4), color, _motion.action(u, 0.21, 1.1), 6)
 
 
 def interval_label(c, n, theme, x, y, appear=1, sz=36):
@@ -47,7 +48,7 @@ def interval_label(c, n, theme, x, y, appear=1, sz=36):
 
 def index_panel(c, film, t, dur):
     theme = mat.accents[film.color]
-    win = herm((t - 0.23) / 0.77)
+    win = _motion.arrive(t, 0.23, 0.82)
     side = 1022 + 160 * (1 - win)
     top = 127 + 58 * (1 - win)
     w = 818
@@ -55,18 +56,55 @@ def index_panel(c, film, t, dur):
     if win < 0.001:
         return
     mat.card(c, side, top, w, h, 37, white, win, 1.5)
-    tx(c, "本集索引", side + 53, top + 92, 53, mat.deep, "Bold", "l", 302, win)
-    tx(c, "拖动进度条到对应时间", side + w - 45, top + 87, 30, mat.slate, "Medium", "r", 385, win)
+    _motion.words(
+        c, tx, t, "本集索引", side + 53, top + 92, 53, mat.deep, "Bold", "l", 302, op=win, wait=0.30
+    )
+    _motion.words(
+        c,
+        tx,
+        t,
+        "拖动进度条到对应时间",
+        side + w - 45,
+        top + 87,
+        30,
+        mat.slate,
+        "Medium",
+        "r",
+        385,
+        op=win,
+        wait=0.38,
+        lift=6,
+        dx=11,
+    )
     signal(c, side + 51, top + 129, w - 102, theme, t - 0.38)
     y = top + 196
     for j, (n, label) in enumerate(film.points):
-        q = gate(t, 0.59 + j * 0.145, 1.1 + j * 0.145)
+        age = t - 0.59 - j * 0.145
+        q = _motion.arrive(age, 0, 0.54)
         x = side + 52 + 27 * (1 - q)
         op = win * q
-        row = y + j * 98
+        row = y + j * 98 + 11 * (1 - q)
         box(c, x, row - 33, 156, 66, 16, alpha(mat.pair(theme, white, 0.905), op))
-        centered(c, short(n), x + 78, row, 38, theme, "Bold", 138, op)
-        tx(c, label, x + 197, row + 14, 39, mat.deep, "Medium", "l", w - 288, op)
+        centered(
+            c, short(n), x + 78, row, 38, theme, "Bold", 138, op * _motion.arrive(age, 0.035, 0.29)
+        )
+        _motion.words(
+            c,
+            tx,
+            age,
+            label,
+            x + 197,
+            row + 14,
+            39,
+            mat.deep,
+            "Medium",
+            "l",
+            w - 288,
+            op=op,
+            wait=0.07,
+            lift=5,
+            dx=10,
+        )
         if j < 4:
             line(c, (x + 192, row + 48), (side + w - 53, row + 48), alpha(0xFFDFE8EF, op), 2.2, q)
 

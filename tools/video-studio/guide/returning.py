@@ -6,6 +6,7 @@ from lesson_ids import tag
 from shore import native, Rush
 import folio as mat
 from caption import hand
+import choreography as _motion
 import cv2
 
 DARK = 0xFF262A41
@@ -40,12 +41,12 @@ MILESTONES = [
     ("找到舒服的节奏", "一次只改一项，去同一个地点试试", [(13, "还是不流畅"), (8, "回到游戏里")]),
     (
         "接着上次的旅程",
-        "确认新实例里的资料都在，再清理旧版",
+        "核对新游戏里的资料，保留可用的备份",
         [(7, "准备重新进服"), (12, "更新后无法启动")],
     ),
     (
         "看清提示再继续",
-        "仅提示脚本未签名，核对来源和文件后可运行",
+        "先核对来源和文件，有威胁提示就停下",
         [(2, "回到电脑安装"), (13, "带着截图求助")],
     ),
     ("留下最后一条线索", "记下出错时间和最后成功的一步", [(13, "还没有解决"), (7, "重新尝试进服")]),
@@ -169,7 +170,8 @@ def steer(c, filmno, t, paper):
     dx = w + 30
     x0 = 960 - ((n - 1) * dx + w) * 0.5
     for j, (id, label) in enumerate(flows):
-        p = gate(t, 1.41 + 0.125 * j, 1.97 + 0.125 * j)
+        age = t - 1.41 - 0.125 * j
+        p = _motion.arrive(age, 0, 0.57)
         if p < 0.003:
             continue
         x = x0 + j * dx
@@ -177,28 +179,60 @@ def steer(c, filmno, t, paper):
         a = mat.accents[T[id].color]
         fill = white
         mat.card(c, x, y, w, 198, 30, fill, p, 1.27 if paper else 0.92)
-        box(c, x + 34, y + 37, 112, 123, 23, alpha(mat.pair(a, white, 0.905), p))
-        centered(c, tag(id), x + 90, y + 98, 59, a, "Bold", 100, p)
-        tx(c, label, x + 175, y + 75, 33, mat.slate, "Medium", "l", w - 195, p)
-        tx(c, T[id].title, x + 175, y + 145, 48, mat.deep, "Bold", "l", w - 205, p)
+        num = _motion.arrive(age, 0.055, 0.42)
+        top = y + 37 + 11 * (1 - num)
+        box(c, x + 34, top, 112, 123, 23, alpha(mat.pair(a, white, 0.905), p * num))
+        centered(c, tag(id), x + 90, top + 61, 59, a, "Bold", 100, p * num)
+        _motion.words(
+            c,
+            tx,
+            age,
+            label,
+            x + 175,
+            y + 75,
+            33,
+            mat.slate,
+            "Medium",
+            "l",
+            w - 195,
+            op=p,
+            wait=0.09,
+            lift=8,
+        )
+        _motion.words(
+            c,
+            tx,
+            age,
+            T[id].title,
+            x + 175,
+            y + 145,
+            48,
+            mat.deep,
+            "Bold",
+            "l",
+            w - 205,
+            op=p,
+            wait=0.15,
+            lift=10,
+        )
 
 
 def dark(c, filmno, t, lum):
     pigment(c, lum, 1)
-    a = gate(t, 1.13, 1.61)
+    a = _motion.action(t, 1.13, 1.61)
     text, detail, _ = MILESTONES[filmno]
     s = "第 " + tag(filmno) + " 集" if filmno else "入门指南"
     tx(c, "Motiquies    /    " + s, 960, 196, 36, 0xFFA6E9E5, "Medium", "c", 984, a)
     centered(c, text, 960, 385, 146, PAPER, "Bold", 1630, a)
-    tx(c, detail, 960, 569, 49, PAPER, "Medium", "c", 1510, gate(t, 1.40, 1.93))
+    tx(c, detail, 960, 569, 49, PAPER, "Medium", "c", 1510, _motion.action(t, 1.40, 1.93))
     steer(c, filmno, t, False)
 
 
 def paper_end(c, no, t, lum):
     pigment(c, lum, 2)
     mark(c, 474, 200, 972, t - 4.92, 1, 1.53)
-    op = gate(t, 5.67, 6.32)
-    tx(c, "motiquies.yuchan.moe", 960, 557, 58, 0xFF1B2942, "Bold", "c", 1186, op)
+    op = _motion.action(t, 5.67, 6.32)
+    tx(c, "motiquies.yuchan.moe", 960, 557 + 12 * (1 - op), 58, 0xFF1B2942, "Bold", "c", 1186, op)
     steer(c, no, t, True)
 
 

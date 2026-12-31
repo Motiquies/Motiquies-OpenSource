@@ -11,6 +11,7 @@ from package_film import T, cards, write_notes
 
 def export():
     out = {"frame_rate": 60, "frames": 0, "chapters": 0, "subtitles": 0, "srt": {}}
+    out["chapter_sha256"] = {}
     for episode in sorted(T, key=lambda item: item.key):
         chapters, lines, sections = cards(episode)
         if not (
@@ -25,6 +26,9 @@ def export():
             raise ValueError(f"Repeated episode key {episode.key}")
         if any(not 0 <= frame < episode.length for frame, _ in chapters):
             raise ValueError(f"Invalid chapter start {episode.key}")
+        out["chapter_sha256"][episode.key] = hashlib.sha256(
+            json.dumps(chapters, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        ).hexdigest()
         write_notes(episode)
         out["frames"] += episode.length
         out["chapters"] += len(chapters)

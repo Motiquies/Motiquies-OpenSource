@@ -1,6 +1,8 @@
 """Project every lesson back into the real desk at the end of the opening shot."""
 
 from titles import *
+from caption import cue_card
+from choreography import arrive, glide, words
 import space as st
 
 DETAIL = {
@@ -64,16 +66,34 @@ def look(c, film, movie, t, L, back):
 
 
 def mast(c, film, t, u, theme, back):
-    x = 63 - 295 * u
+    card = arrive(t, 0.01, 0.59)
+    x = 63 - 295 * u - 17 * (1 - card)
     w = 910
-    q = gate(t, 0.01, 0.54) * (1 - u)
-    y = 38 - 80 * u
+    q = card * (1 - u)
+    y = 38 - 80 * u - 16 * (1 - card)
     if q < 0.001:
         return
     mat.card(c, x, y, w, 154, 31, white, q, 1.27)
     mark(c, x + 33, y + 27, 219, t - 0.02, q, 0.81)
-    interval_label(c, film.no, theme, x + 731, y + 23, q, 34)
-    tx(c, "入门指南", x + 281, y + 69, 37, theme, "Medium", "l", 290, q)
+    badge = arrive(t, 0.16, 0.48)
+    interval_label(c, film.no, theme, x + 731 + 14 * (1 - badge), y + 23, q * badge, 34)
+    words(
+        c,
+        tx,
+        t,
+        "入门指南",
+        x + 281,
+        y + 69,
+        37,
+        theme,
+        "Medium",
+        "l",
+        290,
+        op=q,
+        wait=0.10,
+        dx=-8,
+        lift=8,
+    )
     hand(c, film.title, x + 33, y + 130, 54, (t - 0.25) / 0.82, w - 75, mat.deep, "l", q, "Bold")
 
 
@@ -82,7 +102,7 @@ def opening(c, film, fr, movie):
     L = film.intro / 60
     theme = mat.accents[film.color]
     b = look(c, film, movie, t, L, False)
-    m = herm((t - L + 1.71) / 0.88)
+    m = glide((t - L + 1.71) / 0.88)
     if m > 0.999:
         return
     c.save()
@@ -103,9 +123,10 @@ def opening(c, film, fr, movie):
     if m > 0.001:
         c.restore()
     c.restore()
-    op = gate(t, 0.92, 1.44) * (1 - gate(t, L - 1.84, L - 1.37))
-    if op:
-        pic(c, band(film.premise), 0, 855 + 38 * (1 - op), 1920, 225, op)
+    from care import marked
+
+    urgent = bool(marked(film.premise))
+    cue_card(c, film.premise, t if urgent else t - 0.92, L - t - (0.44 if urgent else 1.37))
 
 
 def closing(c, film, fr, movie):

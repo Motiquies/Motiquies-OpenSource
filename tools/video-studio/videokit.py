@@ -195,6 +195,8 @@ def check_guide(dest):
     run(HERE / "promo", ["test_edit.py"])
     run(HERE / "spell", ["test_timeline.py"])
     run(focus, ["export_timeline.py"], plan=True)
+    run(focus, ["test_motion.py"], plan=True)
+    run(focus, ["check_links.py"], plan=True)
     expected = read("guide-checks.json")
     current = json.loads((focus / "timeline.json").read_text("utf8"))
     if current != expected:

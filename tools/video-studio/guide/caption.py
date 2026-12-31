@@ -4,6 +4,8 @@ from shore import *
 import re
 from functools import lru_cache
 from cut import F
+from care import marked
+from choreography import arrive, leave, strip
 
 
 @lru_cache(2048)
@@ -44,14 +46,48 @@ def wrap(text, target=1640, sz=47, weight="Medium"):
     return best[1] or [text]
 
 
-@lru_cache(16)
-def band(text, dark=False):
+@lru_cache(52)
+def band(text, dark=False, layer=-1):
     from folio import caption_card
 
     b, s, c = surface(1920, 225)
     c.clear(0)
-    caption_card(c, wrap(text), dark)
+    from care import marked, notice_card
+
+    warning = marked(text)
+    if warning:
+        notice_card(c, warning, layer)
+    else:
+        caption_card(c, wrap(text), dark, layer)
     return s.makeImageSnapshot()
+
+
+def cue_card(c, text, age, left, dark=False):
+    """Move the paper, marker and each line, then hold still while reading.
+
+    The first frame of a safety message is readable, even if paused. We
+    reuse the settled image outside a short entrance and departure.
+    """
+    if age < 0 or left <= 0:
+        return
+    alert = marked(text) is not None
+    if age >= 0.32 and left >= 0.16:
+        strip(c, band(text, dark), 855, 0, 1)
+        return
+    # One caption only at every time. Never blend words from adjacent cues.
+    layers = 4 if alert or len(wrap(text)) == 2 else 3
+    for j in range(layers):
+        wait = (0, 0.018, 0.035, 0.058)[j]
+        show = arrive(age, wait, 0.215 if j else 0.24)
+        exit_op = leave(left, 0.12 if not alert else 0.10)
+        if alert:
+            opacity = (0.95 + 0.05 * show) * exit_op
+            dy = (5, 7, 8, 9)[j] * (1 - show)
+        else:
+            opacity = arrive(age, wait, 0.122) * exit_op
+            dy = (19, 22, 25, 27)[j] * (1 - show)
+        dx = (0, -7 if not alert else -3, 0, 0)[j] * (1 - show)
+        strip(c, band(text, dark, j), 855, dy + 9 * (1 - exit_op), opacity, dx)
 
 
 def subtitle(c, it, fr, dark=False):
@@ -65,8 +101,7 @@ def subtitle(c, it, fr, dark=False):
     lead = 12 if j == 0 else 1
     if fr - it.local[j] < lead:
         return
-    opacity = min(1, (fr - it.local[j] - lead + 1) / 5, (it.local[j + 1] - fr) / 4)
-    pic(c, band(it.sub[j], dark), 0, 855, 1920, 225, opacity)
+    cue_card(c, it.sub[j], (fr - it.local[j] - lead + 1) / 60, (it.local[j + 1] - fr) / 60, dark)
 
 
 def hand(c, s, x, y, sz, u, maxw=1080, color=ink, align="l", opacity=1, weight="Medium"):

@@ -168,10 +168,10 @@ def run(pw):
         picks = page.locator("#quickLesson")
         assert picks.is_visible() == (k in ("10", "01A"))
         if k in ("10", "01A"):
-            assert picks.locator("button,a").count() == 3
+            assert picks.locator("button,a").count() == (4 if k == "01A" else 3)
             if k == "01A":
                 with ctx.expect_page() as p:
-                    picks.locator("a").click()
+                    picks.locator("a", has_text="软件替换").click()
                 sub = p.value
                 sub.wait_for_load_state()
                 assert "软件替换对照与练习" in sub.title() and sub.url.startswith("file:///")

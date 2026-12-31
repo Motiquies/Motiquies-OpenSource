@@ -249,16 +249,55 @@ MINI = (55.0, 139.0, 829.0, 714.0)
 SHOW = (61.0, 147.0, 1160.0, 706.0)
 
 
-def badge(c, center, y, w, code, verb, detail, t, theme=WATER):
-    a = gate(t, -0.1, 0.24)
+def badge(c, center, y, w, code, verb, detail, t, theme=WATER, *, detail_time=None):
+    from choreography import arrive, words
+
+    a = arrive(t + 0.027, 0, 0.32)
+    if not a:
+        return
+    y += 13 * (1 - a)
     h = 171
     x = center - w * 0.5
-    mat.card(c, x, y, w, h, 24, white, 1)
+    mat.card(c, x, y, w, h, 24, white, a)
     n = min(w - 155, measure(code, 46, "Bold")) + 54
-    box(c, x + 24, y + 23, n, 71, 16, mat.pair(theme, white, 0.917))
-    centered(c, code, x + 24 + n / 2, y + 58, 46, theme, "Bold", n - 36, a)
-    tx(c, verb, x + n + 46, y + 71, 39, mat.deep, "Bold", "l", max(113, w - n - 66), a)
-    tx(c, detail, x + 31, y + 139, 33, mat.slate, "Medium", "l", w - 62, a)
+    ink = arrive(t, 0.018, 0.24)
+    box(c, x + 24, y + 23, n, 71, 16, alpha(mat.pair(theme, white, 0.917), ink))
+    centered(c, code, x + 24 + n / 2, y + 58, 46, theme, "Bold", n - 36, ink)
+    words(
+        c,
+        tx,
+        t,
+        verb,
+        x + n + 46,
+        y + 71,
+        39,
+        mat.deep,
+        "Bold",
+        "l",
+        max(113, w - n - 66),
+        op=a,
+        wait=0.045,
+        length=0.26,
+        lift=6,
+        dx=6,
+    )
+    words(
+        c,
+        tx,
+        t if detail_time is None else detail_time,
+        detail,
+        x + 31,
+        y + 139,
+        33,
+        mat.slate,
+        "Medium",
+        "l",
+        w - 62,
+        op=a,
+        wait=0.04,
+        length=0.24,
+        lift=8,
+    )
 
 
 def teach_mouse(pl, c, fr):
@@ -371,6 +410,10 @@ def teach_keys(pl, c, fr):
                 begin = 1.10 if j else 1.76
                 atom(c, *r, u - begin, gate(u, begin, begin + 0.18), 0xFF00AD9C)
         x = slot[0]
+        import choreography as motion
+
+        ink_age = u - 2.43 if j and u >= 2.43 else u
+        motion.group(c, motion.arrive(t, 0.77, 0.61), y=22)
         mat.card(c, x, 685, slot[2], 169, 24)
         words = (
             ("复制时", "先选中要复制的文字")
@@ -379,12 +422,30 @@ def teach_keys(pl, c, fr):
             if u < 2.43
             else ("回车示例", "按下 Enter 执行已核对的命令")
         )
-        tx(c, words[0], x + 34, 749, 34, WATER, "Bold")
-        tx(c, words[1], x + 34, 815, 42, DARK, "Medium", "l", 747)
+        motion.words(c, tx, ink_age, words[0], x + 34, 749, 34, WATER, "Bold", length=0.23, lift=6)
+        motion.words(
+            c,
+            tx,
+            ink_age,
+            words[1],
+            x + 34,
+            815,
+            42,
+            DARK,
+            "Medium",
+            "l",
+            747,
+            wait=0.045,
+            length=0.21,
+            lift=6,
+        )
+        c.restore()
     cx = mix(960, 1395, m)
     width = mix(1223, 981, m)
     keys(c, cx, mix(407, 410, m), width, events, u, hot)
-    badge(c, cx, 686, mix(1115, 918, m), code, word, detail, u)
+    label_time = u - 2.43 if j and u >= 2.43 else u
+    desc = label_time if j else (u - 4.14 if u >= 4.14 else u - 2.35 if u >= 2.35 else u)
+    badge(c, cx, 686, mix(1115, 918, m), code, word, detail, label_time, detail_time=desc)
     mat.head(
         c,
         i,

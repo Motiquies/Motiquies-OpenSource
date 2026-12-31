@@ -352,6 +352,8 @@ def spin(c, x, y, rad, t, v=1, col=blue):
 
 
 def guide_cursor(c, x, y, hit=0, tap=False, s=1, opacity=1):
+    from choreography import glide, settle
+
     if opacity <= 0:
         return
     for a in (0, 0.16):
@@ -361,9 +363,9 @@ def guide_cursor(c, x, y, hit=0, tap=False, s=1, opacity=1):
                 c,
                 x,
                 y,
-                (15 + 47 * out(q)) * s,
+                (15 + 47 * settle(q)) * s,
                 None,
-                alpha(teal, opacity * (1 - ease(q)) * 0.88),
+                alpha(teal, opacity * (1 - glide(q)) * 0.88),
                 3,
             )
     if not tap:

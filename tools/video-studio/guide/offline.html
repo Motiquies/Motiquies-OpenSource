@@ -156,7 +156,37 @@ mark{background:#ffecb4;color:#554507;border-radius:2px}
  summary span{display:block;margin:6px 0 0}.aboutrow nav{gap:15px}.bad{font-size:12px}.bad p{margin-block:5px}
 }
 @media(max-width:380px){.version{display:none}.toolbar{font-size:12px}.toolbar select{padding-inline:2px}.next svg{display:none}.headline .brand{font-size:18px}.next{padding-inline:7px}#now{font-size:16px}.toolbar #replay svg{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#firstAid{margin-top:15px;border:1px solid #ead0c5;background:#fffaf5;color:#513e39;border-radius:var(--round);box-shadow:0 3px 12px #74391f06}
+#firstAid summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:9px 18px;cursor:pointer;list-style:none}
+#firstAid summary::-webkit-details-marker{display:none}
+.pauseMark{display:grid;place-items:center;flex:none;background:#9e3933;color:white;border-radius:9px;width:34px;height:34px}
+.firstTitle{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;row-gap:1px}
+.firstTitle strong{color:#8c2e29;font-size:16px}
+.firstTitle span{font-size:14px}
+.expandHelp{margin-left:auto;display:flex;align-items:center;justify-content:flex-end;flex:none;color:#8c2e29;font-size:14px;font-weight:650}
+.expandHelp svg{width:18px;margin-left:6px;transition:transform .34s cubic-bezier(.2,.85,.2,1)}
+#firstAid[open] .expandHelp svg{transform:rotate(180deg)}
+#rescues{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0 14px 14px}
+#rescues section{display:flex;flex-direction:column;background:white;box-shadow:0 2px 7px #57391d0c;border:1px solid #ebddd6;border-radius:10px;padding:18px 17px 12px;color:var(--ink);min-width:0}
+#firstAid[open] #rescues section{animation:lift .36s cubic-bezier(.18,.78,.24,1) both}
+#rescues section:nth-child(2){animation-delay:.04s}
+#rescues section:nth-child(3){animation-delay:.08s}
+#rescues section:nth-child(4){animation-delay:.12s}
+#rescues h3{font-size:17px}
+#rescues p{font-size:14px;color:#415967;line-height:1.75;margin:9px 0 15px;flex:1}
+#rescues button,#rescues a{font-size:14px;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:3px;line-height:1.45;border-top:1px solid #e4edee;color:var(--deep);font-weight:620}
+#rescues button:hover,#rescues a:hover{background:#eff9f7}
+#rescues time{flex:none;font-size:13px;font-variant-numeric:tabular-nums;font-weight:500;color:var(--muted)}
+#script .cap[data-risk]{align-items:baseline}
+#script .cap[data-risk] b,.rescueHit strong{display:inline-block;color:#884304;font-size:.93em;padding:1px 7px;margin-right:.6em;background:#fff1cb;border-radius:5px}
+#script .cap[data-risk=stop] b{background:#ffe6e0;color:#912927}
+#script .cap[data-risk=stop][aria-current=true],.rescueHit{background:#fff4ed;color:#722e20}
+.rescueHit{border:1px solid #e8c5b8}
+@keyframes lift{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:1210px){#rescues{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:880px){.firstTitle{display:block}.firstTitle span{display:block}.expandHelp{max-width:31%;flex:1;min-width:120px}#firstAid summary{padding:12px 13px}}
+@media(max-width:600px){#rescues{grid-template-columns:minmax(0,1fr);padding:0 9px 9px}#firstAid summary{display:grid;grid-template-columns:32px 1fr;gap:3px 11px}.firstTitle span{font-size:13px}.expandHelp{max-width:none;grid-column:2;margin:3px 0 0;justify-content:flex-start;font-size:13px}.pauseMark{align-self:start;width:32px;height:32px}#rescues section{padding:14px 13px 7px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style></head>
 <body>
 <header><div class="headline wrap">
@@ -169,6 +199,40 @@ mark{background:#ffecb4;color:#554507;border-radius:2px}
 <button type="button" id="clear" aria-label="清空搜索" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12 M18 6 6 18"/></svg></button>
 </div></div></header>
 <main class="wrap">
+<details id="firstAid">
+ <summary>
+  <span class="pauseMark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="3.5"/></svg></span>
+  <span class="firstTitle"><strong>先保留旧游戏和日志</strong><span>更新失败先别重装，换设备前也别清除应用数据。</span></span>
+  <span class="expandHelp">已经删了、重装了或被拦截<span aria-hidden="true">？</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+ </summary>
+ <div id="rescues">
+  <section>
+   <h3>旧游戏还在</h3>
+   <p>先退出游戏。用启动器打开旧实例的游戏目录，把它复制到别处。打开副本检查，原件先留着。</p>
+   <button data-film="10" data-find="先做一份备份">先看怎么备份</button>
+   <button data-film="10" data-find="安卓先确认能读取旧实例">在安卓找旧实例</button>
+  </section>
+  <section>
+   <h3>重装后设置全没了</h3>
+   <p>检查启动器是否选了新实例。找到原来的文件夹后，在新版「选项」里打开「Motiquies 数据迁移」。导入前看清要替换什么。</p>
+   <button data-film="10" data-find="从旧实例复制文件夹地址">找到旧文件夹</button>
+   <button data-film="10" data-find="在新版里操作">打开数据迁移</button>
+  </section>
+  <section>
+   <h3>已经误删或文件消失</h3>
+   <p>暂停安装和清理。先查回收站和备份。若有安全警报，保留提示和文件名，先别放行。找不到原件又没有备份时，迁移工具无法找回丢失的文件。</p>
+   <button data-film="11" data-find="文件突然不见了">判断是否被拦截</button>
+   <button data-film="13" data-find="日志在哪里">保留这次日志</button>
+  </section>
+  <section>
+   <h3>电脑老弹窗，想卸载</h3>
+   <p>先备份文档和收藏。一次只卸载一个确认不用的程序，保留个人资料。重启后拿一份副本试打开，再决定要不要装替代软件。</p>
+   <button data-film="01A" data-find="一个一个卸载">看卸载入口</button>
+   <button data-film="01A" data-find="清理后还缺哪些工具">怎么选替代工具</button>
+   <a href="01A-实拍找按钮.html" target="_blank" rel="noopener">在实拍上练习找按钮</a>
+  </section>
+ </div>
+</details>
 <nav id="routes" aria-label="选择学习路线"></nav>
 <aside id="welcomeBack" hidden><button id="restore"></button><button id="discard">暂不继续</button></aside>
 <section id="results" hidden aria-label="搜索结果">
@@ -250,6 +314,22 @@ function nextKey(){
  if(route===2&&['03','04','05'].includes(current.k))return '07';
  return i===-1?null:keys[i+1]||null
 }
+const aid=by('firstAid');
+aid.querySelector('a').addEventListener('click',()=>film.pause());
+aid.addEventListener('toggle',()=>{if(aid.open)film.pause()});
+for(const b of aid.querySelectorAll('[data-film]')){
+ const k=b.dataset.film,c=items[k].chapters.find(r=>r.title===b.dataset.find);
+ if(!c)throw Error('找不到指引对应的章节 '+k+' '+b.dataset.find);
+ const ts=make('time','',k+' · '+at(c.t));ts.dateTime='PT'+Math.floor(c.t/60)+'S';b.append(ts);
+ b.onclick=()=>{
+  clearSearch();aid.open=false;
+  select(k,c.t/60,false,'sections');by('play').focus({preventScroll:true});
+ };
+}
+function durationLine(){
+ const minutes=Math.round(info.reduce((s,f)=>s+f.frames,0)/3600);
+ return info.length+' 集  ·  约 '+(minutes>=60?Math.floor(minutes/60)+' 小时 ':'')+minutes%60+' 分钟'
+}
 function nav(){
  const box=by('routes');box.replaceChildren();
  routes.forEach(([name],i)=>{
@@ -257,7 +337,7 @@ function nav(){
   b.setAttribute('aria-pressed',i===route);
   b.onclick=()=>{if(route===i)return;clearSearch();route=i;select(listKeys()[0],0,false,'episodes',false);by('routes').children[i].focus({preventScroll:true})};box.append(b)
  });
- const sum=make('span','',route===0?'16 集  ·  1 小时 36 分钟':'当前路线  ·  '+listKeys().length+' 集');sum.id='summary';box.append(sum);
+ const sum=make('span','',route===0?durationLine():'当前路线  ·  '+listKeys().length+' 集');sum.id='summary';box.append(sum);
  by('advice').textContent=routes[route][2];
  const k=nextKey();by('next').disabled=!k;by('next').querySelector('span').textContent=k?'下一集 '+k:'路线结束';
  by('next').title=k?items[k].title:'本路线已经看完';
@@ -309,7 +389,12 @@ function txt(){
  const area=by('script');area.replaceChildren();area.scrollTop=0;
  current.chapters.forEach((c,i)=>c.caps.forEach(([a,b,v],j)=>{
   const btn=make('button','cap');btn.dataset.i=i+'-'+j;
-  btn.append(make('span','time',at(a)),make('em','',v));btn.onclick=()=>jump(a/60);area.append(btn)
+  const body=make('em','',v),level=c.notices?.[j];
+  if(level){
+   btn.dataset.risk=level;
+   body.prepend(make('b','',level==='stop'?'先停一下':'先核对'));
+  }
+  btn.append(make('span','time',at(a)),body);btn.onclick=()=>jump(a/60);area.append(btn)
  }))
 }
 function select(k,secs=0,running=false,mode='episodes',move=true){
@@ -321,7 +406,7 @@ function select(k,secs=0,running=false,mode='episodes',move=true){
  picks.replaceChildren();
  for(const [action,chapter] of ({
   '10':[['重装后导入旧数据','从旧实例复制文件夹地址'],['还要重启几次','过渡版还不能进服'],['更新失败怎么办','重试和反馈']],
-  '01A':[['开始卸载前','保护已有文件和收藏'],['卸载后怎么选工具','清理后还缺哪些工具'],['软件替换对照与练习','']]
+  '01A':[['开始卸载前','保护已有文件和收藏'],['卸载后怎么选工具','清理后还缺哪些工具'],['实拍找按钮',''],['软件替换对照与练习','']]
  })[f.k]||[]){
   const link=document.createElement(chapter?'button':'a');
   link.textContent=action;
@@ -330,7 +415,7 @@ function select(k,secs=0,running=false,mode='episodes',move=true){
    if(!cue)continue;
    link.onclick=()=>jump(cue.t/60);
   }else{
-   link.href='01A-软件替换对照与练习.html';link.target='_blank';link.rel='noopener';
+   link.href=action==='实拍找按钮'?'01A-实拍找按钮.html':'01A-软件替换对照与练习.html';link.target='_blank';link.rel='noopener';
    link.onclick=()=>film.pause();
   }
   picks.append(link);
@@ -446,6 +531,8 @@ by('episodes').onclick=()=>list('episodes');by('sections').onclick=()=>list('sec
 by('words').addEventListener('toggle',()=>{if(by('words').open)follow(by('script'),by('script').querySelector('[aria-current=true]'),true)});
 window.addEventListener('pagehide',()=>remember(true));
 const synonyms=[
+ ['找不到日志|日志文件|怎么找日志|日志在哪','13','日志在哪里'],
+ ['一键禁止|立即禁止|周围弹广告|弹窗来源','01A','六个场景自己判断','01A','网页、主页和推送分别改'],
  ['打不开压缩文件|解压不了zip|zip打不开|打不开zip|压缩包打不开|无法打开压缩包|不能解压|解压失败|怎么解压|解压不了|解压缩','12','无法解压或导入','01','全部解压缩','01A','ZIP、PDF 和右键菜单'],
  ['密码|注册失败|登录不上|不会注册|怎么注册','07','第一次注册','07','以后怎么登录'],
  ['拒绝访问|vcruntime|dll|360拦截|被拦截|拦截文件','02B','再次启动，观察真实拦截','02B','第一次报错，先读文件名'],
@@ -457,7 +544,7 @@ const synonyms=[
  ['更新失败|升级失败|更新卡住|更新失败怎么办|自动更新失败|回退|更新不动','10','重试和反馈','13','自动更新出错'],
  ['数据导入|导入数据|重装|数据迁移|重装后找回设置|迁移|导入旧数据|找回设置|导入旧设置|地图没了|备份|更换电脑','10','从旧实例复制文件夹地址','10','在新版里操作','10','看清楚每一组会带走什么'],
  ['安卓迁移|安卓导入数据|手机导入数据|手机迁移','10','安卓先确认能读取旧实例','10','在新版里操作'],
- ['推荐工具|软件替换|卸载后怎么选工具|工具推荐|替代软件|换软件|干净软件|卸载后|怎么选工具','01A','清理后还缺哪些工具','01A','对着官网练六次'],
+ ['推荐工具|软件替换|卸载后怎么选工具|工具推荐|替代软件|换软件|干净软件|卸载后|怎么选工具','01A','清理后还缺哪些工具','01A','六个场景自己判断'],
  ['黑屏|手机黑屏|安卓黑屏|手机花屏|手机白屏','12','手机黑屏或花屏','06','选对渲染器'],
  ['没声音|听不到|麦克风|怎么说话','08','听不到或说不了'],
  ['预载|地图预下载|下载地图|提前下载|地图预载','09','下次进服前预载','09','这次要私聊','09','进服后手动同步'],
@@ -505,6 +592,15 @@ function locate(){
     }
    }
   }
+ }
+ const risk=/误删|删错|删掉|清除数据|清空数据|数据丢失|资料丢失|不小心删|找不回|旧游戏.{0,6}删|已经删|删了|恢复存档|重装后.{0,6}(不见|没|丢)|设置丢/.test(needle);
+ if(risk){
+  for(const [k,key] of [['10','先做一份备份'],['11','文件突然不见了'],['13','日志在哪里']]){
+   const f=items[k],c=f.chapters.find(c=>c.title===key);if(c)add(f,c,c.t,c.caps[0]?.[2]||f.lead,180)
+  }
+  const help=make('button','result rescueHit');
+  help.append(make('strong','','先停一下'),make('span','','暂停重装和清理。先查回收站、旧实例和备份。点这里看怎么做。'));
+  help.onclick=()=>{clearSearch();aid.open=true;aid.querySelector('summary').focus();aid.scrollIntoView({block:'start'})};box.append(help)
  }
  const rows=Array.from(results.values()).sort((a,b)=>b.score-a.score);
  by('found').textContent=rows.length+' 个相关段落';by('empty').hidden=!!rows.length;

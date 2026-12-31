@@ -205,7 +205,7 @@ def rule(c, x, y, length, col, anim=1, thick=6):
         box(c, x, y, length * sat(anim), thick, thick * 0.5, col)
 
 
-def caption_card(c, words, dark=False):
+def caption_card(c, words, dark=False, layer=-1):
     w0 = max(measure(z, 45, "Medium") for z in words)
     w = min(1812, max(814, w0 + 148))
     x = (1920 - w) * 0.5
@@ -213,9 +213,13 @@ def caption_card(c, words, dark=False):
     y = 194 - h
     col = 0xFFFDFEFE if not dark else 0xFF11293F
     ink0 = deep if not dark else white
-    card(c, x, y, w, h, 25, col, shadow=1.36)
-    box(c, x + 23, y + 21, 7, h - 42, 3.5, sea if not dark else 0xFF6BE2D8)
+    if layer in (-1, 0):
+        card(c, x, y, w, h, 25, col, shadow=1.36)
+    if layer in (-1, 1):
+        box(c, x + 23, y + 21, 7, h - 42, 3.5, sea if not dark else 0xFF6BE2D8)
     for j, z in enumerate(words):
+        if layer not in (-1, j + 2):
+            continue
         cy = y + h * 0.5 + (j - (len(words) - 1) * 0.5) * 57.8
         centered(c, z, 970, cy, 45, ink0, "Medium", w - 102)
 
@@ -224,33 +228,61 @@ SHOW_NO = None
 
 
 def head(c, i, one, two="", kind="", mode="", t=3, at=0, scroll=1):
-    pic(c, header_image(i.ch, i.topic, one, two, kind, mode), 0, 0, 1920, 134)
-    rule(c, 83, 107, 1753, accents[i.ch], sat(scroll), 4.5)
+    from choreography import arrive, glide, strip, local
+
+    args = (i.ch, i.topic, one, two, kind, mode)
+    start = t - at
+    # On a cue change only the short hint animates. Never bounce the
+    # episode number or replay the entire page just because a label changed.
+    current = local(t, i.local) if two and len(getattr(i, "keys", [])) > 1 else start
+    if start >= 0.53 and current >= 0.19:
+        strip(c, header_image(*args, -1, SHOW_NO), 0, 0, 1)
+    else:
+        for j, (delay, duration, lift, slide) in enumerate(
+            (
+                (0, 0.31, -11, 0),
+                (0.025, 0.30, -10, -11),
+                (0.055, 0.33, -8, -8),
+                (0.10, 0.32, 8, 9),
+                (0.12, 0.36, 0, 18),
+            )
+        ):
+            a = arrive(start + 1 / 60, delay, duration)
+            if j == 3 and start > current:
+                a = arrive(current + 1 / 60, 0, 0.18)
+            if a:
+                strip(c, header_image(*args, j, SHOW_NO), 0, lift * (1 - a), a, slide * (1 - a))
+    s = sat(scroll)
+    rule(c, 83, 107, 1753, accents[i.ch], 0.66 * s + 0.34 * glide(s), 4.5)
 
 
-@lru_cache(26)
-def header_image(ch, topic, one, two, kind, mode):
+@lru_cache(32)
+def header_image(ch, topic, one, two, kind, mode, layer=-1, number=None):
     b, canvas, c = surface(1920, 134)
     c.clear(0)
     theme = accents[ch]
-    card(c, 56, 24, 1808, 88, 23, white, shadow=0.86)
-    sn = "%02d" % ch if SHOW_NO is None else SHOW_NO
-    tx(c, sn, 88, 85, 45, theme, "Bold", "l", 68)
-    line(c, (169, 47), (169, 89), 0xFFD2DFE4, 1.6)
-    tx(c, topic, 194, 82, 37, slate, "Medium", "l", 348)
+    if layer in (-1, 0):
+        card(c, 56, 24, 1808, 88, 23, white, shadow=0.86)
+    if layer in (-1, 1):
+        sn = "%02d" % ch if number is None else number
+        tx(c, sn, 88, 85, 45, theme, "Bold", "l", 68)
+        line(c, (169, 47), (169, 89), 0xFFD2DFE4, 1.6)
+        tx(c, topic, 194, 82, 37, slate, "Medium", "l", 348)
     x = max(424, 194 + min(348, measure(topic, 37, "Medium")) + 47)
     if kind and kind not in one:
         k = kind + "   "
         ink1 = orange if kind in ("注意", "已过期") else theme
-        x += tx(c, k, x, 83, 36, ink1, "Bold", "l", 190)
+        # Keep exactly the measured width on every transparent slice.
+        x += tx(c, k, x, 83, 36, ink1 if layer in (-1, 2) else 0, "Bold", "l", 190)
     limit = 1596 - x
     w = min(measure(one, 43, "Bold"), limit if not two else min(583, limit * 0.55))
-    tx(c, one, x, 84, 43, deep, "Bold", "l", w)
-    if two and two != one:
+    if layer in (-1, 2):
+        tx(c, one, x, 84, 43, deep, "Bold", "l", w)
+    if layer in (-1, 3) and two and two != one:
         m = x + w + 28
         if m < 1580:
             tx(c, two, m, 82, 33, theme, "Medium", "l", 1595 - m)
-    if mode:
+    if layer in (-1, 4) and mode:
         a = orange if mode in ("暂停核对", "对照一下") else theme
         box(c, 1623, 42, 213, 53, 16, pair(a, white, 0.90))
         centered(c, mode, 1729, 68, 31, a, "Medium", 193)

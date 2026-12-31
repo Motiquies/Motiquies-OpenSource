@@ -40,7 +40,10 @@ class VideoSourceTests(unittest.TestCase):
             tuple(cuts[k] for k in ("frame_rate", "frames", "chapters", "subtitles")),
         )
         self.assertEqual({f"{i:02}" for i in range(14)} | {"01A", "02B"}, set(cuts["srt"]))
-        for project, n in (("guide", 413), ("promo", 42)):
+        self.assertEqual(set(cuts["chapter_sha256"]), set(cuts["srt"]))
+        for digest in cuts["chapter_sha256"].values():
+            self.assertRegex(digest, r"^[a-f0-9]{64}$")
+        for project, n in (("guide", 414), ("promo", 42)):
             rows = vk.read(project + "-inputs.json")["files"]
             self.assertEqual(len(rows), n)
             self.assertEqual(len({r["path"].casefold() for r in rows}), n)
@@ -58,6 +61,9 @@ class VideoSourceTests(unittest.TestCase):
             "spell/test_timeline.py",
             "guide/test_mouse.py",
             "guide/export_timeline.py",
+            "guide/check_links.py",
+            "guide/practice_qa.py",
+            "guide/test_motion.py",
         ):
             self.assertTrue((STUDIO / script).is_file())
 

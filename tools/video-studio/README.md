@@ -27,9 +27,18 @@ $python = "$run/env/Scripts/python.exe"
 
 仅做检查时，依赖按本机现有环境提供也可以。`check` 不读取私有录屏、字体或配乐。`preview` 另需 FFmpeg。`check/v2/focus/deliver/分集字幕` 含 16 份 SRT，`check/v2/focus/timeline.json` 应与 [guide-checks.json](guide-checks.json) 一致。检查覆盖 361,315 帧的时间线、351 个章节、780 条字幕和鼠标按键与滚轮的独立运动。时间线通过只表示时序与字幕吻合。检查完整构图还需要下一节的实拍输入。
 
+## 本版的改动和复查位置
+
+- [动作曲线](guide/choreography.py)为纸面、标记、文字、鼠标与演示取景分别计算进场和收尾。录屏的时长、点击顺序与音频时间线不随动效改变。短转场直接移动分界，避免两帧文字叠在一起。
+- [重点提醒](guide/care.py)把 60 处需要停下来的操作与 45 处需要先核对的操作同时带入画面、字幕、文字版与离线播放器。播放前可以打开「先保留旧游戏和日志」。改稿后检查语句能否唯一匹配，删掉或挪错片段会导致测试失败。
+- 第 09 集自选优化约从 03:12 开始。源图上下边缘保留了重叠的文字。当前取景只显示可读区域。修改缩放后运行 [test_motion.py](guide/test_motion.py)，核对两段共 1,864 帧里要讲的控件是否仍在画面内。
+- 01A 在 03:16 左右开始介绍逐个卸载。实拍记录了浏览器向导的选择页。之后的资料保留、重启与复查是操作指引，另有干净系统的对照。约 10:45 的开机建议来自同一台隔离教学机的另一段实拍。后续补拍时应单独记录是否完成移除，保留当时的操作范围。
+- [离线练习](guide/practice.py)用 7 个真实画面做 8 道选择题。素材来自同一份视觉清单。每个答案的区域使用裁切后、缩放前的像素坐标。回看按字幕定位。题目中的点击只改变本网页，不触发系统操作。新素材请重新核对每处范围、隐私和传播权。
+- `check` 还会核对每集的章节标题与起始帧摘要、58 处搜索和急救链接以及练习题的答案区域。无素材检查生成的网页仅用于核对结构，缺少图像和影片。此前的发布版可从 Git 历史复查。
+
 ## 准备私有素材
 
-[教程清单](guide-inputs.json) 有 413 个视觉输入，[宣传片清单](promo-inputs.json) 有 42 个，含海滨的相机表与深度帧。每项记录相对路径、字节数和 SHA-256。选择以下一种方式准备，每种方式都在复制前及复制后核对内容。遇到缺件或错件会报出对应键名。
+[教程清单](guide-inputs.json) 有 414 个视觉输入，[宣传片清单](promo-inputs.json) 有 42 个，含海滨的相机表与深度帧。每项记录相对路径、字节数和 SHA-256。选择以下一种方式准备，每种方式都在复制前及复制后核对内容。遇到缺件或错件会报出对应键名。
 
 - 素材已按清单归档时，指定 `--media`，让程序相对于该目录寻找清单中的路径。教程清单从 `v2/focus/` 起算。
 - 原件分散时，改用 `--map` 指向本机私有 JSON 文件。对象的键要恰好覆盖清单的全部 `path`，值为本地路径，可相对于 JSON 所在目录。不要提交这份文件。例子只演示一项 `{"art/logo.mov":"./licensed/logo.mov"}`。
@@ -49,6 +58,7 @@ $filmMap = Read-Host "宣传片本地映射 JSON 的完整路径"
 
 ```powershell
 Push-Location "$run/guide/v2/focus"
+& $python -X utf8 -B quiet.py test_motion.py --screens
 & $python -X utf8 -B quiet.py test_episodes.py
 & $python -X utf8 -B quiet.py render.py open
 & $python -X utf8 -B quiet.py series_edit.py 0
@@ -59,6 +69,33 @@ Pop-Location
 `test_episodes.py` 分散抽检镜头。第 00 集有独立的 960 帧片头，合成后为 4,428 帧。无声版输出到 `deliver/分集`。其余集不需要先渲染片头。`series_edit.py` 用整数编号 1 至 13、14、15，`silent.py` 用公开集号 01 至 13、01A、02B。例子中 14 对应 01A，15 对应 02B。`silent.py` 校验每一帧的显示时间、章节与音轨数。
 
 使用原有声音剪辑时，先核对 [素材边界](PROVENANCE.md)。准备好本机授权文件并设置 `MQ_AUDIO`，在同一工作目录按顺序运行 `quiet.py join_cues.py`、`quiet.py musiccut.py 0`、`quiet.py package_film.py 0`。把 0 换为其他整数可制作对应集。更换录音后要重新分析、选段和检查响度。离线播放器由 [player_bundle.py](guide/player_bundle.py) 生成，[player_qa.py](guide/player_qa.py) 需要另备本地 Chromium 和 Playwright。打包前逐项确认素材的传播权限。
+
+### 整套无声版和练习
+
+在全新的素材副本中执行。若已经按上节跑完第 00 集，从循环里的第 01 集继续，不要覆盖已核对的母版。Windows 可用带 H.264 播放能力的本机 Edge。其他系统将 `MQ_QA_BROWSER` 指向可用的 Chromium 程序。浏览器检查使用本地文件。
+
+```powershell
+Push-Location "$run/guide/v2/focus"
+function Invoke-GuideScript {
+    & $python -X utf8 -B quiet.py @args
+    if ($LASTEXITCODE -ne 0) { throw "Guide command failed ($LASTEXITCODE)" }
+}
+try {
+    Invoke-GuideScript render.py open
+    $keys = @('00','01','02','03','04','05','06','07','08','09','10','11','12','13','01A','02B')
+    foreach ($i in 0..15) {
+        Invoke-GuideScript series_edit.py $i
+        Invoke-GuideScript silent.py $keys[$i]
+    }
+    Invoke-GuideScript player_bundle.py shot index fresh --silent
+    Invoke-GuideScript player_qa.py deliver all
+    Invoke-GuideScript practice_qa.py deliver
+} finally {
+    Pop-Location
+}
+```
+
+生成的入口在 `deliver/Start.html`。要交付给亲友或团队，先核实每份素材许可，再将完整的 `deliver` 目录一起打包。保留了配乐的本地制作副本用 `player_bundle.py shot index fresh`，避免两套播放器混用。配乐与无声版本请使用独立工作目录。
 
 ## 两部宣传片
 
@@ -90,6 +127,6 @@ $edit = Read-Host "Spell V45 英文片段目录"
 
 ## 提交前
 
-从仓库根目录运行 `python -B -m unittest discover -s tests`。仅变更视频时可加 `-p test_video_studio.py`。请保留每段素材的授权记录，检查画面中的姓名、验证码、聊天和本地路径。只提交审阅后的源码与文本清单，经人工核对后更新发布清单。变更时间线时，请比对字幕与章节差异，重新抽检转场后再认可新基线。
+视频依赖使用上面验证过的 Python 3.12。从仓库根目录运行 `py -3.12 -B -m unittest discover -s tests -p test_video_studio.py` 可单独检查视频代码。全仓测试使用与 CI 一致的 Python 3.14，运行 `py -3.14 -B -m unittest discover -s tests`。Windows 下 Python 3.12 的 Gzip 标头会使另一个组件的游戏配置摘要不同，请保留原来的文件锁。请保留每段素材的授权记录，检查画面中的姓名、验证码、聊天和本地路径。只提交审阅后的源码与文本清单，经人工核对后更新发布清单。变更时间线时，请比对字幕与章节差异，重新抽检转场后再认可新基线。
 
 **English.** Source only. Run `videokit.py check` without private inputs or `preview --out <external.mp4>` for a silent mouse animation. `prepare` validates and copies separately licensed inputs into a new folder outside Git. See [rights and reproducibility](PROVENANCE.md) before sharing renders.

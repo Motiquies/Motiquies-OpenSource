@@ -226,10 +226,26 @@ def draw(pl, c, fr):
         if k[:2] == (5, 5):
             from pen import pic
 
+            import choreography as motion
+
             accent = mat.orange
+            motion.group(c, motion.arrive(t, 0, 0.47), x=16, y=20)
             mat.card(c, 1239, 173, 616, 644, 32)
-            tx(c, "另一次启动的报错实拍", 1275, 256, 39, accent, "Medium", "l", 540)
-            pic(c, "stills/shot-05-05.png", 1253, 299, 588, 130)
+            motion.words(
+                c,
+                tx,
+                t,
+                "另一次启动的报错实拍",
+                1275,
+                256,
+                39,
+                accent,
+                "Medium",
+                "l",
+                540,
+                wait=0.065,
+            )
+            pic(c, "stills/shot-05-05.png", 1253, 299, 588, 130, motion.arrive(t, 0.12, 0.31))
             tx(c, focus, 1277, 543, 57, mat.deep, "Bold", "l", 545, gate(t, 0.04, 0.52))
             for z, s in enumerate(lines):
                 tx(
@@ -242,8 +258,9 @@ def draw(pl, c, fr):
                     "Medium",
                     "l",
                     532,
-                    gate(t, 0.33 + 0.20 * z, 0.83 + 0.20 * z),
+                    motion.arrive(t, 0.33 + 0.20 * z, 0.5),
                 )
+            c.restore()
         else:
             layout_note(
                 c,

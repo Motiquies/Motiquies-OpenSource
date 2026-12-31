@@ -271,7 +271,9 @@ def atom(c, x, y, w, h, start, opacity, accent, kind="flat"):
     # Geometry includes the native boundary. No large fixed expansion over adjacent rows.
     if start <= 0 or opacity <= 0.002:
         return
-    show = out(start / 0.51)
+    from choreography import action, arrive
+
+    show = arrive(start, 0, 0.51)
     j = min(25, w * 0.28, h * 0.38)
     col = alpha(accent, opacity)
     radius = min(11, max(2, h * 0.14))
@@ -304,8 +306,8 @@ def atom(c, x, y, w, h, start, opacity, accent, kind="flat"):
     if 0 < bridge < 1:
         line(
             c,
-            (x + w * gate(bridge, 0.24, 1), y + h),
-            (x + w * gate(bridge, 0.02, 0.78), y + h),
+            (x + w * action(bridge, 0.24, 1), y + h),
+            (x + w * action(bridge, 0.02, 0.78), y + h),
             alpha(0xFFFEB841, 0.97 * opacity),
             4,
         )
@@ -776,18 +778,19 @@ def room_action(c, f, p, t):
     if key in CLOSED:
         # Use an unoccluded original image before the action, then reveal the menu.
         elapsed = t - f.ticks[1]
-        q = gate(elapsed, -0.41, -0.19)
-        if q < 1:
-            pic(c, CLOSED[key], l, top, s * f.width, s * f.height, 1 - q)
+        # Menu state changes on a click. Dissolving would show two sets
+        # of labels at the same time. The lens and focus ring still ease.
+        q = float(elapsed >= -0.30)
+        if not q:
+            pic(c, CLOSED[key], l, top, s * f.width, s * f.height)
         if key == (3, 8) and q > 0:
             # The native unchecked graphic is the neighbouring box in this same ribbon.
             op = 1 - gate(t, f.length - 0.71, f.length - 0.55)
             if op:
                 pic(c, f.file, l + 657 * s, top + 84 * s, 17 * s, 17 * s, op * q, (657, 59, 17, 17))
     if key in AFTER:
-        q = gate(t - f.ticks[1], -0.41, -0.19)
-        if q > 0:
-            pic(c, AFTER[key], l, top, s * f.width, s * f.height, q)
+        if t - f.ticks[1] >= -0.30:
+            pic(c, AFTER[key], l, top, s * f.width, s * f.height)
     if key in ((2, 3), (2, 4)):
         # Demonstration VM product and machine identifiers are irrelevant to memory and architecture.
         box(c, l + 473 * s, top + 344 * s, 372 * s, 45 * s, 1, white)

@@ -338,6 +338,9 @@ def lens(t, disc, err):
             return tuple(mix(f, x, z) for f, x in zip(rows[max(0, n - 1)][1], rect)), text, note
 
 
+import choreography as _motion
+
+
 def exchange(pl, c, fr):
     i = pl.i
     t = fr / 60
@@ -354,6 +357,7 @@ def exchange(pl, c, fr):
             y = max(38, y - 7)
     if err:
         h = w * 0.45
+    _motion.group(c, _motion.arrive(t, 0, 0.43), y=19)
     mat.card(c, 165, 131, 358, 726, 46, 0xFF20354B)
     px, py, fp = 184, 145, 0.774
     c.save()
@@ -363,12 +367,32 @@ def exchange(pl, c, fr):
     box(c, px + x * fp, py + y * fp, w * fp, h * fp, 8, 0, hue, 3)
     for dy, yy in ((0, 277), (h, 606)):
         fy = py + (y + dy) * fp
-        curve(c, [(px + (x + w) * fp + 3, fy), (547, fy, 572, yy, 636, yy)], alpha(hue, 0.6), 2.6)
+        curve(
+            c,
+            [(px + (x + w) * fp + 3, fy), (547, fy, 572, yy, 636, yy)],
+            alpha(hue, 0.6),
+            2.6,
+            _motion.arrive(t, 0.16, 0.39),
+        )
+    c.restore()
+    _motion.group(c, _motion.arrive(t, 0.045, 0.47), x=21, y=10)
     mat.card(c, 605, 159, 1173, 665, 34, white)
     tag = "结果核对" if err else ("Discord" if disc else "QQ 群聊")
     box(c, 660, 198, 199, 56, 18, hue)
     centered(c, tag, 759, 225, 29, white, "Bold", 175)
-    tx(c, "操作示意   /   虚构昵称和验证码", 899, 236, 30, mat.slate, "Medium")
+    _motion.words(
+        c,
+        tx,
+        t,
+        "操作示意   /   虚构昵称和验证码",
+        899,
+        236,
+        30,
+        mat.slate,
+        "Medium",
+        wait=0.15,
+        lift=6,
+    )
     lx, ly, lw, lh = 661, 276, 1060, 334
     c.save()
     clip(c, lx, ly, lw, lh, 16)
@@ -378,8 +402,9 @@ def exchange(pl, c, fr):
     pic(c, img, lx, ly, lw, lh, 1, (2 * x, 2 * y, 2 * w, 2 * h))
     c.restore()
     box(c, 661, 276, 1060, 334, 16, 0, 0xFFDCE6EF, 1)
-    tx(c, big, 660, 697, 53, hue, "Bold", "l", 1030)
-    tx(c, note, 662, 764, 38, mat.deep, "Medium", "l", 1049)
+    _motion.words(c, tx, t, big, 660, 697, 53, hue, "Bold", "l", 1030, wait=0.14)
+    _motion.words(c, tx, t, note, 662, 764, 38, mat.deep, "Medium", "l", 1049, wait=0.22)
+    c.restore()
     mat.head(c, i, i.heading, "", i.role, "手机操作示意", t, 0, fr / i.frames)
 
 
@@ -406,10 +431,15 @@ def explain(pl, c, fr):
         )
         focus = 1.74 if j else 1.91
         msg = labels[0 if age < focus else 1 if age < (4.02 if j else 3.44) else 2]
+        _motion.group(c, _motion.arrive(t, 0, 0.45), y=14)
         mat.card(c, 67, 148, 1786, 633, 35, white)
         keys(c, 672, 476, 1064, ev, age, ("Ctrl", "V", "Enter") if j else ("Alt", "Tab"))
-        tx(c, code, 1284, 388, 69, theme, "Bold", "l", 501)
-        tx(c, msg, 1284, 482, 44, mat.deep, "Medium", "l", 510)
+        when = 4.02 if j else 3.44
+        since = age - (when if age >= when else focus if age >= focus else 0)
+        _motion.words(c, tx, age, code, 1284, 388, 69, theme, "Bold", "l", 501, wait=0.03)
+        _motion.words(
+            c, tx, since, msg, 1284, 482, 44, mat.deep, "Medium", "l", 510, length=0.21, lift=5
+        )
         tx(
             c,
             "QQ 正式群或 #bot-calls" if j else "切换到聊天软件",
@@ -420,7 +450,9 @@ def explain(pl, c, fr):
             "Medium",
             "l",
             484,
+            _motion.arrive(age, 0.11, 0.36),
         )
+        c.restore()
         mat.head(c, i, i.heading, "", i.role, "键盘演示", t, 0, fr / i.frames)
         return
     reg = k == 11
@@ -454,17 +486,18 @@ def explain(pl, c, fr):
         if reg
         else "看到「欢迎回来」再登录，先检查斜杠。"
     )
+    _motion.group(c, _motion.arrive(t, 0, 0.45), y=24)
     mat.card(c, 102, 163, 1716, 623, 32, white)
-    tx(c, field, 172, 251, 39, theme, "Medium", "l", 1530)
+    _motion.words(c, tx, t, field, 172, 251, 39, theme, "Medium", "l", 1530, wait=0.07, lift=8)
     mat.rule(c, 173, 289, 1566, 0xFFD9E5EF, gate(t, 0.02, 0.46), 3)
     xs = [416, 960, 1504] if len(cmd) > 2 else [615, 1305]
     unit = i.durs[0] / (60 * len(cmd))
     for n, (a, loc, tag) in enumerate(zip(cmd, xs, tags)):
-        q = gate(t, n * unit, n * unit + 0.45)
+        q = _motion.arrive(t, n * unit, 0.46)
         y = 427 + 12 * (1 - q)
         selected = j == 0 and n == min(len(cmd) - 1, int(t / unit))
         co = theme if selected or j == 1 and n == len(cmd) - 1 else mat.deep
-        box(c, loc - 209, 337, 418, 132, 22, alpha(mat.pair(co, white, 0.935), q))
+        box(c, loc - 209, y - 90, 418, 132, 22, alpha(mat.pair(co, white, 0.935), q))
         centered(c, a, loc, y - 27, 61, co, "Bold", 399, q)
         centered(c, tag, loc, y + 93, 34, mat.slate, "Medium", 458, q)
         if n:
@@ -479,4 +512,5 @@ def explain(pl, c, fr):
             centered(c, "空格", mid, 449, 25, mat.orange, "Bold", 110, sep)
     tx(c, warning, 177, 654, 48, mat.deep, "Bold", "l", 1436, gate(t, 0.39, 0.93))
     tx(c, tip, 177, 725, 35, mat.slate, "Medium", "l", 1490, gate(t, 0.73, 1.25))
+    c.restore()
     mat.head(c, i, i.heading, "", i.role, "指令格式", t, 0, fr / i.frames)

@@ -190,8 +190,16 @@ def flow(it, prev, section=False):
 
 def expose(c, b, how, tail, still, fr, length, num):
     if how in ("join", "open"):
-        t = herm((fr + 1) / length)
-        cv2.addWeighted(tail, 1 - t, b, t, 0, dst=b)
+        # Never dissolve two lines of type together. The cut advances in
+        # whole pixels. On shorter shot changes the edge itself is invisible.
+        from choreography import glide
+
+        p = glide((fr + 1) / length)
+        edge = round(W * p)
+        if edge < W:
+            b[:, edge:] = tail[:, edge:]
+            if length >= 12 and edge > 0:
+                line(c, (edge, 0), (edge, H), alpha(teal, 0.66 * math.sin(pi * p)), 3)
         return
     if how in ("sketch", "leaf"):
         a = herm(fr / length)

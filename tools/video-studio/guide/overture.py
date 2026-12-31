@@ -1,6 +1,9 @@
 """Guide-only cut. Two unsplit Windows takes, followed by one unbroken walk at the seafront."""
 
 from titles import *
+from care import revise, marked
+from caption import cue_card
+from choreography import arrive, glide, settle, words, action
 from cinema import camera, aspect, blendpose, picture, place, atom, inside
 from render import expose, writer, probe, native
 import os
@@ -22,6 +25,9 @@ CLIPS = [
     ),
     ("分集总目录", "按需查阅", "可以暂停看目录。每集开头还有时间表，按你需要的内容跳着看。"),
 ]
+
+
+CLIPS = [(name, tag, revise("00", sub)) for name, tag, sub in CLIPS]
 
 
 def listing():
@@ -46,7 +52,7 @@ def ticker(c, k, t, L, theme):
     x = 76
     y = 54
     w = 1768
-    q = gate(t, 0.0, 0.49)
+    q = arrive(t, 0, 0.51)
     dy = 16 * (1 - q)
     mat.card(c, x, y + dy, w, 111, 25, white, q, 1.06)
     mark(c, x + 34, y + 24 + dy, 260, t - 0.05, q, 0.81)
@@ -55,40 +61,56 @@ def ticker(c, k, t, L, theme):
     for j, s in enumerate(["电脑入门", "安装", "进服", "更新与排错", "目录"]):
         wid = 192 if j != 3 else 235
         u = x + 565 + 184 * j + (49 if j > 3 else 0)
+        ink = arrive(t, 0.045 * j + 0.025, 0.34)
         if j == k - 1:
-            box(c, u, y + 24 + dy, wid - 21, 62, 16, alpha(mat.pair(white, theme, 0.10), q))
+            box(c, u, y + 24 + dy, wid - 21, 62, 16, alpha(mat.pair(white, theme, 0.10), q * ink))
         centered(
             c,
             s,
             u + (wid - 21) / 2,
-            y + 54 + dy,
+            y + 54 + dy + 7 * (1 - ink),
             34,
             theme if j == k - 1 else mat.slate,
             "Bold" if j == k - 1 else "Medium",
             wid - 52,
-            q,
+            q * ink,
         )
-    mat.rule(c, x + 32, y + 107, w - 64, theme, t / L, 4)
+    mat.rule(c, x + 32, y + 107, w - 64, theme, 0.66 * sat(t / L) + 0.34 * glide(t / L), 4)
 
 
 def ins(c, x, y, label, col, t, wait=0, maxw=583):
-    a = gate(t, wait, wait + 0.44)
+    a = arrive(t, wait, 0.47)
     tx(c, label, x, y + 18 * (1 - a), 39, col, "Medium", "l", maxw, a)
 
 
 def nugget(c, x, y, key, word, col, t, delay=0, w=610):
-    op = gate(t, delay, delay + 0.55)
+    op = arrive(t, delay, 0.55)
     k = 129
     top = y + 19 * (1 - op)
     box(c, x, top, k, 68, 18, alpha(mat.pair(col, white, 0.894), op))
     centered(c, key, x + k / 2, top + 34, 39, col, "Bold", k - 13, op)
-    tx(c, word, x + k + 31, top + 49, 44, mat.deep, "Medium", "l", w - k - 34, op)
+    words(
+        c,
+        tx,
+        t,
+        word,
+        x + k + 31,
+        top + 49,
+        44,
+        mat.deep,
+        "Medium",
+        "l",
+        w - k - 34,
+        op=op,
+        wait=delay + 0.085,
+        lift=6,
+        dx=10,
+    )
 
 
 def sub(c, k, t, L):
-    p = gate(t, 0.25, 0.78) * (1 - gate(t, L - 0.52, L - 0.1))
-    if p:
-        pic(c, band(CLIPS[k][2]), 0, 855 + 12 * (1 - p), 1920, 225, p)
+    text = CLIPS[k][2]
+    cue_card(c, text, t if marked(text) else t - 0.37, L - t - 0.10)
 
 
 import space as st
@@ -98,7 +120,7 @@ from studiofilm import pullout
 def desk_part(c, idx, t, L, feeds):
     a, b, trees = feeds
     m = mat.accents[2 if idx == 1 else 4]
-    q = gate(t, 0.26, 1.21)
+    q = arrive(t, 0.26, 0.99)
     cam1 = st.deskview(70, 115, 855, 0.008)
     if idx == 1:
         when = max(0, t - 0.17)
@@ -116,7 +138,9 @@ def desk_part(c, idx, t, L, feeds):
             c.saveLayerAlpha(None, round(255 * (1 - gate(t, 0.04, 0.65))))
             pullout(c, 2.6 + t)
             c.restore()
-        tx(c, "从桌面出发", 65, 78, 46, mat.deep, "Bold", "l", 600, q)
+        words(
+            c, tx, t, "从桌面出发", 65, 78, 46, mat.deep, "Bold", "l", 600, op=q, wait=0.31, dx=-14
+        )
         mat.card(c, x - 44, 158, 589, 634, 31, white, q, 1.1)
         hand(c, "01   电脑零基础", x, 254, 55, (t - 0.33) / 0.78, 507, mat.deep, "l", q, "Bold")
         signal(c, x, 293, 493, m, t - 0.3)
@@ -174,9 +198,10 @@ def desk_part(c, idx, t, L, feeds):
             face=ph,
             warp=warp,
         )
-        x = 1305
-        mat.card(c, 1263, 169, 616, 639, 33, white, 1, 1.07)
-        hand(c, "第一次安装", x, 265, 59, t / 0.73, 540, mat.deep, "l", 1, "Bold")
+        show = arrive(t, 0, 0.57)
+        x = 1305 + 39 * (1 - show)
+        mat.card(c, x - 42, 169, 616, 639, 33, white, show, 1.07)
+        hand(c, "第一次安装", x, 265, 59, t / 0.73, 540, mat.deep, "l", show, "Bold")
         signal(c, x, 302, 529, m, t - 0.1)
         nugget(c, x, 350, "02", "Windows 新手", m, t, 0.17, 527)
         nugget(c, x, 461, "03–05", "已有启动器", m, t, 0.52, 527)
@@ -193,7 +218,7 @@ def walk(c, idx, t, L, world):
     u = t + (0 if idx == 3 else (SLOTS[3] - SLOTS[2]) / 60)
     v = world(min(world.n - 2, round(u / ((SLOTS[4] - SLOTS[2]) / 60) * (world.n - 2))))
     of(c, v, 0, 0, W, H)
-    a = gate(t, 0.16, 0.84) * (1 - gate(t, L - 0.64, L - 0.05))
+    a = arrive(t, 0.16, 0.71) * settle((L - 0.05 - t) / 0.59)
     if idx == 3:
         head = "和大家在海滨见面"
         accent = mat.accents[7]
@@ -218,14 +243,46 @@ def walk(c, idx, t, L, world):
         signal(c, x + 47, y + 150, 640, alpha(accent, a), t - 0.27)
         for j, (k, word, desc) in enumerate(phrases):
             tm = t - 1 - j * 1.7
-            r = gate(tm, -0.25, 0.61) * a
+            r = action(tm, -0.25, 0.61) * a
             vy = y + 234 + 151 * j + (1 - r) * 23
             if not r:
                 continue
             box(c, x + 44, vy - 26, 151, 67, 19, alpha(mat.pair(accent, white, 0.9), r))
             centered(c, k, x + 120, vy + 8, 41, accent, "Bold", 136, r)
-            tx(c, word, x + 234, vy + 8, 47, mat.deep, "Bold", "l", 448, r)
-            tx(c, desc, x + 234, vy + 67, 37, mat.slate, "Medium", "l", 453, r)
+            words(
+                c,
+                tx,
+                tm,
+                word,
+                x + 234,
+                vy + 8,
+                47,
+                mat.deep,
+                "Bold",
+                "l",
+                448,
+                op=r,
+                wait=-0.17,
+                dx=9,
+                lift=4,
+            )
+            words(
+                c,
+                tx,
+                tm,
+                desc,
+                x + 234,
+                vy + 67,
+                37,
+                mat.slate,
+                "Medium",
+                "l",
+                453,
+                op=r,
+                wait=-0.06,
+                dx=8,
+                lift=8,
+            )
             if j < 2:
                 line(
                     c,
@@ -253,12 +310,28 @@ def directory(c, t, L, movie):
     v = movie((movie.n - 2) * t / (L + 10.1))
     of(c, v, 0, 0, W, H)
     th = mat.accents[1]
-    q = gate(t, 0.07, 0.58)
+    q = arrive(t, 0.07, 0.57)
     y = 34 + (1 - q) * 25
     mat.card(c, 75, y, 1770, 127, 33, white, q, 1.52)
     mark(c, 127, y + 26, 337, t - 0.08, q, 1.06)
     hand(c, "分集目录", 544, y + 87, 61, (t - 0.18) / 0.85, 409, mat.deep, "l", q, "Bold")
-    tx(c, "需要哪一段，就打开哪一集", 1778, y + 80, 39, th, "Medium", "r", 653, q)
+    words(
+        c,
+        tx,
+        t,
+        "需要哪一段，就打开哪一集",
+        1778,
+        y + 80,
+        39,
+        th,
+        "Medium",
+        "r",
+        653,
+        op=q,
+        wait=0.25,
+        dx=10,
+        lift=5,
+    )
     tags = [
         "鼠标、键盘、电脑配置",
         "从头安装",
@@ -279,21 +352,61 @@ def directory(c, t, L, movie):
     for s in (0, 1):
         x = 75 + s * 900 + (s * 2 - 1) * 52 * (1 - herm((t - 0.1 * s) / 0.68))
         y = 190
-        a = gate(t, 0.16 + s * 0.04, 0.82)
+        a = action(t, 0.16 + s * 0.04, 0.82)
         mat.card(c, x, y, 870, 665, 35, white, a, 1.39)
         seq = (1, 14, 2, 15, 3, 4, 5, 6) if not s else range(7, 14)
         for j, n in enumerate(seq):
-            p = gate(t, 0.43 + 0.095 * j + 0.08 * s, 1.12 + 0.095 * j + 0.08 * s)
+            age = t - 0.43 - 0.095 * j - 0.08 * s
+            p = arrive(age, 0, 0.69)
             v = y + 54 + j * 79 + 16 * (1 - p)
             th = mat.accents[T[n].color]
             box(c, x + 29, v - 27, 99, 54, 15, alpha(mat.pair(th, white, 0.91), p))
             centered(c, T[n].key, x + 79, v + 1, 40, th, "Bold", 80, p)
-            tx(c, T[n].title, x + 159, v + 15, 43, mat.deep, "Medium", "l", 387, p)
-            tx(c, tags[n - 1], x + 835, v + 13, 33, mat.slate, "Medium", "r", 267, p)
+            words(
+                c,
+                tx,
+                age,
+                T[n].title,
+                x + 159,
+                v + 15,
+                43,
+                mat.deep,
+                "Medium",
+                "l",
+                387,
+                op=p,
+                wait=0.04,
+                lift=4,
+                dx=6,
+            )
+            words(
+                c,
+                tx,
+                age,
+                tags[n - 1],
+                x + 835,
+                v + 13,
+                33,
+                mat.slate,
+                "Medium",
+                "r",
+                267,
+                op=p,
+                wait=0.10,
+                lift=6,
+                dx=8,
+            )
             if j < len(seq) - 1:
-                line(c, (x + 160, v + 39), (x + 836, v + 39), alpha(0xFFD8E8ED, p), 2.18)
+                line(
+                    c,
+                    (x + 160, v + 39),
+                    (x + 836, v + 39),
+                    alpha(0xFFD8E8ED, p),
+                    2.18,
+                    arrive(age, 0.14, 0.52),
+                )
         if s:
-            p = gate(t, 1.32, 1.87)
+            p = action(t, 1.32, 1.87)
             tx(c, "motiquies.yuchan.moe", x + 435, y + 618, 39, mat.sea, "Bold", "c", 737, p)
     sub(c, 5, t, L)
 
