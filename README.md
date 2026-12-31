@@ -13,6 +13,7 @@ Motiquies 的定制修复、兼容层、数据迁移和构建工具。目标是�
 | 我想… | 入口 |
 | --- | --- |
 | 第一次了解项目、版本状态和全部文档 | [文档中心](docs/README.md) |
+| 修改视频或导出教程字幕 | [视频工作室](tools/video-studio/README.md) · [素材与授权边界](tools/video-studio/PROVENANCE.md) |
 | 了解目录地图与阅读顺序 | [项目结构](docs/PROJECT-STRUCTURE.md) |
 | 重建 3.4.3 客户端与服务端 | [3.4.3 双端重建入口](rebuild/stable-3.4.3/README.md) |
 | 查找组件源码、许可和构建方法 | [组件索引](modules/README.md) · [组件登记](registry/components.json) |

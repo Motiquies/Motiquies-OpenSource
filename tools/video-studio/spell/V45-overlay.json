@@ -1,0 +1,50 @@
+{
+  "v31beat/EN/front-0.mp4": {
+    "file": "front-0.mp4",
+    "bytes": 17441978,
+    "frames": 360,
+    "sha256": "2e1875c0f7b2d82c0136dbfa590699f321f536b1d7b2c8599b9560e0d68be755"
+  },
+  "v31beat/EN/front-360.mp4": {
+    "file": "front-360.mp4",
+    "bytes": 25329216,
+    "frames": 480,
+    "sha256": "665e833bf470844f29a51c1a2bc0fc3b737a4d09c58114b479f7d76981b8241b"
+  },
+  "v31beat/EN/front-840.mp4": {
+    "file": "front-840.mp4",
+    "bytes": 15607648,
+    "frames": 322,
+    "sha256": "5e44d5e17bc5b4a942ab52b439432676c1e3abaa879d874b19889a246a55113b"
+  },
+  "v31beat/EN/front-1162.mp4": {
+    "file": "front-1162.mp4",
+    "bytes": 9698471,
+    "frames": 278,
+    "sha256": "d57b6aef9c89c00b0772cca7d239bea8b4dac4c96af9f7a8c054543d3138b390"
+  },
+  "v31beat/EN/open.mp4": {
+    "file": "front-1440.mp4",
+    "bytes": 2982291,
+    "frames": 79,
+    "sha256": "87d0b06c549167afb5b313e6aaa6f9b6e2151588dbccaf25fa833199a565c5fe"
+  },
+  "v31beat/EN/front-1519.mp4": {
+    "file": "front-1519.mp4",
+    "bytes": 31451511,
+    "frames": 411,
+    "sha256": "48a772f39691c3d777bc68feab58917aa233fa7b9ba0c66ca926bdc7a04e903b"
+  },
+  "v31beat/EN/front-1930.mp4": {
+    "file": "front-1930.mp4",
+    "bytes": 25701674,
+    "frames": 480,
+    "sha256": "25b088aa1ad04b2cee3cbb30a7b3c844fd951e669becb37ad9039abb128e5dc8"
+  },
+  "v31beat/EN/front-2410.mp4": {
+    "file": "front-2410.mp4",
+    "bytes": 16056570,
+    "frames": 220,
+    "sha256": "4096e8c09a96f6e964aed019b2ee2156c6401051d79095b45f402cb9a741d5dd"
+  }
+}

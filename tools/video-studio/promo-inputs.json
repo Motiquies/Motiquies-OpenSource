@@ -1,0 +1,215 @@
+{
+  "format": 1,
+  "files": [
+    {
+      "path": "art/logo.mov",
+      "bytes": 4187422,
+      "sha256": "1846713ab5b3fcd52742b0ea7e3d10d227b7d1d902b39c1103e9809df84cf6d2"
+    },
+    {
+      "path": "cards/slot-04.mp4",
+      "bytes": 210062,
+      "sha256": "5efe21370770451beec0e30f13a3eba694243cddde2f7ce20cac0a19aba91bb6"
+    },
+    {
+      "path": "cards/slot-06.mp4",
+      "bytes": 202598,
+      "sha256": "c0f05da2d5b31a209a104dc3f5ec7999429b2beb3a810447e8282dad7a22986b"
+    },
+    {
+      "path": "cards/slot-41.mp4",
+      "bytes": 65917,
+      "sha256": "f68f876e4de6b7ada2a79d9f1a02b60e3da3313bb665747da3e23d8cfef87d81"
+    },
+    {
+      "path": "old/scene-00.mp4",
+      "bytes": 10096054,
+      "sha256": "226051fff4df68ee76029b45879471ebb1292862d81c7d481e46c430d59d8146"
+    },
+    {
+      "path": "old/scene-01.mp4",
+      "bytes": 52024904,
+      "sha256": "e662e7e5013dbc92a1b3c77c9b5997f268577c9d80d723611b19e75c0b9979d0"
+    },
+    {
+      "path": "old/scene-02.mp4",
+      "bytes": 320096567,
+      "sha256": "6307d69e281446143fc740423e694c124f324f310cede44f7dd12eb26ade5f78"
+    },
+    {
+      "path": "old/scene-03.mp4",
+      "bytes": 1109881311,
+      "sha256": "be6e79a455c84753e032de4af4e5d8dfbe422e6617ea125ed44692568a4dbdec"
+    },
+    {
+      "path": "old/scene-04.mp4",
+      "bytes": 4575194,
+      "sha256": "98f08ca0c238ae977c4acd06434d6ed662642e57dfaaa3a308aeaafdf819455f"
+    },
+    {
+      "path": "roll/0-sea-mid.mp4",
+      "bytes": 15368637,
+      "sha256": "b8079f36c4c003d045c19bac7396a76b4a297923254abf1a99c2202517d3ed25"
+    },
+    {
+      "path": "roll/1120-sea-walk.mp4",
+      "bytes": 12261329,
+      "sha256": "b93a5589008bd61af598e5979351cb857e56d29bc1b5252f37be3eeeae458392"
+    },
+    {
+      "path": "roll/12680-au-hall.mp4",
+      "bytes": 4960210,
+      "sha256": "126f7c1445787ac7649b2ba8348d7a322e8cca8f9d7f77de76c020dbd4446713"
+    },
+    {
+      "path": "roll/1480-au-sweep.mp4",
+      "bytes": 10556523,
+      "sha256": "63922103806d8634e678b32918689c5bbfe80cc71245f90e0e7db9bb7aeb2f59"
+    },
+    {
+      "path": "roll/1660-au-flow.mp4",
+      "bytes": 8336200,
+      "sha256": "ac6b2a6ef97b9fc544845a44f28ffdcaa7781697583681e85b63e493ea74d20f"
+    },
+    {
+      "path": "roll/1740-au-works.mp4",
+      "bytes": 6800194,
+      "sha256": "8096a3f78dd7615c5488776af4935b99136bdfecc6d34bb1caa29a6618a625cc"
+    },
+    {
+      "path": "roll/1920-north-machines.mp4",
+      "bytes": 5617169,
+      "sha256": "11acfdd5e7d4123d2c3b679a08cd3f1c3ea11c5edcbf5070f378602b7fb39bb6"
+    },
+    {
+      "path": "roll/2040-v-lake.mp4",
+      "bytes": 6766613,
+      "sha256": "a0b5e021a3597601bbce85d053ff6667c90c9638acb3af548496b5a9c85857bc"
+    },
+    {
+      "path": "roll/2180-v-orbit.mp4",
+      "bytes": 15728915,
+      "sha256": "244a827b39f29649a28f094515bca903f7bd95219413bf8ca318e3fdb04257c7"
+    },
+    {
+      "path": "roll/880-s-rise.mp4",
+      "bytes": 9280816,
+      "sha256": "bd3d5eae1cf2d78d596fbc3c95621aff0810350a0e323e392b6ad9eb6889e442"
+    },
+    {
+      "path": "roll/alt-560-valley-heart.mp4",
+      "bytes": 10044046,
+      "sha256": "485592c20965a3ef0cc4a5b94c169c4b621e8a664c490fded6438b0d933fa8c3"
+    },
+    {
+      "path": "roll/batch-drive-one.mp4",
+      "bytes": 1933278,
+      "sha256": "9ec5b2bbbb6745558c63e7de4bf1f8ec7b2272df1d882b693c39f5dd5e8ab8f2"
+    },
+    {
+      "path": "roll/bay-river.mp4",
+      "bytes": 8330336,
+      "sha256": "8d13ef76b7aa9159c7acbc989d1b3fa4f97e90a0b97cd9975974ef5409f55b0e"
+    },
+    {
+      "path": "roll/darkmatter-house.mp4",
+      "bytes": 9587779,
+      "sha256": "242a3e1ef41cb484bf892eaab59cf119cd9f3a26cf142634b17784113fccb7af"
+    },
+    {
+      "path": "roll/factory-wide.mp4",
+      "bytes": 5665961,
+      "sha256": "e76d13213fb89f886da7bf33435287abcc1075754d6f653730185c6536e9f549"
+    },
+    {
+      "path": "roll/front-cafe.mp4",
+      "bytes": 10874645,
+      "sha256": "21a586cbfd6230df3fac48cf43050d04bc1309ed551f898e0b9a35c494850ae2"
+    },
+    {
+      "path": "roll/front-two.mp4",
+      "bytes": 8425111,
+      "sha256": "6060fac7b46c26811dfcb71386318053cbfcb36576bafef6fe7716d5038a6154"
+    },
+    {
+      "path": "roll/jinkela-front.mp4",
+      "bytes": 8328967,
+      "sha256": "c50dcf0c6d734890bc3d3795b7d035a19d1ae907cda1cf10616b199c4bb2176a"
+    },
+    {
+      "path": "roll/jinkela-harvest.mp4",
+      "bytes": 8550748,
+      "sha256": "6572a1e140f62f5861a51d89a540418690d8115af45501a942eb89ea05078e43"
+    },
+    {
+      "path": "roll/n1120-sea-walk.mp4",
+      "bytes": 12261329,
+      "sha256": "b93a5589008bd61af598e5979351cb857e56d29bc1b5252f37be3eeeae458392"
+    },
+    {
+      "path": "roll/n1860-au-cross.mp4",
+      "bytes": 2544473,
+      "sha256": "1f0794853fa3ef2fc455fcc6341e026409481badc914b7d9847c5143d108edbf"
+    },
+    {
+      "path": "roll/niko-garden.mp4",
+      "bytes": 4656131,
+      "sha256": "1156a5357b51e3c04af6de4e2118acef20fd0413b05087808b5c41bb3bfb0a09"
+    },
+    {
+      "path": "roll/pink-lane.mp4",
+      "bytes": 5770055,
+      "sha256": "99481f1beff2c80d814fe4b5c0ad49477de9909fbc77d791ced76a90d795e196"
+    },
+    {
+      "path": "roll/pre-one-wide.mp4",
+      "bytes": 5417139,
+      "sha256": "5d05f05146ed4581a0d24b973951d882dca7604147dfbd2cf444583815e1b20c"
+    },
+    {
+      "path": "roll/shore-west.mp4",
+      "bytes": 6455013,
+      "sha256": "d099c0f152c336034f083270b9f86d14de6032261d2ac834acbc88b4319d7a79"
+    },
+    {
+      "path": "roll/south-copper.mp4",
+      "bytes": 8200862,
+      "sha256": "5291f50427ab6c4a7d6a0211ff4afea6e00363def6f4b382f3a92d3848e169ef"
+    },
+    {
+      "path": "roll/south-over.mp4",
+      "bytes": 6973666,
+      "sha256": "a64adc3996c018c932d0a196ca075912a52dc2b978d29a0dffc3febaa10e5085"
+    },
+    {
+      "path": "roll/south-trace.mp4",
+      "bytes": 10406021,
+      "sha256": "60e786d1c7e54ae387ac727f251ca6262ecd593ad8fae652380ac6892f81723b"
+    },
+    {
+      "path": "roll/trade-house.mp4",
+      "bytes": 11458023,
+      "sha256": "d33fb2c060931f64e82cd945fa94a2224f009c5d3413e3c953f7e433c9647101"
+    },
+    {
+      "path": "roll/valley-heart.mp4",
+      "bytes": 10771413,
+      "sha256": "faab59d4cfd860f31fa6bc39b8d23851b99c169f11eb2acf087f1112f614fca7"
+    },
+    {
+      "path": "take/summer60.csv",
+      "bytes": 99756,
+      "sha256": "e4b608a7e49d64b34ea80cda18f690d8b6c810695b30f4f44bd8e8836150d1d7"
+    },
+    {
+      "path": "take/summer60.mp4",
+      "bytes": 154272588,
+      "sha256": "93f7097deff62ea98f6c72875f02d8df0a87a948220ee7930cc395e4ac596ea6"
+    },
+    {
+      "path": "take/summer60.zbuf",
+      "bytes": 1119744000,
+      "sha256": "db4e116372e44bf41fc2b95242792e30c4028be2af550b7da0cc412212486394"
+    }
+  ]
+}

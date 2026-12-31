@@ -1,0 +1,440 @@
+{
+  "clips": {
+    "v31/ZH/front-0.mp4": {
+      "path": "v31/ZH/front-0.mp4",
+      "bytes": 17475770,
+      "sha256": "855919fd191866028d0bff352c3f2cce4284674b160a4965af8022364e8965b6",
+      "frames": 360
+    },
+    "v31/ZH/front-360.mp4": {
+      "path": "v31/ZH/front-360.mp4",
+      "bytes": 25755551,
+      "sha256": "a68edf9aa902f9ad37b26790c649373b78106ba22ee22d3303afc895b2069bcb",
+      "frames": 480
+    },
+    "v31beat/ZH/front-840.mp4": {
+      "path": "v31beat/ZH/front-840.mp4",
+      "bytes": 15660971,
+      "sha256": "f7033ff7595fc9dc9f901fe79c70d9af9de27a5bf3b03606ca5911c16285b26f",
+      "frames": 322
+    },
+    "v31/ZH/front-1162.mp4": {
+      "path": "v31/ZH/front-1162.mp4",
+      "bytes": 9703112,
+      "sha256": "8658945cd27b8105ac0d9ba1e7bd7ca0dfc1db1a3235dae21e84384ae5a3571c",
+      "frames": 278
+    },
+    "v31beat/ZH/open.mp4": {
+      "path": "v31beat/ZH/open.mp4",
+      "bytes": 2548473,
+      "sha256": "ba3a696decf64a013fa3d9c9cbf8d1c27e19d12d80309331e6beb3a63110ae7a",
+      "frames": 79
+    },
+    "v31beat/ZH/front-1519.mp4": {
+      "path": "v31beat/ZH/front-1519.mp4",
+      "bytes": 31779350,
+      "sha256": "2a00a9770d210c79babaa3c7930dfb468a8f3da38df24f0095fc0156e22a987a",
+      "frames": 411
+    },
+    "v31beat/ZH/front-1930.mp4": {
+      "path": "v31beat/ZH/front-1930.mp4",
+      "bytes": 26237435,
+      "sha256": "3140ca32da40631cbecb059aff672f6e935a0c2093b5ab8aa5387aac5a29ce38",
+      "frames": 480
+    },
+    "v31beat/ZH/front-2410.mp4": {
+      "path": "v31beat/ZH/front-2410.mp4",
+      "bytes": 16126190,
+      "sha256": "9e312c28c15cbc661d87485c0c35bc97beef1999c611061991909b84e65d40ff",
+      "frames": 220
+    },
+    "v26/ZH/homes.mp4": {
+      "path": "v26/ZH/homes.mp4",
+      "bytes": 37415403,
+      "sha256": "aa84fd17e8d1fab8702900a9bc1fdda8d3891af90779a841f4365647c1c575c3",
+      "frames": 510
+    },
+    "v38/ZH/entrance.mp4": {
+      "path": "v38/ZH/entrance.mp4",
+      "bytes": 9298347,
+      "sha256": "991c1b1856ed48e1fb28d41ada2203d5ac93d97ebc952f0fd9c49789c33c1d67",
+      "frames": 400
+    },
+    "v34/ZH/flow-3540.mp4": {
+      "path": "v34/ZH/flow-3540.mp4",
+      "bytes": 6317075,
+      "sha256": "a5f84dbdfb5969964c8fbfd54d79cb139d5fbe6ec097aa10a0044923ddfcb6ce",
+      "frames": 160
+    },
+    "v34/ZH/flow-3700.mp4": {
+      "path": "v34/ZH/flow-3700.mp4",
+      "bytes": 6927053,
+      "sha256": "7e2075e9dc84341901d853b5724748a2498d6237b187e42cc252e5f5555182a1",
+      "frames": 160
+    },
+    "v34/ZH/flow-3860.mp4": {
+      "path": "v34/ZH/flow-3860.mp4",
+      "bytes": 4458554,
+      "sha256": "50bffac10b1c2c1ce307ef34e9fb956d26449053f3098db7f9e32411df33c73f",
+      "frames": 160
+    },
+    "v34/ZH/flow-4020.mp4": {
+      "path": "v34/ZH/flow-4020.mp4",
+      "bytes": 3839126,
+      "sha256": "f34d8a1a7bbbc0735a282a437a8c6a88c50b324d742313c980e7acc9ebc17453",
+      "frames": 160
+    },
+    "v34/ZH/flow-4180.mp4": {
+      "path": "v34/ZH/flow-4180.mp4",
+      "bytes": 3394290,
+      "sha256": "b21f365e2b622ca5bec5b673fbedc3e44af51a45dc03c36d7a07f35ac8bc6a92",
+      "frames": 160
+    },
+    "v34/ZH/flow-4340.mp4": {
+      "path": "v34/ZH/flow-4340.mp4",
+      "bytes": 6244277,
+      "sha256": "b386b5c6caf500e0860dcf1ccf4acc23a5caf989c4cfe9845a2f2370f4dd0716",
+      "frames": 320
+    },
+    "v34/ZH/flow-4660.mp4": {
+      "path": "v34/ZH/flow-4660.mp4",
+      "bytes": 3803193,
+      "sha256": "109bf7c5f74a1855819339a06f451ccc6bb5ba7f76808368d87c567b0a46250a",
+      "frames": 160
+    },
+    "v43/ZH/flow-4820.mp4": {
+      "path": "v43/ZH/flow-4820.mp4",
+      "bytes": 4285048,
+      "sha256": "c599686c52bafdf344b57cc9fe6e3c6cafea54c992d03d1ac766e694a0163903",
+      "frames": 160
+    },
+    "v43/ZH/flow-4980.mp4": {
+      "path": "v43/ZH/flow-4980.mp4",
+      "bytes": 4104663,
+      "sha256": "241e2a149d238f8c2ced328e9174cdfb347bb1b8c6b955d1d024afb40c0b2012",
+      "frames": 160
+    },
+    "v43/ZH/flow-5140.mp4": {
+      "path": "v43/ZH/flow-5140.mp4",
+      "bytes": 23083044,
+      "sha256": "d779e63d663c000c2dc945d2169382bf0afad975ef3c74c876a19cd92f2397db",
+      "frames": 640
+    },
+    "v43/ZH/flow-5780.mp4": {
+      "path": "v43/ZH/flow-5780.mp4",
+      "bytes": 21138115,
+      "sha256": "7f09dbb9dd4d6b084cbedcf88e870ae0743b5fb45f8f3d78748bb22de95b1d80",
+      "frames": 620
+    },
+    "v43/ZH/flow-6400.mp4": {
+      "path": "v43/ZH/flow-6400.mp4",
+      "bytes": 5849903,
+      "sha256": "b6e6bba52a60a7fc105926d1174e20e7265cbe8fe9f5da4c09fdf7f4df6ecb51",
+      "frames": 160
+    },
+    "v43/ZH/flow-6560.mp4": {
+      "path": "v43/ZH/flow-6560.mp4",
+      "bytes": 5625808,
+      "sha256": "a92239605d06aae800661f75a0f1c86881bf9fe0c49fe5c71bf8e36d57b9b27b",
+      "frames": 160
+    },
+    "v44/ZH/flow-6720.mp4": {
+      "path": "v44/ZH/flow-6720.mp4",
+      "bytes": 29674938,
+      "sha256": "054af985e0bc9810046912b23f9c8c2942f46ab124985b684d810691c54d76ea",
+      "frames": 800
+    },
+    "v44/ZH/flow-7520.mp4": {
+      "path": "v44/ZH/flow-7520.mp4",
+      "bytes": 12355292,
+      "sha256": "de2f8a06124bb69b329ee4b48f809c5de4164cc63887c81eb28cfdc7da0712b2",
+      "frames": 475
+    },
+    "v43/ZH/flow-7995.mp4": {
+      "path": "v43/ZH/flow-7995.mp4",
+      "bytes": 3094526,
+      "sha256": "3b76212c0be67b8ba67c7ec30596e96f823386f9998aeb626afa898747f2274c",
+      "frames": 160
+    },
+    "v44/ZH/flow-8155.mp4": {
+      "path": "v44/ZH/flow-8155.mp4",
+      "bytes": 20184922,
+      "sha256": "e5497e65dd9f648a9ff9d1ff8d53bb9fd4fc6f4818d8c74799959e6892ebe5e2",
+      "frames": 925
+    },
+    "v43/ZH/flow-9080.mp4": {
+      "path": "v43/ZH/flow-9080.mp4",
+      "bytes": 9954240,
+      "sha256": "a7f675e571d1735da9fefb7ada3d0fbde785a1d24597a6c401f8d78d9a08e950",
+      "frames": 260
+    },
+    "v43/ZH/flow-9340.mp4": {
+      "path": "v43/ZH/flow-9340.mp4",
+      "bytes": 6390894,
+      "sha256": "a66aefc21f2b21f4cfc54a23b473cdea77e82b845602eb993ad700b9120943f2",
+      "frames": 160
+    },
+    "v43/ZH/flow-9500.mp4": {
+      "path": "v43/ZH/flow-9500.mp4",
+      "bytes": 11904373,
+      "sha256": "c3fb17501533ccaa1bf310ce08c67ac5948c55bc62adf660cc43204ed934fcde",
+      "frames": 320
+    },
+    "v43/ZH/flow-9820.mp4": {
+      "path": "v43/ZH/flow-9820.mp4",
+      "bytes": 6166921,
+      "sha256": "227338566b96ebb4dcb09f4f45d7ab13abb70b54214dbbe927b2fed5caad7927",
+      "frames": 160
+    },
+    "v43/ZH/flow-9980.mp4": {
+      "path": "v43/ZH/flow-9980.mp4",
+      "bytes": 26442391,
+      "sha256": "585c129125eb607962b7e7f23b6f408a10d4f04faebd85978b3ee32e71149aa8",
+      "frames": 800
+    },
+    "v43/ZH/flow-10780.mp4": {
+      "path": "v43/ZH/flow-10780.mp4",
+      "bytes": 14302288,
+      "sha256": "260822ac0e307d06caa91ac9e0634b99c4b7cd5d68488f5b66fdb7a689b4e7d5",
+      "frames": 380
+    },
+    "v43/ZH/flow-11160.mp4": {
+      "path": "v43/ZH/flow-11160.mp4",
+      "bytes": 6691525,
+      "sha256": "c76b74849f3985d9c33bf6215dc602163edb2ec2acc5d70b0927641b8ec4fb8f",
+      "frames": 160
+    },
+    "v43/ZH/flow-11320.mp4": {
+      "path": "v43/ZH/flow-11320.mp4",
+      "bytes": 34855685,
+      "sha256": "22ae462c855f90c3d94ebd325bed49a590457ae50e37f802096081fed6fb457b",
+      "frames": 1221
+    },
+    "v43/ZH/finale.mp4": {
+      "path": "v43/ZH/finale.mp4",
+      "bytes": 22568648,
+      "sha256": "1e314155ac10eed125fe15614053093b0596ecc59c6d953114f183a2aa8fdbe0",
+      "frames": 1659
+    },
+    "v31beat/EN/front-0.mp4": {
+      "path": "v31beat/EN/front-0.mp4",
+      "bytes": 17454894,
+      "sha256": "5833dbb9585eb13be721e82dcb6f2887a904a145813bdad5c3af45fc63f257e8",
+      "frames": 360
+    },
+    "v31beat/EN/front-360.mp4": {
+      "path": "v31beat/EN/front-360.mp4",
+      "bytes": 25231943,
+      "sha256": "8ba8a86c436f6211f814ab55b164d01c127cbe60880186255152225f90ea9d36",
+      "frames": 480
+    },
+    "v31beat/EN/front-840.mp4": {
+      "path": "v31beat/EN/front-840.mp4",
+      "bytes": 15627962,
+      "sha256": "73eedc3bca519e4373808e597c7f1425f0f85b01224d452edae70bd855cada7a",
+      "frames": 322
+    },
+    "v31beat/EN/front-1162.mp4": {
+      "path": "v31beat/EN/front-1162.mp4",
+      "bytes": 9711185,
+      "sha256": "4bfa2310e304edd90ca3d4c029bc90a238cd5539c405666406ce16e76b8f0e67",
+      "frames": 278
+    },
+    "v31beat/EN/open.mp4": {
+      "path": "v31beat/EN/open.mp4",
+      "bytes": 2538283,
+      "sha256": "b6e294b62a47e504f9ab9cfb86e23f3934d086aa6723dba8953360f8ab676fd3",
+      "frames": 79
+    },
+    "v31beat/EN/front-1519.mp4": {
+      "path": "v31beat/EN/front-1519.mp4",
+      "bytes": 31141675,
+      "sha256": "5375acf09dddea2eb1c96afa2460023e8ebd6cdea8b807c810a1a54427406fd2",
+      "frames": 411
+    },
+    "v31beat/EN/front-1930.mp4": {
+      "path": "v31beat/EN/front-1930.mp4",
+      "bytes": 26274922,
+      "sha256": "0fe12ce28c711bdf6b5c328e7f870bc0184d28c7105642983c49294546ad4ff6",
+      "frames": 480
+    },
+    "v31beat/EN/front-2410.mp4": {
+      "path": "v31beat/EN/front-2410.mp4",
+      "bytes": 16000800,
+      "sha256": "621e265c1bdd68ff486d67279b77f0a336a1f5b1a29906667a10998e7c633c5e",
+      "frames": 220
+    },
+    "v26/EN/homes.mp4": {
+      "path": "v26/EN/homes.mp4",
+      "bytes": 37410753,
+      "sha256": "283a0fb232d1e5c9eb452cc6b6669c5b328d9863870e82344f71f165c5b11e59",
+      "frames": 510
+    },
+    "v38/EN/entrance.mp4": {
+      "path": "v38/EN/entrance.mp4",
+      "bytes": 9239700,
+      "sha256": "eee4a356177382a851de8e2010fce7d988dcbc146bd9a607838b7e7b8a10b4a6",
+      "frames": 400
+    },
+    "v34/EN/flow-3540.mp4": {
+      "path": "v34/EN/flow-3540.mp4",
+      "bytes": 6247494,
+      "sha256": "b307e7a5d2fb36f5e23a5920252ef518109862268a1cf0423524f9511c2c24c1",
+      "frames": 160
+    },
+    "v34/EN/flow-3700.mp4": {
+      "path": "v34/EN/flow-3700.mp4",
+      "bytes": 6787549,
+      "sha256": "05d5be01e5f8a58cdadfc0efd4bba010eb9f72e5201af54f102cf729f9ec1c9a",
+      "frames": 160
+    },
+    "v34/EN/flow-3860.mp4": {
+      "path": "v34/EN/flow-3860.mp4",
+      "bytes": 4475439,
+      "sha256": "1fc12a018316a6a35a7e9afd91c4f2111351ee9cbd697992d772ec18f479a0c2",
+      "frames": 160
+    },
+    "v34/EN/flow-4020.mp4": {
+      "path": "v34/EN/flow-4020.mp4",
+      "bytes": 3815322,
+      "sha256": "a063ec5d0ca2a565e8e3542fce2635d1da575a116513b31ace537634b1c7eb97",
+      "frames": 160
+    },
+    "v34/EN/flow-4180.mp4": {
+      "path": "v34/EN/flow-4180.mp4",
+      "bytes": 3260873,
+      "sha256": "3a753be7b6d8445925aa209f741f3049dcf22ce9beec2ccd411a90341757ea68",
+      "frames": 160
+    },
+    "v34/EN/flow-4340.mp4": {
+      "path": "v34/EN/flow-4340.mp4",
+      "bytes": 5888111,
+      "sha256": "ab126888c8b08aa7f58fc7d2d51574bf38efa2c0850a2cd7948e5c46f92f7fd1",
+      "frames": 320
+    },
+    "v34/EN/flow-4660.mp4": {
+      "path": "v34/EN/flow-4660.mp4",
+      "bytes": 3683130,
+      "sha256": "ca5fd4749248778288834d1e4e096884649c2baa701694ede85b78ddb42af4c9",
+      "frames": 160
+    },
+    "v43/EN/flow-4820.mp4": {
+      "path": "v43/EN/flow-4820.mp4",
+      "bytes": 4194102,
+      "sha256": "609645b6ecfe8a9977ecda28ef9463c78b1039938438beb4e998ef25e3c9b728",
+      "frames": 160
+    },
+    "v43/EN/flow-4980.mp4": {
+      "path": "v43/EN/flow-4980.mp4",
+      "bytes": 4100028,
+      "sha256": "ce05d04f3d12bbef4ae2466e75ac09dbc936465e0302ff314a428e29dd4c3407",
+      "frames": 160
+    },
+    "v43/EN/flow-5140.mp4": {
+      "path": "v43/EN/flow-5140.mp4",
+      "bytes": 22826060,
+      "sha256": "85cbcd0c565f8bda1b4f220d0ab5b3d1fa6e15fc981ec21a1fd985d2bf977367",
+      "frames": 640
+    },
+    "v43/EN/flow-5780.mp4": {
+      "path": "v43/EN/flow-5780.mp4",
+      "bytes": 20744684,
+      "sha256": "5b3b370339a95545a64f45e17c9e1101e80ed2e81a9d9e9ac0ff1d7299f80792",
+      "frames": 620
+    },
+    "v43/EN/flow-6400.mp4": {
+      "path": "v43/EN/flow-6400.mp4",
+      "bytes": 5817196,
+      "sha256": "b2454dafbdcb3afec35add4cd12d5125b7529b9acc88b1146ade1fc322bc26fd",
+      "frames": 160
+    },
+    "v43/EN/flow-6560.mp4": {
+      "path": "v43/EN/flow-6560.mp4",
+      "bytes": 5610727,
+      "sha256": "1004511094425850d5a09d89192844159371204da0c5a17d9618360622619a6f",
+      "frames": 160
+    },
+    "v44/EN/flow-6720.mp4": {
+      "path": "v44/EN/flow-6720.mp4",
+      "bytes": 29400818,
+      "sha256": "855026c84142154edeb6ee3c9da2dd5b880c5f5a53d6d91adbba92b85fa03600",
+      "frames": 800
+    },
+    "v44/EN/flow-7520.mp4": {
+      "path": "v44/EN/flow-7520.mp4",
+      "bytes": 12461020,
+      "sha256": "459343f469b51021a6addb2ecbaa0c00a0377e470668fbe8f88b475be1f94dbb",
+      "frames": 475
+    },
+    "v43/EN/flow-7995.mp4": {
+      "path": "v43/EN/flow-7995.mp4",
+      "bytes": 3089096,
+      "sha256": "8fcc1ba9b105775b138452cb1e19fca4941edc6aef613ba934ea082f0a03c02b",
+      "frames": 160
+    },
+    "v44/EN/flow-8155.mp4": {
+      "path": "v44/EN/flow-8155.mp4",
+      "bytes": 20093002,
+      "sha256": "14e97cd027417e43f8a21e115f2be6cec04378065cd0ac8d33c6e7e6b452a6bb",
+      "frames": 925
+    },
+    "v43/EN/flow-9080.mp4": {
+      "path": "v43/EN/flow-9080.mp4",
+      "bytes": 9861674,
+      "sha256": "ba7ee7d7eaf8a49356d88220a918984741b0f1d2f0ff4d61bea3365bc8ad9d2d",
+      "frames": 260
+    },
+    "v43/EN/flow-9340.mp4": {
+      "path": "v43/EN/flow-9340.mp4",
+      "bytes": 6286195,
+      "sha256": "9ff491c6b83c83a5438744fdca2ab920266d694084972197f4b8b64fa2c675fb",
+      "frames": 160
+    },
+    "v43/EN/flow-9500.mp4": {
+      "path": "v43/EN/flow-9500.mp4",
+      "bytes": 11703668,
+      "sha256": "428d1653c926e28799b92a078b764fc0c6b17e2797ef3c1f94002424a186658c",
+      "frames": 320
+    },
+    "v43/EN/flow-9820.mp4": {
+      "path": "v43/EN/flow-9820.mp4",
+      "bytes": 6065317,
+      "sha256": "700370d3b66887704310b33110f95211fa55018da8b4c085dae51d7789e1be65",
+      "frames": 160
+    },
+    "v43/EN/flow-9980.mp4": {
+      "path": "v43/EN/flow-9980.mp4",
+      "bytes": 25819833,
+      "sha256": "76a392f152cb585b9324f16f8d4542a83362187fcad9a01614f5f64a54d39ab9",
+      "frames": 800
+    },
+    "v43/EN/flow-10780.mp4": {
+      "path": "v43/EN/flow-10780.mp4",
+      "bytes": 14571151,
+      "sha256": "dbec587576bf78f68ea6927146e0832229157e3cec68c4511d818052478120f4",
+      "frames": 380
+    },
+    "v43/EN/flow-11160.mp4": {
+      "path": "v43/EN/flow-11160.mp4",
+      "bytes": 6695702,
+      "sha256": "0a0dfe81eda43bb35dd9cf81cb48906f1077bfeb95fdb49444693e1c1f0cc81c",
+      "frames": 160
+    },
+    "v43/EN/flow-11320.mp4": {
+      "path": "v43/EN/flow-11320.mp4",
+      "bytes": 35289955,
+      "sha256": "2c3f82d8b8edc54da8e84e2dc248a81c72a955fba6c8c07ac11d0081536b082a",
+      "frames": 1221
+    },
+    "v43/EN/finale.mp4": {
+      "path": "v43/EN/finale.mp4",
+      "bytes": 23020683,
+      "sha256": "9345a8654833b6bca938702826c773ccfeabb79d340465a93db8015e4935cd91",
+      "frames": 1659
+    }
+  },
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "frames": 14200
+}

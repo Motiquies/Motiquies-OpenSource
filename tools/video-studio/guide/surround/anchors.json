@@ -1,0 +1,401 @@
+{
+ "stills/shot-01-04.png": [
+  "surround/neo4.png",
+  528,
+  507,
+  522,
+  270
+ ],
+ "stills/shot-02-02.png": [
+  "footage/settings.png",
+  111,
+  130,
+  967,
+  540
+ ],
+ "stills/shot-02-03.png": [
+  "footage/about.png",
+  314,
+  118,
+  586,
+  225
+ ],
+ "stills/shot-02-04.png": [
+  "footage/about.png",
+  326,
+  390,
+  504,
+  131
+ ],
+ "stills/shot-02-09.png": [
+  "footage/drives.png",
+  0,
+  128,
+  520,
+  239
+ ],
+ "stills/shot-03-07.png": [
+  "footage/downloads.png",
+  0,
+  0,
+  898,
+  378
+ ],
+ "stills/shot-03-08.png": [
+  "footage/showfiles.png",
+  0,
+  0,
+  875,
+  318
+ ],
+ "stills/shot-03-09.png": [
+  "footage/extensions.png",
+  136,
+  84,
+  708,
+  180
+ ],
+ "stills/shot-03-12.png": [
+  "footage/protection.png",
+  0,
+  0,
+  909,
+  535
+ ],
+ "stills/shot-03-13.png": [
+  "footage/history.png",
+  303,
+  0,
+  667,
+  342
+ ],
+ "stills/shot-03-15.png": [
+  "surround/proofstart.png",
+  10,
+  796,
+  410,
+  237
+ ],
+ "stills/shot-03-16.png": [
+  "footage/proofcommand.png",
+  128,
+  23,
+  384,
+  134
+ ],
+ "stills/shot-03-17.png": [
+  "footage/copymenu.png",
+  144,
+  108,
+  600,
+  572
+ ],
+ "stills/shot-03-18.png": [
+  "footage/proofcommand.png",
+  0,
+  0,
+  1030,
+  196
+ ],
+ "stills/shot-03-19.png": [
+  "footage/proofresult.png",
+  0,
+  113,
+  685,
+  132
+ ],
+ "stills/shot-03-21.png": [
+  "footage/showopen.png",
+  137,
+  107,
+  567,
+  511
+ ],
+ "stills/shot-03-22.png": [
+  "footage/chooser.png",
+  711,
+  202,
+  508,
+  507
+ ],
+ "stills/shot-03-23.png": [
+  "footage/appsettings.png",
+  26,
+  227,
+  786,
+  434
+ ],
+ "stills/shot-04-01.png": [
+  "footage/zipmenu.png",
+  147,
+  69,
+  720,
+  416
+ ],
+ "stills/shot-04-02.png": [
+  "footage/extract.png",
+  623,
+  238,
+  707,
+  560
+ ],
+ "stills/raw-04-03.png": [
+  "surround/two-files.png",
+  110,
+  91,
+  842,
+  241
+ ],
+ "stills/shot-04-04.png": [
+  "footage/folder.png",
+  136,
+  68,
+  661,
+  298
+ ],
+ "stills/shot-04-05.png": [
+  "footage/script.png",
+  78,
+  72,
+  1067,
+  579
+ ],
+ "stills/shot-04-06.png": [
+  "surround/pclintro.png",
+  528,
+  262,
+  864,
+  514
+ ],
+ "stills/shot-04-07.png": [
+  "surround/retry14.png",
+  528,
+  262,
+  864,
+  514
+ ],
+ "stills/shot-04-08.png": [
+  "surround/tasksdownload.png",
+  528,
+  262,
+  864,
+  514
+ ],
+ "stills/shot-04-09.png": [
+  "surround/pclconfirm.png",
+  570,
+  272,
+  780,
+  435
+ ],
+ "stills/shot-04-11.png": [
+  "surround/testing.png",
+  528,
+  262,
+  864,
+  514
+ ],
+ "stills/shot-04-12.png": [
+  "surround/versions.png",
+  528,
+  262,
+  864,
+  514
+ ],
+ "stills/shot-04-13.png": [
+  "surround/premium.png",
+  528,
+  262,
+  864,
+  514
+ ],
+ "stills/shot-04-14.png": [
+  "surround/username.png",
+  528,
+  262,
+  864,
+  514
+ ],
+ "stills/shot-04-15.png": [
+  "surround/nickname.png",
+  528,
+  262,
+  864,
+  514
+ ],
+ "stills/shot-04-16.png": [
+  "surround/play2.png",
+  528,
+  262,
+  864,
+  514
+ ],
+ "stills/shot-04-17.png": [
+  "surround/vercfg.png",
+  528,
+  262,
+  864,
+  514
+ ],
+ "stills/shot-04-18.png": [
+  "surround/memory.png",
+  660,
+  353,
+  726,
+  284
+ ],
+ "stills/shot-04-19.png": [
+  "surround/pclgame.png",
+  528,
+  262,
+  864,
+  514
+ ],
+ "stills/shot-04-20.png": [
+  "surround/endroutes.png",
+  644,
+  265,
+  675,
+  522
+ ],
+ "stills/shot-04-21.png": [
+  "surround/neo4.png",
+  528,
+  262,
+  864,
+  514
+ ],
+ "stills/shot-05-04.png": [
+  "surround/hmclhome.png",
+  558,
+  291,
+  804,
+  498
+ ],
+ "stills/shot-05-05.png": [
+  "surround/hmready.png",
+  657,
+  453,
+  616,
+  136
+ ],
+ "stills/shot-05-06.png": [
+  "surround/hmcat.png",
+  558,
+  291,
+  804,
+  498
+ ],
+ "stills/shot-05-07.png": [
+  "surround/hmlocal.png",
+  558,
+  291,
+  804,
+  498
+ ],
+ "stills/shot-05-08.png": [
+  "surround/hmgood.png",
+  558,
+  291,
+  804,
+  498
+ ],
+ "stills/shot-05-09.png": [
+  "surround/hmdownload.png",
+  694,
+  359,
+  532,
+  339
+ ],
+ "stills/shot-05-10.png": [
+  "surround/hmplayhome.png",
+  558,
+  291,
+  804,
+  498
+ ],
+ "stills/shot-05-11.png": [
+  "surround/pzh0.png",
+  638,
+  146,
+  628,
+  701
+ ],
+ "stills/shot-05-12.png": [
+  "surround/prism2.png",
+  638,
+  148,
+  626,
+  697
+ ],
+ "stills/shot-05-13.png": [
+  "surround/pzh3.png",
+  559,
+  187,
+  804,
+  637
+ ],
+ "stills/shot-05-14.png": [
+  "surround/pzhfile.png",
+  582,
+  262,
+  735,
+  470
+ ],
+ "stills/shot-05-15.png": [
+  "surround/prismlocal.png",
+  580,
+  258,
+  740,
+  476
+ ],
+ "stills/shot-05-16.png": [
+  "surround/prismconfirm.png",
+  580,
+  258,
+  740,
+  476
+ ],
+ "stills/shot-05-17.png": [
+  "surround/prismafter.png",
+  715,
+  384,
+  494,
+  245
+ ],
+ "stills/shot-05-18.png": [
+  "surround/popen_now.png",
+  558,
+  186,
+  804,
+  324
+ ],
+ "stills/shot-05-20.png": [
+  "surround/hmstep6.png",
+  528,
+  262,
+  864,
+  514
+ ],
+ "stills/shot-05-21.png": [
+  "surround/hmlang3.png",
+  528,
+  262,
+  864,
+  514
+ ],
+ "stills/shot-03-24.png": [
+  "surround/safe-reading.png",
+  500,
+  230,
+  920,
+  580
+ ],
+ "stills/shot-03-25.png": [
+  "surround/safe-result.png",
+  500,
+  230,
+  920,
+  580
+ ]
+}

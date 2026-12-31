@@ -8,6 +8,10 @@ Minecraft、不访问生产服务器、不自动下载第三方输入；需要�
 TrueUUID 协议层另需 JDK 17。部分脚本会从仓库根目录读取锁文件，建议在仓库根
 目录执行 `python -B tools/<script>.py`。
 
+## 视频制作
+
+[视频工作室](video-studio/README.md) 包含入门教程、Never Say Goodbye V23、海滨 V8 和 Spell 剪辑程序。视频工具使用独立的 Python 3.12 环境。素材、音乐和字体由制作方在库外保管。
+
 ## 3.4.1 主流程
 
 | 脚本 | 作用 |

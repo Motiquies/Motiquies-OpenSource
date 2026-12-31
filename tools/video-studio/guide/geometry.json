@@ -1,0 +1,570 @@
+{
+  "stills/after-06-09.png": [
+    1600,
+    900
+  ],
+  "stills/android-shot-06-06.png": [
+    1920,
+    1080
+  ],
+  "stills/android-shot-11-14.png": [
+    1920,
+    1080
+  ],
+  "stills/android-shot-13-07.png": [
+    1920,
+    1080
+  ],
+  "stills/closed-06-18.png": [
+    1478,
+    461
+  ],
+  "stills/closed-06-20.png": [
+    1600,
+    900
+  ],
+  "stills/raw-04-03.png": [
+    842,
+    241
+  ],
+  "stills/raw-06-06.png": [
+    1920,
+    1080
+  ],
+  "stills/raw-11-14.png": [
+    1920,
+    1080
+  ],
+  "stills/raw-11-15.png": [
+    1280,
+    720
+  ],
+  "stills/raw-11-16.png": [
+    1280,
+    720
+  ],
+  "stills/raw-11-17.png": [
+    1280,
+    720
+  ],
+  "stills/raw-13-04.png": [
+    795,
+    236
+  ],
+  "stills/raw-13-07.png": [
+    1920,
+    1080
+  ],
+  "stills/report-template.png": [
+    2160,
+    1440
+  ],
+  "stills/shot-01-04.png": [
+    522,
+    270
+  ],
+  "stills/shot-02-02.png": [
+    967,
+    540
+  ],
+  "stills/shot-02-03.png": [
+    586,
+    225
+  ],
+  "stills/shot-02-04.png": [
+    504,
+    131
+  ],
+  "stills/shot-02-09.png": [
+    520,
+    239
+  ],
+  "stills/shot-02-12.png": [
+    1914,
+    1068
+  ],
+  "stills/shot-03-02.png": [
+    2160,
+    1440
+  ],
+  "stills/shot-03-03.png": [
+    1098,
+    711
+  ],
+  "stills/shot-03-04.png": [
+    1089,
+    661
+  ],
+  "stills/shot-03-05.png": [
+    1030,
+    495
+  ],
+  "stills/shot-03-07.png": [
+    898,
+    378
+  ],
+  "stills/shot-03-08.png": [
+    875,
+    318
+  ],
+  "stills/shot-03-09.png": [
+    708,
+    180
+  ],
+  "stills/shot-03-12.png": [
+    909,
+    535
+  ],
+  "stills/shot-03-13.png": [
+    667,
+    342
+  ],
+  "stills/shot-03-15.png": [
+    410,
+    237
+  ],
+  "stills/shot-03-16.png": [
+    384,
+    134
+  ],
+  "stills/shot-03-17.png": [
+    600,
+    572
+  ],
+  "stills/shot-03-18.png": [
+    1030,
+    196
+  ],
+  "stills/shot-03-19.png": [
+    685,
+    132
+  ],
+  "stills/shot-03-20.png": [
+    1023,
+    350
+  ],
+  "stills/shot-03-21.png": [
+    567,
+    511
+  ],
+  "stills/shot-03-22.png": [
+    508,
+    507
+  ],
+  "stills/shot-03-23.png": [
+    786,
+    434
+  ],
+  "stills/shot-03-24.png": [
+    920,
+    580
+  ],
+  "stills/shot-03-25.png": [
+    920,
+    580
+  ],
+  "stills/shot-04-01.png": [
+    720,
+    416
+  ],
+  "stills/shot-04-02.png": [
+    707,
+    560
+  ],
+  "stills/shot-04-03.png": [
+    842,
+    241
+  ],
+  "stills/shot-04-04.png": [
+    661,
+    298
+  ],
+  "stills/shot-04-05.png": [
+    1067,
+    579
+  ],
+  "stills/shot-04-06.png": [
+    864,
+    514
+  ],
+  "stills/shot-04-07.png": [
+    864,
+    514
+  ],
+  "stills/shot-04-08.png": [
+    864,
+    514
+  ],
+  "stills/shot-04-09.png": [
+    780,
+    435
+  ],
+  "stills/shot-04-11.png": [
+    864,
+    514
+  ],
+  "stills/shot-04-12.png": [
+    864,
+    514
+  ],
+  "stills/shot-04-13.png": [
+    864,
+    514
+  ],
+  "stills/shot-04-14.png": [
+    864,
+    514
+  ],
+  "stills/shot-04-15.png": [
+    864,
+    514
+  ],
+  "stills/shot-04-16.png": [
+    864,
+    514
+  ],
+  "stills/shot-04-17.png": [
+    864,
+    514
+  ],
+  "stills/shot-04-18.png": [
+    726,
+    284
+  ],
+  "stills/shot-04-19.png": [
+    864,
+    514
+  ],
+  "stills/shot-04-20.png": [
+    675,
+    522
+  ],
+  "stills/shot-04-21.png": [
+    864,
+    514
+  ],
+  "stills/shot-05-04.png": [
+    804,
+    498
+  ],
+  "stills/shot-05-05.png": [
+    616,
+    136
+  ],
+  "stills/shot-05-06.png": [
+    804,
+    498
+  ],
+  "stills/shot-05-07.png": [
+    804,
+    498
+  ],
+  "stills/shot-05-08.png": [
+    804,
+    498
+  ],
+  "stills/shot-05-09.png": [
+    532,
+    339
+  ],
+  "stills/shot-05-10.png": [
+    804,
+    498
+  ],
+  "stills/shot-05-11.png": [
+    628,
+    701
+  ],
+  "stills/shot-05-12.png": [
+    626,
+    697
+  ],
+  "stills/shot-05-13.png": [
+    804,
+    637
+  ],
+  "stills/shot-05-14.png": [
+    735,
+    470
+  ],
+  "stills/shot-05-15.png": [
+    740,
+    476
+  ],
+  "stills/shot-05-16.png": [
+    740,
+    476
+  ],
+  "stills/shot-05-17.png": [
+    494,
+    245
+  ],
+  "stills/shot-05-18.png": [
+    804,
+    324
+  ],
+  "stills/shot-05-20.png": [
+    864,
+    514
+  ],
+  "stills/shot-05-21.png": [
+    864,
+    514
+  ],
+  "stills/shot-06-01.png": [
+    1170,
+    351
+  ],
+  "stills/shot-06-07.png": [
+    1600,
+    900
+  ],
+  "stills/shot-06-08.png": [
+    1600,
+    900
+  ],
+  "stills/shot-06-09.png": [
+    1600,
+    900
+  ],
+  "stills/shot-06-10.png": [
+    1382,
+    126
+  ],
+  "stills/shot-06-11.png": [
+    1600,
+    900
+  ],
+  "stills/shot-06-12.png": [
+    1600,
+    900
+  ],
+  "stills/shot-06-14.png": [
+    483,
+    134
+  ],
+  "stills/shot-06-15.png": [
+    1600,
+    900
+  ],
+  "stills/shot-06-16.png": [
+    1600,
+    900
+  ],
+  "stills/shot-06-17.png": [
+    564,
+    77
+  ],
+  "stills/shot-06-18.png": [
+    1478,
+    461
+  ],
+  "stills/shot-06-19.png": [
+    1470,
+    238
+  ],
+  "stills/shot-06-20.png": [
+    1600,
+    900
+  ],
+  "stills/shot-06-21.png": [
+    1600,
+    900
+  ],
+  "stills/shot-06-22.png": [
+    1470,
+    248
+  ],
+  "stills/shot-06-23.png": [
+    1600,
+    900
+  ],
+  "stills/shot-06-24.png": [
+    1600,
+    900
+  ],
+  "stills/shot-06-26.png": [
+    1600,
+    900
+  ],
+  "stills/shot-06-27.png": [
+    1600,
+    900
+  ],
+  "stills/shot-06-28.png": [
+    1600,
+    900
+  ],
+  "stills/shot-06-29.png": [
+    1600,
+    900
+  ],
+  "stills/shot-07-01.png": [
+    1920,
+    804
+  ],
+  "stills/shot-07-05.png": [
+    1920,
+    1080
+  ],
+  "stills/shot-07-06.png": [
+    1600,
+    900
+  ],
+  "stills/shot-07-08.png": [
+    1920,
+    1080
+  ],
+  "stills/shot-08-01.png": [
+    1600,
+    960
+  ],
+  "stills/shot-08-09.png": [
+    554,
+    212
+  ],
+  "stills/shot-08-10.png": [
+    691,
+    144
+  ],
+  "stills/shot-08-12.png": [
+    691,
+    144
+  ],
+  "stills/shot-09-03.png": [
+    1600,
+    900
+  ],
+  "stills/shot-09-05.png": [
+    1600,
+    900
+  ],
+  "stills/shot-09-06.png": [
+    1600,
+    900
+  ],
+  "stills/shot-09-07.png": [
+    553,
+    526
+  ],
+  "stills/shot-09-08.png": [
+    1600,
+    900
+  ],
+  "stills/shot-09-09.png": [
+    1224,
+    1146
+  ],
+  "stills/shot-10-01.png": [
+    1920,
+    1080
+  ],
+  "stills/shot-10-02.png": [
+    1920,
+    1080
+  ],
+  "stills/shot-10-03.png": [
+    1920,
+    1080
+  ],
+  "stills/shot-10-04.png": [
+    1920,
+    1080
+  ],
+  "stills/shot-10-05.png": [
+    1920,
+    1080
+  ],
+  "stills/shot-10-06.png": [
+    1410,
+    364
+  ],
+  "stills/shot-10-07.png": [
+    1920,
+    1080
+  ],
+  "stills/shot-10-09.png": [
+    1920,
+    1080
+  ],
+  "stills/shot-10-12.png": [
+    1600,
+    900
+  ],
+  "stills/shot-10-13.png": [
+    1600,
+    900
+  ],
+  "stills/shot-10-15.png": [
+    1146,
+    721
+  ],
+  "stills/shot-10-16.png": [
+    1146,
+    475
+  ],
+  "stills/shot-10-17.png": [
+    1140,
+    744
+  ],
+  "stills/shot-10-20.png": [
+    1600,
+    960
+  ],
+  "stills/shot-10-21.png": [
+    854,
+    480
+  ],
+  "stills/shot-11-08.png": [
+    1110,
+    543
+  ],
+  "stills/shot-11-10.png": [
+    1104,
+    653
+  ],
+  "stills/shot-11-13.png": [
+    1920,
+    1080
+  ],
+  "stills/shot-11-15.png": [
+    1280,
+    720
+  ],
+  "stills/shot-11-16.png": [
+    1280,
+    720
+  ],
+  "stills/shot-11-17.png": [
+    1280,
+    720
+  ],
+  "stills/shot-12-06.png": [
+    1600,
+    900
+  ],
+  "stills/shot-12-07.png": [
+    1047,
+    340
+  ],
+  "stills/shot-12-16.png": [
+    1600,
+    900
+  ],
+  "stills/shot-13-03.png": [
+    2160,
+    1440
+  ],
+  "stills/shot-13-04.png": [
+    795,
+    236
+  ],
+  "stills/shot-13-08.png": [
+    1300,
+    402
+  ],
+  "stills/shot-13-15.png": [
+    870,
+    598
+  ]
+}

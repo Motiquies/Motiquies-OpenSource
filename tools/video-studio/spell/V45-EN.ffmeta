@@ -1,0 +1,342 @@
+;FFMETADATA1
+title=Motiquies × Spell   /   V45
+[CHAPTER]
+TIMEBASE=1/60
+START=0
+END=241
+title=Tidehaven
+[CHAPTER]
+TIMEBASE=1/60
+START=241
+END=360
+title=Small farm
+[CHAPTER]
+TIMEBASE=1/60
+START=360
+END=582
+title=Tidehaven Works
+[CHAPTER]
+TIMEBASE=1/60
+START=582
+END=840
+title=Autonomous Region
+[CHAPTER]
+TIMEBASE=1/60
+START=840
+END=1001
+title=Spawn Site (Under Construction)
+[CHAPTER]
+TIMEBASE=1/60
+START=1001
+END=1070
+title=No. 2 - Player home
+[CHAPTER]
+TIMEBASE=1/60
+START=1070
+END=1162
+title=Goldclod Acres
+[CHAPTER]
+TIMEBASE=1/60
+START=1162
+END=1320
+title=Streets of Tidehaven
+[CHAPTER]
+TIMEBASE=1/60
+START=1320
+END=1440
+title=Motiquies
+[CHAPTER]
+TIMEBASE=1/60
+START=1440
+END=1619
+title=Giltworks
+[CHAPTER]
+TIMEBASE=1/60
+START=1619
+END=1830
+title=Tidehaven Works
+[CHAPTER]
+TIMEBASE=1/60
+START=1830
+END=1930
+title=Autonomous Region
+[CHAPTER]
+TIMEBASE=1/60
+START=1930
+END=2050
+title=The valley
+[CHAPTER]
+TIMEBASE=1/60
+START=2050
+END=2110
+title=Forest edge
+[CHAPTER]
+TIMEBASE=1/60
+START=2110
+END=2200
+title=Taiga and poplars
+[CHAPTER]
+TIMEBASE=1/60
+START=2200
+END=2259
+title=An annex in the Autonomous Region
+[CHAPTER]
+TIMEBASE=1/60
+START=2259
+END=2330
+title=Autonomous Region Tavern
+[CHAPTER]
+TIMEBASE=1/60
+START=2330
+END=2410
+title=Dust II
+[CHAPTER]
+TIMEBASE=1/60
+START=2410
+END=2470
+title=The Tide & Tankard
+[CHAPTER]
+TIMEBASE=1/60
+START=2470
+END=2550
+title=No. 5 - CAFÉ Milk
+[CHAPTER]
+TIMEBASE=1/60
+START=2550
+END=2630
+title=Tidehaven Exchange
+[CHAPTER]
+TIMEBASE=1/60
+START=2630
+END=2720
+title=Turtle farm
+[CHAPTER]
+TIMEBASE=1/60
+START=2720
+END=3140
+title=Player homes
+[CHAPTER]
+TIMEBASE=1/60
+START=3140
+END=3220
+title=Signs and entrances
+[CHAPTER]
+TIMEBASE=1/60
+START=3220
+END=3540
+title=Opening night
+[CHAPTER]
+TIMEBASE=1/60
+START=3540
+END=3700
+title=Vanilla survival
+[CHAPTER]
+TIMEBASE=1/60
+START=3700
+END=3881
+title=Server attack
+[CHAPTER]
+TIMEBASE=1/60
+START=3881
+END=4201
+title=Account migration
+[CHAPTER]
+TIMEBASE=1/60
+START=4201
+END=4361
+title=Rebuilding spawn
+[CHAPTER]
+TIMEBASE=1/60
+START=4361
+END=4681
+title=Tom’s Simple Storage
+[CHAPTER]
+TIMEBASE=1/60
+START=4681
+END=4980
+title=All player data carried over
+[CHAPTER]
+TIMEBASE=1/60
+START=4980
+END=5140
+title=Downgrade estimates exclude account usage
+[CHAPTER]
+TIMEBASE=1/60
+START=5140
+END=5780
+title=01 Communication · Signs & 3.4.0 full-color uploads
+[CHAPTER]
+TIMEBASE=1/60
+START=5780
+END=5980
+title=3.2.1 Inline images · QQ simulation
+[CHAPTER]
+TIMEBASE=1/60
+START=5980
+END=6400
+title=MineAstr · Aliases and multilingual chat
+[CHAPTER]
+TIMEBASE=1/60
+START=6400
+END=6560
+title=3.4.0 Press F7 to translate a painting
+[CHAPTER]
+TIMEBASE=1/60
+START=6560
+END=6720
+title=02 Maps · 3.2.2 import wizard
+[CHAPTER]
+TIMEBASE=1/60
+START=6720
+END=6868
+title=3.4.0 Verified surface preload
+[CHAPTER]
+TIMEBASE=1/60
+START=6868
+END=7040
+title=3.3.0 Nearby regions on demand
+[CHAPTER]
+TIMEBASE=1/60
+START=7040
+END=7200
+title=3.0.0 Distant Horizons · Same view
+[CHAPTER]
+TIMEBASE=1/60
+START=7200
+END=7360
+title=Tidehaven · Average FPS and 1% Low
+[CHAPTER]
+TIMEBASE=1/60
+START=7360
+END=7520
+title=Inside the slowest 1% of frames
+[CHAPTER]
+TIMEBASE=1/60
+START=7520
+END=7800
+title=03 Performance and compatibility
+[CHAPTER]
+TIMEBASE=1/60
+START=7800
+END=7995
+title=11 performance settings in Sodium
+[CHAPTER]
+TIMEBASE=1/60
+START=7995
+END=8155
+title=Four tested launchers
+[CHAPTER]
+TIMEBASE=1/60
+START=8155
+END=8320
+title=Low-memory Android · Emulator capture
+[CHAPTER]
+TIMEBASE=1/60
+START=8320
+END=8745
+title=Cross-platform updates · RC3 to RC4
+[CHAPTER]
+TIMEBASE=1/60
+START=8745
+END=9080
+title=Linking and sign-in
+[CHAPTER]
+TIMEBASE=1/60
+START=9080
+END=9340
+title=04 Together · Carry On
+[CHAPTER]
+TIMEBASE=1/60
+START=9340
+END=9500
+title=C6C belt and extra slots
+[CHAPTER]
+TIMEBASE=1/60
+START=9500
+END=9820
+title=3.4.0 Separate driving and wiring permissions
+[CHAPTER]
+TIMEBASE=1/60
+START=9820
+END=9980
+title=05 Exploration · 26.3 features on 1.21.1
+[CHAPTER]
+TIMEBASE=1/60
+START=9980
+END=10080
+title=Forest of Colors and poplars
+[CHAPTER]
+TIMEBASE=1/60
+START=10080
+END=10300
+title=Camp by the river
+[CHAPTER]
+TIMEBASE=1/60
+START=10300
+END=10780
+title=Explore abandoned camps together
+[CHAPTER]
+TIMEBASE=1/60
+START=10780
+END=11160
+title=06 Industry · Create Aeronautics
+[CHAPTER]
+TIMEBASE=1/60
+START=11160
+END=11320
+title=Cardboard gliders meet phantom delivery
+[CHAPTER]
+TIMEBASE=1/60
+START=11320
+END=11500
+title=Giltworks and liquid deliveries
+[CHAPTER]
+TIMEBASE=1/60
+START=11500
+END=11722
+title=Classic machines · Tin and motors
+[CHAPTER]
+TIMEBASE=1/60
+START=11722
+END=11881
+title=Launch, delivery and return
+[CHAPTER]
+TIMEBASE=1/60
+START=11881
+END=12121
+title=Phantom delivery test
+[CHAPTER]
+TIMEBASE=1/60
+START=12121
+END=12281
+title=Create Speed+
+[CHAPTER]
+TIMEBASE=1/60
+START=12281
+END=12441
+title=Factory Controller
+[CHAPTER]
+TIMEBASE=1/60
+START=12441
+END=12541
+title=Bronze saw · Single intake test
+[CHAPTER]
+TIMEBASE=1/60
+START=12541
+END=13098
+title=Coming together
+[CHAPTER]
+TIMEBASE=1/60
+START=13098
+END=13204
+title=Motiquies
+[CHAPTER]
+TIMEBASE=1/60
+START=13204
+END=13922
+title=Credits
+[CHAPTER]
+TIMEBASE=1/60
+START=13922
+END=14200
+title=Motiquies

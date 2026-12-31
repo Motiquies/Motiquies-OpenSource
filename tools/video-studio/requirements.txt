@@ -1,0 +1,9 @@
+# CPython 3.12. Verified production environment, no project media or typefaces.
+numpy==2.5.5
+Pillow==13.0.0
+opencv-python-headless==5.1.0.95
+skia-python==144.1
+scipy==1.18.1
+soundfile==0.14.0
+# Only the optional offline viewer tests import Playwright.
+playwright==1.60.0
