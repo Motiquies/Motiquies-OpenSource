@@ -14,7 +14,8 @@ main,header,footer{margin:auto;width:min(1296px,94vw)}
 header,footer,.flex,.caption,nav{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 header{min-height:70px;padding:14px 0;border-bottom:1px solid #d4e3e4}
 .brand{color:var(--sea);font-size:20px;letter-spacing:.025em;line-height:1.2;display:flex;gap:12px;align-items:center}
-.brand svg{width:33px;height:33px}
+.mq-wordmark{display:block;width:144px}
+.mq-wordmark img{display:block;width:100%;height:auto;transform:translateY(2px)}
 a{color:var(--sea);text-underline-offset:4px;font-size:15px}
 a:hover{color:#0c434a}
 button{font:inherit;background:white;color:var(--sea);border:1px solid var(--rule);border-radius:10px;padding:9px 16px;min-height:44px;cursor:pointer;transition:background .24s var(--snap),transform .24s var(--snap),border-color .2s}
@@ -82,12 +83,12 @@ dialog[open]{animation:reveal .34s var(--snap)}
 .fresh{animation:reveal .38s var(--snap) both}
 @media (max-width:1070px){.stepbar{grid-template-columns:repeat(4,minmax(0,1fr))}.panel{padding:16px}.actions button{padding:8px 11px}#choices button{padding:9px}}
 @media (max-width:800px){.grid{display:flex;flex-direction:column}.grid>#questionBlock{padding:6px 4px 2px}#choices{margin-top:0}.left{order:0}.lead{font-size:15px}#help{font-size:14px}.tray{min-height:0}.stepbar button{font-size:14px}.caption{margin-bottom:9px}.caption button{min-height:42px}.actions #next{min-width:76px}.left .foot{gap:6px}#review{width:100%}.stepbar{margin:15px 0}.intro{align-items:flex-start}#count{font-size:14px}.panel{padding:13px}h2{font-size:20px}}
-@media (max-width:476px){.brand{font-size:17px}header{gap:8px}.stepbar{gap:4px}.stepbar button{display:grid;grid-template-columns:1fr;padding:7px 0;gap:2px;font-size:13px}header a{font-size:14px}.actions{gap:5px}.actions button{padding:7px 9px;font-size:14px}.actions #again{font-size:14px}.subtle{font-size:13px}.caption{font-size:13px}.caption button{font-size:13px}.intro{gap:5px}}
+@media (max-width:476px){.brand{font-size:17px}.mq-wordmark{width:117px}header{gap:8px}.stepbar{gap:4px}.stepbar button{display:grid;grid-template-columns:1fr;padding:7px 0;gap:2px;font-size:13px}header a{font-size:14px}.actions{gap:5px}.actions button{padding:7px 9px;font-size:14px}.actions #again{font-size:14px}.subtle{font-size:13px}.caption{font-size:13px}.caption button{font-size:13px}.intro{gap:5px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><strong class="brand"><svg viewBox="0 0 38 38" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.3"><path d="M3 25V11L11 19L19 11V25M19 11L27 19L35 11V25"/><path d="M3 31H35" stroke-width="2" opacity=".35"/></g></svg>Motiquies <span> / 01A</span></strong>
+<header><strong class="brand"><!--MQ_WORDMARK-->Motiquies<!--/MQ_WORDMARK--> <span> / 01A</span></strong>
 <nav><a href="Start.html">返回视频目录</a><a href="01A-软件替换对照与练习.html">软件替换对照表</a></nav></header>
 <main>
 <div class="flex intro"><div><h1>看实拍，找按钮</h1><p class="lead">点图里的位置，或在选项中作答。这里只练习判断，不会操作你的电脑。</p></div><strong id="count" aria-live="polite"></strong></div>

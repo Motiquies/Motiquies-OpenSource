@@ -256,7 +256,9 @@ def write(out, data, pictures=True):
                 or int.from_bytes(image[20:24], "big") != h
             ):
                 raise ValueError("Unexpected crop size for " + k)
-    template = (STUDIO / "practice.html").read_text("utf8")
+    from wordmark import brand
+
+    template = brand((STUDIO / "practice.html").read_text("utf8"), out)
     assert template.count("__LESSONS__") == 1
     content = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     (out / INDEX).write_text(template.replace("__LESSONS__", content), "utf8")

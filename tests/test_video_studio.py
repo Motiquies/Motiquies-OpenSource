@@ -15,6 +15,44 @@ spec.loader.exec_module(vk)
 
 
 class VideoSourceTests(unittest.TestCase):
+    def test_guide_wordmark(self):
+        entry = next(a for a in vk.read("promo-inputs.json")["files"] if a["path"] == "art/logo.mov")
+        spec = importlib.util.spec_from_file_location("wordmark", STUDIO / "guide/wordmark.py")
+        mark = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mark)
+        self.assertEqual(mark.MASTER_SHA256, entry["sha256"])
+        with tempfile.TemporaryDirectory() as tmp, patch.dict("os.environ", {}, clear=True):
+            out = Path(tmp)
+            for page in ("offline.html", "practice.html"):
+                source = (STUDIO / "guide" / page).read_text("utf8")
+                self.assertEqual(source.count(mark.PLACEHOLDER), 1)
+                self.assertNotIn("M4 29V10", source)
+                self.assertNotIn("M3 25V11", source)
+                preview = mark.brand(source, out)
+                self.assertNotIn(mark.PLACEHOLDER, preview)
+                self.assertNotIn("Motiquies-motion.png", preview)
+            self.assertFalse(list(out.iterdir()))
+            wrong = out / "wrong.mov"
+            wrong.write_bytes(bytes(entry["bytes"]))
+            with patch.dict("os.environ", {"MQ_LOGO_MOV": str(wrong)}):
+                with self.assertRaisesRegex(ValueError, "Unrecognized"):
+                    mark.brand(source, out)
+            with patch.dict("os.environ", {"MQ_LOGO_MOV": str(wrong)}), patch.object(
+                mark, "render", return_value=(b"sequence", b"still")
+            ):
+                for page in ("offline.html", "practice.html"):
+                    markup = mark.brand((STUDIO / "guide" / page).read_text("utf8"), out)
+                    self.assertEqual(markup.count("Motiquies-motion.png"), 1)
+                    self.assertEqual(markup.count("Motiquies.png"), 1)
+                    self.assertIn("prefers-reduced-motion: no-preference", markup)
+                    self.assertIn('alt="Motiquies"', markup)
+                still = out / "画面索引" / "Motiquies.png"
+                self.assertEqual(still.read_bytes(), b"still")
+                still.write_bytes(b"different artwork")
+                with self.assertRaisesRegex(ValueError, "Different wordmark"):
+                    mark.brand(source, out)
+                self.assertEqual(still.read_bytes(), b"different artwork")
+
     def test_source_inventory(self):
         allowed = {".py", ".md", ".txt", ".json", ".html", ".ffmeta"}
         for item in STUDIO.rglob("*"):

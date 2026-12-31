@@ -132,7 +132,9 @@ def dataset(silent=False):
 
 
 def player(data):
-    src = Path("offline.html").read_text("utf8")
+    from wordmark import brand
+
+    src = brand(Path("offline.html").read_text("utf8"), OUT)
     payload = json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
     assert src.count("__MQ_DATA__") == 1
     page = src.replace("__MQ_DATA__", payload)

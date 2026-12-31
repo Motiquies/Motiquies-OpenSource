@@ -170,7 +170,7 @@ def prepare(dest, media=None, project="guide", local_map=None):
 
 def run(root, args, plan=False):
     env = dict(os.environ, PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1")
-    for var in ["MQ_PLAN_ONLY", "MQ_AUDIO", "MQ_FONTS", "MQ_WELCOME", "PYTHONOPTIMIZE"]:
+    for var in ["MQ_PLAN_ONLY", "MQ_AUDIO", "MQ_FONTS", "MQ_WELCOME", "MQ_LOGO_MOV", "PYTHONOPTIMIZE"]:
         env.pop(var, None)
     if plan:
         env["MQ_PLAN_ONLY"] = "1"

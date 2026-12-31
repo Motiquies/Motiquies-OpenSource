@@ -71,6 +71,18 @@ Pop-Location
 
 使用原有声音剪辑时，先核对 [素材边界](PROVENANCE.md)。准备好本机授权文件并设置 `MQ_AUDIO`，在同一工作目录按顺序运行 `quiet.py join_cues.py`、`quiet.py musiccut.py 0`、`quiet.py package_film.py 0`。把 0 换为其他整数可制作对应集。更换录音后要重新分析、选段和检查响度。离线播放器由 [player_bundle.py](guide/player_bundle.py) 生成，[player_qa.py](guide/player_qa.py) 需要另备本地 Chromium 和 Playwright。打包前逐项确认素材的传播权限。
 
+### 目录和练习的标准字标
+
+本地交付用[宣传片素材清单](promo-inputs.json)里的 `art/logo.mov`。这是 Spell 和 Never Say Goodbye 共用的 3 秒透明字标。团队请在生成目录前设置一次路径。下方示例在当前 PowerShell 窗口内生效。
+
+```powershell
+$env:MQ_LOGO_MOV = (Resolve-Path -LiteralPath (Read-Host "已授权的 Motiquies-Logo-Alpha.mov 文件")).ProviderPath
+```
+
+[字标生成工具](guide/wordmark.py) 核对文件长度和 SHA-256，保留原有渐变、透明通道和 180 帧时序，裁去透明边缘。目录与 01A 练习共用 `画面索引/Motiquies-motion.png` 和 `画面索引/Motiquies.png`。动画播放一次，启用减少动态效果时直接显示原片 2.5 秒处的完整字标。交付时请保留这两个文件。只改目录无需重新渲染 16 集，在已有工作目录重做 `player_bundle.py index`，无声版追加 `--silent`。
+
+未设置字标路径时，源码预览只显示项目名称。已配置但内容不匹配时停止生成，避免错用其他图形。字标原片和导出图片均留在素材库与本地交付目录中。
+
 ### 整套无声版和练习
 
 在全新的素材副本中执行。若已经按上节跑完第 00 集，从循环里的第 01 集继续，不要覆盖已核对的母版。Windows 可用带 H.264 播放能力的本机 Edge。其他系统将 `MQ_QA_BROWSER` 指向可用的 Chromium 程序。浏览器检查使用本地文件。
