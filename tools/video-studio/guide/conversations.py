@@ -62,6 +62,19 @@ def pulse(c, x, y, t, hue=qq):
     dot(c, x, y, 7 + 3 * sin(pi * e), alpha(white, 0.91 * (1 - e)), alpha(hue, 1 - e), 2)
 
 
+def qq_row(t):
+    return 401 + 96 * (1 - herm(t / 2.3))
+
+
+def room_slide(t, disc):
+    return herm((t - (11.66 if disc else 10.22)) / 0.49)
+
+
+def input_top(t, disc, compose_at, sent_at):
+    opened = gate(t - compose_at, 0.76, 1.3) * (1 - gate(t - sent_at, 0.62, 1.16))
+    return (798 if disc else 758) - 290 * opened
+
+
 def inbox(c, t):
     box(c, 0, 52, 414, 848, 0, 0xFFEEF4FF)
     avatar(c, 31, 87, 20, "我", qq)
@@ -79,7 +92,7 @@ def inbox(c, t):
         ("出", "出发小组", "已收到", "11:18", 0xFF307A8F),
     ]
     for n, (s, a, b, d, clr) in enumerate(rows):
-        y = 176 + 75 * n + 96 * (1 - herm(t / 2.3))
+        y = qq_row(t) + 75 * (n - 3)
         if n == 3:
             box(c, 7, y - 33, 400, 66, 13, alpha(white, gate(t, 1.6, 2.23)))
         avatar(c, 42, y, 25, s, clr)
@@ -150,26 +163,55 @@ def channels(c, t):
     pulse(c, 191, 735, t - 11.35, dc)
 
 
+def smile(c, x, y, color):
+    dot(c, x, y, 10, 0, color, 1.7)
+    for off in (-3, 3):
+        dot(c, x + off, y - 3, 1.05, color)
+    curve(c, [(x - 4, y + 2), (x, y + 7, x + 4, y + 2)], color, 1.4)
+
+
+def qq_tools(c, y):
+    # Portable controls. The guide typeface has no emoji or symbol fallback.
+    box(c, 40, y - 10, 8, 14, 4, 0, fg, 1.6)
+    curve(c, [(36, y), (36, y + 10, 52, y + 10, 52, y)], fg, 1.6)
+    line(c, (44, y + 8), (44, y + 11), fg, 1.5)
+    box(c, 98, y - 9, 20, 18, 4, 0, fg, 1.6)
+    dot(c, 112, y - 4, 2, fg)
+    curve(c, [(99, y + 5), (106, y - 2), (116, y + 7)], fg, 1.45)
+    box(c, 167, y - 10, 10, 6, 3, fg)
+    box(c, 161, y - 7, 22, 16, 4, 0xFFFAFAFA, fg, 1.7)
+    dot(c, 172, y + 1, 4.8, 0, fg, 1.4)
+    curve(
+        c,
+        [(226, y - 5), (246, y - 5), (244, y + 7, 236, y + 12, 228, y + 7), (226, y - 5)],
+        fg,
+        1.6,
+    )
+    for x in (232, 240):
+        line(c, (x - 1, y), (x + 1, y), fg, 1.65)
+    smile(c, 300, y, fg)
+    dot(c, 364, y, 10, 0, fg, 1.7)
+    line(c, (359, y), (369, y), fg, 1.6)
+    line(c, (364, y - 5), (364, y + 5), fg, 1.6)
+
+
 def compose(c, t, disc, composeAt, sentAt):
     hue = dc if disc else qq
     conv = t - composeAt
-    f = gate(conv, 0.76, 1.3) * (1 - gate(t - sentAt, 0.62, 1.16))
-    y = 758 - f * 290
+    y = input_top(t, disc, composeAt, sentAt)
     writing = 3.75 < conv and t < sentAt
     if disc:
-        y += 40
         box(c, 0, y - 15, 414, 130, 0, white)
         box(c, 16, y, 382, 56, 19, 0xFFF0F1F5)
         centered(c, "＋", 43, y + 27, 25, mute)
         tx(c, code if writing else "给 #bot-calls 发消息", 70, y + 33, 16, fg if writing else mute)
-        centered(c, "☺", 312, y + 25, 20, mute)
+        smile(c, 310, y + 27, mute)
     else:
         box(c, 0, y - 9, 414, 154, 0, 0xFFFAFAFA)
-        box(c, 16, y, 300 if writing else 382, 42, 10, white)
+        box(c, 16, y, 300 if writing else 382, 42, 10, white, 0xFFBACAD7, 0.9)
         if writing:
             tx(c, code, 29, y + 28, 17, fg)
-        for j, z in enumerate(("◎", "▧", "◉", "◇", "☺", "＋")):
-            centered(c, z, 44 + j * 64, y + 68, 22, fg)
+        qq_tools(c, y + 68)
     if writing:
         box(
             c,
@@ -183,7 +225,7 @@ def compose(c, t, disc, composeAt, sentAt):
         centered(
             c, "发送", 359 if not disc else 364, y + (21 if not disc else 29), 16, white, "Medium"
         )
-    if f:
+    if y < (798 if disc else 758):
         if int(t * 2) % 2 == 0 and not writing:
             box(c, (66 if disc else 29), y + 10, 2, 23, 1, qq)
         typing(c, y + (67 if disc else 94))
@@ -217,10 +259,10 @@ def room(c, t, disc, err=False):
     line(c, (0, 120), (414, 120), 0xFFD2D4DA, 0.3)
     y = 294 - 56 * gate(sent, 1.44, 1.86)
     if disc:
-        tx(c, "#", 21, 167, 27, fg, "Bold")
-        tx(c, "bot-calls", 60, 167, 23, fg, "Bold")
+        tx(c, "#", 21, 209, 27, fg, "Bold")
+        tx(c, "bot-calls", 60, 209, 23, fg, "Bold")
     else:
-        centered(c, "12:39", 207, 181, 12, mute)
+        centered(c, "12:39", 207, 209, 12, mute)
     if sent >= 0:
         r = out(sent / 0.47)
         s = 18 * (1 - r)
@@ -269,7 +311,7 @@ def picture(t, disc, err):
     b, s, c = surface(828, 1800)
     c.scale(2, 2)
     c.clear(0xFFF6F7FB if disc else 0xFFEFF3FF)
-    z = 1 if err else herm((t - (11.66 if disc else 10.22)) / 0.49)
+    z = 1 if err else room_slide(t, disc)
     if z < 1:
         (channels if disc else inbox)(c, t)
     if z > 0:
@@ -297,45 +339,98 @@ def lens(t, disc, err):
                 "手机后台退出了，就重开原实例。",
             )[bisect_right([7.5, 15.5, 23], t)],
         )
-    if disc:
-        rows = [
-            (0, (4, 57, 405), "打开 Motiquies 服务器", "认准「动静交映」的服务器名。"),
-            (6.6, (64, 675, 344), "向上滑动频道列表", "在「文字频道」里找 #bot-calls。"),
-            (12.2, (4, 51, 353), "核对顶部频道名", "只在 #bot-calls 发送绑定指令。"),
+    start = 15.45 if disc else 15.12
+    sent = 23.96 if disc else 24.55
+    opening = room_slide(t, disc)
+    delta = t - start
+    sy = input_top(t, disc, start, sent)
+    # Keep the full long-press menu and the input in the lens together.
+    menu = gate(delta, 1.36, 1.97) * (1 - gate(delta, 3.76, 4.18))
+    input_y = sy - 36 - 34 * menu
+    after = t - sent
+    message_y = 251 - 56 * gate(after, 1.44, 1.86)
+    rows = (
+        [
+            (gate(t, 6.26, 6.93), 675, "向上滑动频道列表", "在「文字频道」里找 #bot-calls。"),
+            (opening, 49, "核对顶部频道名", "只在 #bot-calls 发送绑定指令。"),
         ]
-    else:
-        rows = [
-            (0, (22, 347, 376), "从「消息」进入群聊", "QQ 和 Discord 任选其一。"),
-            (7, (22, 347, 376), "点开 QQ 正式群", "门户群、私聊都不接收这条指令。"),
-            (10.8, (6, 44, 377), "核对顶部群名", "先办好入群手续，再在正式群操作。"),
+        if disc
+        else [
+            (
+                gate(t, 6.78, 7.22),
+                qq_row(t) - 65,
+                "点开 QQ 正式群",
+                "门户群、私聊都不接收这条指令。",
+            ),
+            (opening, 49, "核对顶部群名", "先办好入群手续，再在正式群操作。"),
         ]
-    dt = 15.45 if disc else 15.12
-    sy = 798 if disc else 758
-    send = 23.96 if disc else 24.55
+    )
     rows.extend(
         [
-            (dt - 0.65, (6, sy - 96, 401), "点下方输入框", "切到聊天软件后再粘贴。"),
+            (gate(delta, -0.88, -0.39), input_y, "点下方输入框", "切到聊天软件后再粘贴。"),
             (
-                dt + 0.82,
-                (4, sy - 365, 406),
+                gate(delta, 0.72, 1.28),
+                input_y,
                 "长按输入框，点「粘贴」",
                 "跨设备时，照着游戏输入自己的指令。",
             ),
-            (dt + 4, (7, sy - 331, 400), "核对指令和两处空格", "123456 仅作示例，换成你的验证码。"),
-            (send - 1.42, (8, sy - 331, 401), "点右侧「发送」", "群里只发绑定指令，别发游戏密码。"),
-            (send + 0.12, (11, 239, 398), "等机器人回复", "只看与你刚发出的指令对应的回复。"),
             (
-                send + 1.65,
-                (16, 332, 390),
+                gate(delta, 3.76, 4.15),
+                input_y,
+                "核对指令和两处空格",
+                "123456 仅作示例，换成你的验证码。",
+            ),
+            (
+                gate(after, -1.62, -1.22),
+                input_y,
+                "点右侧「发送」",
+                "群里只发绑定指令，别发游戏密码。",
+            ),
+            (
+                gate(after, 0.01, 0.30),
+                message_y,
+                "等机器人回复",
+                "只看与你刚发出的指令对应的回复。",
+            ),
+            (
+                gate(after, 1.78, 2.17),
+                328,
                 "核对「绑定成功」后的名字",
                 "玩家名正确，就回游戏用原账号重连。",
             ),
         ]
     )
-    for n, (a, rect, text, note) in enumerate(rows):
-        if n + 1 == len(rows) or rows[n + 1][0] > t:
-            z = herm((t - a) / 0.52)
-            return tuple(mix(f, x, z) for f, x in zip(rows[max(0, n - 1)][1], rect)), text, note
+    y, big, note = (
+        (68, "打开 Motiquies 服务器", "认准「动静交映」的服务器名。")
+        if disc
+        else (qq_row(t) - 65, "从「消息」进入群聊", "QQ 和 Discord 任选其一。")
+    )
+    # A wipe between two live areas, never a long pan through blank messages.
+    # A room slides in from the right at this same fractional screen boundary.
+    for q, other, title, body in rows:
+        if q <= 0:
+            break
+        if q < 1 and other != y:
+            return (y, other, q), *((title, body) if q >= 0.5 else (big, note))
+        if q >= 0.5:
+            y, big, note = other, title, body
+    return (y, y, 0), big, note
+
+
+def lens_strips(t, disc, err):
+    rect, big, note = lens(t, disc, err)
+    if err:
+        x, y, w = rect
+        return [(x, y, w, 0.45 * w, 0.0, 1.0)], big, note
+    before, after, progress = rect
+    split = 1 - progress
+    h = 414 * 334 / 1060
+    strips = [
+        (0, row, 414, h, left, right)
+        for row, left, right in ((before, 0, split), (after, split, 1))
+        if right > left
+    ]
+    return strips, big, note
 
 
 import choreography as _motion
@@ -349,14 +444,7 @@ def exchange(pl, c, fr):
     mat.bed(c, i.ch, t)
     hue = mat.accents[i.ch] if not disc else 0xFF4859AD
     img = picture(t, disc, err)
-    (x, y, w), big, note = lens(t, disc, err)
-    h = w * (323 / 1024)
-    # entire focused row in zoom even at transitions
-    if not err:
-        if disc and 1 < t < 7:
-            y = max(38, y - 7)
-    if err:
-        h = w * 0.45
+    strips, big, note = lens_strips(t, disc, err)
     _motion.group(c, _motion.arrive(t, 0, 0.43), y=19)
     mat.card(c, 165, 131, 358, 726, 46, 0xFF20354B)
     px, py, fp = 184, 145, 0.774
@@ -364,13 +452,20 @@ def exchange(pl, c, fr):
     clip(c, px, py, 414 * fp, 900 * fp, 33)
     pic(c, img, px, py, 414 * fp, 900 * fp)
     c.restore()
-    box(c, px + x * fp, py + y * fp, w * fp, h * fp, 8, 0, hue, 3)
+    for x, y, w, h, left, right in strips:
+        c.save()
+        c.clipRect(R(px + (x + left * w) * fp - 2, py, (right - left) * w * fp + 4, 900 * fp))
+        box(c, px + x * fp, py + y * fp, w * fp, h * fp, 8, 0, hue, 3)
+        c.restore()
+    # Switch the leader at the midpoint, when its opacity reaches zero.
+    x, y, w, h, _, _ = max(strips, key=lambda item: item[5] - item[4])
     for dy, yy in ((0, 277), (h, 606)):
         fy = py + (y + dy) * fp
+        visibility = 1.0 if len(strips) == 1 else herm(abs(2 * strips[-1][4] - 1))
         curve(
             c,
             [(px + (x + w) * fp + 3, fy), (547, fy, 572, yy, 636, yy)],
-            alpha(hue, 0.6),
+            alpha(hue, 0.6 * visibility),
             2.6,
             _motion.arrive(t, 0.16, 0.39),
         )
@@ -399,7 +494,12 @@ def exchange(pl, c, fr):
     if err:
         lx += 142
         lw = 775
-    pic(c, img, lx, ly, lw, lh, 1, (2 * x, 2 * y, 2 * w, 2 * h))
+    for x, y, w, h, left, right in strips:
+        c.save()
+        # Non-overlapping clips, no blended copies of any line of text.
+        c.clipRect(R(lx + left * lw, ly, (right - left) * lw, lh))
+        pic(c, img, lx, ly, lw, lh, 1, (2 * x, 2 * y, 2 * w, 2 * h))
+        c.restore()
     c.restore()
     box(c, 661, 276, 1060, 334, 16, 0, 0xFFDCE6EF, 1)
     _motion.words(c, tx, t, big, 660, 697, 53, hue, "Bold", "l", 1030, wait=0.14)

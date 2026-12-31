@@ -59,6 +59,53 @@ def natural_cuts():
             assert last == W
 
 
+def chat_lens():
+    from conversations import input_top, lens_strips, qq_row, room_slide
+    from pen import gate, out
+    from routes import G
+
+    count = 0
+    for chapter in (5, 6, 7):
+        disc = chapter != 5
+        expired = chapter == 7
+        start, sent = (15.45, 23.96) if disc else (15.12, 24.55)
+        for frame in range(G[8][chapter].frames):
+            t = frame / 60
+            pieces, label, tip = lens_strips(t, disc, expired)
+            assert label and tip and 1 <= len(pieces) <= 2
+            cursor = 0
+            for x, y, w, h, left, right in pieces:
+                assert left == cursor and left < right <= 1
+                assert 0 <= x < x + w <= 414 and 0 <= y < y + h <= 900
+                cursor = right
+            assert cursor == 1
+            count += 1
+            if expired:
+                assert y <= 340 and 442 <= y + h
+                continue
+            slide = room_slide(t, disc)
+            if 0 < slide < 1:
+                assert len(pieces) == 2 and pieces[-1][4] == 1 - slide
+                assert y <= 51 and y + h >= 120
+            if slide == 0 and not disc:
+                assert y <= qq_row(t) - 33 and qq_row(t) + 33 <= y + h
+            if slide == 1 and t < start - 1:
+                assert y <= 51 and y + h >= 120
+            if start - 0.38 <= t <= sent:
+                top = input_top(t, disc, start, sent)
+                menu = 2.08 < t - start < 3.75
+                assert len(pieces) == 1
+                assert y <= top - (65 if menu else 0)
+                assert top + (56 if disc else 42) <= y + h
+            if sent + 0.32 <= t < sent + 1.77:
+                anchor = 294 - 56 * gate(t - sent, 1.44, 1.86)
+                anchor += 18 * (1 - out((t - sent) / 0.47))
+                assert y <= anchor - 23 and y + h >= anchor + 55
+            if t >= sent + 2.18:
+                assert y <= 340 and 433 <= y + h
+    print("Mobile chat frames", count)
+
+
 def framing():
     from cinema import S, inside, static_params, place
     from director import Play
@@ -116,5 +163,6 @@ if __name__ == "__main__":
 
         natural_cuts()
         framing()
+        chat_lens()
         safety()
     print("Motion checks passed")
