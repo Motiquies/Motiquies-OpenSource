@@ -1,0 +1,67 @@
+{
+  "file": "raw/office.mp4",
+  "frames": 852,
+  "sha256": "536e6e4e14536578cdca3df044bcf4a2218911d2a34b2d1d6c7e8764f77fb1c5",
+  "entry": "https://www.libreoffice.org/",
+  "events": [
+    {
+      "kind": "home",
+      "t": 0.086,
+      "url": "https://www.libreoffice.org/"
+    },
+    {
+      "kind": "hover-nav",
+      "rect": [
+        518,
+        325,
+        316,
+        81
+      ],
+      "t": 2.729,
+      "url": "https://www.libreoffice.org/"
+    },
+    {
+      "kind": "click-nav",
+      "rect": [
+        518,
+        325,
+        316,
+        81
+      ],
+      "t": 3.617,
+      "url": "https://www.libreoffice.org/"
+    },
+    {
+      "kind": "arrive",
+      "t": 5.479,
+      "url": "https://www.libreoffice.org/download/"
+    },
+    {
+      "kind": "look",
+      "t": 6.781,
+      "url": "https://www.libreoffice.org/download/"
+    },
+    {
+      "kind": "hover-only",
+      "rect": [
+        240,
+        544,
+        540,
+        68
+      ],
+      "t": 10.263,
+      "url": "https://www.libreoffice.org/download/"
+    },
+    {
+      "kind": "stop",
+      "rect": [
+        240,
+        544,
+        540,
+        68
+      ],
+      "t": 14.203,
+      "url": "https://www.libreoffice.org/download/"
+    }
+  ]
+}

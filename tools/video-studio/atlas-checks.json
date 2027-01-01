@@ -1,0 +1,220 @@
+{
+  "frame_rate": 60,
+  "episodes": {
+    "00": {
+      "frames": 4428,
+      "chapters": 7,
+      "subtitles": 8,
+      "srt": "8ecd0210dd14f37f37b21f405c907fdd5338dd189066928bf4c70ec7c6537b8e",
+      "chapter_sha256": "2a12b264fc59194910091cc66cf13dd00313762cfe3259da2e6bf7177bdac619"
+    },
+    "01": {
+      "frames": 18890,
+      "chapters": 23,
+      "subtitles": 48,
+      "srt": "0897bf178ecb0b5cd48054ea021ac86863afa02ee9bb2f5a6316a83692131d29",
+      "chapter_sha256": "f1297e60d7504113aa2111b188e9a6e7363183fbc61389c2199b6c373cb05b1e"
+    },
+    "01A": {
+      "frames": 69708,
+      "chapters": 35,
+      "subtitles": 136,
+      "srt": "a875848b061c3227a863e2d540d88bf2e853371f9c761852c44cdac4e7aa9cf5",
+      "chapter_sha256": "7260762e01128a231d16fb7b5ec45ef67948306c852547c888adf8e3e4d60129"
+    },
+    "01B": {
+      "frames": 20589,
+      "chapters": 18,
+      "subtitles": 47,
+      "srt": "addd42fdceb2e70cdfb8a062fb69d3042c2939d428d93a8414374366142b8729",
+      "chapter_sha256": "66ae5a9b50d1238ee61bc0499c6347f3a6c3f94133418e4105847a8ea3e7a4e2"
+    },
+    "01C": {
+      "frames": 23464,
+      "chapters": 26,
+      "subtitles": 53,
+      "srt": "b001c128e0a7ca38b62575d8d72627eb03dc4c873d7d513039ff28b6ea6deda1",
+      "chapter_sha256": "2821cb87de7a4f93d9dca019501eb2e544ddcbd0d5644808cd38759de1112afd"
+    },
+    "01D": {
+      "frames": 10548,
+      "chapters": 16,
+      "subtitles": 26,
+      "srt": "eabfbf915b774d1a833091a22bc5e1b85d347b5598abdef7c1cc573569772769",
+      "chapter_sha256": "c7214cdd34d86b105870196feaa47b75229bc237e8fb49db7cc21184d75cf0b1"
+    },
+    "02": {
+      "frames": 21951,
+      "chapters": 26,
+      "subtitles": 53,
+      "srt": "b3a27f611d4984f712523978c922f46166c7212e47d30fdab0b9b9882d615743",
+      "chapter_sha256": "76e900ecac10003285eaee284b769f33901c7a6dbd2be5bbce51d7a634551369"
+    },
+    "02B": {
+      "frames": 35611,
+      "chapters": 24,
+      "subtitles": 68,
+      "srt": "6baac4a76f55d5b233842c0318dfd2eeacd799036a1d9116849631c2ff590e1c",
+      "chapter_sha256": "c43d964d5e60c5b7614521a374f07cac414ef23e5b4b52696da678c1ab0335e3"
+    },
+    "03": {
+      "frames": 11793,
+      "chapters": 13,
+      "subtitles": 26,
+      "srt": "0bd2def2e0e57c5d319e60373c676b9067e9cb5747999f021f1f9b00ff6daffd",
+      "chapter_sha256": "bf3610738f7e3ef4c90e297701534d175524dcb5a7e02daa753c69ca0e433e64"
+    },
+    "04": {
+      "frames": 11550,
+      "chapters": 13,
+      "subtitles": 26,
+      "srt": "08e3646a40b9fd4a442ee9707c3a814f9d660be261e258a29d9162fddfaffd0a",
+      "chapter_sha256": "25d3c38866c4bd0a380a8e3b1433763d690c36c26006e9a2c3be75d0c7c3b22c"
+    },
+    "06": {
+      "frames": 27897,
+      "chapters": 34,
+      "subtitles": 68,
+      "srt": "f22e3bce0ad9922a26eb98987e7b219a548b11594aa119160b4d1f22a48acd85",
+      "chapter_sha256": "704108b2e855c45c287f60e88ac2575225db12efb6fcce3a55e72db5ac9b4f11"
+    },
+    "07": {
+      "frames": 26061,
+      "chapters": 24,
+      "subtitles": 54,
+      "srt": "79ae1450e923fac28d575acd8e6403cabd92d98a468be5f2894e27ad38861040",
+      "chapter_sha256": "8eeafb6be15f65f1170420fb8f46f82a5df0f1c387ae2c2e3cf82b791eb3f021"
+    },
+    "08": {
+      "frames": 17659,
+      "chapters": 17,
+      "subtitles": 35,
+      "srt": "e46caa73ecf06a4fb245d421cd0212e4282e67b692240d5ff9e5161ae7103ccc",
+      "chapter_sha256": "510f2097899b8f61ce993c2a84971b0f38a3daa1537dd458a683d1b31cfb6383"
+    },
+    "09": {
+      "frames": 22063,
+      "chapters": 23,
+      "subtitles": 45,
+      "srt": "b0ea5db1db278df6afc53ff2816e15fd73018cd08c3d083fcc7c84c4eaec6f8a",
+      "chapter_sha256": "ff80a59beee5b2a2894bb3eeb3f80664fc76c8a5eb52c8376afb57540fc1134e"
+    },
+    "10": {
+      "frames": 12529,
+      "chapters": 10,
+      "subtitles": 23,
+      "srt": "6b36ebe7cdffcc098bcaf074ce28695ef4c440eb81d7eff4cd11cda25e4c1bd9",
+      "chapter_sha256": "63cf21134b70074702f1b904de389a4c7f6d77c216a037945ff44c8c6048daf8"
+    },
+    "10A": {
+      "frames": 9150,
+      "chapters": 6,
+      "subtitles": 16,
+      "srt": "f69a4a2460bef6797439f2c2f9fe5b4aed652203682bba8148a1afe27b404f2a",
+      "chapter_sha256": "2215ffe45e4ebf818139913cf59d214dc0223bfca63b7168d7758f92a47c5beb"
+    },
+    "10B": {
+      "frames": 12636,
+      "chapters": 7,
+      "subtitles": 23,
+      "srt": "d527275bda4d6b134bcb9c803b897e411505ac887fc6144f5fc3fd749f3b4c2e",
+      "chapter_sha256": "d10d62da8da6c059c06c501a26a0f755656a41eb40c4fb087509f32aaea08c14"
+    },
+    "10C": {
+      "frames": 7668,
+      "chapters": 7,
+      "subtitles": 13,
+      "srt": "c02cbd22b4ebd2e4ae24ac9abc557b487ab9774df752f815e24585ce54e09f40",
+      "chapter_sha256": "045e369a91df5f75f0b76926bdce508aacc6019718a82c9492b2f8f22624008e"
+    },
+    "11": {
+      "frames": 7935,
+      "chapters": 8,
+      "subtitles": 17,
+      "srt": "aa57f5b04e225083e47da40d151a4a7b0a02f2e545a23158e888c387dce9a840",
+      "chapter_sha256": "ec56822a5d60d8027c59eca61ce93a980a62816874434db389b13ccbf921aebf"
+    },
+    "11A": {
+      "frames": 7217,
+      "chapters": 9,
+      "subtitles": 17,
+      "srt": "ff2c2db63ff57de1c7e9893ac6b2913b016f8ffd3114ad800962c8ddc8809442",
+      "chapter_sha256": "23ec15ce069cbb2fabae8d782d193488a06f42dfd08582fcc12e15057a5a750c"
+    },
+    "11B": {
+      "frames": 5702,
+      "chapters": 5,
+      "subtitles": 11,
+      "srt": "215ae80f21d9c0c34e6a917883904606332be643368e1dfc582d0c21cb6e18cc",
+      "chapter_sha256": "68cd430841ce479813033398543d4483e6c2d4e9201076e267e8dc854ee844f5"
+    },
+    "12": {
+      "frames": 10115,
+      "chapters": 12,
+      "subtitles": 23,
+      "srt": "ea08fc9351209970c60ab4c9a9595e2fec20600eb7e687e89695378d50584471",
+      "chapter_sha256": "9e86df2b5442932a94439fc3640ff3fe9afa3e37257ea258317f527ffcf5c5f2"
+    },
+    "12A": {
+      "frames": 17049,
+      "chapters": 19,
+      "subtitles": 36,
+      "srt": "450d100217c249f6d26e198d6ec5c09ea64d8ef273de7dde5ca62035f37f0dda",
+      "chapter_sha256": "f0dc353d04a745b51e5ef27d2020aad49cada8a26fd4af2c85f8f0fa5e483d94"
+    },
+    "12B": {
+      "frames": 9832,
+      "chapters": 10,
+      "subtitles": 19,
+      "srt": "daffe1ef6f5c9ef199ed58088d862573b7c1481bf9ea085aef67e97f87676572",
+      "chapter_sha256": "4274000b3cb303075b25430256fed0cf19a147d35c79c276b1d8f1f7b2aff6b9"
+    },
+    "12C": {
+      "frames": 7541,
+      "chapters": 8,
+      "subtitles": 15,
+      "srt": "efda39caa6c79ebf9d3a09240b83252f8af1ce0991bd1f1c9894f1ed4f5cc66d",
+      "chapter_sha256": "c33fd31897501556ce3de1625829964e96865509c9ed4e9f1982697345aa0a96"
+    },
+    "13": {
+      "frames": 16992,
+      "chapters": 16,
+      "subtitles": 31,
+      "srt": "aad13475d0524356446724e6003af01b3ca87b409c0c5fd783b899be1cffa440",
+      "chapter_sha256": "ad1ff736040f01ca45a2b22be8ded8e52ff8537d3d6a3af4a4ad15d637ea981a"
+    },
+    "13A": {
+      "frames": 12460,
+      "chapters": 11,
+      "subtitles": 22,
+      "srt": "49cfb754523cde7320e7f963bb3e1d98a9e010680844ccf5edb9f14ffb563ce2",
+      "chapter_sha256": "0bc51ad53f2f93a9e0f1a6fe8b19dc75e414617a4b819b66d494fb6c08fe427d"
+    }
+  },
+  "examples": {
+    "sample": {
+      "frames": 5465,
+      "chapters": 9,
+      "subtitles": 15,
+      "srt": "7c6185ac8e3e7061d3077788744855354d9f897cf3930687c70378a4803f1316",
+      "chapter_sha256": "84ef45192f84eac53d02b156319735e8173b5e3381849ad5480be3e09087973e"
+    },
+    "uninstall": {
+      "frames": 21918,
+      "chapters": 8,
+      "subtitles": 47,
+      "srt": "99cc3319ab899fa238bc64351561cc95b53b25e1cb2b45e140c707fa9fe8abd2",
+      "chapter_sha256": "90a7df9a443e6908589343f72f499aae78b609b7ff45963953bc5e96480b563b"
+    },
+    "logclip": {
+      "frames": 6670,
+      "chapters": 7,
+      "subtitles": 21,
+      "srt": "3271c8d31ffb7ad8ae6c36e05e6d7f86473d96234cc6962b6dc4b8641bf4f580",
+      "chapter_sha256": "e5631b72f64f2f2cadfce9a7036a10d0149069a8aa5ec1f0d6e04ec3071e6b33"
+    }
+  },
+  "frames": 459038,
+  "chapters": 427,
+  "subtitles": 959
+}

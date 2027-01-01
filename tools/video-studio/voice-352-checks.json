@@ -1,0 +1,21 @@
+{
+  "frames": 20025,
+  "chapters": 22,
+  "subtitles": 53,
+  "srt": "ec96ea060650025a3224465e91e3c6d48f824066f2f5e7111619d0e3fcb43cb7",
+  "chapter_sha256": "fb927c44bcdc38cbb13487c9dec954c1f91d6bd4eeacb5160b956be01bc62ce2",
+  "start": 10669,
+  "excerpt": 5516,
+  "shot_lengths": [
+    3135,
+    704,
+    1141,
+    147
+  ],
+  "shot_starts": [
+    0,
+    3252,
+    4058,
+    5301
+  ]
+}

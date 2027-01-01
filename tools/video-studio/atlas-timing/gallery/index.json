@@ -1,0 +1,138 @@
+{
+  "0-sea-mid": {
+    "name": "0-sea-mid.mp4",
+    "sha256": "b8079f36c4c003d045c19bac7396a76b4a297923254abf1a99c2202517d3ed25"
+  },
+  "1120-sea-walk": {
+    "name": "1120-sea-walk.mp4",
+    "sha256": "b93a5589008bd61af598e5979351cb857e56d29bc1b5252f37be3eeeae458392"
+  },
+  "1860-au-cross": {
+    "name": "1860-au-cross.mp4",
+    "sha256": "1f0794853fa3ef2fc455fcc6341e026409481badc914b7d9847c5143d108edbf"
+  },
+  "1980-north-high": {
+    "name": "1980-north-high.mp4",
+    "sha256": "11770d000e390ab6a525ccdf6ec4e6d71a882c1de52945693041ec407274cef1"
+  },
+  "235": {
+    "name": "235.mp4",
+    "sha256": "73ad5a22180e9110f5bd78fe83ad5c3bd945bf600cf44a0c76a02bc8d02275f4"
+  },
+  "236": {
+    "name": "236.mp4",
+    "sha256": "5c54e60c73d1cd2cff6493e61a213fc6b24fc36f6b1d382e279ae04cb6300407"
+  },
+  "237": {
+    "name": "237.mp4",
+    "sha256": "88694edde9465a5ca2dbc15379958bc9b6fb8ae70946b1f77bbc93dffacccbbd"
+  },
+  "246": {
+    "name": "246.mp4",
+    "sha256": "4a05a7977ca715164f1eafd50e227cd471d442aad09acb9b54ab2b87bf4ec65d"
+  },
+  "248": {
+    "name": "248.mp4",
+    "sha256": "21f1abfb58dfcb53ad89dc160e430303f3d5dd8a54ca98b8ca530ad5d3fda060"
+  },
+  "312": {
+    "name": "312.mp4",
+    "sha256": "a0336fa69bb4495080690f531530e0241f8227e9ff1e8ac775ff1a1fefb76a2a"
+  },
+  "314": {
+    "name": "314.mp4",
+    "sha256": "aa294ca809ffc6cfbbd5a202e6e88bd7b4581ca3d371139c751ddb4cd3a0d31d"
+  },
+  "321": {
+    "name": "321.mp4",
+    "sha256": "ae015b9fa0e9ab79d6d52d513bc0e5feea29b7e6b27f2156e5f1665bb2225984"
+  },
+  "560-v-ridge": {
+    "name": "560-v-ridge.mp4",
+    "sha256": "e573c75da4686ad06165332331ceb6a00dc8a4ef37088adeb92c1b6eecdbca43"
+  },
+  "880-s-rise": {
+    "name": "880-s-rise.mp4",
+    "sha256": "bd3d5eae1cf2d78d596fbc3c95621aff0810350a0e323e392b6ad9eb6889e442"
+  },
+  "batch-copper-follow": {
+    "name": "batch-copper-follow.mp4",
+    "sha256": "3d5e955076e599073bd652b393424b7a0c18b128ae0efe466b6c93f80b38baca"
+  },
+  "batch-drive-one": {
+    "name": "batch-drive-one.mp4",
+    "sha256": "9ec5b2bbbb6745558c63e7de4bf1f8ec7b2272df1d882b693c39f5dd5e8ab8f2"
+  },
+  "bay-river": {
+    "name": "bay-river.mp4",
+    "sha256": "8d13ef76b7aa9159c7acbc989d1b3fa4f97e90a0b97cd9975974ef5409f55b0e"
+  },
+  "factory-near": {
+    "name": "factory-near.mp4",
+    "sha256": "c7dbc405cdea69813c26398cd5e01944003c40e5caad07f70024ce11ad545a53"
+  },
+  "factory-slow-push": {
+    "name": "factory-slow-push.mp4",
+    "sha256": "14e23d8bccb7847e3ba0d3dbf1e7e36c909488da2c33e018694394912e90cd3f"
+  },
+  "factory-transmission": {
+    "name": "factory-transmission.mp4",
+    "sha256": "c560bf6a85e0157dc0b0c1da1731685ae6b28cd66deb3d6ff14eebf0a62ebe9b"
+  },
+  "factory-wide": {
+    "name": "factory-wide.mp4",
+    "sha256": "e76d13213fb89f886da7bf33435287abcc1075754d6f653730185c6536e9f549"
+  },
+  "front-cafe": {
+    "name": "front-cafe.mp4",
+    "sha256": "21a586cbfd6230df3fac48cf43050d04bc1309ed551f898e0b9a35c494850ae2"
+  },
+  "jinkela-lane": {
+    "name": "jinkela-lane.mp4",
+    "sha256": "0660d23f4e53029c1cd961f4e4f20d2d34095363c80ab3e1a084c39cf55e48cf"
+  },
+  "n1740-au-works": {
+    "name": "n1740-au-works.mp4",
+    "sha256": "8096a3f78dd7615c5488776af4935b99136bdfecc6d34bb1caa29a6618a625cc"
+  },
+  "pink-lane": {
+    "name": "pink-lane.mp4",
+    "sha256": "99481f1beff2c80d814fe4b5c0ad49477de9909fbc77d791ced76a90d795e196"
+  },
+  "shore-garden": {
+    "name": "shore-garden.mp4",
+    "sha256": "0b76f1fe7ad371e973cb85ee1d7a18fe0d2bea63662bc36ca17542507e7fb3d8"
+  },
+  "shore-green": {
+    "name": "shore-green.mp4",
+    "sha256": "867edf081c0711247f97661c804d916e28defc55a1cf857501890c9de97ec078"
+  },
+  "shore-west": {
+    "name": "shore-west.mp4",
+    "sha256": "d099c0f152c336034f083270b9f86d14de6032261d2ac834acbc88b4319d7a79"
+  },
+  "south-copper": {
+    "name": "south-copper.mp4",
+    "sha256": "5291f50427ab6c4a7d6a0211ff4afea6e00363def6f4b382f3a92d3848e169ef"
+  },
+  "street-level": {
+    "name": "street-level.mp4",
+    "sha256": "7c366c60d94e62b9bfcf23c4a77cecc47273816213e7f7e8cc3f60d8890c3a16"
+  },
+  "street-wide": {
+    "name": "street-wide.mp4",
+    "sha256": "db6a718b8d81335935ecfa6d002d08acad6a6e8f08f914e4f76df43db4eb6ecc"
+  },
+  "trees-tracks": {
+    "name": "trees-tracks.mp4",
+    "sha256": "00bbfa8ffacc6e1a7f1766f78a2201a043bd2f86dcc6ebf5fcc14cd08b352aa3"
+  },
+  "two-canopy": {
+    "name": "two-canopy.mp4",
+    "sha256": "a3a538daff707970debb3515ec58e558006fbbfdcea29e8fe13e0cd7b5c18cdc"
+  },
+  "valley-heart": {
+    "name": "valley-heart.mp4",
+    "sha256": "faab59d4cfd860f31fa6bc39b8d23851b99c169f11eb2acf087f1112f614fca7"
+  }
+}

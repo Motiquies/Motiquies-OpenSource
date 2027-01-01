@@ -1,0 +1,73 @@
+{
+  "file": "raw/huorong.mp4",
+  "frames": 799,
+  "sha256": "eb37e3bb9e7858953904729faa22b7c43dc7d843d924e581cc1a404f7811fd49",
+  "entry": "https://www.huorong.cn/",
+  "events": [
+    {
+      "kind": "home",
+      "t": 0.054,
+      "url": "https://www.huorong.cn/"
+    },
+    {
+      "kind": "hover-nav",
+      "rect": [
+        273,
+        90,
+        80,
+        60
+      ],
+      "t": 2.643,
+      "url": "https://www.huorong.cn/"
+    },
+    {
+      "kind": "click-nav",
+      "rect": [
+        273,
+        90,
+        80,
+        60
+      ],
+      "t": 3.584,
+      "url": "https://www.huorong.cn/"
+    },
+    {
+      "kind": "arrive",
+      "t": 4.777,
+      "url": "https://www.huorong.cn/person"
+    },
+    {
+      "kind": "look",
+      "rect": [
+        168,
+        567,
+        230,
+        60
+      ],
+      "t": 6.971,
+      "url": "https://www.huorong.cn/person"
+    },
+    {
+      "kind": "hover-only",
+      "rect": [
+        168,
+        676,
+        111,
+        30
+      ],
+      "t": 9.694,
+      "url": "https://www.huorong.cn/person"
+    },
+    {
+      "kind": "stop",
+      "rect": [
+        168,
+        676,
+        111,
+        30
+      ],
+      "t": 13.321,
+      "url": "https://www.huorong.cn/person"
+    }
+  ]
+}

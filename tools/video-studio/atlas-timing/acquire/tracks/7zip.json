@@ -1,0 +1,73 @@
+{
+  "file": "raw/7zip.mp4",
+  "frames": 799,
+  "sha256": "44d7d3ef54fee27fea779fab19f74880bf9831feb8b87db85961fa701911e65c",
+  "entry": "https://www.7-zip.org/",
+  "events": [
+    {
+      "kind": "home",
+      "t": 0.065,
+      "url": "https://www.7-zip.org/"
+    },
+    {
+      "kind": "hover-nav",
+      "rect": [
+        45,
+        260,
+        108,
+        23
+      ],
+      "t": 2.582,
+      "url": "https://www.7-zip.org/"
+    },
+    {
+      "kind": "click-nav",
+      "rect": [
+        45,
+        260,
+        108,
+        23
+      ],
+      "t": 3.42,
+      "url": "https://www.7-zip.org/"
+    },
+    {
+      "kind": "arrive",
+      "t": 5.102,
+      "url": "https://www.7-zip.org/download.html"
+    },
+    {
+      "kind": "look",
+      "rect": [
+        491,
+        179,
+        363,
+        41
+      ],
+      "t": 6.919,
+      "url": "https://www.7-zip.org/download.html"
+    },
+    {
+      "kind": "hover-only",
+      "rect": [
+        277,
+        188,
+        95,
+        23
+      ],
+      "t": 9.909,
+      "url": "https://www.7-zip.org/download.html"
+    },
+    {
+      "kind": "stop",
+      "rect": [
+        277,
+        188,
+        95,
+        23
+      ],
+      "t": 13.312,
+      "url": "https://www.7-zip.org/download.html"
+    }
+  ]
+}
