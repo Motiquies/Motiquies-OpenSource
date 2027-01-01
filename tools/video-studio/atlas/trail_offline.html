@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file:; media-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>海滨启程 · Motiquies 入门指南</title>
+<style>
+:root{--sea:#07686c;--ink:#1e343a;--muted:#536971;--rule:#d9e5e7;--cyan:#00a3a6;--ease:cubic-bezier(.18,.76,.18,1);--paper:#fff}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;color:var(--ink);background:#f5f9f9;font:16px/1.65 "HarmonyOS Sans SC","Microsoft YaHei UI","PingFang SC","Segoe UI",sans-serif;overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit}
+button,a,input,select{touch-action:manipulation}
+button,select{cursor:pointer}
+button{padding:0;border:0;text-align:left;background:none}
+button:disabled{cursor:default;color:var(--muted)}
+a{text-decoration:none;color:var(--sea);font-weight:600}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #017d9c;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.32}
+h1{font-size:clamp(1.48rem,2.6vw,2rem);letter-spacing:.03em}
+h2{font-size:1.32rem}h3{font-size:1.08rem}
+main,.head,footer{max-width:1500px;width:92%;margin:auto}
+header{background:white;border-bottom:1px solid var(--rule)}
+.head,.line,.tools,.actions,.switch,.metas{display:flex;align-items:center;gap:12px}
+.head{min-height:78px;gap:22px;flex-wrap:wrap;padding:12px 0}
+#home{font-weight:700;font-size:1.3rem}
+.mq-wordmark img{display:block;width:158px;height:auto}
+#home+.label{padding-left:22px;border-left:1px solid var(--rule);font-weight:700}
+.search{margin-left:auto;max-width:100%;width:min(470px,42vw);display:flex;align-items:center;background:#f2f7f8;box-shadow:0 0 0 1px #dce7e9 inset;border-radius:14px;padding:8px 16px;gap:10px}
+.search svg{width:20px;flex:none;stroke:var(--sea);fill:none;stroke-width:1.8}
+.search input{flex:1;min-width:0;height:30px;border:none;background:none}
+.search input::placeholder{color:#677d84}
+.search:focus-within{box-shadow:0 0 0 2px var(--sea) inset}
+.search input:focus{outline:none}
+.line,.tools{flex-wrap:wrap;justify-content:space-between}
+.heading{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center;margin:26px 0 17px}
+.heading p,.minor,.tools,footer{color:var(--muted);font-size:.93rem}
+.heading p{margin-top:6px}
+.actions,.metas{flex-wrap:wrap}
+.actions>*,.pill{border-radius:10px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:7px 14px;color:var(--sea);font-weight:650;font-size:.93rem;background:#e4f2f1;transition:background .2s var(--ease)}
+.actions>*:hover,.pill:hover{background:#ceebeb}
+.actions .main,.pill.main{background:var(--sea);color:white}
+.actions .main:hover,.pill.main:hover{background:#094f5b}
+.roads,.stage,.catalog,.workshop{display:grid;gap:18px}
+.roads{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.roads button{position:relative;isolation:isolate;overflow:hidden;background:white;border:1px solid var(--rule);border-radius:14px;padding:15px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 10px;transition:transform .34s var(--ease),box-shadow .32s var(--ease)}
+.roads b{color:var(--ink);font-size:1.16rem}
+.roads button span{grid-column:1;font-size:.92rem;color:var(--muted)}
+.roads button:after{content:"→";grid-column:2;grid-row:1/3;font-size:1.55rem;color:var(--sea)}
+.roads button[aria-pressed=true]{color:var(--sea);background:#e4f5f2;box-shadow:inset 0 0 0 1px var(--cyan);border-color:var(--cyan)}
+.roads button[aria-pressed=true] b{color:var(--sea)}
+.roads button[aria-pressed=true]:after{content:"✓"}
+.roads button:hover{transform:translateY(-2px);box-shadow:0 6px 18px #294b5812}
+.stage{margin:20px 0;grid-template-columns:minmax(0,2.2fr) minmax(320px,1fr);align-items:stretch}
+.panel{min-width:0;background:var(--paper);border:1px solid var(--rule);border-radius:16px;box-shadow:0 8px 25px #243b440a}
+.video{overflow:hidden}
+.screen{position:relative;background:#152a32;aspect-ratio:16/9}
+video{display:block;width:100%;height:100%;object-fit:contain}
+#unavailable{position:absolute;inset:0;background:#203940;display:grid;align-content:center;justify-content:center;gap:12px;color:white;font-weight:650;padding:22px}
+#unavailable a{color:#b8f0ec}
+.info,.asidehead,.bottom,.notes,summary{padding:17px 22px}
+.info h2{font-size:clamp(1.1rem,1.7vw,1.47rem)}
+.index{font-variant-numeric:tabular-nums;font-weight:750;color:var(--sea);margin-right:10px}
+.info p{margin-top:7px;color:var(--muted)}
+.tools{margin-top:12px;padding-top:12px;border-top:1px solid var(--rule);gap:6px 18px}
+.tools button{color:var(--sea);font-weight:650;padding:5px 0}
+.tools select{border:1px solid var(--rule);background:white;padding:3px 6px;border-radius:7px}
+.metas{gap:12px}
+.metas a{font-size:.92rem}
+.rail{display:flex;flex-direction:column;overflow:hidden}
+.switch{border-bottom:1px solid var(--rule);gap:12px;padding:0 14px}
+.switch button{flex:1;font-weight:bold;text-align:center;border-bottom:3px solid transparent;padding:14px 2px 11px;color:var(--muted)}
+.switch button[aria-pressed=true]{color:var(--sea);border-color:var(--cyan)}
+.asidehead{padding-bottom:11px}
+.asidehead p{margin-top:6px}
+.rail-list{flex:1;position:relative;min-height:230px}
+#list{position:absolute;inset:0;padding:3px 10px;overflow:auto;scrollbar-width:thin;scrollbar-color:#a0c5c5 transparent}
+.entry{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;width:100%;text-align:left;align-items:center;border-radius:11px;padding:10px 12px;transition:background .25s var(--ease)}
+.entry:hover,.entry[aria-current=true]{background:#e9f6f4}
+.entry[aria-current=true]{box-shadow:inset 3px 0 var(--cyan)}
+.entry small{display:block;color:var(--muted);font-size:.82rem;margin-top:1px;font-weight:400}
+.name{font-weight:650;font-size:.98rem}
+.num{color:var(--sea);font-weight:750;min-width:32px;font-size:.9rem;font-variant-numeric:tabular-nums}
+time,.time{color:var(--muted);font-size:.83rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bottom{display:grid;gap:8px;border-top:1px solid var(--rule);padding-top:13px}
+.bottom button{color:var(--sea);font-size:.92rem;font-weight:650}
+.bottom button:hover{color:#002f38}
+.bottom p{font-size:.84rem;color:var(--muted)}
+#returnBar{margin-top:14px}
+.tip{background:#fff6df;color:#734416;border-left:4px solid #d69028;border-radius:8px;padding:13px 18px;margin:12px 0}
+.tip strong{font-weight:750}
+summary{cursor:pointer;font-weight:700;color:var(--sea)}
+summary small{margin-left:10px;font-weight:400;color:var(--muted)}
+#text{max-height:355px;overflow:auto;padding:0 14px 15px}
+#text button{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:15px;padding:11px;border-radius:9px}
+#text button:hover,#text [aria-current=true]{background:#e6f3f2}
+#text .stop{border-left:4px solid #bf5244;background:#fff3ed}
+#text .check{border-left:4px solid #d79704;background:#fff9e6}
+#text time{padding-top:2px}
+#playlist{margin-top:12px}
+#music{padding:0 14px 12px}
+#music .entry{border-top:1px solid #e9f0f0;grid-template-columns:auto minmax(0,1fr) auto}
+#music .name{overflow-wrap:anywhere}
+#music .num{min-width:4.2em;font-size:.86rem;font-variant-numeric:tabular-nums}
+#music .time{font-size:.8rem;color:var(--sea)}
+#playlist a{display:inline-block;margin:0 22px 16px;font-size:.93rem}
+#music .name small{word-break:keep-all;overflow-wrap:anywhere}
+#music .name small .artist{display:inline-block;max-width:100%;vertical-align:top}
+@media(max-width:610px){#playlist small{display:block;margin:3px 0 0}#music .entry{gap:7px;padding-inline:6px}#music .time{font-size:.76rem}}
+.catalog{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.group{padding:18px 9px 10px}
+.group h3{padding:0 12px 12px;margin:0 0 4px;border-bottom:1px solid #ecf1f3}
+#extras{padding-bottom:4px}
+.notes{display:flex;flex-direction:column;gap:11px;justify-content:center;background:#e8f4f2}
+.notes h3{color:#09585d}
+.notes p{font-size:.92rem}
+.notes a{margin-top:3px}
+#results{padding:19px;margin-top:22px}
+#hits{max-height:min(504px,55vh);overflow:auto;margin-top:14px}
+#hits .entry{border-top:1px solid #e9f0f0}
+footer{margin:22px auto 34px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@keyframes arrive{from{transform:translateY(10px);opacity:.25}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:no-preference){.arrive{animation:arrive .43s var(--ease) backwards}}
+@media(max-width:1050px){.stage{grid-template-columns:minmax(0,1.76fr) minmax(300px,1fr)}.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.roads button{padding:14px}.roads button span{font-size:.86rem}}
+@media(max-width:850px){.stage{grid-template-columns:1fr}.rail-list{flex:none;height:auto;min-height:0}#list{position:relative;max-height:340px}.head{gap:14px}.search{width:100%}.heading{margin-top:18px}.stage{gap:14px}.roads button:after{display:none}.roads button{grid-template-columns:1fr}.roads b{font-size:1.05rem}}
+@media(max-width:610px){main,.head,footer{width:93%}.head .label{font-size:.94rem;padding-left:14px}.mq-wordmark img{width:138px}.roads{gap:8px}.roads button{padding:11px 5px;display:flex;justify-content:center;border-radius:10px}.roads button span{display:none}.roads b{font-size:.94rem}.stage{margin-top:13px}.catalog{grid-template-columns:1fr}.heading h1{font-size:1.38rem}.heading p{font-size:.9rem}.info,.asidehead,.bottom,.notes,summary{padding:14px}.tools{gap:8px}.entry{padding:10px;gap:9px}.info .actions{margin-top:9px}.actions>*{padding:7px 10px}.search{padding:6px 12px}summary small{display:block;margin:3px 0 0 14px}.tools .metas{gap:10px}#results{padding:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<header><div class="head">
+<button id="home" aria-label="回到总路线图"><!--MQ_WORDMARK-->Motiquies<!--/MQ_WORDMARK--></button>
+<span class="label">海滨启程 · 入门指南</span>
+<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="query" type="search" autocomplete="off" aria-label="搜索分集、章节、字幕、曲名和艺人" placeholder="搜问题，如黑屏、绑定、更新失败"></label>
+</div></header>
+<main>
+<section class="panel" id="results" hidden>
+  <div class="line"><h2 id="count" role="status"></h2><button class="pill" id="clear">收起搜索</button></div>
+  <div id="hits"></div>
+</section>
+<section class="heading">
+ <div><h1>从你的情况开始</h1><p>选一条路线看下去。哪一步遇到问题，再找对应的短片。</p></div>
+ <div class="actions"><button id="resume" hidden></button><button id="overview">总路线图</button><button class="main" id="issue">遇到问题了</button></div>
+</section>
+<nav class="roads" aria-label="按人群选择"></nav>
+<div class="actions" id="returnBar" hidden><button class="main" id="back"></button></div>
+<section class="stage" id="stage">
+ <div class="panel video">
+  <div class="screen">
+   <video id="film" controls playsinline preload="metadata" aria-label="教程视频，含中文字幕"></video>
+   <div id="unavailable" hidden><strong id="why"></strong><a href="text-guide.txt">查看这一集的文字稿</a></div>
+  </div>
+  <div class="info">
+   <h2 id="title" aria-live="polite"></h2>
+   <p id="lead"></p>
+   <div id="limit" class="tip" hidden><strong>01A 实拍范围</strong>　录到了软件列表、系统提示和部分卸载向导。画面标明「操作指引」的后续步骤还没有完整实拍。</div>
+   <div class="tools">
+    <div class="metas"><button id="rewind">回看 5 秒</button><button id="repeat">重看这一步</button><label>速度 <select id="speed"><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></div>
+    <div class="metas"><a id="local">单独打开视频</a><a id="sub">字幕文件</a></div>
+   </div>
+  </div>
+ </div>
+ <aside class="panel rail">
+  <div class="switch"><button id="lessonTab" aria-pressed="true">这条路线</button><button id="chapterTab" aria-pressed="false">本集章节</button></div>
+  <div class="asidehead"><h3 id="railName"></h3><p class="minor" id="hint"></p></div>
+  <div class="rail-list"><div id="list"></div></div>
+  <div class="bottom" id="next"></div>
+ </aside>
+</section>
+<details class="panel" id="words"><summary>按字幕回看<small>点一句字幕，就能跳到对应的画面</small></summary><div id="text"></div></details>
+<details class="panel" id="playlist" hidden>
+ <summary>本集配乐<small>点曲名回看，也可以在页顶搜索曲名或艺人</small></summary>
+ <div id="music"></div><a id="allTracks">查看全部分集配乐</a>
+</details>
+<section id="extras">
+ <div class="heading"><div><h2 tabindex="-1" id="problemTitle">按情况找短片</h2><p>挑一个最像你遇到的情况。解决后，点「回到原处」继续之前的操作。</p></div><button class="pill" id="up">回到播放器 ↑</button></div>
+ <div class="catalog"></div>
+</section>
+<noscript>请直接打开「分集」文件夹播放。<a href="chapters.txt">查看章节</a></noscript>
+</main>
+<footer><span id="total"></span><div class="actions"><a href="chapters.txt">全部章节</a><a href="text-guide.txt">全部文字稿</a></div></footer>
+<script type="application/json" id="data">__TRAILS__</script>
+<script>
+
+'use strict';
+const $=id=>document.getElementById(id);
+const {episodes,routes,side}=JSON.parse($('data').textContent);
+const byKey=new Map(episodes.map(r=>[r.k,r]));
+const video=$('film'), roads=document.querySelector('.roads'), groups=document.querySelector('.catalog');
+const key='motiquies.guide.trails.1';
+const txt=(tag,cls,s)=>{const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=s;return el};
+const label=r=>r.k+'　'+r.title;
+const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(Math.floor(n%60)).padStart(2,'0');
+const at=f=>clock(f/60);
+const clean=s=>s.toLowerCase().normalize('NFKC').replace(/[\s。？——\/!?，、.#_\-·「」]/g,'');
+const scroll=()=>{if($('stage').getBoundingClientRect().top<0||$('stage').getBoundingClientRect().top>innerHeight*.44)$('stage').scrollIntoView({block:'start'})};
+const secondary=new Set(side.flatMap(r=>r[1]).filter(k=>k!=='10'));
+let desktopChoice="02";
+let lane=-1,chapters=false,current,back=null,epoch=0,known=-1,pending=null,prev=-1,lastSecond=-1;
+let progress={last:null,positions:{}};
+try{
+ const obj=JSON.parse(localStorage.getItem(key));
+ if(obj&&obj.positions&&typeof obj.positions==='object'&&byKey.has(obj.last))progress=obj;
+}catch(e){}
+function record(){
+ if(!current||pending!==null||video.seeking||!video.readyState||!Number.isFinite(video.currentTime))return;
+ const seconds=Math.floor(video.currentTime);
+ if(seconds===lastSecond||(!seconds&&!video.played.length&&!video.ended))return;
+ lastSecond=seconds;
+ progress.positions[current.k]=video.ended||seconds>current.frames/60-1.6?0:seconds;
+ progress.last=current.k;
+ try{localStorage.setItem(key,JSON.stringify(progress))}catch(e){}
+}
+function positionOf(r){
+ const v=progress.positions[r.k];
+ return Number.isFinite(v)&&v>3&&v<r.frames/60-2?v:0
+}
+function line(number,name,sub,duration,act){
+ const b=txt('button','entry','');
+ const n=txt('span','name',name);
+ if(sub)n.append(txt('small','',sub));
+ b.append(txt('span','num',number),n,txt('time','',duration));
+ b.onclick=act;return b
+}
+function card(r,fn){
+ const b=line(r.k,r.title,r.lead,r.ready?r.duration:'看文字',fn);b.dataset.key=r.k;
+ return b
+}
+function animate(node){
+ node.classList.remove('arrive');void node.offsetWidth;node.classList.add('arrive')
+}
+function visit(k,t=0,run=false,mode=false,move=true){
+ const r=byKey.get(k);
+ if(!r)return;
+ record();video.pause();
+ const token=++epoch;
+ current=r;chapters=mode;known=prev=lastSecond=-1;
+ let sec=Math.max(0,Math.min(r.frames/60-.15,t));
+ pending=sec;
+ $('title').replaceChildren(txt('span','index',r.k),document.createTextNode(r.title));
+ $('lead').textContent=r.advice||r.lead;
+ $('limit').hidden=k!=='01A';
+ $('local').href=r.file;$('sub').href=r.sub;
+ $('local').hidden=$('sub').hidden=!r.ready;
+ $('resume').hidden=true;
+ $('unavailable').hidden=r.ready;
+ $('why').textContent=r.ready?'无法读取分集，请把「分集」文件夹和 Start.html 放在一起。':'这一集正在制作，文字稿可以先看。';
+ video.setAttribute('aria-label',r.title+'，含中文字幕');
+ video.onloadedmetadata=()=>{
+  if(token!==epoch)return;
+  video.playbackRate=Number($('speed').value);
+  if(sec>0)video.currentTime=sec;
+  pending=null;sync();
+ };
+ video.onerror=()=>{if(token===epoch)$('unavailable').hidden=false};
+ if(r.ready){
+  video.poster=r.photo;video.src=r.file;video.load();
+  if(run)video.play().catch(()=>{});
+ }else {video.removeAttribute('src');video.removeAttribute('poster');video.load()}
+ $('back').textContent=back?'回到原处　'+label(byKey.get(back.k))+'　'+clock(back.time):'';
+ $('returnBar').hidden=!back;
+ $('words').open=false;
+ playlist(r);
+ sentences();rail();resetSearch();sync();
+ animate($('title'));
+ if(move)scroll();
+}
+function seek(s,play=false){
+ if(!current.ready)return;
+ if(video.readyState===0){visit(current.k,s,play,chapters);return}
+ if(!play)video.pause();
+ video.currentTime=Math.max(0,Math.min(s,current.frames/60-.12));sync();
+ if(play)video.play().catch(()=>{});
+}
+function problem(k,t=0,mode=true){
+ if(current&&current.k!==k&&!back){
+  back={k:current.k,time:Math.max(0,pending??video.currentTime),lane,chapters}
+ }
+ if(k===current.k&&current.ready){chapters=true;rail();resetSearch();seek(t);scroll();return}
+ visit(k,t,false,mode)
+}
+function resume(){
+ if(!back)return;
+ const r=back;back=null;lane=r.lane;visit(r.k,r.time,false,r.chapters);
+}
+function choose(i){
+ back=null;lane=i;
+ const route=routes[i][1];
+ desktopChoice="02";
+ const first=byKey.get(route[0]);
+ visit(first.k,positionOf(first),false,false,false)
+}
+function selectEpisode(k){
+ const r=byKey.get(k);
+ if(k===current.k){chapters=true;rail();scroll();return}
+ if(['03','04','02B'].includes(k))desktopChoice=k;
+ if(secondary.has(k)&&!(k==='03'||k==='04'||k==='02B')){problem(k,positionOf(r));return}
+ back=null;visit(k,positionOf(r))
+}
+function rail(){
+ $('lessonTab').setAttribute('aria-pressed',String(!chapters));
+ $('chapterTab').setAttribute('aria-pressed',String(chapters));
+ [...roads.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===lane)));
+ const area=$('list');area.replaceChildren();
+ const route=lane<0?null:routes[lane];
+ $('railName').textContent=chapters?current.title:route?route[0]:'从总览到进服';
+ $('hint').textContent=chapters?'选择一个步骤，画面会在这里暂停。':route?route[2]:'先看总路线图，或在上面选一条路线。已有启动器可在下方找 03 或 04。';
+ if(chapters){
+  current.chapters.forEach((c,i)=>{
+   const b=line(at(c.t),c.title,'','▷',()=>{seek(c.t/60);scroll()});
+   b.dataset.part=i;area.append(b)
+  });
+ }else{
+  const list=route?route[1].map(k=>k==='02'?desktopChoice:k):['00','02','06','10','07'];
+  for(const k of list){
+   const r=byKey.get(k);const b=card(r,()=>{
+    if(!route&&['02','06','10'].includes(k)){lane=['02','06','10'].indexOf(k)}
+    selectEpisode(k);
+   });
+   if(k===current.k)b.setAttribute('aria-current','true');
+   area.append(b);
+  }
+ }
+ known=-1;sync();suggest();animate(area);
+}
+function suggest(){
+ const box=$('next');box.replaceChildren();
+ if(back){const b=txt('button','', '← 回到原处　'+back.k+' · '+clock(back.time));b.onclick=resume;box.append(b)}
+ if(current.k==='00'){
+  box.append(txt('p','', '只装一种启动器就够了。'));
+  const b=txt('button','','已经装了 PCL2 或 HMCL →');
+  b.onclick=()=>goGroup('已有启动器');box.append(b);return;
+ }
+ if(current.k==='10'&&!chapters&&lane===2){
+  box.append(txt('p','','资料齐全且能进服，就不用重装。'));
+  const b=txt('button','','进入服务器 → 07 绑定和登录');
+  b.onclick=()=>{lane=-1;selectEpisode('07')};box.append(b);return;
+ }
+ for(const [k,hint] of current.links){
+  if(back&&k===back.k)continue;
+  const r=byKey.get(k);
+  const b=txt('button','',hint+'  →  '+k+' '+r.title);
+  b.onclick=()=>{
+   if(secondary.has(k)){problem(k);return}
+   if(lane<0||!routes[lane][1].includes(k))lane=k==='10'?2:k==='06'?1:0;
+   selectEpisode(k);
+  };
+  box.append(b)
+ }
+ if(current.k==='10')box.prepend(txt('p','','已更新且资料齐全，就可以进服。'));
+ if(current.k==='01A'){
+  const link=txt('a','','实拍找按钮练习 ↗');link.href='01A-实拍找按钮.html';box.append(link)
+ }
+}
+function playlist(r){
+ const panel=$('playlist'),list=$('music');
+ panel.open=false;list.replaceChildren();
+ panel.hidden=!r.tracks?.length;
+ if(panel.hidden)return;
+ $('allTracks').href='tracks.txt';
+ for(const song of r.tracks){
+  const b=line(at(song.t),song.title,song.artist,'回看',()=>{seek(song.t/60);scroll()});
+  const credit=b.querySelector('small');
+  if(credit&&song.artist.includes('/')){
+   credit.replaceChildren();
+   song.artist.split('/').forEach((name,i)=>{
+    if(i)credit.append(document.createTextNode(' / '));
+    credit.append(txt('span','artist',name.trim()))
+   })
+  }
+  b.disabled=!r.ready;
+  b.dataset.start=song.t;
+  list.append(b)
+ }
+}
+function sentences(){
+ const box=$('text');box.replaceChildren();
+ for(const c of current.chapters)c.caps.forEach(([a,b,s],i)=>{
+  const l=txt('button',c.notices[i],'');l.dataset.frame=a;l.dataset.end=b;
+  l.append(txt('time','',at(a)),txt('span','',s));
+  l.onclick=()=>{seek(a/60);scroll()};
+  box.append(l)
+ });
+}
+function sync(){
+ if(!current)return;
+ const tick=Math.round((pending??video.currentTime)*60);
+ if($('playlist').open){
+  const playing=current.tracks.filter(o=>o.t<=tick).at(-1);
+  for(const b of $('music').children){
+   const active=String(+b.dataset.start===playing?.t);
+   if(b.getAttribute('aria-current')!==active)b.setAttribute('aria-current',active)
+  }
+ }
+ const k=current.chapters.findIndex(c=>c.t<=tick&&tick<c.e);
+ if(k!==known&&chapters){
+  known=k;const list=$('list');
+  for(const b of list.children)b.setAttribute('aria-current',String(+b.dataset.part===k));
+  const el=list.children[k];
+  if(el&&!(list.matches(':focus-within')||list.matches(':hover'))){
+   if(el.offsetTop<list.scrollTop||el.offsetTop+el.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=Math.max(0,el.offsetTop-list.clientHeight*.28)
+  }
+ }
+ if($('words').open){
+  const lines=[...$('text').children];
+  const i=lines.findIndex(b=>+b.dataset.frame<=tick&&tick<+b.dataset.end);
+  if(prev!==i){prev=i;lines.forEach((b,j)=>b.setAttribute('aria-current',String(i===j)))}
+ }
+}
+$('playlist').addEventListener('toggle',sync);
+function goGroup(name){
+ video.pause();const node=[...groups.children].find(g=>g.dataset.title===name)||$('extras');
+ node.scrollIntoView({block:'start'});node.querySelector('button')?.focus({preventScroll:true});
+}
+routes.forEach(([title,keys],i)=>{
+ const b=txt('button','','');
+ b.append(txt('b','',title),txt('span','', ['从鼠标和键盘到第一次进服','安装 Zalith 2，导入标准包','自动更新或导入旧资料'][i]));
+ b.onclick=()=>choose(i);roads.append(b)
+});
+for(const [title,keys] of side){
+ const node=txt('section','panel group','');node.dataset.title=title;
+ node.append(txt('h3','',title));
+ for(const k of keys){
+  const r=byKey.get(k);
+  const b=card(r,()=>{if(['03','04','02B'].includes(k)){lane=0;selectEpisode(k)}else problem(k,0,true)});
+  node.append(b)
+ }
+ groups.append(node)
+}
+const practice=txt('section','panel notes','');
+practice.append(txt('h3','','先练一次，再动自己的电脑'),txt('p','','看真实界面，找出可以继续卸载的按钮。练习只在本页进行，不会卸载电脑上的程序。'));
+for(const [title,file] of [['实拍找按钮 →','01A-实拍找按钮.html'],['软件替换对照与练习 →','01A-软件替换对照与练习.html']]){
+ const a=txt('a','',title);a.href=file;practice.append(a)
+}
+groups.append(practice);
+$('back').onclick=resume;
+$('home').onclick=$('overview').onclick=()=>{lane=-1;back=null;visit('00',0,false,false,false);window.scrollTo({top:0})};
+$('issue').onclick=()=>{video.pause();$('extras').scrollIntoView({block:'start'});$('problemTitle').focus({preventScroll:true})};
+$('up').onclick=scroll;
+$('lessonTab').onclick=()=>{chapters=false;rail()};
+$('chapterTab').onclick=()=>{chapters=true;rail()};
+$('words').ontoggle=()=>{prev=-1;sync()};
+$('speed').onchange=()=>{video.playbackRate=+ $('speed').value};
+$('repeat').onclick=()=>{const t=(pending??video.currentTime)*60;const step=current.chapters.filter(c=>c.t<=t).at(-1);seek((step?.t||0)/60,true)};
+$('rewind').onclick=()=>seek((pending??video.currentTime)-5,!video.paused);
+video.addEventListener('timeupdate',()=>{sync();record()});
+video.addEventListener('pause',record);
+video.addEventListener('seeking',sync);
+video.addEventListener('ended',()=>{lastSecond=-1;record();if(back){$('returnBar').scrollIntoView({block:'nearest'});animate($('returnBar'))}else animate($('next'))});
+window.addEventListener('pagehide',record);
+function resetSearch(){
+ $('query').value='';$('results').hidden=true;$('hits').replaceChildren()
+}
+function search(){
+ const q=clean($('query').value.trim());
+ if(!q){resetSearch();return}
+ video.pause();const box=$('hits');box.replaceChildren();
+ const found=[];
+ for(const r of episodes){
+  let best=null;
+  const consider=(score,time,what)=>{if(!best||score>best.score)best={r,score,time,what}};
+  if(q===clean(r.k))consider(15,0,r.lead);
+  if(clean(r.title).includes(q))consider(9,0,r.lead);
+  if(clean(r.search).includes(q))consider(8,0,r.lead);
+  if(clean(r.lead).includes(q))consider(5,0,r.lead);
+  if(q.length>=2)for(const song of r.tracks||[]){
+   const title=clean(song.title),artist=clean(song.artist);
+   if(title.includes(q)||artist.includes(q))consider(q===title||q===artist?14:6,song.t,'配乐　'+song.title+' · '+song.artist)
+  }
+  for(const c of r.chapters){
+   if(clean(c.title).includes(q))consider(11,c.t,c.title);
+   for(const [a,b,s] of c.caps)if(clean(s).includes(q))consider(7,a,s);
+  }
+  if(best)found.push(best)
+ }
+ found.sort((a,b)=>b.score-a.score);
+ $('count').textContent=found.length?'找到 '+found.length+' 集相关内容':'试试「更新失败」「黑屏」或「登录」';
+ for(const {r,time,what} of found){
+  const b=line(r.k,r.title,what,at(time),()=>problem(r.k,time/60,true));
+  b.dataset.key=r.k;box.append(b)
+ }
+ $('results').hidden=false
+}
+$('query').oninput=search;
+$('query').addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&!e.isComposing)$('hits').firstElementChild?.click();
+ if(e.key==='Escape'){resetSearch();$('query').focus()}
+});
+$('clear').onclick=()=>{resetSearch();$('query').focus()};
+const initial=byKey.get(progress.last);
+visit('00',0,false,false,false);
+if(initial&&positionOf(initial)>0){
+ const t=positionOf(initial);
+ $('resume').hidden=false;$('resume').textContent='继续 '+initial.k+' · '+clock(t);
+ $('resume').onclick=()=>{lane=routes.findIndex(r=>r[1].includes(initial.k));visit(initial.k,t,false,true)}
+}
+const deepLink=()=>{const target=location.hash.slice(1).match(/^(\d{2}[A-Z]?)(?:@(\d{1,4}))?$/);if(!target||!byKey.has(target[1]))return;
+ const k=target[1];lane=routes.findIndex(r=>r[1].includes(k));back=null;
+ if(['03','04','02B'].includes(k)){lane=0;desktopChoice=k}
+ visit(k,Number(target[2]||0),false,true,false)
+};
+if(location.hash)deepLink();window.addEventListener('hashchange',deepLink);
+$('total').textContent=episodes.length+' 集　·　'+episodes.reduce((sum,r)=>sum+r.chapters.length,0)+' 个章节　·　可离线播放';
+</script></body></html>

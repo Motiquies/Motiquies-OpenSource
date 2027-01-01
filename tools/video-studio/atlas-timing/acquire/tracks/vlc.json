@@ -1,0 +1,46 @@
+{
+  "file": "raw/vlc.mp4",
+  "frames": 601,
+  "sha256": "a9466b552cebe091d420fc8e82ecf63770fa82d29436ab7b8653155ae56c8a3a",
+  "entry": "https://www.videolan.org/",
+  "events": [
+    {
+      "kind": "home",
+      "t": 0.075,
+      "url": "https://www.videolan.org/"
+    },
+    {
+      "kind": "look",
+      "rect": [
+        837,
+        554,
+        387,
+        36
+      ],
+      "t": 3.561,
+      "url": "https://www.videolan.org/"
+    },
+    {
+      "kind": "hover-only",
+      "rect": [
+        837,
+        474,
+        220,
+        80
+      ],
+      "t": 6.591,
+      "url": "https://www.videolan.org/"
+    },
+    {
+      "kind": "stop",
+      "rect": [
+        837,
+        474,
+        220,
+        80
+      ],
+      "t": 10.024,
+      "url": "https://www.videolan.org/"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "file": "raw/chrome.mp4",
+  "frames": 593,
+  "sha256": "84988d569287aec6662a9cb90c837d84cf49852b238da1864ef4414bbcb1c498",
+  "entry": "https://www.google.cn/chrome/",
+  "events": [
+    {
+      "kind": "home",
+      "t": 0.344,
+      "url": "https://www.google.cn/chrome/"
+    },
+    {
+      "kind": "look",
+      "rect": [
+        841,
+        672,
+        238,
+        27
+      ],
+      "t": 2.927,
+      "url": "https://www.google.cn/chrome/"
+    },
+    {
+      "kind": "hover-only",
+      "rect": [
+        804,
+        564,
+        312,
+        96
+      ],
+      "t": 6.329,
+      "url": "https://www.google.cn/chrome/"
+    },
+    {
+      "kind": "stop",
+      "rect": [
+        804,
+        564,
+        312,
+        96
+      ],
+      "t": 9.879,
+      "url": "https://www.google.cn/chrome/"
+    }
+  ]
+}

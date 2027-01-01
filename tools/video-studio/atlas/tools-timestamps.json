@@ -1,0 +1,1130 @@
+{
+  "source": "repair-06-tools-clean.mp4",
+  "fps": 30,
+  "frame_count": 28825,
+  "guest_rect": [
+    202,
+    104,
+    2558,
+    1302
+  ],
+  "avoid_identity": [
+    {
+      "time_s": [
+        624.0,
+        900.4
+      ],
+      "rect": [
+        0,
+        0,
+        2560,
+        104
+      ]
+    },
+    {
+      "time_s": [
+        624.0,
+        900.4
+      ],
+      "rect": [
+        0,
+        104,
+        202,
+        1334
+      ]
+    },
+    {
+      "time_s": [
+        624.0,
+        900.4
+      ],
+      "rect": [
+        202,
+        1302,
+        2560,
+        1334
+      ]
+    },
+    {
+      "time_s": [
+        624.0,
+        900.4
+      ],
+      "rect": [
+        2558,
+        104,
+        2560,
+        1302
+      ]
+    },
+    {
+      "time_s": [
+        624.0,
+        900.4
+      ],
+      "rect": [
+        202,
+        104,
+        283,
+        602
+      ]
+    },
+    {
+      "time_s": [
+        793.6,
+        796.666667
+      ],
+      "rect": [
+        202,
+        996,
+        488,
+        1088
+      ]
+    },
+    {
+      "time_s": [
+        808.433333,
+        811.066667
+      ],
+      "rect": [
+        465,
+        556,
+        509,
+        576
+      ]
+    },
+    {
+      "time_s": [
+        810.933333,
+        838.066667
+      ],
+      "rect": [
+        525,
+        342,
+        561,
+        364
+      ]
+    },
+    {
+      "time_s": [
+        810.933333,
+        838.066667
+      ],
+      "rect": [
+        553,
+        447,
+        589,
+        468
+      ]
+    },
+    {
+      "time_s": [
+        893.2,
+        900.4
+      ],
+      "rect": [
+        1186,
+        151,
+        1224,
+        186
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "A01",
+      "in_frame": 18720,
+      "out_frame_exclusive": 18801,
+      "rect_xywh": [
+        1442,
+        168,
+        46,
+        32
+      ],
+      "click_window_s": [
+        625.866667,
+        626.133333
+      ],
+      "focus_s": [
+        624.466667,
+        626.066667
+      ],
+      "rate": 1
+    },
+    {
+      "id": "A02",
+      "in_frame": 18801,
+      "out_frame_exclusive": 18911,
+      "rect_xywh": [
+        1492,
+        216,
+        46,
+        32
+      ],
+      "click_window_s": [
+        629.4,
+        629.7
+      ],
+      "focus_s": [
+        627.066667,
+        629.566667
+      ],
+      "rate": 1
+    },
+    {
+      "id": "A03",
+      "in_frame": 18911,
+      "out_frame_exclusive": 18957,
+      "rect_xywh": [
+        960,
+        432,
+        269,
+        24
+      ],
+      "click_window_s": null,
+      "focus_s": [
+        630.833333,
+        631.8
+      ],
+      "rate": 1
+    },
+    {
+      "id": "B01",
+      "in_frame": 18957,
+      "out_frame_exclusive": 19031,
+      "rect_xywh": [
+        1001,
+        546,
+        164,
+        21
+      ],
+      "click_window_s": [
+        632.233333,
+        632.566667
+      ],
+      "focus_s": [
+        632.266667,
+        634.066667
+      ],
+      "rate": 1
+    },
+    {
+      "id": "B02",
+      "in_frame": 19031,
+      "out_frame_exclusive": 19060,
+      "rect_xywh": [
+        1241,
+        632,
+        229,
+        28
+      ],
+      "click_window_s": null,
+      "focus_s": [
+        634.533333,
+        635.3
+      ],
+      "rate": 1
+    },
+    {
+      "id": "B03",
+      "in_frame": 19060,
+      "out_frame_exclusive": 19091,
+      "rect_xywh": [
+        1316,
+        745,
+        92,
+        25
+      ],
+      "click_window_s": [
+        635.666667,
+        635.966667
+      ],
+      "focus_s": [
+        635.433333,
+        635.966667
+      ],
+      "rate": 1
+    },
+    {
+      "id": "B04",
+      "in_frame": 19091,
+      "out_frame_exclusive": 19123,
+      "rect_xywh": [
+        1241,
+        679,
+        276,
+        47
+      ],
+      "click_window_s": null,
+      "focus_s": [
+        636.566667,
+        637.4
+      ],
+      "rate": 1
+    },
+    {
+      "id": "B05",
+      "in_frame": 19123,
+      "out_frame_exclusive": 19156,
+      "rect_xywh": [
+        1316,
+        745,
+        92,
+        25
+      ],
+      "click_window_s": [
+        638.033333,
+        638.266667
+      ],
+      "focus_s": [
+        637.533333,
+        638.133333
+      ],
+      "rate": 1
+    },
+    {
+      "id": "C01",
+      "in_frame": 19156,
+      "out_frame_exclusive": 19240,
+      "rect_xywh": [
+        1001,
+        568,
+        219,
+        20
+      ],
+      "click_window_s": [
+        640.1,
+        640.4
+      ],
+      "focus_s": [
+        639.433333,
+        641.233333
+      ],
+      "rate": 1
+    },
+    {
+      "id": "C02",
+      "in_frame": 19240,
+      "out_frame_exclusive": 19298,
+      "rect_xywh": [
+        1278,
+        891,
+        232,
+        26
+      ],
+      "click_window_s": [
+        642.266667,
+        642.6
+      ],
+      "focus_s": [
+        641.6,
+        642.433333
+      ],
+      "rate": 1
+    },
+    {
+      "id": "C03",
+      "in_frame": 19298,
+      "out_frame_exclusive": 19376,
+      "rect_xywh": [
+        1387,
+        619,
+        60,
+        23
+      ],
+      "click_window_s": [
+        644.566667,
+        644.833333
+      ],
+      "focus_s": [
+        643.633333,
+        644.766667
+      ],
+      "rate": 1
+    },
+    {
+      "id": "C04",
+      "in_frame": 19376,
+      "out_frame_exclusive": 19418,
+      "rect_xywh": [
+        1330,
+        717,
+        325,
+        23
+      ],
+      "click_window_s": [
+        646.666667,
+        646.9
+      ],
+      "focus_s": [
+        646.133333,
+        647.166667
+      ],
+      "rate": 1
+    },
+    {
+      "id": "C05",
+      "in_frame": 19418,
+      "out_frame_exclusive": 19479,
+      "rect_xywh": [
+        1586,
+        846,
+        128,
+        34
+      ],
+      "click_window_s": [
+        647.633333,
+        647.8
+      ],
+      "focus_s": [
+        647.366667,
+        648.833333
+      ],
+      "rate": 1
+    },
+    {
+      "id": "C06",
+      "in_frame": 19479,
+      "out_frame_exclusive": 19511,
+      "rect_xywh": [
+        1391,
+        706,
+        147,
+        53
+      ],
+      "click_window_s": null,
+      "focus_s": [
+        649.7,
+        650.333333
+      ],
+      "rate": 1
+    },
+    {
+      "id": "C07",
+      "in_frame": 19511,
+      "out_frame_exclusive": 19539,
+      "rect_xywh": [
+        1694,
+        1211,
+        87,
+        29
+      ],
+      "click_window_s": [
+        650.766667,
+        651.033333
+      ],
+      "focus_s": [
+        650.533333,
+        650.966667
+      ],
+      "rate": 1
+    },
+    {
+      "id": "C08",
+      "in_frame": 19539,
+      "out_frame_exclusive": 19583,
+      "rect_xywh": [
+        1471,
+        1211,
+        87,
+        29
+      ],
+      "click_window_s": [
+        651.6,
+        651.9
+      ],
+      "focus_s": [
+        651.433333,
+        651.766667
+      ],
+      "rate": 1
+    },
+    {
+      "id": "D01",
+      "in_frame": 19583,
+      "out_frame_exclusive": 19651,
+      "rect_xywh": [
+        1001,
+        546,
+        164,
+        21
+      ],
+      "click_window_s": [
+        654.2,
+        654.5
+      ],
+      "focus_s": [
+        653.266667,
+        654.933333
+      ],
+      "rate": 1
+    },
+    {
+      "id": "D02",
+      "in_frame": 19651,
+      "out_frame_exclusive": 19731,
+      "rect_xywh": [
+        1430,
+        871,
+        231,
+        26
+      ],
+      "click_window_s": [
+        656.7,
+        657.0
+      ],
+      "focus_s": [
+        655.533333,
+        656.866667
+      ],
+      "rate": 1
+    },
+    {
+      "id": "D03",
+      "in_frame": 19731,
+      "out_frame_exclusive": 19790,
+      "rect_xywh": [
+        1441,
+        602,
+        161,
+        25
+      ],
+      "click_window_s": null,
+      "focus_s": [
+        657.966667,
+        659.566667
+      ],
+      "rate": 1
+    },
+    {
+      "id": "D04",
+      "in_frame": 19790,
+      "out_frame_exclusive": 19849,
+      "rect_xywh": [
+        1824,
+        562,
+        32,
+        30
+      ],
+      "click_window_s": [
+        660.266667,
+        660.466667
+      ],
+      "focus_s": [
+        659.8,
+        660.4
+      ],
+      "rate": 1
+    },
+    {
+      "id": "E01",
+      "in_frame": 19849,
+      "out_frame_exclusive": 19999,
+      "rect_xywh": [
+        1001,
+        568,
+        219,
+        20
+      ],
+      "click_window_s": [
+        662.466667,
+        662.8
+      ],
+      "focus_s": [
+        662.233333,
+        665.333333
+      ],
+      "rate": 1
+    },
+    {
+      "id": "E02",
+      "in_frame": 19999,
+      "out_frame_exclusive": 20069,
+      "rect_xywh": [
+        1273,
+        674,
+        229,
+        53
+      ],
+      "click_window_s": null,
+      "focus_s": [
+        666.933333,
+        668.866667
+      ],
+      "rate": 1
+    },
+    {
+      "id": "E03",
+      "in_frame": 20069,
+      "out_frame_exclusive": 20162,
+      "rect_xywh": [
+        1412,
+        758,
+        86,
+        26
+      ],
+      "click_window_s": [
+        669.266667,
+        669.566667
+      ],
+      "focus_s": [
+        669.033333,
+        669.533333
+      ],
+      "rate": 1
+    },
+    {
+      "id": "E04",
+      "in_frame": 20534,
+      "out_frame_exclusive": 20757,
+      "rect_xywh": [
+        1273,
+        674,
+        229,
+        53
+      ],
+      "click_window_s": null,
+      "focus_s": [
+        686.766667,
+        691.633333
+      ],
+      "rate": 1.5
+    },
+    {
+      "id": "E05",
+      "in_frame": 23687,
+      "out_frame_exclusive": 23788,
+      "rect_xywh": [
+        1412,
+        758,
+        86,
+        26
+      ],
+      "click_window_s": [
+        792.133333,
+        792.433333
+      ],
+      "focus_s": [
+        789.966667,
+        792.266667
+      ],
+      "rate": 1
+    },
+    {
+      "id": "F01",
+      "in_frame": 23788,
+      "out_frame_exclusive": 23850,
+      "rect_xywh": [
+        203,
+        1264,
+        45,
+        37
+      ],
+      "click_window_s": [
+        793.566667,
+        793.833333
+      ],
+      "focus_s": [
+        793.1,
+        793.9
+      ],
+      "rate": 1
+    },
+    {
+      "id": "F02",
+      "in_frame": 23850,
+      "out_frame_exclusive": 23914,
+      "rect_xywh": [
+        264,
+        667,
+        254,
+        38
+      ],
+      "click_window_s": [
+        796.133333,
+        796.4
+      ],
+      "focus_s": [
+        795.233333,
+        796.266667
+      ],
+      "rate": 1
+    },
+    {
+      "id": "F03",
+      "in_frame": 23914,
+      "out_frame_exclusive": 23955,
+      "rect_xywh": [
+        445,
+        364,
+        42,
+        27
+      ],
+      "click_window_s": [
+        798.366667,
+        798.5
+      ],
+      "focus_s": [
+        797.466667,
+        798.4
+      ],
+      "rate": 1
+    },
+    {
+      "id": "F04",
+      "in_frame": 23955,
+      "out_frame_exclusive": 24024,
+      "rect_xywh": [
+        445,
+        391,
+        246,
+        84
+      ],
+      "click_window_s": null,
+      "focus_s": [
+        798.9,
+        800.233333
+      ],
+      "rate": 1
+    },
+    {
+      "id": "F05",
+      "in_frame": 24024,
+      "out_frame_exclusive": 24125,
+      "rect_xywh": [
+        445,
+        493,
+        91,
+        24
+      ],
+      "click_window_s": [
+        802.6,
+        802.933333
+      ],
+      "focus_s": [
+        801.2,
+        803.6
+      ],
+      "rate": 1
+    },
+    {
+      "id": "G01",
+      "in_frame": 24125,
+      "out_frame_exclusive": 24219,
+      "rect_xywh": [
+        445,
+        493,
+        84,
+        24
+      ],
+      "click_window_s": [
+        806.266667,
+        806.766667
+      ],
+      "focus_s": [
+        804.666667,
+        806.733333
+      ],
+      "rate": 1
+    },
+    {
+      "id": "G02",
+      "in_frame": 24219,
+      "out_frame_exclusive": 24258,
+      "rect_xywh": [
+        446,
+        767,
+        91,
+        22
+      ],
+      "click_window_s": [
+        808.266667,
+        808.5
+      ],
+      "focus_s": [
+        807.6,
+        808.366667
+      ],
+      "rate": 1
+    },
+    {
+      "id": "G03",
+      "in_frame": 24258,
+      "out_frame_exclusive": 24332,
+      "rect_xywh": [
+        475,
+        444,
+        91,
+        24
+      ],
+      "click_window_s": null,
+      "focus_s": [
+        808.9,
+        810.8
+      ],
+      "rate": 1
+    },
+    {
+      "id": "G04",
+      "in_frame": 24332,
+      "out_frame_exclusive": 24490,
+      "rect_xywh": [
+        445,
+        598,
+        106,
+        23
+      ],
+      "click_window_s": [
+        814.3,
+        814.633333
+      ],
+      "focus_s": [
+        811.633333,
+        816.2
+      ],
+      "rate": 1
+    },
+    {
+      "id": "G05",
+      "in_frame": 24490,
+      "out_frame_exclusive": 24531,
+      "rect_xywh": [
+        445,
+        598,
+        118,
+        23
+      ],
+      "click_window_s": [
+        817.266667,
+        817.533333
+      ],
+      "focus_s": [
+        816.566667,
+        817.433333
+      ],
+      "rate": 1
+    },
+    {
+      "id": "G06",
+      "in_frame": 24531,
+      "out_frame_exclusive": 24716,
+      "rect_xywh": [
+        447,
+        493,
+        104,
+        23
+      ],
+      "click_window_s": null,
+      "focus_s": [
+        818.166667,
+        823.6
+      ],
+      "rate": 1
+    },
+    {
+      "id": "G07",
+      "in_frame": 25069,
+      "out_frame_exclusive": 25147,
+      "rect_xywh": [
+        2150,
+        338,
+        45,
+        28
+      ],
+      "click_window_s": [
+        837.3,
+        837.633333
+      ],
+      "focus_s": [
+        836.133333,
+        837.566667
+      ],
+      "rate": 1
+    },
+    {
+      "id": "G08",
+      "in_frame": 25147,
+      "out_frame_exclusive": 25207,
+      "rect_xywh": [
+        1905,
+        373,
+        46,
+        30
+      ],
+      "click_window_s": [
+        839.533333,
+        839.766667
+      ],
+      "focus_s": [
+        838.6,
+        839.666667
+      ],
+      "rate": 1
+    },
+    {
+      "id": "H01",
+      "in_frame": 25729,
+      "out_frame_exclusive": 25805,
+      "rect_xywh": [
+        692,
+        1264,
+        48,
+        37
+      ],
+      "click_window_s": [
+        859.566667,
+        859.9
+      ],
+      "focus_s": [
+        857.933333,
+        859.733333
+      ],
+      "rate": 1
+    },
+    {
+      "id": "H02",
+      "in_frame": 25805,
+      "out_frame_exclusive": 25878,
+      "rect_xywh": [
+        827,
+        688,
+        157,
+        26
+      ],
+      "click_window_s": [
+        861.466667,
+        861.733333
+      ],
+      "focus_s": [
+        860.566667,
+        861.633333
+      ],
+      "rate": 1
+    },
+    {
+      "id": "H03",
+      "in_frame": 25878,
+      "out_frame_exclusive": 26008,
+      "rect_xywh": [
+        1256,
+        748,
+        252,
+        60
+      ],
+      "click_window_s": [
+        866.366667,
+        866.666667
+      ],
+      "focus_s": [
+        863.133333,
+        866.466667
+      ],
+      "rate": 1
+    },
+    {
+      "id": "H04",
+      "in_frame": 26008,
+      "out_frame_exclusive": 26073,
+      "rect_xywh": [
+        1001,
+        568,
+        220,
+        20
+      ],
+      "click_window_s": [
+        868.566667,
+        868.833333
+      ],
+      "focus_s": [
+        867.3,
+        868.733333
+      ],
+      "rate": 1
+    },
+    {
+      "id": "H05",
+      "in_frame": 26073,
+      "out_frame_exclusive": 26186,
+      "rect_xywh": [
+        1133,
+        832,
+        230,
+        24
+      ],
+      "click_window_s": [
+        871.366667,
+        871.633333
+      ],
+      "focus_s": [
+        869.633333,
+        871.533333
+      ],
+      "rate": 1
+    },
+    {
+      "id": "H06",
+      "in_frame": 26186,
+      "out_frame_exclusive": 26232,
+      "rect_xywh": [
+        432,
+        888,
+        198,
+        213
+      ],
+      "click_window_s": null,
+      "focus_s": [
+        873.7,
+        874.333333
+      ],
+      "rate": 1
+    },
+    {
+      "id": "H07",
+      "in_frame": 26232,
+      "out_frame_exclusive": 26280,
+      "rect_xywh": [
+        433,
+        966,
+        197,
+        24
+      ],
+      "click_window_s": [
+        874.833333,
+        875.1
+      ],
+      "focus_s": [
+        874.5,
+        875.066667
+      ],
+      "rate": 1
+    },
+    {
+      "id": "H08",
+      "in_frame": 26280,
+      "out_frame_exclusive": 26448,
+      "rect_xywh": [
+        427,
+        823,
+        78,
+        102
+      ],
+      "click_window_s": null,
+      "focus_s": [
+        876.366667,
+        881.233333
+      ],
+      "rate": 1
+    },
+    {
+      "id": "H09",
+      "in_frame": 26448,
+      "out_frame_exclusive": 26556,
+      "rect_xywh": [
+        434,
+        935,
+        192,
+        90
+      ],
+      "click_window_s": null,
+      "focus_s": [
+        882.033333,
+        884.6
+      ],
+      "rate": 1
+    },
+    {
+      "id": "I01",
+      "in_frame": 26556,
+      "out_frame_exclusive": 26636,
+      "rect_xywh": [
+        1273,
+        674,
+        229,
+        53
+      ],
+      "click_window_s": null,
+      "focus_s": [
+        885.733333,
+        887.766667
+      ],
+      "rate": 1
+    },
+    {
+      "id": "I02",
+      "in_frame": 26636,
+      "out_frame_exclusive": 26677,
+      "rect_xywh": [
+        1412,
+        758,
+        86,
+        26
+      ],
+      "click_window_s": [
+        888.366667,
+        888.633333
+      ],
+      "focus_s": [
+        888.033333,
+        888.566667
+      ],
+      "rate": 1
+    },
+    {
+      "id": "J01",
+      "in_frame": 26677,
+      "out_frame_exclusive": 26728,
+      "rect_xywh": [
+        1905,
+        373,
+        46,
+        30
+      ],
+      "click_window_s": [
+        890.166667,
+        890.466667
+      ],
+      "focus_s": [
+        889.5,
+        890.366667
+      ],
+      "rate": 1
+    },
+    {
+      "id": "J02",
+      "in_frame": 26728,
+      "out_frame_exclusive": 26809,
+      "rect_xywh": [
+        642,
+        1264,
+        48,
+        37
+      ],
+      "click_window_s": [
+        893.066667,
+        893.266667
+      ],
+      "focus_s": [
+        891.333333,
+        893.166667
+      ],
+      "rate": 1
+    },
+    {
+      "id": "J03",
+      "in_frame": 26809,
+      "out_frame_exclusive": 27012,
+      "rect_xywh": [
+        292,
+        154,
+        881,
+        34
+      ],
+      "click_window_s": null,
+      "focus_s": [
+        894.633333,
+        900.1
+      ],
+      "rate": 1
+    }
+  ]
+}

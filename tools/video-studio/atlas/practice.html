@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; media-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; connect-src 'none'">
+<title>看实拍，找按钮 · Motiquies 01A</title>
+<style>
+:root{--bg:#f2f7f7;--ink:#102f40;--dim:#496778;--sea:#006a6d;--sky:#d9eeef;--mist:#edf8f5;--aqua:#167e78;--rule:#d8e5e6;--red:#96382c;--radius:17px;--snap:cubic-bezier(.18,.79,.12,1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 "HarmonyOS Sans SC","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;overflow-wrap:anywhere}
+main,header,footer{margin:auto;width:min(1296px,94vw)}
+header,footer,.flex,.caption,nav{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{min-height:70px;padding:14px 0;border-bottom:1px solid #d4e3e4}
+.brand{color:var(--sea);font-size:20px;letter-spacing:.025em;line-height:1.2;display:flex;gap:12px;align-items:center}
+.mq-wordmark{display:block;width:144px}
+.mq-wordmark img{display:block;width:100%;height:auto;transform:translateY(2px)}
+a{color:var(--sea);text-underline-offset:4px;font-size:15px}
+a:hover{color:#0c434a}
+button{font:inherit;background:white;color:var(--sea);border:1px solid var(--rule);border-radius:10px;padding:9px 16px;min-height:44px;cursor:pointer;transition:background .24s var(--snap),transform .24s var(--snap),border-color .2s}
+button:hover:not(:disabled){border-color:#73aaa9;background:#ebf7f6}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #0977cc;outline-offset:3px}
+main{padding:clamp(20px,2.4vw,34px) 0}
+h1,h2,p,h3{margin:0}
+h1{font-size:clamp(28px,3.25vw,43px);letter-spacing:-.026em;line-height:1.24}
+h2{text-wrap:balance;font-size:clamp(21px,1.76vw,29px);line-height:1.47;letter-spacing:.005em}
+h3{font-size:18px;line-height:1.44}
+.lead{color:var(--dim);margin-top:7px}
+.subtle,.caption{font-size:14px;color:var(--dim)}
+.stepbar{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:24px 0 18px}
+.stepbar button{display:flex;align-items:center;justify-content:center;gap:.4em;font-size:15px;min-width:0;line-height:1.3;padding:12px 4px;color:var(--dim)}
+.stepbar button b{font-size:.88em;font-variant-numeric:tabular-nums}
+.stepbar button.done{background:#e4f3ef;color:var(--sea)}
+.stepbar button[aria-current=step],.stepbar button[aria-current=step]:hover,.primary,.primary:hover:not(:disabled){background:#00676b;color:white;border-color:transparent}
+.num{font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:clamp(14px,2vw,26px);align-items:stretch}
+.panel{min-width:0;padding:clamp(16px,1.7vw,28px);border-radius:var(--radius);border:1px solid var(--rule);background:#fff;box-shadow:0 9px 26px #25465309}
+.left{display:flex;flex-direction:column}
+.caption{margin-bottom:14px}
+.caption>span{display:inline-flex;align-items:center;gap:8px}
+.caption>span:before{content:"";display:inline-block;width:9px;height:9px;background:var(--aqua);border-radius:50%}
+.caption button{padding:5px 12px;font-size:14px;min-height:38px}
+.tray{flex:1;min-height:268px;display:flex;justify-content:center;align-items:center;padding:17px 10px;background:#eaf1f2;border:1px solid #dae8e9;border-radius:12px}
+.paper{position:relative;max-width:100%;isolation:isolate;line-height:0;cursor:crosshair;touch-action:manipulation}
+#shot{width:100%;height:auto;box-shadow:0 8px 25px #2849561f;user-select:none}
+.box{position:absolute;border:3px solid #047468;outline:2px solid #fff;border-radius:5px;pointer-events:none;box-shadow:0 0 0 3px #00281c4a,0 0 0 6px #0273642b;animation:reveal .36s var(--snap)}
+.bad .box{border-color:var(--red)}
+.left .foot{margin-top:13px}
+#review{font-size:15px}
+#answerSide{display:flex;flex-direction:column}
+.eyebrow{font-size:14px;font-weight:650;color:var(--sea);letter-spacing:.075em;margin:4px 0 8px}
+#help{font-size:15px;color:var(--dim);margin-top:11px}
+#choices{display:grid;gap:9px;margin:20px 0}
+#choices button{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:10px 15px;line-height:1.5;color:var(--ink)}
+#choices b{flex:none;font-size:14px;width:29px;height:29px;display:grid;place-items:center;background:#eff5f6;border-radius:7px;color:var(--sea)}
+#choices .right{background:#e2f6ee;border-color:#23847d}
+#choices .right b{color:white;background:#027567}
+#choices .wrong{background:#fff2ed;border-color:#c68778}
+#choices .wrong b{color:white;background:var(--red)}
+#feedback{background:#f3f7f9;border-radius:11px;padding:14px 17px;font-size:15px;line-height:1.67}
+#feedback b{display:block;margin-bottom:3px;color:var(--dim);font-size:16px}
+#feedback.good{background:#e8f8f3}#feedback.good b{color:#036c60}
+#feedback.careful{background:#fff1eb}#feedback.careful b{color:var(--red)}
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:22px}
+.actions #next{min-width:112px;margin-left:auto}
+#again{border-color:transparent;font-size:15px}
+footer{font-size:14px;color:var(--dim);margin-bottom:34px}
+footer a{font-size:14px}
+#count{font-size:15px;color:var(--sea)}
+#done{margin-top:20px}
+#done p{max-width:60em;margin:10px 0 14px}
+[hidden]{display:none!important}
+dialog{width:min(1180px,96vw);border:0;border-radius:17px;background:#fff;padding:18px;color:var(--ink);overflow:auto;box-shadow:0 15px 60px #243d5166}
+dialog::backdrop{background:#071f2bd6}
+dialog[open]{animation:reveal .34s var(--snap)}
+#clip{display:block;width:100%;max-height:70vh;aspect-ratio:16/9;background:#122c3c;margin:14px 0}
+#zoomBox{overflow:auto;margin:16px auto;padding:12px;max-height:68vh;background:#e9f1f2;border-radius:9px}
+#large{margin:auto;max-width:none}
+@keyframes reveal{from{opacity:0;transform:translateY(5px) scale(.995)}to{opacity:1;transform:none}}
+.fresh{animation:reveal .38s var(--snap) both}
+@media (max-width:1070px){.stepbar{grid-template-columns:repeat(4,minmax(0,1fr))}.panel{padding:16px}.actions button{padding:8px 11px}#choices button{padding:9px}}
+@media (max-width:800px){.grid{display:flex;flex-direction:column}.grid>#questionBlock{padding:6px 4px 2px}#choices{margin-top:0}.left{order:0}.lead{font-size:15px}#help{font-size:14px}.tray{min-height:0}.stepbar button{font-size:14px}.caption{margin-bottom:9px}.caption button{min-height:42px}.actions #next{min-width:76px}.left .foot{gap:6px}#review{width:100%}.stepbar{margin:15px 0}.intro{align-items:flex-start}#count{font-size:14px}.panel{padding:13px}h2{font-size:20px}}
+@media (max-width:476px){.brand{font-size:17px}.mq-wordmark{width:117px}header{gap:8px}.stepbar{gap:4px}.stepbar button{display:grid;grid-template-columns:1fr;padding:7px 0;gap:2px;font-size:13px}header a{font-size:14px}.actions{gap:5px}.actions button{padding:7px 9px;font-size:14px}.actions #again{font-size:14px}.subtle{font-size:13px}.caption{font-size:13px}.caption button{font-size:13px}.intro{gap:5px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><strong class="brand"><!--MQ_WORDMARK-->Motiquies<!--/MQ_WORDMARK--> <span> / 01A</span></strong>
+<nav><a href="Start.html">返回视频目录</a><a href="01A-软件替换对照与练习.html">软件替换对照表</a></nav></header>
+<main>
+<div class="flex intro"><div><h1>看实拍，找按钮</h1><p class="lead">点图里的位置，或在选项中作答。这里只练习判断，不会操作你的电脑。</p></div><strong id="count" aria-live="polite"></strong></div>
+<nav id="steps" class="stepbar" aria-label="切换题目"></nav>
+<div class="grid">
+<section class="panel left">
+<div class="caption"><span id="where"></span><button type="button" id="zoom">放大原图</button></div>
+<div class="tray"><div id="small" class="paper"><img id="shot" alt="" draggable="false"></div><p hidden id="missing">未找到实拍。请把「画面索引」与这张网页一起解压。下方也可直接选答案。</p></div>
+<div class="flex foot"><span class="subtle">图里的按钮只供辨认</span><button type="button" id="review">回看实拍</button></div></section>
+<section class="panel" id="answerSide">
+<div id="questionBlock"><div class="eyebrow" id="number"></div><h2 id="question" tabindex="-1"></h2><p id="help"></p></div>
+<div id="choices" role="group" aria-labelledby="question"></div>
+<div id="feedback" role="status" aria-live="polite" tabindex="-1"><b id="flag"></b><p id="reason"></p></div>
+<div class="actions"><button id="back">上一题</button><button id="again">重新判断</button><button id="next" class="primary">下一题</button></div>
+</section>
+</div>
+<section id="done" class="panel" tabindex="-1" hidden>
+<h2>把顺序记住，换个界面也能判断</h2>
+<p>先看提示来自谁，保留文件和书签。确认不用的应用逐个卸载，保留个人资料，重启后检查文件关联和实时防护。确认缺什么，再到官方来源装什么。</p>
+<p>遇到付款、索要验证码、要求远程控制、陌生发布者或反复报警，先停下来。记录出现时间和提示原文，求助前遮好隐私。</p>
+<div class="flex"><a href="01A-软件替换对照与练习.html#choose">按用途选择工具</a><button id="redo">从头再练</button></div></section>
+</main>
+<footer><span>01A 与普通系统的对照实拍。不同版本的选项位置会变化。</span><nav><a href="https://support.microsoft.com/zh-cn/windows/apps/uninstall-or-remove-apps-and-programs-in-windows" target="_blank" rel="noreferrer">微软 · 卸载应用 ↗</a><a href="https://support.microsoft.com/zh-cn/windows/apps/change-default-apps-in-windows" target="_blank" rel="noreferrer">默认应用 ↗</a><a href="https://support.microsoft.com/zh-cn/windows/security/protect-your-pc-from-potentially-unwanted-applications" target="_blank" rel="noreferrer">不需要的应用防护 ↗</a></nav></footer>
+<dialog id="viewer" aria-labelledby="dlgtitle">
+<div class="flex"><h3 id="dlgtitle">回看实拍</h3><button id="close">关闭</button></div>
+<div id="zoomBox"><div class="paper" id="large"><img id="bigger" alt="" draggable="false"></div></div>
+<video id="clip" preload="none" controls playsinline></video>
+<p id="tip" class="subtle"></p>
+</dialog>
+<script>
+'use strict';
+const source=__LESSONS__,group=source.lessons;
+const $=id=>document.getElementById(id),dlg=$('viewer'),v=$('clip');
+const brief=window.matchMedia('(prefers-reduced-motion: reduce)');
+const action=(title,fn)=>{const el=document.createElement('button');el.type='button';el.textContent=title;el.addEventListener('click',fn);return el};
+const format=s=>[Math.floor(s/60),Math.floor(s)%60].map(n=>String(n).padStart(2,'0')).join(':');
+const number=n=>String(n).padStart(2,'0');
+const completed=new Set(),historyAnswers=[];
+let selected=0,clipEnd=null,timer=0;
+function fresh(el){el.classList.remove('fresh');void el.offsetWidth;el.classList.add('fresh')}
+function into(el){
+ const r=el.getBoundingClientRect();
+ if(r.top<0||r.bottom>innerHeight)el.scrollIntoView({block:'nearest',behavior:brief.matches?'instant':'smooth'});
+}
+function progress(){
+ [...$('steps').children].forEach((el,i)=>{
+   el.classList.toggle('done',completed.has(i));
+   el.firstChild.textContent=completed.has(i)?'✓':number(i+1);
+   el.setAttribute('aria-label','第 '+(i+1)+' 题 '+group[i].title+(completed.has(i)?'，已掌握':''));
+   if(selected===i)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
+ });
+ $('count').textContent='已掌握 '+completed.size+' / '+group.length;
+ $('back').disabled=selected===0;
+ $('next').textContent=completed.size===group.length?'看小结':selected===group.length-1?'回到未完成':'下一题';
+}
+function mark(info){
+ for(const target of [$('small'),$('large')]){
+   target.querySelectorAll('.box').forEach(x=>x.remove());if(!info)continue;
+   const {w,h}=group[selected];target.classList.toggle('bad',!info.correct);
+   for(const [x,y,width,height]of info.boxes){
+     const el=document.createElement('span');el.className='box';el.setAttribute('aria-hidden','true');
+     Object.assign(el.style,{left:x/w*100+'%',top:y/h*100+'%',width:width/w*100+'%',height:height/h*100+'%'});
+     target.append(el);
+   }
+ }
+}
+function tell(label,txt,kind){
+ $('flag').textContent=label;$('reason').textContent=txt;$('feedback').className=kind;fresh($('feedback'));
+}
+function answer(idx,silent=false){
+ const item=group[selected],info=item.answers[idx];
+ historyAnswers[selected]=idx;
+ [...$('choices').children].forEach((b,i)=>{
+  b.className=idx===i?(info.correct?'right':'wrong'):'';
+  b.setAttribute('aria-pressed',String(i===idx));
+ });
+ mark(info);
+ if(!info){completed.delete(selected);$('done').hidden=true;tell('再看看文字','这次点在了选项外。可以点「放大原图」，或直接选下面的文字。','careful')}
+ else if(info.correct){completed.add(selected);tell(info.reason,item.solution,'good')}
+ else {completed.delete(selected);$('done').hidden=true;tell('先停一下，再选一次',info.reason,'careful')}
+ progress();
+ if(!silent)into($('feedback'));
+}
+function responsive(){
+ const target=matchMedia('(max-width:800px)').matches?document.querySelector('.grid'):$('answerSide');
+ if($('questionBlock').parentElement!==target)target.prepend($('questionBlock'));
+}
+responsive();
+matchMedia('(max-width:800px)').addEventListener('change',responsive);
+function show(i,scroll=true){
+ const item=group[i];selected=i;$('done').hidden=true;const row=$('choices');row.replaceChildren();
+ $('where').textContent=item.pic==='test'?'干净系统对照 · 实拍':'卸载示例 · Windows 10';
+ $('number').textContent=number(i+1)+'   /   '+item.title;
+ $('question').textContent=item.question;$('help').textContent=item.help;
+ $('missing').hidden=true;$('small').hidden=false;$('zoom').disabled=false;
+ const f='画面索引/01A-'+item.pic+'.png';
+ for(const img of [$('shot'),$('bigger')]){
+   img.alt=item.alt;img.width=item.w;img.height=item.h;
+   img.style.width='100%';img.style.height='auto';img.style.display='block';img.src=f;
+ }
+ $('small').style.width=Math.min(item.w*1.38,item.w/item.h*630)+'px';
+ $('large').style.width=Math.max(420,Math.min(1240,item.w*1.9))+'px';
+ $('review').textContent='回看片段  '+format(item.frame/60)+'  ›';
+ item.answers.forEach((opt,j)=>{
+  const b=action(opt.label,()=>answer(j));
+  const id=document.createElement('b');id.textContent=String.fromCharCode(65+j);
+  b.prepend(id);b.setAttribute('aria-pressed','false');row.append(b);
+ });
+ mark(null);progress();
+ if(historyAnswers[i]>=0)answer(historyAnswers[i],true);
+ else tell('先自己找一找','看清谁在提醒、要改什么，再决定要不要继续。可以反复试选。','');
+ fresh($('small'));fresh($('answerSide'));
+ if($('questionBlock').parentElement!==$('answerSide'))fresh($('questionBlock'));
+ if(scroll){
+   $('question').focus({preventScroll:true});
+   document.querySelector('.grid').scrollIntoView({block:'start',behavior:brief.matches?'instant':'smooth'});
+ }
+}
+function choose(e){
+ const {w,h,answers}=group[selected],r=e.currentTarget.getBoundingClientRect();
+ const x=(e.clientX-r.left)/r.width*w,y=(e.clientY-r.top)/r.height*h;
+ const i=answers.findIndex(p=>p.boxes.some(([l,t,dx,dy])=>x>=l&&x<l+dx&&y>=t&&y<t+dy));
+ if(dlg.open)dlg.close();
+ answer(i);
+}
+$('shot').onerror=()=>{$('missing').hidden=false;$('small').hidden=true;$('zoom').disabled=true};
+$('small').onclick=choose;$('large').onclick=choose;
+$('back').onclick=()=>{if(selected>0)show(selected-1)};
+$('next').onclick=()=>{
+ if(completed.size===group.length){$('done').hidden=false;$('done').focus();return}
+ show(selected<group.length-1?selected+1:group.findIndex((_,i)=>!completed.has(i)));
+};
+$('again').onclick=()=>{$('done').hidden=true;completed.delete(selected);historyAnswers[selected]=-1;show(selected)};
+$('redo').onclick=()=>{completed.clear();historyAnswers.length=0;$('done').hidden=true;show(0)};
+$('zoom').onclick=()=>{
+ $('zoomBox').hidden=false;v.hidden=true;
+ $('dlgtitle').textContent='看清原图再选';
+ $('tip').textContent='可以滚动查看细节。直接点图中位置即可作答，按 Esc 或点关闭可返回。';
+ dlg.showModal();$('zoomBox').scrollTop=0;$('zoomBox').scrollLeft=0;
+};
+$('close').onclick=()=>dlg.close();
+dlg.addEventListener('close',()=>{v.pause();clipEnd=null;clearInterval(timer)});
+v.onerror=()=>{if(dlg.open&&!v.hidden)$('tip').textContent='请确认整个教程包已解压，也可以用本地播放器打开第 01A 集。'};
+function limit(){if(clipEnd!==null&&v.currentTime>=clipEnd-.02){v.pause();clipEnd=null;clearInterval(timer);$('tip').textContent='片段已暂停。关闭窗口继续练习，或按播放继续观看本集。'}}
+$('review').onclick=()=>{
+ const q=group[selected],start=q.frame/60;
+ $('zoomBox').hidden=true;v.hidden=false;
+ $('dlgtitle').textContent='第 01A 集   /   '+format(start)+' – '+format(q.end/60);
+ $('tip').textContent='这句话讲完会自动暂停。可以拖动进度条复看。';
+ dlg.showModal();clipEnd=q.end/60;
+ if(!v.hasAttribute('src'))v.setAttribute('src',source.video);
+ v.currentTime=start;
+ v.play().catch(()=>{$('tip').textContent='请按播放继续。若视频打不开，请先将整个教程包解压。'});
+ clearInterval(timer);timer=setInterval(limit,65);
+};
+v.addEventListener('timeupdate',limit);
+group.forEach((p,i)=>{
+ const link=action(p.title,()=>show(i));link.prepend(document.createElement('b'));$('steps').append(link)
+});
+show(0,false);
+</script>
+</body></html>
