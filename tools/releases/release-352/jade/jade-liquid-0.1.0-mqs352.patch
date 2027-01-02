@@ -1,0 +1,874 @@
+diff --git a/build.ps1 b/build.ps1
+index 434dc90aaf15ea9fdad95837f7748d52ec60d2e1..1ef89f2213f34aa2069016bb14cfba36a9ea2fb5 100644
+--- a/build.ps1
++++ b/build.ps1
+@@ -12,7 +12,7 @@ $mcRoot = Join-Path $workspace $mcRootRel
+ $buildDir = Join-Path $workspace "$projName\build"
+ $classesDir = Join-Path $buildDir 'classes'
+ $distDir = Join-Path $workspace "$projName\dist"
+-$version = '0.1.0'
++$version = '0.1.0-mqs352'
+ $jarName = "jadeliquid-$version.jar"
+ 
+ if (-not (Test-Path -LiteralPath (Join-Path $mcRoot 'libraries'))) {
+@@ -81,6 +81,8 @@ if ($p.ExitCode -ne 0) { throw "javac failed (exit $($p.ExitCode))" }
+ Write-Host '[2/3] Copying resources ...'
+ Copy-Item -Path (Join-Path $workspace "$projName\src\main\resources\*") -Destination $classesDir -Recurse -Force
+ 
++Copy-Item -LiteralPath (Join-Path $workspace "$projName\LICENSE") -Destination $classesDir -Force
++
+ Write-Host '[3/3] Packaging jar ...'
+ $jarAbs = Join-Path $distDir $jarName
+ if (Test-Path -LiteralPath $jarAbs) { Remove-Item -LiteralPath $jarAbs -Force }
+diff --git a/src/main/java/com/zfwear/jadeliquid/JadeLiquidConfig.java b/src/main/java/com/zfwear/jadeliquid/JadeLiquidConfig.java
+index a011a4b69f88e214de46a105f8b1f2c170b2c369..fa789e4b6a688626a57346522734e34aefd2aa4c 100644
+--- a/src/main/java/com/zfwear/jadeliquid/JadeLiquidConfig.java
++++ b/src/main/java/com/zfwear/jadeliquid/JadeLiquidConfig.java
+@@ -34,7 +34,7 @@ public final class JadeLiquidConfig {
+         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
+         b.comment("Jade Liquid Glass 客户端设置").push("general");
+         ENABLED = b.comment("总开关")
+-            .define("enabled", true);
++            .define("enabled", false);
+         b.pop();
+ 
+         b.comment("液态玻璃面板").push("glass");
+diff --git a/src/main/java/com/zfwear/jadeliquid/client/ClientGameEvents.java b/src/main/java/com/zfwear/jadeliquid/client/ClientGameEvents.java
+index dac3bd4304e321337b68b3244522ca6898073d25..35bc0b93ae9c19289fc835fe502369de384366a6 100644
+--- a/src/main/java/com/zfwear/jadeliquid/client/ClientGameEvents.java
++++ b/src/main/java/com/zfwear/jadeliquid/client/ClientGameEvents.java
+@@ -22,6 +22,12 @@ public final class ClientGameEvents {
+     @SubscribeEvent
+     public static void onScreenInit(ScreenEvent.Init.Post event) {
+         GuiGlass.onInit(event);
++        PreviewSpacing.remember(event.getScreen());
++    }
++
++    @SubscribeEvent
++    public static void onRenderScreen(ScreenEvent.Render.Pre event) {
++        PreviewSpacing.beforeRender(event.getScreen());
+     }
+ 
+     @SubscribeEvent
+diff --git a/src/main/java/com/zfwear/jadeliquid/client/GuiGlass.java b/src/main/java/com/zfwear/jadeliquid/client/GuiGlass.java
+index fd64a7920c421801a5868a119c71dd1d3aa76e14..30c902ec7692951aec2fc53e573766afa97d585e 100644
+--- a/src/main/java/com/zfwear/jadeliquid/client/GuiGlass.java
++++ b/src/main/java/com/zfwear/jadeliquid/client/GuiGlass.java
+@@ -96,10 +96,11 @@ public final class GuiGlass {
+ 
+     /** 在 Jade 的主页面上加一个进入本模组设置的按钮。 */
+     public static void onInit(ScreenEvent.Init.Post event) {
+-        if (!JadeLiquidConfig.ENABLED.get() || !(event.getScreen() instanceof HomeConfigScreen screen)) {
++        // Keep the entry available so players can also switch the effect back on.
++        if (!(event.getScreen() instanceof HomeConfigScreen screen)) {
+             return;
+         }
+-        Button button = Button.builder(Component.literal("Jade Liquid 设置"),
++        Button button = Button.builder(Component.translatable("jadeliquid.title"),
+                 b -> Minecraft.getInstance().setScreen(new JadeLiquidConfigScreen(screen)))
+             .bounds(screen.width / 2 - 60, screen.height / 2 + 44, 120, 20)
+             .build();
+diff --git a/src/main/java/com/zfwear/jadeliquid/client/JadeLiquidConfigScreen.java b/src/main/java/com/zfwear/jadeliquid/client/JadeLiquidConfigScreen.java
+index 7a873b843a572d0f838a0fcc97871e451c224540..c1a136b3767e9c1d9a368b198db8c9a2299c8d40 100644
+--- a/src/main/java/com/zfwear/jadeliquid/client/JadeLiquidConfigScreen.java
++++ b/src/main/java/com/zfwear/jadeliquid/client/JadeLiquidConfigScreen.java
+@@ -7,39 +7,77 @@ import com.zfwear.jadeliquid.glass.GlassRenderer;
+ import net.minecraft.client.gui.GuiGraphics;
+ import net.minecraft.client.gui.components.Button;
+ import net.minecraft.client.gui.components.CycleButton;
++import net.minecraft.client.gui.components.Tooltip;
+ import net.minecraft.client.gui.screens.Screen;
+ import net.minecraft.network.chat.CommonComponents;
+ import net.minecraft.network.chat.Component;
+ 
+ /** 本模组的设置界面：两列选项，全部用玻璃按钮。 */
+ public class JadeLiquidConfigScreen extends Screen {
+-    private static final int COL_W = 190;
+     private static final int COL_GAP = 14;
+-    private static final int ROW_H = 19;
+-    private static final int ROW_STEP = 22;
+-    private static final int HEADER = 34;
+-    private static final int FOOTER = 36;
++    private static final int ROWS = 9;
++
++    // Layout uses GUI units. The smallest normal Minecraft viewport is 320 x 240.
++    private int columnWidth() {
++        return Math.min(190, Math.max(1, (width - 32 - COL_GAP) / 2));
++    }
++
++    private int headerHeight() {
++        return height < 276 ? 22 : 34;
++    }
++
++    private int footerHeight() {
++        return height < 276 ? 28 : 36;
++    }
++
++    private int rowStep() {
++        return Math.min(22, Math.max(12, (height - 8 - headerHeight() - footerHeight()) / ROWS));
++    }
++
++    private int rowHeight() {
++        return Math.min(19, rowStep() - 2);
++    }
++
+     private static final int[] DELAYS = {0, 60, 120, 150, 180, 250, 400};
+-    private static final int[] FROSTS = {0, 10, 20, 30, 40, 50, 60};
++    private static final int[] FROSTS = {0, 10, 20, 28, 30, 40, 50, 60};
+     private static final int[] RADII = {0, 1, 2, 3, 4, 5, 6, 8};
+     private static final int[] BEVELS = {3, 5, 7, 9, 12, 16};
+ 
+-    private static final Component ON = Component.literal("开");
+-    private static final Component OFF = Component.literal("关");
++    private static final Component ON = CommonComponents.OPTION_ON;
++    private static final Component OFF = CommonComponents.OPTION_OFF;
+ 
+     private final Screen parent;
++    private int titleColor;
++
++    private static String tierKey(GlassTier tier) {
++        return "jadeliquid.tier." + tier.name().toLowerCase(java.util.Locale.ROOT);
++    }
++
++    // Match the optional Motiquies menu palette without adding a required dependency.
++    // Resolve only during screen initialization. In world, the normal dark overlay remains.
++    private int titleInk() {
++        if (minecraft != null && minecraft.level == null) {
++            try {
++                Class<?> theme = Class.forName("org.motiquies.menus.MenuTheme");
++                return (int) theme.getMethod("textColor").invoke(null);
++            } catch (ReflectiveOperationException | LinkageError ignored) {
++                // Standalone Jade keeps the vanilla menu background.
++            }
++        }
++        return 0xFFFFFFFF;
++    }
+ 
+     public JadeLiquidConfigScreen(Screen parent) {
+-        super(Component.literal("Jade Liquid 设置"));
++        super(Component.translatable("jadeliquid.title"));
+         this.parent = parent;
+     }
+ 
+     public float panelW() {
+-        return COL_W * 2 + COL_GAP + 24.0F;
++        return columnWidth() * 2 + COL_GAP + 24.0F;
+     }
+ 
+     public float panelH() {
+-        return HEADER + 9 * ROW_STEP + FOOTER;
++        return headerHeight() + ROWS * rowStep() + footerHeight();
+     }
+ 
+     public float panelX() {
+@@ -86,12 +124,12 @@ public class JadeLiquidConfigScreen extends Screen {
+         GlassRenderer.resetFailure();
+     }
+ 
+-    private void toggle(int x, int y, String label,
++    private void toggle(int x, int y, Component label,
+                         java.util.function.Supplier<Boolean> getter,
+                         java.util.function.Consumer<Boolean> setter) {
+         this.addRenderableWidget(CycleButton.booleanBuilder(ON, OFF)
+             .withInitialValue(getter.get())
+-            .create(x, y, COL_W, ROW_H, Component.literal(label), (button, value) -> {
++            .create(x, y, columnWidth(), rowHeight(), label, (button, value) -> {
+                 setter.accept(value);
+                 save();
+             }));
+@@ -99,86 +137,89 @@ public class JadeLiquidConfigScreen extends Screen {
+ 
+     @Override
+     protected void init() {
+-        int left = this.width / 2 - (COL_W * 2 + COL_GAP) / 2;
+-        int right = left + COL_W + COL_GAP;
+-        int top = (int) panelY() + HEADER;
+-
+-        toggle(left, top, "总开关", () -> JadeLiquidConfig.ENABLED.get(), v -> JadeLiquidConfig.ENABLED.set(v));
+-        int y = top + ROW_STEP;
+-        this.addRenderableWidget(CycleButton.<GlassTier>builder(tier -> Component.literal(tier.label))
++        titleColor = titleInk();
++        int left = this.width / 2 - (columnWidth() * 2 + COL_GAP) / 2;
++        int right = left + columnWidth() + COL_GAP;
++        int top = (int) panelY() + headerHeight();
++        int rowStep = rowStep();
++
++        toggle(left, top, Component.translatable("jadeliquid.enabled"), () -> JadeLiquidConfig.ENABLED.get(), v -> JadeLiquidConfig.ENABLED.set(v));
++        int y = top + rowStep;
++        this.addRenderableWidget(CycleButton.<GlassTier>builder(tier -> Component.translatable(tierKey(tier)))
++            .withTooltip(tier -> Tooltip.create(Component.translatable(tierKey(tier) + ".info")))
+             .withValues(GlassTier.values())
+             .withInitialValue(JadeLiquidConfig.GLASS_TIER.get())
+-            .create(left, y, COL_W, ROW_H, Component.literal("玻璃档位"), (button, value) -> {
++            .create(left, y, columnWidth(), rowHeight(), Component.translatable("jadeliquid.tier"), (button, value) -> {
+                 JadeLiquidConfig.GLASS_TIER.set(value);
+                 save();
+             }));
+-        y += ROW_STEP;
+-        toggle(left, y, "卡顿自动降档", () -> JadeLiquidConfig.AUTO_DOWNGRADE.get(), v -> JadeLiquidConfig.AUTO_DOWNGRADE.set(v));
+-        y += ROW_STEP;
+-        toggle(left, y, "边缘折射", () -> JadeLiquidConfig.REFRACTION.get(), v -> JadeLiquidConfig.REFRACTION.set(v));
+-        y += ROW_STEP;
+-        toggle(left, y, "流光（高档位）", () -> JadeLiquidConfig.SHIMMER.get(), v -> JadeLiquidConfig.SHIMMER.set(v));
+-        y += ROW_STEP;
+-        toggle(left, y, "配置界面玻璃化", () -> JadeLiquidConfig.GUI_GLASS.get(), v -> JadeLiquidConfig.GUI_GLASS.set(v));
+-        y += ROW_STEP;
+-        toggle(left, y, "按钮与滑块玻璃化", () -> JadeLiquidConfig.GUI_BUTTONS.get(), v -> JadeLiquidConfig.GUI_BUTTONS.set(v));
+-        y += ROW_STEP;
+-        this.addRenderableWidget(CycleButton.<Integer>builder(v -> Component.literal(v + " 像素"))
++        y += rowStep;
++        toggle(left, y, Component.translatable("jadeliquid.auto"), () -> JadeLiquidConfig.AUTO_DOWNGRADE.get(), v -> JadeLiquidConfig.AUTO_DOWNGRADE.set(v));
++        y += rowStep;
++        toggle(left, y, Component.translatable("jadeliquid.refraction"), () -> JadeLiquidConfig.REFRACTION.get(), v -> JadeLiquidConfig.REFRACTION.set(v));
++        y += rowStep;
++        toggle(left, y, Component.translatable("jadeliquid.shimmer"), () -> JadeLiquidConfig.SHIMMER.get(), v -> JadeLiquidConfig.SHIMMER.set(v));
++        y += rowStep;
++        toggle(left, y, Component.translatable("jadeliquid.panels"), () -> JadeLiquidConfig.GUI_GLASS.get(), v -> JadeLiquidConfig.GUI_GLASS.set(v));
++        y += rowStep;
++        toggle(left, y, Component.translatable("jadeliquid.buttons"), () -> JadeLiquidConfig.GUI_BUTTONS.get(), v -> JadeLiquidConfig.GUI_BUTTONS.set(v));
++        y += rowStep;
++        this.addRenderableWidget(CycleButton.<Integer>builder(v -> Component.translatable("jadeliquid.pixels", v))
+             .withValues(java.util.Arrays.stream(RADII).boxed().toList())
+             .withInitialValue(nearest(JadeLiquidConfig.CORNER_RADIUS.get(), RADII))
+-            .create(left, y, COL_W, ROW_H, Component.literal("面板圆角"), (button, value) -> {
++            .create(left, y, columnWidth(), rowHeight(), Component.translatable("jadeliquid.radius"), (button, value) -> {
+                 JadeLiquidConfig.CORNER_RADIUS.set(value.doubleValue());
+                 save();
+             }));
+-        y += ROW_STEP;
+-        this.addRenderableWidget(CycleButton.<Integer>builder(v -> Component.literal(v + " 像素"))
++        y += rowStep;
++        this.addRenderableWidget(CycleButton.<Integer>builder(v -> Component.translatable("jadeliquid.pixels", v))
+             .withValues(java.util.Arrays.stream(BEVELS).boxed().toList())
+             .withInitialValue(nearest(JadeLiquidConfig.BEVEL_WIDTH.get(), BEVELS))
+-            .create(left, y, COL_W, ROW_H, Component.literal("边缘斜面"), (button, value) -> {
++            .create(left, y, columnWidth(), rowHeight(), Component.translatable("jadeliquid.bevel"), (button, value) -> {
+                 JadeLiquidConfig.BEVEL_WIDTH.set(value.doubleValue());
+                 save();
+             }));
+ 
+         y = top;
+-        this.addRenderableWidget(CycleButton.<Integer>builder(v -> Component.literal(v + " 毫秒"))
++        this.addRenderableWidget(CycleButton.<Integer>builder(v -> Component.translatable("jadeliquid.milliseconds", v))
+             .withValues(java.util.Arrays.stream(DELAYS).boxed().toList())
+             .withInitialValue(nearestDelay(JadeLiquidConfig.DELAY_MS.get()))
+-            .create(right, y, COL_W, ROW_H, Component.literal("悬浮窗延迟"), (button, value) -> {
++            .create(right, y, columnWidth(), rowHeight(), Component.translatable("jadeliquid.delay"), (button, value) -> {
+                 JadeLiquidConfig.DELAY_MS.set(value);
+                 save();
+             }));
+-        y += ROW_STEP;
+-        toggle(right, y, "弹簧入场", () -> JadeLiquidConfig.ENTRANCE.get(), v -> JadeLiquidConfig.ENTRANCE.set(v));
+-        y += ROW_STEP;
+-        toggle(right, y, "淡出退场", () -> JadeLiquidConfig.EXIT.get(), v -> JadeLiquidConfig.EXIT.set(v));
+-        y += ROW_STEP;
+-        toggle(right, y, "同类目标交叉淡化", () -> JadeLiquidConfig.CROSSFADE.get(), v -> JadeLiquidConfig.CROSSFADE.set(v));
+-        y += ROW_STEP;
+-        toggle(right, y, "自适应延迟", () -> JadeLiquidConfig.ADAPTIVE_DELAY.get(), v -> JadeLiquidConfig.ADAPTIVE_DELAY.set(v));
+-        y += ROW_STEP;
+-        toggle(right, y, "液态进度条", () -> JadeLiquidConfig.LIQUID_PROGRESS.get(), v -> JadeLiquidConfig.LIQUID_PROGRESS.set(v));
+-        y += ROW_STEP;
+-        toggle(right, y, "液态血条", () -> JadeLiquidConfig.LIQUID_HEALTH.get(), v -> JadeLiquidConfig.LIQUID_HEALTH.set(v));
+-        y += ROW_STEP;
++        y += rowStep;
++        toggle(right, y, Component.translatable("jadeliquid.entrance"), () -> JadeLiquidConfig.ENTRANCE.get(), v -> JadeLiquidConfig.ENTRANCE.set(v));
++        y += rowStep;
++        toggle(right, y, Component.translatable("jadeliquid.exit"), () -> JadeLiquidConfig.EXIT.get(), v -> JadeLiquidConfig.EXIT.set(v));
++        y += rowStep;
++        toggle(right, y, Component.translatable("jadeliquid.crossfade"), () -> JadeLiquidConfig.CROSSFADE.get(), v -> JadeLiquidConfig.CROSSFADE.set(v));
++        y += rowStep;
++        toggle(right, y, Component.translatable("jadeliquid.adaptive"), () -> JadeLiquidConfig.ADAPTIVE_DELAY.get(), v -> JadeLiquidConfig.ADAPTIVE_DELAY.set(v));
++        y += rowStep;
++        toggle(right, y, Component.translatable("jadeliquid.progress"), () -> JadeLiquidConfig.LIQUID_PROGRESS.get(), v -> JadeLiquidConfig.LIQUID_PROGRESS.set(v));
++        y += rowStep;
++        toggle(right, y, Component.translatable("jadeliquid.health"), () -> JadeLiquidConfig.LIQUID_HEALTH.get(), v -> JadeLiquidConfig.LIQUID_HEALTH.set(v));
++        y += rowStep;
+         this.addRenderableWidget(CycleButton.<Integer>builder(v -> Component.literal(v + "%"))
+             .withValues(java.util.Arrays.stream(FROSTS).boxed().toList())
+             .withInitialValue(nearestFrost(JadeLiquidConfig.FROST.get()))
+-            .create(right, y, COL_W, ROW_H, Component.literal("中心磨砂"), (button, value) -> {
++            .create(right, y, columnWidth(), rowHeight(), Component.translatable("jadeliquid.frost"), (button, value) -> {
+                 JadeLiquidConfig.FROST.set(value / 100.0D);
+                 save();
+             }));
+-        y += ROW_STEP;
+-        toggle(right, y, "ModernUI 模糊联动", () -> JadeLiquidConfig.MODERNUI_BLUR_LINK.get(), v -> JadeLiquidConfig.MODERNUI_BLUR_LINK.set(v));
++        y += rowStep;
++        toggle(right, y, Component.translatable("jadeliquid.modernui"), () -> JadeLiquidConfig.MODERNUI_BLUR_LINK.get(), v -> JadeLiquidConfig.MODERNUI_BLUR_LINK.set(v));
+ 
+         this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> this.onClose())
+-            .bounds(this.width / 2 - 50, (int) (panelY() + panelH()) - 28, 100, 20)
++            .bounds(this.width / 2 - 50, (int) (panelY() + panelH()) - (footerHeight() + 20) / 2, 100, 20)
+             .build());
+     }
+ 
+     @Override
+     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+         super.render(g, mouseX, mouseY, partialTick);
+-        g.drawString(this.font, this.title, (int) panelX() + 12, (int) panelY() + 12, 0xFFFFFF, true);
++        g.drawString(this.font, this.title, (int) panelX() + 12, (int) panelY() + (headerHeight() - this.font.lineHeight) / 2, titleColor, false);
+     }
+ 
+     @Override
+diff --git a/src/main/java/com/zfwear/jadeliquid/client/PreviewSpacing.java b/src/main/java/com/zfwear/jadeliquid/client/PreviewSpacing.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..deebe2dbf86c4b280bb2b24598372e38981cba7a
+--- /dev/null
++++ b/src/main/java/com/zfwear/jadeliquid/client/PreviewSpacing.java
+@@ -0,0 +1,87 @@
++package com.zfwear.jadeliquid.client;
++
++import java.util.Map;
++import java.util.WeakHashMap;
++
++import net.minecraft.client.Minecraft;
++import net.minecraft.client.gui.components.AbstractSelectionList;
++import net.minecraft.client.gui.components.AbstractWidget;
++import net.minecraft.client.gui.screens.Screen;
++import net.minecraft.client.renderer.Rect2i;
++import net.minecraft.world.phys.HitResult;
++import snownee.jade.Jade;
++import snownee.jade.gui.PluginsConfigScreen;
++import snownee.jade.gui.PreviewOptionsScreen;
++import snownee.jade.gui.WailaConfigScreen;
++import snownee.jade.gui.config.NotUglyEditBox;
++import snownee.jade.gui.config.OptionsList;
++import snownee.jade.gui.config.OptionsNav;
++import snownee.jade.overlay.OverlayRenderer;
++
++/** Reserve space for a real top-anchored Jade preview, without changing the player's HUD. */
++final class PreviewSpacing {
++    private record Bounds(int top, int height) {}
++    private static final Map<AbstractWidget, Bounds> original = new WeakHashMap<>();
++
++    private PreviewSpacing() {
++    }
++
++    private static boolean isOptions(Screen screen) {
++        return screen != null && (screen.getClass() == WailaConfigScreen.class
++            || screen.getClass() == PluginsConfigScreen.class);
++    }
++
++    static void remember(Screen screen) {
++        if (!isOptions(screen)) {
++            return;
++        }
++        for (var child : screen.children()) {
++            if (child instanceof OptionsList || child instanceof OptionsNav || child instanceof NotUglyEditBox) {
++                AbstractWidget widget = (AbstractWidget) child;
++                original.put(widget, new Bounds(widget.getY(), widget.getHeight()));
++            }
++        }
++    }
++
++    static void beforeRender(Screen screen) {
++        if (!isOptions(screen) || screen.isDragging()
++                || PreviewOptionsScreen.isAdjustingPosition()) {
++            return;
++        }
++        int gap = previewGap(screen);
++        for (var child : screen.children()) {
++            if (!(child instanceof AbstractWidget widget)) {
++                continue;
++            }
++            Bounds box = original.get(widget);
++            if (box == null) {
++                continue;
++            }
++            int top = box.top() + gap;
++            if (widget.getY() != top) {
++                widget.setY(top);
++                if (widget instanceof AbstractSelectionList<?> list) {
++                    // Retain the footer, navigation, scrolling and native list hit testing.
++                    list.setHeight(Math.max(1, box.height() - gap));
++                    list.clampScrollAmount();
++                }
++            }
++        }
++    }
++
++    private static int previewGap(Screen screen) {
++        Minecraft mc = Minecraft.getInstance();
++        if (mc.level == null
++                || !Jade.CONFIG.get().getGeneral().previewOverlay
++                || mc.hitResult == null || mc.hitResult.getType() == HitResult.Type.MISS) {
++            return 0;
++        }
++        // Jade computes this rectangle in GUI coordinates, after accounting for its own scale.
++        // A deliberately moved HUD belongs to the player. Avoid chasing it around the layout.
++        Rect2i rect = OverlayRenderer.rect.rect;
++        if (rect.getWidth() <= 0 || rect.getHeight() <= 0 || rect.getY() < 0 || rect.getY() > 18) {
++            return 0;
++        }
++        return Math.min(screen.height / 3, rect.getY() + rect.getHeight() + 4);
++    }
++}
+diff --git a/src/main/java/com/zfwear/jadeliquid/glass/GlassRenderer.java b/src/main/java/com/zfwear/jadeliquid/glass/GlassRenderer.java
+index 8c3a69ee5fba045920df8084fc3c9c01cb6b4faa..ceb017d381482fe7d9b6bda5d5bc7ecf845f49e7 100644
+--- a/src/main/java/com/zfwear/jadeliquid/glass/GlassRenderer.java
++++ b/src/main/java/com/zfwear/jadeliquid/glass/GlassRenderer.java
+@@ -84,7 +84,8 @@ public final class GlassRenderer {
+      * @return 是否画成功；false 时调用方应回退到原样式
+      */
+     public static boolean draw(GuiGraphics g, float x, float y, float w, float h, float alpha, GlassParams p, float hover) {
+-        if (failed || alpha <= 0.004F) {
++        // Jade can reuse a cached GlassStyle on the first frame after a toggle.
++        if (!JadeLiquidConfig.ENABLED.get() || failed || alpha <= 0.004F) {
+             return false;
+         }
+         ShaderInstance glass = GlassShaders.glass();
+@@ -153,20 +154,20 @@ public final class GlassRenderer {
+         int prevTex1 = RenderSystem.getShaderTexture(1);
+         boolean copied = false;
+         boolean blurred = false;
+-        int sampleTex = 0;
++        int sharpTex = 0;
+         float texScaleX = 1.0F;
+         float texScaleY = 1.0F;
+ 
+         if (blur != null) {
+-            int hw = Math.min((int) Math.ceil((rMaxX - rMinX) * 0.5F), GlassTargets.MAX_HALF_W);
+-            int hh = Math.min((int) Math.ceil((rMaxY - rMinY) * 0.5F), GlassTargets.MAX_HALF_H);
+-            int qw = Math.min((int) Math.ceil(hw * 0.5F), GlassTargets.MAX_HALF_W / 2);
+-            int qh = Math.min((int) Math.ceil(hh * 0.5F), GlassTargets.MAX_HALF_H / 2);
++            // Half and quarter textures share normalized UVs, including odd-sized windows.
++            int hw = Math.min(2 * (int) Math.ceil((rMaxX - rMinX) * 0.25F), GlassTargets.MAX_HALF_W);
++            int hh = Math.min(2 * (int) Math.ceil((rMaxY - rMinY) * 0.25F), GlassTargets.MAX_HALF_H);
++            int qw = hw / 2;
++            int qh = hh / 2;
+             if (hw >= 2 && hh >= 2 && qw >= 1 && qh >= 1 && GlassTargets.ensure(hw, hh, qw, qh)) {
+                 // 先把已排队的绘制刷进主画面，降采样才能取到完整背景。
+                 g.flush();
+                 int prevDraw = GL30.glGetInteger(GL30.GL_DRAW_FRAMEBUFFER_BINDING);
+-                int prevRead = GL30.glGetInteger(GL30.GL_READ_FRAMEBUFFER_BINDING);
+                 int[] viewport = new int[4];
+                 GL11.glGetIntegerv(GL11.GL_VIEWPORT, viewport);
+                 boolean scissor = GL11.glIsEnabled(GL11.GL_SCISSOR_TEST);
+@@ -187,11 +188,11 @@ public final class GlassRenderer {
+                     float hu = hw / (float) GlassTargets.halfW();
+                     float hv = hh / (float) GlassTargets.halfH();
+                     copied = true;
+-                    sampleTex = GlassTargets.halfTex();
++                    sharpTex = GlassTargets.halfTex();
+                     texScaleX = hu;
+                     texScaleY = hv;
+ 
+-                    if (tier.usesBlur()) {
++                    if (tier.usesBlur() && JadeLiquidConfig.FROST.get() > 0.0D) {
+                         float qu = qw / (float) GlassTargets.quarterW();
+                         float qv = qh / (float) GlassTargets.quarterH();
+                         bindTarget(GlassTargets.quarterAFbo(), qw, qh);
+@@ -210,15 +211,11 @@ public final class GlassRenderer {
+                             blurPass(blur, GlassTargets.quarterATex(), 1.0F, 0.0F, 0.0F, qu, qv,
+                                 1.0F / GlassTargets.quarterW(), 1.0F / GlassTargets.quarterH(), 0.0F, 1.0F, 2.0F);
+                         }
+-                        sampleTex = GlassTargets.quarterBTex();
+-                        texScaleX = qu;
+-                        texScaleY = qv;
++                        // Sampler0 must still point at the sharp half-res copy.
+                         blurred = true;
+                     }
+                 } finally {
+-                    GL30.glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, prevRead);
+                     GL30.glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, prevDraw);
+-                    GL30.glBindFramebuffer(GL30.GL_FRAMEBUFFER, prevDraw);
+                     GL11.glViewport(viewport[0], viewport[1], viewport[2], viewport[3]);
+                     if (scissor) {
+                         RenderSystem.enableScissor(sbox[0], sbox[1], sbox[2], sbox[3]);
+@@ -274,10 +271,14 @@ public final class GlassRenderer {
+         set(glass, "TintR", p.tintR + lift);
+         set(glass, "TintG", p.tintG + lift);
+         set(glass, "TintB", p.tintB + lift);
+-        set(glass, "TintAmt", p.tintAmt);
++        // This page uses single-pass white labels on the glass itself. Keep them legible
++        // on pale menus without tinting world tooltips or other Jade panels.
++        boolean ownControl = p == GlassParams.BUTTON
++            && mc.screen instanceof com.zfwear.jadeliquid.client.JadeLiquidConfigScreen;
++        set(glass, "TintAmt", ownControl ? 0.94F : p.tintAmt);
+         // 没有背景拷贝时不能绑主画面：主画面正是当前的绘制目标，会形成 GL 反馈环，绑一张占位贴图。
+-        RenderSystem.setShaderTexture(0, copied ? sampleTex : GlassTargets.dummyTex());
+-        RenderSystem.setShaderTexture(1, blurred ? GlassTargets.quarterBTex() : (copied ? sampleTex : GlassTargets.dummyTex()));
++        RenderSystem.setShaderTexture(0, copied ? sharpTex : GlassTargets.dummyTex());
++        RenderSystem.setShaderTexture(1, blurred ? GlassTargets.quarterBTex() : (copied ? sharpTex : GlassTargets.dummyTex()));
+ 
+         Matrix4f pose = g.pose().last().pose();
+         BufferBuilder builder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
+@@ -328,7 +329,7 @@ public final class GlassRenderer {
+     }
+ 
+     private static void bindTarget(int fbo, int w, int h) {
+-        GL30.glBindFramebuffer(GL30.GL_FRAMEBUFFER, fbo);
++        GL30.glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, fbo);
+         GL11.glViewport(0, 0, w, h);
+     }
+ 
+diff --git a/src/main/java/com/zfwear/jadeliquid/glass/GlassTargets.java b/src/main/java/com/zfwear/jadeliquid/glass/GlassTargets.java
+index d3dcefaadcf960bff218c46c18388b27ec927354..7ad77d6f2236eb2fce297f8a92f8aedb0a40f282 100644
+--- a/src/main/java/com/zfwear/jadeliquid/glass/GlassTargets.java
++++ b/src/main/java/com/zfwear/jadeliquid/glass/GlassTargets.java
+@@ -30,10 +30,10 @@ public final class GlassTargets {
+     }
+ 
+     public static boolean ensure(int hw, int hh, int qw, int qh) {
+-        int a = roundUp(hw, 32);
+-        int b = roundUp(hh, 32);
+-        int c = roundUp(qw, 16);
+-        int d = roundUp(qh, 16);
++        int a = Math.max(halfW, roundUp(hw, 32));
++        int b = Math.max(halfH, roundUp(hh, 32));
++        int c = Math.max(qW, roundUp(qw, 16));
++        int d = Math.max(qH, roundUp(qh, 16));
+         if (halfTex == 0 || a > halfW || b > halfH) {
+             int[] created = createTarget(a, b);
+             if (created == null) {
+@@ -178,7 +178,7 @@ public final class GlassTargets {
+             return null;
+         }
+         int prevTex = GL11.glGetInteger(GL11.GL_TEXTURE_BINDING_2D);
+-        int prevFbo = GL11.glGetInteger(GL30.GL_FRAMEBUFFER_BINDING);
++        int prevDraw = GL11.glGetInteger(GL30.GL_DRAW_FRAMEBUFFER_BINDING);
+         GL11.glBindTexture(GL11.GL_TEXTURE_2D, tex);
+         GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MIN_FILTER, GL11.GL_LINEAR);
+         GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER, GL11.GL_LINEAR);
+@@ -186,10 +186,10 @@ public final class GlassTargets {
+         GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_WRAP_T, GL12.GL_CLAMP_TO_EDGE);
+         GL11.glTexImage2D(GL11.GL_TEXTURE_2D, 0, GL11.GL_RGBA8, width, height, 0,
+             GL11.GL_RGBA, GL11.GL_UNSIGNED_BYTE, (java.nio.ByteBuffer) null);
+-        GL30.glBindFramebuffer(GL30.GL_FRAMEBUFFER, fbo);
+-        GL30.glFramebufferTexture2D(GL30.GL_FRAMEBUFFER, GL30.GL_COLOR_ATTACHMENT0, GL11.GL_TEXTURE_2D, tex, 0);
+-        int status = GL30.glCheckFramebufferStatus(GL30.GL_FRAMEBUFFER);
+-        GL30.glBindFramebuffer(GL30.GL_FRAMEBUFFER, prevFbo);
++        GL30.glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, fbo);
++        GL30.glFramebufferTexture2D(GL30.GL_DRAW_FRAMEBUFFER, GL30.GL_COLOR_ATTACHMENT0, GL11.GL_TEXTURE_2D, tex, 0);
++        int status = GL30.glCheckFramebufferStatus(GL30.GL_DRAW_FRAMEBUFFER);
++        GL30.glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, prevDraw);
+         GL11.glBindTexture(GL11.GL_TEXTURE_2D, prevTex);
+         if (status != GL30.GL_FRAMEBUFFER_COMPLETE) {
+             GL30.glDeleteFramebuffers(fbo);
+diff --git a/src/main/java/com/zfwear/jadeliquid/mixin/AbstractButtonMixin.java b/src/main/java/com/zfwear/jadeliquid/mixin/AbstractButtonMixin.java
+index 793a4a59f16fa7652d8863a3b1860a844471f5f0..0a4b132890bb2c2ee73c15c3c373b6a8e356fdbf 100644
+--- a/src/main/java/com/zfwear/jadeliquid/mixin/AbstractButtonMixin.java
++++ b/src/main/java/com/zfwear/jadeliquid/mixin/AbstractButtonMixin.java
+@@ -39,7 +39,16 @@ public abstract class AbstractButtonMixin extends AbstractWidget {
+             jl$hover += (target - jl$hover) * (1.0F - (float) Math.exp(-dt * 16.0D));
+             if (GuiGlass.drawButton(g, getX(), getY(), getWidth(), getHeight(), jl$hover, active, alpha)) {
+                 int color = (active ? 0xFFFFFF : 0xA0A0A0) | (Mth.ceil(alpha * 255.0F) << 24);
+-                ((AbstractButton) (Object) this).renderString(g, Minecraft.getInstance().font, color);
++                Minecraft game = Minecraft.getInstance();
++                int labelWidth = game.font.width(getMessage());
++                if (game.screen instanceof com.zfwear.jadeliquid.client.JadeLiquidConfigScreen
++                        && labelWidth <= getWidth() - 4) {
++                    g.drawString(game.font, getMessage(), getX() + (getWidth() - labelWidth) / 2,
++                            getY() + (getHeight() - game.font.lineHeight) / 2, color, false);
++                } else {
++                    // Keep scrolling text available for external translations and wider fonts.
++                    ((AbstractButton) (Object) this).renderString(g, game.font, color);
++                }
+                 ci.cancel();
+             }
+         } catch (Throwable t) {
+diff --git a/src/main/java/com/zfwear/jadeliquid/mixin/JadeOverlayMixin.java b/src/main/java/com/zfwear/jadeliquid/mixin/JadeOverlayMixin.java
+new file mode 100644
+index 0000000000000000000000000000000000000000..f45ec12458f7d3f429408d9b4be21c2256c7f11c
+--- /dev/null
++++ b/src/main/java/com/zfwear/jadeliquid/mixin/JadeOverlayMixin.java
+@@ -0,0 +1,22 @@
++package com.zfwear.jadeliquid.mixin;
++
++import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
++import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
++import com.zfwear.jadeliquid.motion.MotionController;
++import net.minecraft.client.gui.GuiGraphics;
++import org.spongepowered.asm.mixin.Mixin;
++import org.spongepowered.asm.mixin.injection.At;
++import snownee.jade.impl.ui.BoxElement;
++import snownee.jade.overlay.OverlayRenderer;
++
++/** Only wrap Jade's top-level tooltip draw. Child boxes and other screens are untouched. */
++@Mixin(value = OverlayRenderer.class, remap = false)
++public abstract class JadeOverlayMixin {
++    @WrapOperation(method = "renderOverlay", at = @At(value = "INVOKE",
++        target = "Lsnownee/jade/impl/ui/BoxElement;render(Lnet/minecraft/client/gui/GuiGraphics;FFFF)V"),
++        remap = false, require = 0)
++    private static void jl$drawPanel(BoxElement root, GuiGraphics g, float x, float y, float w, float h,
++                                     Operation<Void> original) {
++        MotionController.INSTANCE.drawCurrent(root, g, x, y, w, h, original);
++    }
++}
+diff --git a/src/main/java/com/zfwear/jadeliquid/motion/MotionController.java b/src/main/java/com/zfwear/jadeliquid/motion/MotionController.java
+index 12c16eac6e7f30daa973f92154e00207caabf62c..f96dd4b04a32f618cc27a162c69a40c1cc9891cf 100644
+--- a/src/main/java/com/zfwear/jadeliquid/motion/MotionController.java
++++ b/src/main/java/com/zfwear/jadeliquid/motion/MotionController.java
+@@ -1,5 +1,6 @@
+ package com.zfwear.jadeliquid.motion;
+ 
++import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+ import com.mojang.blaze3d.systems.RenderSystem;
+ import com.mojang.logging.LogUtils;
+ import com.zfwear.jadeliquid.JadeLiquidConfig;
+@@ -81,8 +82,15 @@ public final class MotionController
+     private Phase phase = Phase.IDLE;
+     private long phaseStart;
+     private float delayMs;
+-    private boolean posePushed;
+-    private float savedAlpha;
++    // A later Jade callback can cancel rendering. Only touch alpha and the pose
++    // stack inside the actual draw, never in the before/after callback pair.
++    private GuiGraphics pendingGraphics;
++    private float pendingAlpha;
++    private float pendingScale;
++    private float pendingOffset;
++    private float pivotX;
++    private float pivotY;
++    private IBoxElement drawnRoot;
+     private long lastCall;
+     private float frameMs = 16.0F;
+     private boolean failed;
+@@ -100,6 +108,8 @@ public final class MotionController
+ 
+     @Override
+     public boolean beforeRender(IBoxElement root, TooltipRect rect, GuiGraphics g, Accessor<?> accessor) {
++        pendingGraphics = null;
++        drawnRoot = null;
+         ThemeHook.ensureStyles();
+         if (failed || !JadeLiquidConfig.ENABLED.get()) {
+             reset();
+@@ -110,27 +120,18 @@ public final class MotionController
+         } catch (Throwable t) {
+             failed = true;
+             LOGGER.warn("[jadeliquid] 动效异常，已停用本模组动效（不崩溃）", t);
+-            if (posePushed) {
+-                g.pose().popPose();
+-                posePushed = false;
+-                OverlayRenderer.alpha = savedAlpha;
+-            }
++            pendingGraphics = null;
+             return false;
+         }
+     }
+ 
+     @Override
+     public void afterRender(IBoxElement root, TooltipRect rect, GuiGraphics g, Accessor<?> accessor) {
+-        if (posePushed) {
+-            g.pose().popPose();
+-            posePushed = false;
+-        }
+-        if (phase == Phase.EXIT) {
+-            // 退场期间把 Jade 自己的透明度顶住，让它继续把旧面板交给回调，直到退场结束。
+-            OverlayRenderer.alpha = 1.0F;
++        pendingGraphics = null;
++        if (drawnRoot != root || phase == Phase.EXIT) {
+             return;
+         }
+-        OverlayRenderer.alpha = savedAlpha;
++        drawnRoot = null;
+         shownRoot = root;
+         sx = rect.rect.getX();
+         sy = rect.rect.getY();
+@@ -256,7 +257,6 @@ public final class MotionController
+                     phase = Phase.IDLE;
+                     shownRoot = null;
+                     prevRoot = null;
+-                    OverlayRenderer.alpha = 0.0F;
+                     return true;
+                 }
+                 apply(g, rect, 1.0F - Easing.smoothstep(t), 1.0F - 0.03F * t, 0.0F);
+@@ -345,37 +345,69 @@ public final class MotionController
+         Minecraft mc = Minecraft.getInstance();
+         Screen screen = mc.screen;
+         float z = screen == null ? 1.0F : (ClientProxy.shouldShowAfterGui(mc, screen) ? 100.0F : -999.0F);
+-        float prev = OverlayRenderer.alpha;
+-        OverlayRenderer.alpha = alpha;
++        float previous = OverlayRenderer.alpha;
+         g.pose().pushPose();
+-        g.pose().translate(x, y, z);
+-        if (scale != 1.0F) {
+-            g.pose().scale(scale, scale, 1.0F);
+-        }
+-        RenderSystem.enableBlend();
+-        float maxW = w / scale;
+-        float maxH = h / scale;
+-        if (root.getStyle().hasRoundCorner()) {
+-            maxW -= 2.0F;
+-            maxH -= 2.0F;
++        try {
++            OverlayRenderer.alpha = alpha;
++            g.pose().translate(x, y, z);
++            if (scale != 1.0F) {
++                g.pose().scale(scale, scale, 1.0F);
++            }
++            RenderSystem.enableBlend();
++            float padding = root.getStyle().hasRoundCorner() ? 2.0F : 0.0F;
++            root.render(g, 0.0F, 0.0F, w / scale - padding, h / scale - padding);
++            OverlayRenderer.shown = true;
++        } finally {
++            if (OverlayRenderer.alpha == alpha) {
++                OverlayRenderer.alpha = previous;
++            }
++            g.pose().popPose();
+         }
+-        root.render(g, 0.0F, 0.0F, maxW, maxH);
+-        g.pose().popPose();
+-        OverlayRenderer.alpha = prev;
+-        OverlayRenderer.shown = true;
+     }
+ 
+     private void apply(GuiGraphics g, TooltipRect rect, float alpha, float scale, float offsetY) {
+-        savedAlpha = OverlayRenderer.alpha;
+-        OverlayRenderer.alpha = alpha;
+-        if (scale != 1.0F || offsetY != 0.0F) {
+-            float cx = rect.rect.getX() + rect.rect.getWidth() * 0.5F;
+-            float cy = rect.rect.getY() + rect.rect.getHeight() * 0.5F;
++        float unit = rect.scale > 0.01F ? rect.scale : 1.0F;
++        pendingAlpha = alpha;
++        pendingScale = scale;
++        // Jade has already moved to the panel's origin and applied its own scale at draw time.
++        pivotX = rect.rect.getWidth() * 0.5F / unit;
++        pivotY = rect.rect.getHeight() * 0.5F / unit;
++        pendingOffset = offsetY / unit;
++        pendingGraphics = g;
++    }
++
++    /** The only scope where we temporarily change native Jade state for the current panel. */
++    public void drawCurrent(IBoxElement root, GuiGraphics g, float x, float y, float w, float h,
++                            Operation<Void> original) {
++        boolean planned = pendingGraphics != null && pendingGraphics == g;
++        pendingGraphics = null;
++        if (!planned || !JadeLiquidConfig.ENABLED.get()) {
++            original.call(root, g, x, y, w, h);
++            return;
++        }
++        float previous = OverlayRenderer.alpha;
++        float alpha = pendingAlpha;
++        boolean transform = pendingScale != 1.0F || pendingOffset != 0.0F;
++        if (transform) {
+             g.pose().pushPose();
+-            g.pose().translate(cx, cy + offsetY, 0.0F);
+-            g.pose().scale(scale, scale, 1.0F);
+-            g.pose().translate(-cx, -cy, 0.0F);
+-            posePushed = true;
++        }
++        try {
++            if (transform) {
++                g.pose().translate(pivotX, pivotY + pendingOffset, 0.0F);
++                g.pose().scale(pendingScale, pendingScale, 1.0F);
++                g.pose().translate(-pivotX, -pivotY, 0.0F);
++            }
++            OverlayRenderer.alpha = alpha;
++            original.call(root, g, x, y, w, h);
++            drawnRoot = root;
++        } finally {
++            // If another renderer deliberately changed the value, leave its decision intact.
++            if (OverlayRenderer.alpha == alpha) {
++                OverlayRenderer.alpha = previous;
++            }
++            if (transform) {
++                g.pose().popPose();
++            }
+         }
+     }
+ 
+diff --git a/src/main/resources/META-INF/neoforge.mods.toml b/src/main/resources/META-INF/neoforge.mods.toml
+index dd9d0784a15dd77343f6243daf36c8628a387c59..7095569afd058c1b45a90bbe099cfa90924e2d88 100644
+--- a/src/main/resources/META-INF/neoforge.mods.toml
++++ b/src/main/resources/META-INF/neoforge.mods.toml
+@@ -4,11 +4,11 @@ license="MIT"
+ 
+ [[mods]]
+ modId="jadeliquid"
+-version="0.1.0"
++version="0.1.0-mqs352"
+ displayName="Jade Liquid"
+ authors="Zfwear"
+ displayTest="IGNORE_ALL_VERSION"
+-description='''Jade 的补丁模组（前置：Jade，仅客户端）：启动时先检索本机是否装有 Jade，未安装则不注册任何内容。准星落到新目标后先延迟 120~180 毫秒再以弹簧动效入场，同类目标之间交叉淡化；面板换成实时区域磨砂的液态玻璃（圆角、边缘折射、高光描边、流光），进度条与血条改成液态玻璃管，Jade 配置界面玻璃化。延迟期间零绘制，玻璃只处理面板所在矩形，不做整屏后处理。'''
++description='''Jade 客户端扩展。液态玻璃默认关闭，保留常规信息框和原版红心。可在 Jade 设置中手动开启磨砂面板、目标切换动效、液态进度条和血条，并调整画质档位。'''
+ 
+ [[mixins]]
+ config="jadeliquid.mixins.json"
+diff --git a/src/main/resources/assets/jadeliquid/lang/en_us.json b/src/main/resources/assets/jadeliquid/lang/en_us.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..5bc4375a2b885c72c6d8a60c62d03f04dc639a47
+--- /dev/null
++++ b/src/main/resources/assets/jadeliquid/lang/en_us.json
+@@ -0,0 +1,31 @@
++{
++  "jadeliquid.title": "Jade Liquid settings",
++  "jadeliquid.tier.off": "Off",
++  "jadeliquid.tier.off.info": "Keep the original Jade appearance.",
++  "jadeliquid.tier.lite": "Lite",
++  "jadeliquid.tier.lite.info": "Tint and outline only, without blur.",
++  "jadeliquid.tier.standard": "Standard",
++  "jadeliquid.tier.standard.info": "Frost just the area underneath the panel.",
++  "jadeliquid.tier.high": "High",
++  "jadeliquid.tier.high.info": "Frost with optional refraction and shimmer.",
++  "jadeliquid.pixels": "%s px",
++  "jadeliquid.milliseconds": "%s ms",
++  "jadeliquid.enabled": "Jade Liquid",
++  "jadeliquid.tier": "Glass quality",
++  "jadeliquid.auto": "Auto quality",
++  "jadeliquid.refraction": "Refraction",
++  "jadeliquid.shimmer": "Shimmer (High)",
++  "jadeliquid.panels": "Glass panels",
++  "jadeliquid.buttons": "Glass controls",
++  "jadeliquid.radius": "Corner radius",
++  "jadeliquid.bevel": "Bevel",
++  "jadeliquid.delay": "Tooltip delay",
++  "jadeliquid.entrance": "Spring in",
++  "jadeliquid.exit": "Fade out",
++  "jadeliquid.crossfade": "Crossfade",
++  "jadeliquid.adaptive": "Adaptive delay",
++  "jadeliquid.progress": "Liquid progress",
++  "jadeliquid.health": "Liquid health",
++  "jadeliquid.frost": "Frost",
++  "jadeliquid.modernui": "ModernUI blur"
++}
+diff --git a/src/main/resources/assets/jadeliquid/lang/zh_cn.json b/src/main/resources/assets/jadeliquid/lang/zh_cn.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..9cf22c2c8c3c0da366d0252fa4fcaf30cdc1b7af
+--- /dev/null
++++ b/src/main/resources/assets/jadeliquid/lang/zh_cn.json
+@@ -0,0 +1,31 @@
++{
++  "jadeliquid.title": "Jade Liquid 设置",
++  "jadeliquid.tier.off": "关",
++  "jadeliquid.tier.off.info": "使用 Jade 原有样式。",
++  "jadeliquid.tier.lite": "轻量",
++  "jadeliquid.tier.lite.info": "只着色和描边，不做模糊处理。",
++  "jadeliquid.tier.standard": "标准",
++  "jadeliquid.tier.standard.info": "只在面板范围内添加磨砂效果。",
++  "jadeliquid.tier.high": "高",
++  "jadeliquid.tier.high.info": "磨砂效果，可单独开关边缘折射和流光。",
++  "jadeliquid.pixels": "%s 像素",
++  "jadeliquid.milliseconds": "%s 毫秒",
++  "jadeliquid.enabled": "总开关",
++  "jadeliquid.tier": "玻璃档位",
++  "jadeliquid.auto": "卡顿自动降档",
++  "jadeliquid.refraction": "边缘折射",
++  "jadeliquid.shimmer": "流光（高档位）",
++  "jadeliquid.panels": "玻璃面板",
++  "jadeliquid.buttons": "玻璃按钮和滑块",
++  "jadeliquid.radius": "面板圆角",
++  "jadeliquid.bevel": "边缘斜面",
++  "jadeliquid.delay": "悬浮窗延迟",
++  "jadeliquid.entrance": "弹簧入场",
++  "jadeliquid.exit": "淡出退场",
++  "jadeliquid.crossfade": "同类目标渐变",
++  "jadeliquid.adaptive": "自适应延迟",
++  "jadeliquid.progress": "液态进度条",
++  "jadeliquid.health": "液态血条",
++  "jadeliquid.frost": "中心磨砂",
++  "jadeliquid.modernui": "ModernUI 模糊联动"
++}
+diff --git a/src/main/resources/jadeliquid.mixins.json b/src/main/resources/jadeliquid.mixins.json
+index e684a83093b280acc2c52abb810b20f106922ccf..a6a58597f880b5774da73e3af54d692bcc804001 100644
+--- a/src/main/resources/jadeliquid.mixins.json
++++ b/src/main/resources/jadeliquid.mixins.json
+@@ -4,6 +4,7 @@
+   "package": "com.zfwear.jadeliquid.mixin",
+   "compatibilityLevel": "JAVA_21",
+   "client": [
++    "JadeOverlayMixin",
+     "ProgressStyleAccessor",
+     "ProgressElementMixin",
+     "HealthElementMixin",

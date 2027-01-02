@@ -1,0 +1,276 @@
+{
+  "purpose": "3.5.2 offline review candidate only",
+  "published": false,
+  "signatures_created": 0,
+  "toolchain": {
+    "python": "3.14.6",
+    "zlib": "1.3.1.zlib-ng",
+    "zlib-ng": "2.2.4",
+    "jdk": "21.0.10"
+  },
+  "source": "3.5.1",
+  "target": "3.5.2",
+  "old_version_policy": "Keep existing verified 3.5.0 -> 3.5.1 and its original delta intact",
+  "manual_review": [
+    "in-game menu, voice, Jade Liquid, and Android",
+    "authorized signing and route tests"
+  ],
+  "input_locks": "6839bec2b7b7fc231eb56d370c9d148acdd33e84ea48acd11e00305a15af1885",
+  "changed_files": {
+    "kubejs/config/client.json": "a37e5b12061e92a104768c489c6586f0dbf6b115824f0c20d3455d6ff9c54ef1",
+    "mods/jadeliquid-0.1.0-mqs352.jar": "8b37a782fccb08d8ff3f6532b8e2646852c0be31fd2f35d5f38f8916414f8548",
+    "mods/motiquies-menus-0.2.11.jar": "f192057bb7dfb4aa1f49bf1be52e1a8dade67f0f284782357dd524c5b4ebf291",
+    "mods/motiquies-update-recovery-1.0.0.jar": "db4ade1372883427f274e0cd8bf93675010c8744724bcdc187c96e820ccc3775",
+    "mods/motiquies-updater.jar": "68a4a3aa0ec0f5817ac508edfb82b908cbf25260a1a2ef679ef5d0ecd54381ab"
+  },
+  "build": {
+    "overlays": {
+      "mods/jadeliquid-0.1.0-mqs352.jar": "8b37a782fccb08d8ff3f6532b8e2646852c0be31fd2f35d5f38f8916414f8548",
+      "retry/AddressLabel.java": "068a4c360049dbcb207e92e3b009987df8ca6182871f9b2cdfe7deeacf47ace8",
+      "menus/JadeCreditTextMixin.java": "9acbfcad49272a6a4745e4fa55a1cf0a30b35a37a49ed4d33561889dcf9cc130",
+      "menus/JadeHomeTextMixin.java": "34633fa6101b7d57d3e7eb6aa569931880b854d605c2de4df9de8aceb8dc3e91",
+      "menus/JadeNavTextMixin.java": "5fe06a655ae3a4786d7513d418140c32ed8fbcf9c50be6ee9ccd3488848301ca",
+      "menus/JadeOptionTextMixin.java": "8a1ebd60368037b19482955a95d75e00883e8ad53d6e8e13ff872ae286213b2c",
+      "menus/MenuTheme.java": "37fb31252854f723677761a483374c3acb4b210eb071113a3c169856eeb6e1c8",
+      "menus/VoiceBounds.java": "703005870b3cdd62c71a347d72ee7d2a4566a1ca9945751855c49d20d861a7a2",
+      "menus/VoiceDialogMixin.java": "231b7614731f0c41b1e503b270398fb8b0eca8804a87c8013add02bc39cf373b",
+      "menus/VoiceFrameMixin.java": "8d2c89c35ed64f5f986c4e23f31eba1596369c0c85f271bb9cc25d77c73f56aa",
+      "menus/VoiceIconMixin.java": "6dae15e5b05cc287d032e99eecdf93d83d3ceaa2043878f1053333cd89d61fa6",
+      "menus/VoiceIntroMixin.java": "8bfee1171ff9ce3c619503d7abeaf2a86626b56c347a39da71fc99172c195ea1",
+      "menus/VoiceMeterMixin.java": "6b650b739640edcd54cdd413e3c6732f94f24122a4d9618f84f4c0022b4df989",
+      "menus/VoicePttMixin.java": "90e80e57fa699d045f0ea6b2fa1c016a30f0f0fce4458733fe082d2471274562",
+      "menus/VoiceSurface.java": "669c3d225f4365533525c1227f52d4d0ce13a82bb3d8aca5c88e546d772375d5",
+      "assets/voicechat/lang/zh_cn.json": "40d7b154636df4d3d662decce9b1e1def737dc656f25378756d461a3d5939bfa",
+      "mods/motiquies-updater.jar": "68a4a3aa0ec0f5817ac508edfb82b908cbf25260a1a2ef679ef5d0ecd54381ab"
+    },
+    "client_mixins": [
+      "VoiceFrameMixin",
+      "VoiceDialogMixin",
+      "VoiceIntroMixin",
+      "VoicePttMixin",
+      "VoiceIconMixin",
+      "VoiceMeterMixin",
+      "JadeHomeTextMixin",
+      "JadeCreditTextMixin",
+      "JadeOptionTextMixin",
+      "JadeNavTextMixin"
+    ],
+    "confirmation_checks": 27,
+    "compiled_sources": {
+      "AddressLabel.java": "068a4c360049dbcb207e92e3b009987df8ca6182871f9b2cdfe7deeacf47ace8",
+      "Checkpoints.java": "22e3a02d5f5aaab18e19ec1687787a7b35caf5d573a7fbc497c6cee4283bac6f",
+      "ClientControls.java": "58cb7513d6070861ed2f2cdbe733290d4d03a209bd044ce645d665a1a8fbb915",
+      "CompatibleBootstrap.java": "9926b8421455362c5e69f3f260c8cef59a6e32cb506565905d996a7ece2a855f",
+      "ControlPlan.java": "5bac3394bd1d52313756716eed9679cd73b6fe8f7e6aa6cc43235a47ea9f8c41",
+      "JadeCreditTextMixin.java": "9acbfcad49272a6a4745e4fa55a1cf0a30b35a37a49ed4d33561889dcf9cc130",
+      "JadeHomeTextMixin.java": "34633fa6101b7d57d3e7eb6aa569931880b854d605c2de4df9de8aceb8dc3e91",
+      "JadeNavTextMixin.java": "5fe06a655ae3a4786d7513d418140c32ed8fbcf9c50be6ee9ccd3488848301ca",
+      "JadeOptionTextMixin.java": "8a1ebd60368037b19482955a95d75e00883e8ad53d6e8e13ff872ae286213b2c",
+      "ManualInstall.java": "538daf9cd85922ee7c7bb92ac370d2549e3659cffe36936cc81b8015976c4c27",
+      "ManualReview.java": "257fbe287270f25d1b314de4c8b925589b7ace7ba4b8bca61932b774b746d9af",
+      "MenuTheme.java": "e5d14c475181bdaff0130fe2d594df65caad7e030bfb8fcdcf565d84f9e7495b",
+      "PackUpdate.java": "6f4726d92055ff4ae90f6d3ebb518474994d1e45db52fb5bdf350d24a591bd82",
+      "RetryClient.java": "28a817454aedd3ed40739674fb1677efa3586c8dc004dbe314592e46fbeebf25",
+      "UpdateConfirmation.java": "9aac2d594e1a6ed38bd651d0b2b1485286df8194dea4df5115fc785340aeeb35",
+      "UpdaterBootstrapMigration.java": "9049b924cb00d765e7c945a2c912680af4d8dca0a50178d4975c63f515df07e2",
+      "UpdateScreen.java": "58586661b0777921193258285c761527f60d8561ae29e6dc3016fda06079695c",
+      "VoiceBounds.java": "703005870b3cdd62c71a347d72ee7d2a4566a1ca9945751855c49d20d861a7a2",
+      "VoiceDialogMixin.java": "231b7614731f0c41b1e503b270398fb8b0eca8804a87c8013add02bc39cf373b",
+      "VoiceFrameMixin.java": "8d2c89c35ed64f5f986c4e23f31eba1596369c0c85f271bb9cc25d77c73f56aa",
+      "VoiceIconMixin.java": "6dae15e5b05cc287d032e99eecdf93d83d3ceaa2043878f1053333cd89d61fa6",
+      "VoiceIntroMixin.java": "8bfee1171ff9ce3c619503d7abeaf2a86626b56c347a39da71fc99172c195ea1",
+      "VoiceMeterMixin.java": "6b650b739640edcd54cdd413e3c6732f94f24122a4d9618f84f4c0022b4df989",
+      "VoicePttMixin.java": "90e80e57fa699d045f0ea6b2fa1c016a30f0f0fce4458733fe082d2471274562",
+      "VoiceSurface.java": "669c3d225f4365533525c1227f52d4d0ce13a82bb3d8aca5c88e546d772375d5",
+      "WindowTitle.java": "06eb907efcf551cd321aab7af4d8281b426d74c37a72388005e54aaa44fb6de6"
+    }
+  },
+  "release_notes_sha256": "394dcf5d697172fe8925cbdc5112dafe5f1f99c7f4e60cc3792b1dcfec8cf56d",
+  "historical_mq1": {
+    "Motiquies-3.5.1-CurseForge.zip": "c794badfea6b78bad3cdc5972073c68e40cd431a3025ac55b7f729c673b287c9",
+    "3.5.0.unsigned": "b161ab58855bc3f8621ce196d8edb436bd8acc53ea092aa94d8e5c6b06bd1acd",
+    "3.5.1.unsigned": "8ddd4a10fad000dbefa2c6b8cef7614db372a1b5fafdd409083c87796dad9827"
+  },
+  "full": {
+    "Motiquies-3.5.2-CurseForge.zip": "344ae07d1405e3d7824c9ac05edffa265b9929879cd0fc8117f307e4ffe3ebe4",
+    "Motiquies-3.5.2-PCL2-portable.zip": "e33dc95f169379caa4518c8066316310e086b857b0462a7902d45dc12924acc9"
+  },
+  "packages": {
+    "standard_changed": [
+      "manifest.json",
+      "overrides/.motiquies-update/current",
+      "overrides/kubejs/config/client.json",
+      "overrides/mods/jadeliquid-0.1.0-mqs352.jar",
+      "overrides/mods/motiquies-menus-0.2.11.jar",
+      "overrides/mods/motiquies-update-recovery-1.0.0.jar",
+      "overrides/mods/motiquies-updater.jar",
+      "安装及动作资源包说明.txt"
+    ],
+    "portable_changed": [
+      "modpack.zip",
+      "patch/install_recovery.py",
+      "patch/rc4b-sizes.json",
+      "使用说明.txt"
+    ],
+    "mod_count_with_author_downloads": 314,
+    "upstream": [
+      "DnDesires-1.21.1-2.3a-BETA.jar",
+      "kaleidoscopedoll-1.4.2-neoforge+mc1.21.1.jar"
+    ]
+  },
+  "mq1_payloads": [
+    "kubejs/config/client.json",
+    "mods/jadeliquid-0.1.0-mqs352.jar",
+    "mods/motiquies-menus-0.2.11.jar",
+    "mods/motiquies-update-recovery-1.0.0.jar"
+  ],
+  "bootstrap_handoff": {
+    "target": "68a4a3aa0ec0f5817ac508edfb82b908cbf25260a1a2ef679ef5d0ecd54381ab",
+    "source_351": "aa46e8ff685ef8f53f9cb33f9a1ab7a109d85fc1f69089149931ea44408c65d5",
+    "installer": "direct",
+    "automatic": "menu embedded -> confirmed startup -> normal exit",
+    "legacy_sdk_reproduction": "3.5.1 byte identical",
+    "engine_unchanged": "f13281c5853b42a5c8666f879b18672959384051d6ce1e813704629c5350b6e8",
+    "files_not_in_mq1": [
+      "mods/motiquies-updater.jar"
+    ]
+  },
+  "unsigned_mq1": {
+    "Motiquies-3.5.2-CurseForge.zip": "9e3132779d94e05a4337f00f8b4e57a7880c1e93102354f5e4f37f332bec65c3",
+    "3.5.1.unsigned": "82bdfce17351d3840a89ff38b925691d098aadd3715774ca2f4520464bcccec1",
+    "3.5.2.unsigned": "87e7ba02245786c9910ed87ac2d959a9e60f7117061a3331ee0cd10a4b5b4442"
+  },
+  "delta_bytes": 423313,
+  "installation": [
+    "nested pack and launcher verified",
+    "first install uses fixed Motiquies instance name",
+    "unowned game directory preserved",
+    "options.txt preserved",
+    "servers.dat preserved",
+    "xaero preserved",
+    "config/jei/world preserved",
+    ".motiquies-update/hold preserved",
+    "restart",
+    "first",
+    "verified",
+    "314 JARs with both local upstream fixtures",
+    "partial JAR restored",
+    "installed",
+    "consumed",
+    "played"
+  ],
+  "upgrade_qa": {
+    "controls": "default, held, custom chords and repeated migration passed",
+    "core": {
+      "3.5.1": 27,
+      "3.5.2": 27
+    },
+    "signed_350_to_351": {
+      "chain": "3.5.0 -> 3.5.1 confirmed; 3.5.2 acknowledged; 314 JARs match",
+      "legacy-boot": "3.5.1 confirmed; all 313 JARs match",
+      "switch-off": "paused; no request attempted",
+      "manual-hold": "paused; no request attempted",
+      "bad-signature": "old release preserved; error recorded",
+      "timeout-350": "old release preserved; error recorded",
+      "interrupted-350": "restored to 3.5.0 and paused"
+    },
+    "unsigned_transaction_351_to_352": {
+      "clean": "3.5.2 acknowledged; 314 JARs match",
+      "custom-title": "3.5.2 acknowledged; 314 JARs match",
+      "flat-config": "3.5.2 acknowledged; 314 JARs match",
+      "incomplete": "restored; re-entry held; retry available",
+      "rollback": "restored; re-entry held; retry available",
+      "retry": "3.5.2 acknowledged; 314 JARs match",
+      "mirror": "3.5.2 acknowledged; 314 JARs match",
+      "off": "paused; no request attempted",
+      "hold": "paused; no request attempted",
+      "offline": "no commit; local files retained",
+      "timeout": "no commit; local files retained",
+      "badrange": "no commit; local files retained",
+      "modified": "no commit; local files retained",
+      "extra": "no commit; local files retained",
+      "disabled": "no commit; local files retained",
+      "tampered": "no commit; local files retained",
+      "config": "no commit; local files retained",
+      "addon-conflict": "no commit; local files retained",
+      "addon-preinstalled": "3.5.2 acknowledged; 314 JARs match",
+      "addon-disabled": "no commit; local files retained",
+      "addon-renamed": "no commit; local files retained",
+      "windows": "shutdown handoff, backup verified, repeat skipped, next cold-start double timeout preserved",
+      "non-windows": "shutdown handoff, backup verified, repeat skipped, next cold-start double timeout preserved",
+      "custom": "custom retained",
+      "bad-backup": "backup refused",
+      "bad-worker": "untrusted worker refused before execution, failure recorded",
+      "disable-after-schedule": "user paused before exit; worker not launched",
+      "hold-after-schedule": "user paused before exit; worker not launched",
+      "hold-before-confirm": "healthy transaction committed; later hold retained, no fetch or replacement",
+      "disabled-before-confirm": "3.5.2 acknowledged; 314 JARs match",
+      "newer-bootstrap": "3.5.2 acknowledged; 314 JARs match"
+    },
+    "bridge_history": {
+      "3.4.3-stock": {
+        "signed": [
+          "3.4.3",
+          "3.4.5",
+          "3.5.0",
+          "3.5.1"
+        ],
+        "bridge_warm_cache_accepted": true,
+        "simulated_new_loader_for_warm_cache": false,
+        "author_timeout_retried": false,
+        "draft_transaction": "3.5.2",
+        "bootstrap": "68a4a3aa0ec0f5817ac508edfb82b908cbf25260a1a2ef679ef5d0ecd54381ab",
+        "jar_count": 314,
+        "personal_files": 13
+      },
+      "3.4.4-stock": {
+        "signed": [
+          "3.4.4",
+          "3.4.5",
+          "3.5.0",
+          "3.5.1"
+        ],
+        "bridge_warm_cache_accepted": true,
+        "simulated_new_loader_for_warm_cache": false,
+        "author_timeout_retried": true,
+        "draft_transaction": "3.5.2",
+        "bootstrap": "68a4a3aa0ec0f5817ac508edfb82b908cbf25260a1a2ef679ef5d0ecd54381ab",
+        "jar_count": 314,
+        "personal_files": 13
+      },
+      "3.4.3-new-prefetch": {
+        "signed": [
+          "3.4.3",
+          "3.4.5",
+          "3.5.0",
+          "3.5.1"
+        ],
+        "bridge_warm_cache_accepted": true,
+        "simulated_new_loader_for_warm_cache": true,
+        "author_timeout_retried": true,
+        "draft_transaction": "3.5.2",
+        "bootstrap": "68a4a3aa0ec0f5817ac508edfb82b908cbf25260a1a2ef679ef5d0ecd54381ab",
+        "jar_count": 314,
+        "personal_files": 13
+      }
+    },
+    "retained_legacy_helper": "3.5.0 -> 3.5.1 confirmed; 3.5.2 acknowledged; 314 JARs match",
+    "superseded_rollback": {
+      "thorough": "RECOVERED 3.5.2 rejected=76",
+      "hmcl": "RECOVERED 3.5.2 rejected=0",
+      "native": "RECOVERED 3.5.2 rejected=0",
+      "frames": "RECOVERED 3.5.2 45 stable frames, no repeated startup, off/on",
+      "loader-351": "RECOVERED 3.5.2 45 stable frames, no repeated startup, off/on; replaced aa46e8ff",
+      "loader-350": "RECOVERED 3.5.2 45 stable frames, no repeated startup, off/on; replaced e48016f6",
+      "native-351": "RECOVERED 3.5.2 45 stable frames, no repeated startup, off/on; replaced aa46e8ff",
+      "unknown": "RETAINED BOOTSTRAP",
+      "same-length": "RETAINED DIGEST",
+      "old-worker": "RETAINED BOOTSTRAP",
+      "mixed": "RETAINED SIZE",
+      "different": "RETAINED IO",
+      "new-pending": "RETAINED PENDING",
+      "new-failure": "RETAINED FAILURE",
+      "new-hold": "RETAINED UNKNOWN_ROUTE"
+    }
+  }
+}

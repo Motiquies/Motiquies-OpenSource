@@ -1,0 +1,53 @@
+Motiquies 3.5.2
+适用于 Minecraft 1.21.1、NeoForge 21.1.248 和 Java 21。启动器里的实例名仍为 Motiquies，旧实例名保持不变。实际版本看游戏主菜单左下角。
+
+加入服务器与语音聊天
+进入本服时，先选一条线路，再点「加入服务器」。只有需要手动填写其他地址时，才用「直接输入地址」。
+按 V 打开语音菜单，按住 F1 说话。首次设置、麦克风和音量页面沿用 Motiquies 的界面风格，补齐了增益和语音触发等中文说明。已自定义的按键和语音设置继续生效。
+
+远景设置
+选项里的远山图标可打开 Distant Horizons。普通窗口中位于视场角滑条左侧，窄窗口中移到右上角。开关和画质保持原设置。
+
+方块和实体信息
+Jade Liquid 默认关闭，保留 Jade 的常规提示框、透明度和红心。想试试磨砂面板和切换动画，可在 Jade 设置首页点「Jade Liquid 设置」，打开「总开关」。关闭后恢复原样。
+
+自动更新与个人资料
+全新安装直接使用新版更新器。连接最多等 8 秒，单次读取最多等 15 秒，一批增量文件共用 180 秒的下载预算。第一条线路超时时会尝试备用线路。
+从旧版自动升级时，首次下载仍按旧更新器的等待时间执行。保持自动更新开启，进入 3.5.2 主菜单并等启动确认完成后正常退出。再启动同一实例，等主菜单稳定后正常退出。客户端会备份并替换受支持的旧更新器，下次启动起使用新等待时间。请勿强制结束游戏。
+旧引导备份保留在实例目录的 .motiquies-update 文件夹。存档、地图、键位和 JEI 收藏继续保留。手动安装新版时，请使用独立的新目录，保留旧实例。在新实例的「选项 → Motiquies 数据迁移」中导入资料，确认无误后再清理重复文件。
+使用 HMCL 等启动器手动装好新版后，在主菜单稍候。自动更新已开启且新版文件和旧版回退记录均核验通过时，客户端才会解除过时的暂停。遇到本次更新失败，请保留提示画面和更新记录，处理原因后选择「重新尝试自动更新」。
+
+服务器配套
+修正了一种读取世界边界外方块时可能卡住服务器的问题。
+施法修正和森罗下界的食物品质兼容需要服务器配套支持。玩家使用本整合包即可，无需额外安装补丁。
+
+Motiquies 3.5.2
+For Minecraft 1.21.1, NeoForge 21.1.248 and Java 21. New instances are named Motiquies. Existing names stay unchanged. Check the bottom left of the game’s main menu for the installed version.
+
+Joining and voice chat
+Choose a route and click Join Server. Use Enter Server Address only when entering another address.
+Press V to open voice chat and hold F1 to talk by default. Setup, microphone and volume controls now follow the Motiquies theme. Gain and voice activation have updated Chinese labels. Your own controls and audio preferences are preserved.
+
+Distant Horizons
+Use the mountain button on the Options screen to open Distant Horizons. It sits beside the field of view slider or at the top right in a narrow window. Your settings are preserved.
+
+Block and entity information
+Jade Liquid is off by default, keeping Jade’s original tooltips, opacity and hearts. To try frosted panels and animated transitions, open Jade settings, select Jade Liquid settings and turn on Jade Liquid. Turn it off to restore the regular appearance.
+
+Updates and personal data
+Fresh installs use the new updater immediately. It allows up to 8 seconds to connect, 15 seconds per blocking read and 180 seconds for a batch of update files. It tries a backup source if the first one times out.
+The first download from an older version still uses the old timeouts. Keep automatic updates enabled. Once the 3.5.2 main menu has finished loading, exit normally. Start the same instance again, wait for the main menu to settle and exit normally a second time. The client backs up and replaces a supported old updater on exit. The new limits apply from the following start.
+The previous updater is kept under .motiquies-update. Your saves, maps, key bindings and JEI bookmarks stay in place. For a manual installation, use a separate directory. Keep the old instance and import your profile through Motiquies data migration in Options. Check your data before removing duplicate files.
+After a manual installation, wait at the main menu. An obsolete pause can be lifted only with automatic updates enabled and after the new files and the earlier rollback record have been verified. If the current upgrade fails, keep the error screen and update logs, resolve the problem and select the option to retry automatic updates.
+
+Server support
+Fixed a server stall caused by reading blocks outside the world bounds.
+The spell casting fix and food quality compatibility for Kaleidoscope Nether require matching server support. Players using this pack do not need to install extra patches.
+
+文件校验 / SHA-256
+motiquies-menus-0.2.11.jar
+@MENU_SHA256@
+motiquies-update-recovery-1.0.0.jar
+@RECOVERY_SHA256@
+motiquies-updater.jar
+@BOOT_SHA256@

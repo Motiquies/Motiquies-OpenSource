@@ -1,0 +1,60 @@
+{
+  "version": "3.5.2",
+  "build": 13,
+  "checkedDate": "2027-01-02",
+  "release": "https://github.com/Motiquies/Motiquies-web/releases/tag/v3.5.2",
+  "github": {
+    "Motiquies-3.5.2-CurseForge.sha256": {
+      "sha256": "e3fe22de6a8a9de8f9b3060402a1612e2a814881adccbbdcf0da3d1117c6b510",
+      "bytes": 97
+    },
+    "Motiquies-3.5.2-CurseForge.zip": {
+      "sha256": "eb92458b5cbe22c3d1975e850cff94d49b6da56bd73325efddf9bbf92ffd4df3",
+      "bytes": 742691327
+    },
+    "Motiquies-3.5.2-PCL2-portable.sha256": {
+      "sha256": "a300c6ccac45159c66f0a58e31c13c7de03eaad67bef2577a6fae182df4d5874",
+      "bytes": 100
+    },
+    "Motiquies-3.5.2-PCL2-portable.zip": {
+      "sha256": "3853299a5f434ac9689b15984d406daeec81d4f1bc84b4a3822c5144c2a2312f",
+      "bytes": 771836749
+    },
+    "Motiquies-Updater-3.5.2.sha256": {
+      "sha256": "37d19ed87efdf576485cd02d53a71c8a016e3bfe1854f29edfab122e4915f6df",
+      "bytes": 94
+    },
+    "Motiquies-Updater-3.5.2.zip": {
+      "sha256": "5b72fb31a5b685453c4548af0bb4899ce9bc7d9e044d28d9d4c4878b29d4e60c",
+      "bytes": 36443
+    }
+  },
+  "matchedChina": [
+    "Motiquies-3.5.2-CurseForge.sha256",
+    "Motiquies-3.5.2-CurseForge.zip",
+    "Motiquies-3.5.2-PCL2-portable.sha256",
+    "Motiquies-3.5.2-PCL2-portable.zip"
+  ],
+  "updateChannelAtRelease": {
+    "Motiquies-3.5.1-update.txt": "5e05a8e05dfc2752635238f890565d7492c3362e9f4545d82ce61bebdaa7815c",
+    "Motiquies-3.5.2-update.txt": "71d4e907a42aade16245ccab3509e19e53e952494709a5990118325b9f701910",
+    "Motiquies-3.5.2-CurseForge.zip": "76afe5a3b65b116b98d7ea9b9900100a83371fc495855789292f1b94724c833b",
+    "Motiquies-Updater-3.5.2.zip": "5b72fb31a5b685453c4548af0bb4899ce9bc7d9e044d28d9d4c4878b29d4e60c",
+    "Motiquies-Updater-3.5.2.sha256": "37d19ed87efdf576485cd02d53a71c8a016e3bfe1854f29edfab122e4915f6df"
+  },
+  "verifiedStartingVersions": [
+    "3.5.0",
+    "3.5.1"
+  ],
+  "separateUpdaterZip": true,
+  "standardMembers": {
+    "motiquies-menus-0.2.11.jar": {
+      "bytes": 280468,
+      "sha256": "79b3d871769b8f55be56dba4632957c65ab160e051b2b329b16b358ebf0ac215"
+    },
+    "motiquies-updater.jar": {
+      "bytes": 32116,
+      "sha256": "68a4a3aa0ec0f5817ac508edfb82b908cbf25260a1a2ef679ef5d0ecd54381ab"
+    }
+  }
+}

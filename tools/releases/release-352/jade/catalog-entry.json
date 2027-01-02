@@ -1,0 +1,20 @@
+{
+  "id": "jadeliquid",
+  "name": "Jade Liquid",
+  "version": "0.1.0-mqs352",
+  "description": "Jade 客户端扩展。液态玻璃默认关闭，保留常规信息框和原版红心。可在 Jade 设置中手动开启磨砂面板、目标切换动效、液态进度条和血条，并调整画质档位。",
+  "authors": "Zfwear",
+  "website": "https://github.com/Motiquies/Jade-Liquid/tree/7733c0b738d77d21bb3850244e6ebed3730ae276",
+  "loader": "NeoForge",
+  "icon": "",
+  "file": "jadeliquid-0.1.0-mqs352.jar",
+  "metadata": "neoforge.mods.toml",
+  "modIds": [
+    "jadeliquid"
+  ],
+  "origin": "override",
+  "sha256": "8b37a782fccb08d8ff3f6532b8e2646852c0be31fd2f35d5f38f8916414f8548",
+  "descriptionZh": "Jade 的可选外观扩展。液态玻璃默认关闭，保留原有提示框和红心。开启后可用磨砂面板、切换动画和液态进度条。",
+  "descriptionEn": "An optional visual extension for Jade. Glass effects are off by default, keeping the original tooltips and hearts. Enabling the extension adds frosted panels, animated transitions and liquid progress bars.",
+  "websiteKind": "upstream-for-local-build"
+}

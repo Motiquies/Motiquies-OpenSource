@@ -1,0 +1,34 @@
+{
+  "source": "aa03a66c28e44c4ff2984752e1f19672274450574a9623d75437a07de8812ea4",
+  "source_files": 75,
+  "fresh_extract": true,
+  "network": "offline QA",
+  "signed": false,
+  "delay_report": "51e5f5c403247e7a91b257d944ca8e33e13061f2ec048bc526ee2a2703b4bb3a",
+  "identical_files": {
+    "changes/kubejs/config/client.json": "a37e5b12061e92a104768c489c6586f0dbf6b115824f0c20d3455d6ff9c54ef1",
+    "changes/mods/jadeliquid-0.1.0-mqs352.jar": "8b37a782fccb08d8ff3f6532b8e2646852c0be31fd2f35d5f38f8916414f8548",
+    "changes/mods/motiquies-menus-0.2.11.jar": "f192057bb7dfb4aa1f49bf1be52e1a8dade67f0f284782357dd524c5b4ebf291",
+    "changes/mods/motiquies-update-recovery-1.0.0.jar": "db4ade1372883427f274e0cd8bf93675010c8744724bcdc187c96e820ccc3775",
+    "changes/mods/motiquies-updater.jar": "68a4a3aa0ec0f5817ac508edfb82b908cbf25260a1a2ef679ef5d0ecd54381ab",
+    "delivery/Motiquies-3.5.2-CurseForge.sha256": "e8dbb01e670ab92c5a7ca4e5894af97d611835e330defd14a931c182b5bb6ae1",
+    "delivery/Motiquies-3.5.2-CurseForge.zip": "344ae07d1405e3d7824c9ac05edffa265b9929879cd0fc8117f307e4ffe3ebe4",
+    "delivery/Motiquies-3.5.2-PCL2-portable.sha256": "260418bb407bbf67ce512349386752e779b2d18eb5361c7c0c2402bbb7550cbc",
+    "delivery/Motiquies-3.5.2-PCL2-portable.zip": "e33dc95f169379caa4518c8066316310e086b857b0462a7902d45dc12924acc9",
+    "inventory.json": "8f94d28cf4de11b7527ebfbea7ea64a080d2e495dc0854b6a21b6e1825690f46",
+    "notes.txt": "4a56675b1ebf59b611bda029f3b8563e362c908b9a33bed503d1e31b470830bd",
+    "unsigned/3.5.1.unsigned": "82bdfce17351d3840a89ff38b925691d098aadd3715774ca2f4520464bcccec1",
+    "unsigned/3.5.2.unsigned": "87e7ba02245786c9910ed87ac2d959a9e60f7117061a3331ee0cd10a4b5b4442",
+    "unsigned/Motiquies-3.5.2-CurseForge.zip": "9e3132779d94e05a4337f00f8b4e57a7880c1e93102354f5e4f37f332bec65c3",
+    "verification.json": "5e66de370f58d09b6a3b8daa7ba234d7380fa04d19f19f0a0393a7f685aef46f"
+  },
+  "identical_helper": {
+    "Motiquies-3.5.0-Legacy-Hold-Check-LOCAL-QA.zip": "b9ace6651316e85ffd5357ae96bb2b4525537e8de1213a0cbdf789332ea482e5",
+    "Motiquies-3.5.0-Legacy-Hold-Check-LOCAL-QA.zip.sha256": "f0924f716cdc64caacae72b5f390c3d5b2b5d275150a36873c74cfff2f795bbe",
+    "motiquies-legacy-hold-350-1.0.0.jar": "5f1921125c0698b2daa459c5da360ac5a45992e2304f78330745d9f6d088f36b",
+    "motiquies-legacy-hold-350-1.0.0.jar.sha256": "6b84d5d84b5b97ccf05d5bc0cb6e9f46f5083d8d75d5d85feecd928942b8e8b0",
+    "verification.json": "f14445c9630d2b3276f6020e48b7e5993b0a31db896626e5e20ad61e4f83c950"
+  },
+  "addon_source_rebuilt": "8b37a782fccb08d8ff3f6532b8e2646852c0be31fd2f35d5f38f8916414f8548",
+  "jade_qa": "3c56f69f82fe0b0924dc53d062ff58bb5635e2eac1b3691de0dcd00306ff2945"
+}

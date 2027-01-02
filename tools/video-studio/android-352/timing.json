@@ -1,0 +1,173 @@
+{
+  "fps": 60,
+  "episodes": {
+    "00": {
+      "title": "总路线图",
+      "frames": 4428,
+      "chapters": 7,
+      "captions": 8
+    },
+    "01": {
+      "title": "电脑零基础",
+      "frames": 18890,
+      "chapters": 23,
+      "captions": 48
+    },
+    "01A": {
+      "title": "总弹窗，工具被换了",
+      "frames": 69708,
+      "chapters": 35,
+      "captions": 136
+    },
+    "01B": {
+      "title": "更换安全软件和接替复查",
+      "frames": 20589,
+      "chapters": 18,
+      "captions": 47
+    },
+    "01C": {
+      "title": "获取和安装常用工具",
+      "frames": 23464,
+      "chapters": 26,
+      "captions": 53
+    },
+    "01D": {
+      "title": "SoftCnKiller 扫描与弹窗定位",
+      "frames": 10548,
+      "chapters": 16,
+      "captions": 26
+    },
+    "02": {
+      "title": "电脑第一次安装",
+      "frames": 21951,
+      "chapters": 26,
+      "captions": 53
+    },
+    "02B": {
+      "title": "保留 360 安装",
+      "frames": 35611,
+      "chapters": 24,
+      "captions": 68
+    },
+    "03": {
+      "title": "已有 PCL2",
+      "frames": 11793,
+      "chapters": 13,
+      "captions": 26
+    },
+    "04": {
+      "title": "已有 HMCL",
+      "frames": 11550,
+      "chapters": 13,
+      "captions": 26
+    },
+    "06": {
+      "title": "安卓手机安装",
+      "frames": 27897,
+      "chapters": 34,
+      "captions": 68
+    },
+    "07": {
+      "title": "进服、绑定和登录",
+      "frames": 26061,
+      "chapters": 24,
+      "captions": 54
+    },
+    "08": {
+      "title": "第一次走进世界",
+      "frames": 32047,
+      "chapters": 33,
+      "captions": 92
+    },
+    "09": {
+      "title": "画面优化与地图",
+      "frames": 22063,
+      "chapters": 23,
+      "captions": 45
+    },
+    "10": {
+      "title": "自动更新",
+      "frames": 12529,
+      "chapters": 10,
+      "captions": 23
+    },
+    "10A": {
+      "title": "更新没有完成",
+      "frames": 9150,
+      "chapters": 6,
+      "captions": 16
+    },
+    "10B": {
+      "title": "找回原来的资料",
+      "frames": 12636,
+      "chapters": 7,
+      "captions": 23
+    },
+    "10C": {
+      "title": "清理多余副本",
+      "frames": 7668,
+      "chapters": 7,
+      "captions": 13
+    },
+    "11": {
+      "title": "文件被拦截",
+      "frames": 7935,
+      "chapters": 8,
+      "captions": 17
+    },
+    "11A": {
+      "title": "核对下载文件",
+      "frames": 7217,
+      "chapters": 9,
+      "captions": 17
+    },
+    "11B": {
+      "title": "防火墙提示",
+      "frames": 5702,
+      "chapters": 5,
+      "captions": 11
+    },
+    "12": {
+      "title": "整合包下载失败",
+      "frames": 10115,
+      "chapters": 12,
+      "captions": 23
+    },
+    "12A": {
+      "title": "启动器装到一半",
+      "frames": 17049,
+      "chapters": 19,
+      "captions": 36
+    },
+    "12B": {
+      "title": "手机启动失败",
+      "frames": 9832,
+      "chapters": 10,
+      "captions": 19
+    },
+    "12C": {
+      "title": "进不了服务器",
+      "frames": 7541,
+      "chapters": 8,
+      "captions": 15
+    },
+    "13": {
+      "title": "找到日志再求助",
+      "frames": 28090,
+      "chapters": 27,
+      "captions": 67
+    },
+    "13A": {
+      "title": "走动时掉帧",
+      "frames": 12460,
+      "chapters": 11,
+      "captions": 22
+    }
+  },
+  "total": {
+    "frames": 484524,
+    "captions": 1052,
+    "chapters": 454,
+    "episodes": 27
+  }
+}

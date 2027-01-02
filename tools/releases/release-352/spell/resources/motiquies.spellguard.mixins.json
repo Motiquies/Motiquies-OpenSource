@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "moe.motiquies.spellguard.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "SpellTickMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

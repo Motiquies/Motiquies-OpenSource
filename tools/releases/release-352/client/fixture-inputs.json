@@ -1,0 +1,13 @@
+{
+  "config/fml.toml": "a041091c8df19ce31e651d43dff079c6ca0cf7e947c1e5222a38a0f2169fd81a",
+  "config/mineastr-common.toml": "615c1d4d4f4223711de3943b8be12ea1ba427b5b2e1428915dd25c69332d1f56",
+  "config/voicechat/voicechat-client.properties": "452a089602c3da4b4d3415200292a9bda941ecbaec9ed457c67b07e75ba1d5fb",
+  "options.txt": "8e8810dfdc4b3dab851f7f25ce46d26a4faa46d4833a5a3be3c97570a98b00bc",
+  "launch.txt": "8785cd21ce9041932b19244f39a497822c445fe4f72223132900af7eea8a1610",
+  "natives/glfw.dll": "affa7e54eb0dedce4a5721c327c1a16035edbbd039cd402e08107d6d2d55eb1a",
+  "natives/jemalloc.dll": "9abf0095066ebab37b78968e11370a8078313e48cb5be8eda01f67623c6a6248",
+  "natives/lwjgl.dll": "a39adf52947fafd954c2a86ce031abb8c59825f7ee50337ac8c41e4280abe82d",
+  "natives/lwjgl_opengl.dll": "fe200dc96ab31237a52facd6345d31f9740ef16dd411e5f9be014eaa30f89fb6",
+  "natives/lwjgl_stb.dll": "de03f38f8c7471b4924aa8bdf8724c181d1a7c20428dbce2ed301877e1d387e4",
+  "natives/OpenAL.dll": "0630aa42492f78126da1c4d99769632e03c55b2e63b050efe7e3005e07e3e6fc"
+}

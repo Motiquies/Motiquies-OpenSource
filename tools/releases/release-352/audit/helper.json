@@ -1,0 +1,31 @@
+{
+  "3.5.2": {
+    "thorough": "RECOVERED 3.5.2 rejected=76",
+    "hmcl": "RECOVERED 3.5.2 rejected=0",
+    "native": "RECOVERED 3.5.2 rejected=0",
+    "frames": "RECOVERED 3.5.2 45 stable frames, no repeated startup, off/on",
+    "loader-351": "RECOVERED 3.5.2 45 stable frames, no repeated startup, off/on; replaced aa46e8ff",
+    "loader-350": "RECOVERED 3.5.2 45 stable frames, no repeated startup, off/on; replaced e48016f6",
+    "native-351": "RECOVERED 3.5.2 45 stable frames, no repeated startup, off/on; replaced aa46e8ff",
+    "unknown": "RETAINED BOOTSTRAP",
+    "same-length": "RETAINED DIGEST",
+    "old-worker": "RETAINED BOOTSTRAP",
+    "mixed": "RETAINED SIZE",
+    "different": "RETAINED IO",
+    "new-pending": "RETAINED PENDING",
+    "new-failure": "RETAINED FAILURE",
+    "new-hold": "RETAINED UNKNOWN_ROUTE"
+  },
+  "3.5.0": {
+    "thorough": "RECOVERED 3.5.0 rejected=72 + signed 3.5.1 staged",
+    "hmcl": "RECOVERED 3.5.0 rejected=0 + signed 3.5.1 staged",
+    "native": "newer 3.5.1 rollback retained in 3.5.0",
+    "frames": "RECOVERED 3.5.0 45 stable frames, no repeated startup, off/on + signed 3.5.1 staged",
+    "entry": "RECOVERED 3.5.0 actual helper, no overlap, other mod skip, off/on, release lease + signed 3.5.1 staged"
+  },
+  "published": false,
+  "signed": false,
+  "helper_sha256": "5f1921125c0698b2daa459c5da360ac5a45992e2304f78330745d9f6d088f36b",
+  "bundle_sha256": "b9ace6651316e85ffd5357ae96bb2b4525537e8de1213a0cbdf789332ea482e5",
+  "helper_size": 40567
+}

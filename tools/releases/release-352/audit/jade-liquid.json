@@ -1,0 +1,26 @@
+{
+  "game_started": false,
+  "simulated_dependencies": true,
+  "callback_result": "PASS 5 alpha values x 12 cases including canceled, failed, external write and pose cleanup",
+  "packages": {
+    "Motiquies-3.5.2-CurseForge.zip": "eb92458b5cbe22c3d1975e850cff94d49b6da56bd73325efddf9bbf92ffd4df3",
+    "Motiquies-3.5.2-PCL2-portable.zip": "3853299a5f434ac9689b15984d406daeec81d4f1bc84b4a3822c5144c2a2312f"
+  },
+  "addon": "8b37a782fccb08d8ff3f6532b8e2646852c0be31fd2f35d5f38f8916414f8548",
+  "size": 67750,
+  "packaged_settings": false,
+  "default_enabled": false,
+  "glass_draw_gate": "ENABLED.get() else return false",
+  "setting_names": {
+    "en_us": [
+      "Jade Liquid settings",
+      "Jade Liquid"
+    ],
+    "zh_cn": [
+      "Jade Liquid 设置",
+      "总开关"
+    ]
+  },
+  "binding": "get/set",
+  "launcher": "Jade HomeConfigScreen"
+}

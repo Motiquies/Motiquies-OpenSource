@@ -1,0 +1,50 @@
+{
+  "reference": {
+    "Motiquies-3.5.2-CurseForge.zip": "4aa05b46310087866535dc40b37f253b55a8d517243f3173e44d0e748c3a3abf",
+    "Motiquies-3.5.2-PCL2-portable.zip": "65adf683d41bf91cc682dd5fa6f1250c62e4c35b194038566eefb65fa40fc3db"
+  },
+  "revision": {
+    "Motiquies-3.5.2-CurseForge.zip": "344ae07d1405e3d7824c9ac05edffa265b9929879cd0fc8117f307e4ffe3ebe4",
+    "Motiquies-3.5.2-PCL2-portable.zip": "e33dc95f169379caa4518c8066316310e086b857b0462a7902d45dc12924acc9"
+  },
+  "inventory_sha256": "8f94d28cf4de11b7527ebfbea7ea64a080d2e495dc0854b6a21b6e1825690f46",
+  "standard_changes": [
+    "overrides/mods/jadeliquid-0.1.0-mqs352.jar",
+    "overrides/mods/motiquies-update-recovery-1.0.0.jar",
+    "安装及动作资源包说明.txt"
+  ],
+  "portable_changes": [
+    "modpack.zip",
+    "patch/install_recovery.py",
+    "patch/rc4b-sizes.json",
+    "使用说明.txt"
+  ],
+  "crc": true,
+  "delta_range_checks": 8,
+  "unchanged_base": true,
+  "installed_jars": 314,
+  "delta": {
+    "Motiquies-3.5.2-CurseForge.zip": "9e3132779d94e05a4337f00f8b4e57a7880c1e93102354f5e4f37f332bec65c3",
+    "3.5.1.unsigned": "82bdfce17351d3840a89ff38b925691d098aadd3715774ca2f4520464bcccec1",
+    "3.5.2.unsigned": "87e7ba02245786c9910ed87ac2d959a9e60f7117061a3331ee0cd10a4b5b4442"
+  },
+  "components": {
+    "kubejs/config/client.json": "a37e5b12061e92a104768c489c6586f0dbf6b115824f0c20d3455d6ff9c54ef1",
+    "mods/jadeliquid-0.1.0-mqs352.jar": "8b37a782fccb08d8ff3f6532b8e2646852c0be31fd2f35d5f38f8916414f8548",
+    "mods/motiquies-menus-0.2.11.jar": "f192057bb7dfb4aa1f49bf1be52e1a8dade67f0f284782357dd524c5b4ebf291",
+    "mods/motiquies-update-recovery-1.0.0.jar": "db4ade1372883427f274e0cd8bf93675010c8744724bcdc187c96e820ccc3775",
+    "mods/motiquies-updater.jar": "68a4a3aa0ec0f5817ac508edfb82b908cbf25260a1a2ef679ef5d0ecd54381ab"
+  },
+  "only_note_change": "SHA-256 of recovery JAR",
+  "notes_sha256": "394dcf5d697172fe8925cbdc5112dafe5f1f99c7f4e60cc3792b1dcfec8cf56d",
+  "jade_entries": [
+    "com/zfwear/jadeliquid/glass/GlassRenderer$ModernUiBlur.class",
+    "com/zfwear/jadeliquid/glass/GlassRenderer.class"
+  ],
+  "modern_ui_blur_bytecode_sha256": "0d7ea625a0293dc418f7fe76a6b38518807954d99e9f444d610645cef0ece3fd",
+  "modern_ui_blur_instructions_unchanged": true,
+  "recovery_resource": "verification/manual-3.5.2.tsv",
+  "recovery_changes": [
+    "mods/jadeliquid-0.1.0-mqs352.jar"
+  ]
+}

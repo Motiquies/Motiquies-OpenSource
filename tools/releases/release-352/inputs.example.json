@@ -1,0 +1,16 @@
+{
+  "standard350": "E:/Motiquies/inputs/3.5.0/Motiquies-3.5.0-CurseForge.zip",
+  "standard351": "E:/Motiquies/inputs/3.5.1/Motiquies-3.5.1-CurseForge.zip",
+  "portable351": "E:/Motiquies/inputs/3.5.1/Motiquies-3.5.1-PCL2-portable.zip",
+  "extras": "E:/Motiquies/inputs/author-jars",
+  "sdk": "E:/Motiquies/sdk/flat-sdk",
+  "jdk": "E:/Motiquies/sdk/temurin-21.0.10/bin",
+  "releases": "E:/Motiquies/source/tools/releases",
+  "signed351": "E:/Motiquies/inputs/signed351",
+  "engine": "E:/Motiquies/inputs/signed351/Motiquies-engine-f13281c5853b42a5c8666f879b18672959384051d6ce1e813704629c5350b6e8.bin",
+  "jadeliquid": "E:/Motiquies/inputs/jade-liquid/jadeliquid-0.1.0-mqs352.jar",
+  "legacyStage": "E:/Motiquies/inputs/rc6-rollback/stage",
+  "standard343": "E:/Motiquies/inputs/3.4.3/Motiquies-3.4.3-CurseForge.zip",
+  "patch344": "E:/Motiquies/inputs/patch344/Motiquies-3.4.4-CurseForge.zip",
+  "signed345": "E:/Motiquies/inputs/signed345"
+}

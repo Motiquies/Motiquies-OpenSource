@@ -1,0 +1,14 @@
+_*/
+outputs/
+__pycache__/
+*.jar
+*.zip
+*.bin
+*.class
+*.local.json
+spell/runtime2/
+spell/runs/
+spell/dist/
+spell/guard/
+jade/patched/
+jade/dist*/

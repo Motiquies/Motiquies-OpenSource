@@ -1,0 +1,42 @@
+{
+  "socket_access": false,
+  "simulated": true,
+  "results": {
+    "3.5.0": {
+      "bootstrap": "e48016f630ebc3e08cc2cd722c80832970963bc2eb565a2b2c20d1e0db8c60e4",
+      "checks": [
+        "CHECK index 2 1800/2400 ms",
+        "CHECK file-fallback 2 4000/4000 ms",
+        "CHECK author-exception 2 4000/15000 ms",
+        "CHECK notification-cached-twice 1 3000/3000 ms"
+      ],
+      "package": "33414ee8f4fab6dda9049482af91b93fadacbfd37120ba7579632e06d38afacc"
+    },
+    "3.5.1": {
+      "bootstrap": "aa46e8ff685ef8f53f9cb33f9a1ab7a109d85fc1f69089149931ea44408c65d5",
+      "checks": [
+        "CHECK index 2 3500/5000 ms",
+        "CHECK engine 2 3500/5000 ms",
+        "CHECK bridge-index 2 3500/5000 ms",
+        "CHECK file-fallback 2 4000/4000 ms",
+        "CHECK author-exception 2 4000/15000 ms",
+        "CHECK notification-cached-twice 1 3000/3000 ms",
+        "CHECK simulated delay 20 requests plus remaining-budget tests"
+      ],
+      "package": "622d3f9f961adac806892b264f67ba1ada0da86141fb5982f6862d4263be90c8"
+    },
+    "3.5.2": {
+      "bootstrap": "68a4a3aa0ec0f5817ac508edfb82b908cbf25260a1a2ef679ef5d0ecd54381ab",
+      "checks": [
+        "CHECK index 2 8000/15000 ms",
+        "CHECK engine 2 8000/15000 ms",
+        "CHECK bridge-index 2 8000/15000 ms",
+        "CHECK file-fallback 2 8000/15000 ms",
+        "CHECK author-exception 2 8000/15000 ms",
+        "CHECK notification-cached-twice 1 3000/3000 ms",
+        "CHECK simulated delay 20 requests plus remaining-budget tests"
+      ],
+      "package": "eb92458b5cbe22c3d1975e850cff94d49b6da56bd73325efddf9bbf92ffd4df3"
+    }
+  }
+}

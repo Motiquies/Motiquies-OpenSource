@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="motiquies_spell_guard"
+version="0.1.0"
+displayName="Motiquies Spell Guard"
+description="Keep the C6C on-hit scroll tick limit separate for every caster."
+[[mixins]]
+config="motiquies.spellguard.mixins.json"
+[[dependencies.motiquies_spell_guard]]
+modId="c6c"
+type="required"
+versionRange="[1.2.7.0]"
+side="SERVER"
+[[dependencies.motiquies_spell_guard]]
+modId="irons_spellbooks"
+type="required"
+versionRange="[1.21.1-3.16.3]"
+side="SERVER"
+[[dependencies.motiquies_spell_guard]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.248]"
+side="SERVER"
